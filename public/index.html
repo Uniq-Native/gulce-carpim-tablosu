@@ -273,6 +273,8 @@ button:focus-visible,
 
 .col .colhead {
   flex: none;
+  width: 100%;
+  touch-action: manipulation;
   text-align: center;
   font-family: var(--num);
   font-variant-numeric: tabular-nums;
@@ -346,6 +348,7 @@ button:focus-visible,
 }
 .factshead .zoo { font-size: clamp(30px, 5vmin, 52px); line-height: 1; }
 .factshead .colhead {
+  touch-action: manipulation;
   font-family: var(--num);
   font-variant-numeric: tabular-nums;
   font-size: clamp(20px, 3vmin, 30px);
@@ -502,12 +505,13 @@ button:focus-visible,
 .fb-wrong[hidden] { display: none; }
 .fb-wrong s {
   color: var(--coral);
-  font-size: 1.35em;
+  font-size: 1.4em;
   font-weight: 600;
   text-decoration: line-through;
-  text-decoration-thickness: .12em;
+  text-decoration-thickness: .07em;
   margin-left: .3em;
 }
+.fb-wrong .x { color: var(--coral); font-size: 1.5em; font-weight: 700; margin-left: .3em; vertical-align: -.06em; }
 
 .fb-right {
   font-family: var(--num);
@@ -524,19 +528,19 @@ button:focus-visible,
 
 .cont {
   font-family: var(--label);
-  font-size: clamp(13px, 1.9vmin, 16px);
+  font-size: clamp(16px, 2.5vmin, 21px);
   font-weight: 700;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink);
   background: var(--lime);
-  padding: 11px 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 0 var(--lime-deep);
+  padding: clamp(14px, 2vmin, 18px) clamp(34px, 5vmin, 48px);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--lime-deep), 0 8px 20px rgba(200,240,78,.18);
   touch-action: manipulation;
   transition: transform .07s, box-shadow .07s;
 }
-.cont:active { transform: translateY(4px); box-shadow: 0 0 0 var(--lime-deep); }
+.cont:active { transform: translateY(5px); box-shadow: 0 0 0 var(--lime-deep); }
 
 .question {
   font-family: var(--num);
@@ -826,7 +830,7 @@ button:focus-visible,
 }
 
 .pet-hud { width: clamp(36px, 5.6vmin, 52px); }
-.pet-hud .whisk { display: none; }   /* küçük boyutta bıyıklar karışıyor */
+.pet-hud .whisk, .pet-hud .nose { display: none; }   /* küçük boyutta detaylar karışıyor */
 .pet-big { width: clamp(76px, 13vmin, 118px); }
 
 .pets { display: flex; align-items: flex-end; gap: clamp(3px, .6vmin, 7px); flex: none; }
@@ -1023,7 +1027,7 @@ button:focus-visible,
         <div class="toolrow">
           <button class="big" id="startBtn">Başla</button>
           <button class="ghost" id="soundBtn" aria-pressed="true">Ses: Açık</button>
-          <button class="ghost" id="statsBtn">Zorlananlar</button>
+          <button class="ghost" id="statsBtn">Genelde Zorlandıkların</button>
         </div>
       </div>
     </div>
@@ -1060,7 +1064,7 @@ button:focus-visible,
 
             <div class="fb" id="fb" hidden>
               <b class="fb-msg" id="fbMsg">Süre doldu!</b>
-              <span class="fb-wrong" id="fbWrong" hidden>Senin cevabın: <s id="fbWrongVal">43</s></span>
+              <span class="fb-wrong" id="fbWrong" hidden>Senin cevabın: <s id="fbWrongVal">43</s><span class="x">✗</span></span>
               <div class="fb-right" id="fbRight">7 × 8 = 56</div>
               <span class="sub" id="fbSub"></span>
               <button class="cont" id="contBtn">Devam</button>
@@ -1086,7 +1090,7 @@ button:focus-visible,
 
       <div class="playfoot">
         <button class="ghost" id="quitBtn">Bitir</button>
-        <button class="ghost" id="statsBtn2">Zorlananlar</button>
+        <button class="ghost" id="statsBtn2">Genelde Zorlandıkların</button>
       </div>
     </div>
 
@@ -1097,7 +1101,7 @@ button:focus-visible,
 
       <div class="row">
         <button class="big" id="againBtn">Yeni antrenman</button>
-        <button class="ghost" id="statsBtn3">Zorlananlar</button>
+        <button class="ghost" id="statsBtn3">Genelde Zorlandıkların</button>
       </div>
 
       <div class="score-grid" id="doneTiles"></div>
@@ -1172,6 +1176,13 @@ button:focus-visible,
   };
   if (!Array.isArray(stats.sessions)) stats.sessions = [];
   function saveStats() { store.set("gulce.stats", stats); }
+
+  /* Gülce'ye devir: test sırasında birikenleri bir kereye mahsus temizle */
+  if (!store.get("gulce.fresh1", false)) {
+    stats = { facts: {}, asked: 0, right: 0, best: 0, rounds: 0, sessions: [] };
+    saveStats();
+    store.set("gulce.fresh1", true);
+  }
 
   /* --- günlük antrenman takibi --- */
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -1314,6 +1325,40 @@ button:focus-visible,
   }
   function sayFact(a, b) { speak(a + " kere " + b + ", " + (a * b)); }
 
+  /* sütun başlığına dokununca o tablonun tamamını baştan sona okur */
+  var reading = 0;
+  function speakTable(n, rows) {
+    if (!window.speechSynthesis) return;
+    if (!voiceOn) {                       // kapalıysa aç, dokunan duymak istiyordur
+      voiceOn = true;
+      store.set("gulce.voice", true);
+      $("voiceBtn").textContent = "Sesli oku: Açık";
+      $("voiceBtn").classList.add("on");
+      $("voiceBtn").setAttribute("aria-pressed", "true");
+    }
+    try {
+      speechSynthesis.cancel();
+      if (reading === n) { reading = 0; return; }   // aynı başlığa basınca durdur
+      reading = n;
+      rows = rows || [];
+      for (var b = 1; b <= MAXN; b++) {
+        var u = new SpeechSynthesisUtterance(n + " kere " + b + ", " + (n * b));
+        u.lang = "tr-TR";
+        u.rate = 0.92;
+        (function (row, isLast) {
+          u.onstart = function () {
+            rows.forEach(function (r) { r.classList.remove("hit"); });
+            if (row) row.classList.add("hit");
+          };
+          u.onend = function () {
+            if (isLast) { reading = 0; if (row) row.classList.remove("hit"); }
+          };
+        })(rows[b - 1], b === MAXN);
+        speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+
   /* ------------------------------------------------------------------
      Kedi — puan arttıkça keyfi yerine gelir, sonunda zıplar
      ------------------------------------------------------------------ */
@@ -1321,13 +1366,13 @@ button:focus-visible,
     var dog = kind === "dog";
     /* kedi: sivri kulak + üçgen burun · köpek: sarkık kulak + yuvarlak burun */
     var ears = dog
-      ? '<path class="body" d="M32 27 Q12 31 14 51 Q16 65 31 60"/>'
-      + '<path class="body" d="M68 27 Q88 31 86 51 Q84 65 69 60"/>'
+      ? '<path class="body" d="M28 29 Q7 33 11 50 Q14 60 31 53"/>'
+      + '<path class="body" d="M72 29 Q93 33 89 50 Q86 60 69 53"/>'
       : '<path class="body" d="M32 24 L27 6 L46 15"/>'
       + '<path class="body" d="M68 24 L73 6 L54 15"/>';
     var nose = dog
-      ? '<ellipse class="fill" cx="50" cy="47" rx="5.4" ry="3.9"/>'
-      : '<path class="fill" d="M46.5 46 h7 l-3.5 4.5 z"/>';
+      ? '<ellipse class="fill nose" cx="50" cy="46" rx="4.6" ry="3.2"/>'
+      : '<path class="fill nose" d="M46.5 46 h7 l-3.5 4.5 z"/>';
     var tail = dog
       ? '<path class="body" d="M70 86 Q90 84 86 66"/>'
       : '<path class="body" d="M70 88 Q92 88 87 68"/>';
@@ -1439,8 +1484,8 @@ button:focus-visible,
       c.classList.toggle("on", c.dataset.v === studySel);
     });
     $("studyHint").textContent = studySel === "all"
-      ? "Bir satıra dokununca okur."
-      : studySel + " çarpanları — bir satıra dokun.";
+      ? "Tepedeki rakama dokun, o tabloyu baştan sona okusun."
+      : studySel + " çarpanları — başlığa dokun, tamamını okusun.";
 
     studyBody.innerHTML = "";
     if (studySel === "all") renderColumns();
@@ -1455,7 +1500,7 @@ button:focus-visible,
       col.className = "col";
       col.style.setProperty("--c", toneOf(n));
       var html = '<span class="zoo">' + zooOf(n) + "</span>"
-               + '<span class="colhead">' + n + " ×</span>";
+               + '<button class="colhead" data-table="' + n + '">' + n + " ×</button>";
       for (var b = 1; b <= MAXN; b++) {
         html += '<button class="crow" data-a="' + n + '" data-b="' + b + '">'
               + "<span>" + n + " × " + b + " =</span><b>" + (n * b) + "</b></button>";
@@ -1466,6 +1511,14 @@ button:focus-visible,
     studyBody.appendChild(wrap);
 
     wrap.addEventListener("click", function (e) {
+      var head = e.target.closest(".colhead");
+      if (head) {
+        var t = +head.dataset.table;
+        var rows = [].slice.call(wrap.querySelectorAll('.crow[data-a="' + t + '"]'));
+        wrap.querySelectorAll(".crow.hit").forEach(function (x) { x.classList.remove("hit"); });
+        speakTable(t, rows);
+        return;
+      }
       var r = e.target.closest(".crow");
       if (!r) return;
       wrap.querySelectorAll(".crow.hit").forEach(function (x) { x.classList.remove("hit"); });
@@ -1479,7 +1532,7 @@ button:focus-visible,
     head.className = "factshead";
     head.style.setProperty("--c", toneOf(n));
     head.innerHTML = '<span class="zoo">' + zooOf(n) + "</span>"
-                   + '<span class="colhead">' + n + " çarpanları</span>";
+                   + '<button class="colhead" data-table="' + n + '">' + n + " çarpanları  ▸</button>";
 
     var wrap = document.createElement("div");
     wrap.className = "facts";
@@ -1499,6 +1552,13 @@ button:focus-visible,
     box.appendChild(head);
     box.appendChild(wrap);
     studyBody.appendChild(box);
+
+    head.addEventListener("click", function (e) {
+      if (!e.target.closest(".colhead")) return;
+      var rows = [].slice.call(wrap.querySelectorAll(".fact"));
+      rows.forEach(function (x) { x.classList.remove("hit"); });
+      speakTable(n, rows);
+    });
 
     wrap.addEventListener("click", function (e) {
       var f = e.target.closest(".fact");
