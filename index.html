@@ -180,23 +180,32 @@ button:focus-visible,
 
 /* ---------- ÇALIŞMA: sayı seçici ---------- */
 
+/* üst şerit: sayı seçici + sesli okuma, tek satırda (dikey alan kazanmak için) */
+.studytop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.studytop .pill { margin-left: auto; }
+
 .picker {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
-  padding: 4px 2px 8px;
+  padding: 2px;
   scrollbar-width: none;
 }
 .picker::-webkit-scrollbar { display: none; }
 
 .chip {
   font-family: var(--num);
-  font-size: clamp(17px, 2.4vw, 21px);
+  font-size: clamp(15px, 1.9vw, 18px);
   font-weight: 600;
-  min-width: 56px;
-  padding: 12px 14px;
-  border-radius: 13px;
+  min-width: 46px;
+  padding: 8px 11px;
+  border-radius: 11px;
   background: linear-gradient(var(--key-top), var(--key));
   color: var(--text);
   box-shadow: 0 3px 0 var(--key-deep), 0 5px 12px rgba(0,0,0,.35);
@@ -247,44 +256,44 @@ button:focus-visible,
 /* tüm tablo: her sayı kendi renginde bir sütun, tepesinde bir hayvan */
 .cols {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: clamp(4px, .7vw, 9px);
+  /* 1–9 sütunlarının en uzun satırı aynı ("n × 10 = n0"); yalnız 10'unki daha uzun */
+  grid-template-columns: repeat(9, minmax(0, 1fr)) minmax(0, 1.26fr);
+  gap: clamp(3px, .5vw, 7px);
   min-height: 0;
 }
 
 .col {
   display: flex;
   flex-direction: column;
-  gap: clamp(2px, .4vh, 5px);
+  gap: clamp(2px, .35vh, 4px);
   min-height: 0;
-  padding: clamp(4px, .7vh, 8px) clamp(3px, .45vw, 6px) clamp(5px, .8vh, 9px);
-  border-radius: 15px;
+  padding: clamp(3px, .5vh, 6px) clamp(3px, .4vw, 5px) clamp(4px, .6vh, 7px);
+  border-radius: 14px;
   background: rgba(255,255,255,.045);
   background: color-mix(in srgb, var(--c) 13%, transparent);
   border: 2px solid var(--c);
 }
 
-.col .zoo {
-  font-size: clamp(17px, 2.4vw, 30px);
-  line-height: 1.05;
-  text-align: center;
-  flex: none;
-}
-
+/* hayvan artık başlığın içinde — ayrı satır dikey alan yiyordu */
 .col .colhead {
   flex: none;
   width: 100%;
   touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .22em;
   text-align: center;
   font-family: var(--num);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(13px, 1.7vw, 21px);
+  font-size: clamp(14px, 1.85vw, 23px);
   font-weight: 600;
   color: #10161B;
   background: var(--c);
   border-radius: 999px;
-  padding: clamp(2px, .45vh, 5px) 0;
+  padding: clamp(3px, .5vh, 6px) 0;
 }
+.col .colhead .zoo { font-size: 1.12em; line-height: 1; }
 
 .crow {
   display: flex;
@@ -292,19 +301,29 @@ button:focus-visible,
   justify-content: center;
   flex: 1;
   min-height: 0;
-  gap: .25em;
-  border-radius: 8px;
+  border-radius: 7px;
   background: rgba(255,255,255,.07);
   font-family: var(--num);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(9px, 1.08vw, 15px);
-  font-weight: 500;
+  font-size: clamp(11px, 1.26vw, 19px);
+  font-weight: 600;
   color: var(--text);
   white-space: nowrap;
+  letter-spacing: -.012em;
+  overflow: hidden;
   touch-action: manipulation;
   transition: background .14s, transform .14s;
 }
-.crow b { color: var(--c); font-weight: 700; }
+.crow i { font-style: normal; opacity: .45; margin: 0 .11em; }
+.crow b { color: var(--c); font-weight: 700; margin-left: .11em; }
+
+/* yazı boyutunu viewport yerine tablonun kendi genişliğine bağla:
+   .app'in max-width'i devreye girdiğinde vw ile ölçek kayıp taşma yapıyordu */
+@supports (width: 1cqw) {
+  .studybody { container-type: inline-size; }
+  .crow { font-size: clamp(11px, 1.46cqw, 20px); }
+  .col .colhead { font-size: clamp(13px, 1.9cqw, 23px); }
+}
 .crow.hit { background: var(--c); transform: scale(1.05); }
 .crow.hit, .crow.hit b { color: #10161B; }
 
@@ -997,10 +1016,8 @@ button:focus-visible,
 
   <!-- ================= ÇALIŞMA ================= -->
   <section class="tab on" id="tab-study" role="tabpanel" aria-label="Çalışma">
-    <div class="picker" id="picker"></div>
-    <div class="toolrow">
-      <span class="hint" id="studyHint">Bir kutuya dokun, sesli okusun.</span>
-      <span class="spacer"></span>
+    <div class="studytop">
+      <div class="picker" id="picker"></div>
       <button class="pill" id="voiceBtn" aria-pressed="false">Sesli oku: Kapalı</button>
     </div>
     <div class="studybody" id="studyBody"></div>
@@ -1483,10 +1500,6 @@ button:focus-visible,
     picker.querySelectorAll(".chip").forEach(function (c) {
       c.classList.toggle("on", c.dataset.v === studySel);
     });
-    $("studyHint").textContent = studySel === "all"
-      ? "Tepedeki rakama dokun, o tabloyu baştan sona okusun."
-      : studySel + " çarpanları — başlığa dokun, tamamını okusun.";
-
     studyBody.innerHTML = "";
     if (studySel === "all") renderColumns();
     else renderFacts(parseInt(studySel, 10));
@@ -1499,11 +1512,11 @@ button:focus-visible,
       var col = document.createElement("div");
       col.className = "col";
       col.style.setProperty("--c", toneOf(n));
-      var html = '<span class="zoo">' + zooOf(n) + "</span>"
-               + '<button class="colhead" data-table="' + n + '">' + n + " ×</button>";
+      var html = '<button class="colhead" data-table="' + n + '">'
+               + '<span class="zoo">' + zooOf(n) + "</span>" + n + " ×</button>";
       for (var b = 1; b <= MAXN; b++) {
         html += '<button class="crow" data-a="' + n + '" data-b="' + b + '">'
-              + "<span>" + n + " × " + b + " =</span><b>" + (n * b) + "</b></button>";
+              + n + "<i>×</i>" + b + "<i>=</i><b>" + (n * b) + "</b></button>";
       }
       col.innerHTML = html;
       wrap.appendChild(col);
