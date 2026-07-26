@@ -992,7 +992,7 @@ button:focus-visible,
   <header class="bar">
     <div class="ident">
       <span class="led"></span>
-      <h1>Gülce'nin Çarpım Makinesi</h1>
+      <h1 id="appTitle">Gülce'nin Çarpım Makinesi</h1>
       <span class="badge off" id="todayBadge">Bugün yapılmadı</span>
     </div>
     <nav class="switch" role="tablist" aria-label="Bölümler">
@@ -1016,7 +1016,7 @@ button:focus-visible,
     <div class="stage card" id="gameSetup">
       <div class="setup">
         <div>
-          <h2>Hazır mısın Gülce?</h2>
+          <h2 id="readyTitle">Hazır mısın Gülce?</h2>
           <p>Antrenman <b>20 doğru</b> cevapla tamamlanır. Her soru için <b>8</b> saniyen var. Bilemediğin çarpımları kenara not alıyorum, biraz sonra tekrar karşına çıkarıyorum.</p>
         </div>
 
@@ -1111,12 +1111,12 @@ button:focus-visible,
       <div class="score-grid" id="doneTiles"></div>
 
       <div class="memo" id="memo" hidden>
-        <span class="lbl">Gülce, bunları ezberleyelim</span>
+        <span class="lbl" id="memoLbl">Gülce, bunları ezberleyelim</span>
         <div class="memolist" id="memoList"></div>
         <p class="memonote" id="memoNote"></p>
       </div>
 
-      <p class="bye">Bir dahaki sefere görüşürüz. Teşekkürler Gülce!</p>
+      <p class="bye" id="byeLine">Bir dahaki sefere görüşürüz. Teşekkürler Gülce!</p>
     </div>
   </section>
 </div>
@@ -1154,21 +1154,75 @@ button:focus-visible,
   var $ = function (id) { return document.getElementById(id); };
 
   /* ------------------------------------------------------------------
+     Kime ait — adresteki ?ad=Mira ile kişiselleşir, yoksa Gülce
+     ------------------------------------------------------------------ */
+  var DEFAULT_KID = "Gülce";
+
+  var KID = (function () {
+    var raw = "";
+    try {
+      var m = /[?&](?:ad|isim)=([^&]*)/.exec(location.search || "");
+      if (m) raw = decodeURIComponent(m[1].replace(/\+/g, " "));
+    } catch (e) { raw = ""; }
+    raw = raw.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü \-]/g, "").replace(/\s+/g, " ").trim();
+    raw = raw.slice(0, 16).replace(/[\s\-]+$/, "");          // kesince sonda tire/boşluk kalmasın
+    if (!raw) return DEFAULT_KID;
+    return raw.toLocaleLowerCase("tr-TR").replace(/(^|[\s\-])(.)/g, function (m, sep, ch) {
+      return sep + ch.toLocaleUpperCase("tr-TR");            // "zeynep nur" → "Zeynep Nur"
+    });
+  })();
+
+  /* Türkçe tamlayan eki: Gülce'nin, Mira'nın, Zeynep'in, Öykü'nün */
+  var KIDS = (function (name) {
+    var VOW = "aeıioöuü", BACK = "aıou", ROUND = "oöuü";
+    var s = name.toLocaleLowerCase("tr-TR"), last = "", i;
+    for (i = s.length - 1; i >= 0; i--) {
+      if (VOW.indexOf(s.charAt(i)) >= 0) { last = s.charAt(i); break; }
+    }
+    if (!last) return name + "'in";
+    var back = BACK.indexOf(last) >= 0, rnd = ROUND.indexOf(last) >= 0;
+    var suf = rnd ? (back ? "un" : "ün") : (back ? "ın" : "in");
+    var tail = VOW.indexOf(s.charAt(s.length - 1)) >= 0 ? "n" : "";
+    return name + "'" + tail + suf;
+  })(KID);
+
+  /* Gülce dışındaki her isim kendi kaydını tutar; Gülce'nin mevcut
+     verisi bozulmasın diye onun anahtarları eskisi gibi eksiz kalır. */
+  var NS = (function () {
+    if (KID === DEFAULT_KID) return "";
+    var map = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u" };
+    var s = KID.toLocaleLowerCase("tr-TR").replace(/[çğıöşü]/g, function (c) { return map[c]; });
+    return "." + (s.replace(/[^a-z0-9]/g, "") || "x");
+  })();
+
+  /* ------------------------------------------------------------------
      Kalıcı veri — localStorage kapalıysa bellekte devam eder
      ------------------------------------------------------------------ */
   var memory = {};
   var store = {
     get: function (k, d) {
+      k += NS;
       try {
         var v = localStorage.getItem(k);
         return v === null ? (k in memory ? memory[k] : d) : JSON.parse(v);
       } catch (e) { return k in memory ? memory[k] : d; }
     },
     set: function (k, v) {
+      k += NS;
       memory[k] = v;
       try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
     }
   };
+
+  /* İsmin geçtiği sabit metinler */
+  if (KID !== DEFAULT_KID) {
+    document.title = KIDS + " Çarpım Makinesi";
+    $("appTitle").textContent = KIDS + " Çarpım Makinesi";
+    $("readyTitle").textContent = "Hazır mısın " + KID + "?";
+    $("doneTitle").textContent = "Tebrikler " + KID + "!";
+    $("memoLbl").textContent = KID + ", bunları ezberleyelim";
+    $("byeLine").textContent = "Bir dahaki sefere görüşürüz. Teşekkürler " + KID + "!";
+  }
 
   var stats = store.get("gulce.stats", null) || {
     facts: {},        // "3x7": {seen, right, wrong}
@@ -1810,7 +1864,7 @@ button:focus-visible,
     petAnim(petHud, "oops", 520);
 
     /* yanlışı çarpıla, doğrusunu göster, devamı Gülce'ye bırak */
-    $("fbMsg").textContent = idle ? "Orada mısın Gülce?" : (timeout ? "Süre doldu!" : "Olmadı");
+    $("fbMsg").textContent = idle ? ("Orada mısın " + KID + "?") : (timeout ? "Süre doldu!" : "Olmadı");
     var w = $("fbWrong");
     if (!timeout && input !== "") {
       $("fbWrongVal").textContent = input;
@@ -1887,7 +1941,7 @@ button:focus-visible,
     var streakDays = dayStreak();
 
     $("doneTitle").textContent = "Antrenman tamamlandı!";
-    var sub = "20 doğru cevap verdin Gülce. ";
+    var sub = "20 doğru cevap verdin " + KID + ". ";
     if (runsBefore > 0) sub = "Bugün " + (runsBefore + 1) + ". kez tamamladın, saat " + hhmm + ". ";
     if (streakDays > 1) sub += streakDays + " gündür üst üste tamamlıyorsun. ";
     sub += acc >= 90
@@ -1926,7 +1980,7 @@ button:focus-visible,
     }).join("");
     $("memoNote").textContent = rows.length === 1
       ? "Bunu sık bilemedin — çalışma sekmesinden bir daha bakalım."
-      : "Bunları sık bilemedin Gülce. Çalışma sekmesinden tekrar edelim, sonraki antrenmanda yine soracağım.";
+      : "Bunları sık bilemedin " + KID + ". Çalışma sekmesinden tekrar edelim, sonraki antrenmanda yine soracağım.";
   }
 
   function tile(v, l) { return '<div class="tile"><b>' + v + "</b><span>" + l + "</span></div>"; }

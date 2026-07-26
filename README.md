@@ -5,6 +5,20 @@ iPad'de **yatay** kullanım için tek dosyalık çarpım tablosu uygulaması. Ku
 **Yayında:** https://uniq-native.github.io/gulce-carpim-tablosu/
 Safari'de açıp paylaş menüsünden **"Ana Ekrana Ekle"** denince tam ekran, uygulama gibi çalışır.
 
+## Başka bir çocuğa vermek
+
+Adresin sonuna `?ad=` eklemek yeter — yeni bir kopya çıkarmaya gerek yok:
+
+```
+https://uniq-native.github.io/gulce-carpim-tablosu/?ad=Mira
+```
+
+- Uygulamadaki bütün hitaplar o isimle değişir. Başlıktaki tamlayan eki Türkçe ünlü uyumuna göre kurulur: *Mira'nın, Zeynep'in, Öykü'nün, Su'nun, Toprak'ın.*
+- Her isim **kendi istatistiğini** tutar (`gulce.stats.<isim>` anahtarı). Aynı iPad'de iki çocuk kullansa bile kayıtlar karışmaz.
+- Parametresiz açılış Gülce'dir ve onun mevcut kaydı eski anahtarında (`gulce.stats`) kalır — isim özelliği eklendiğinde hiçbir veri taşınmadı.
+- İsim 16 karaktere kadar; harf, boşluk ve tire dışındaki her şey ayıklanır, baş harfler büyütülür (`?ad=zeynep%20nur` → *Zeynep Nur*).
+- Ana ekrana bir kez eklendikten sonra kısayol adresi hatırlar; çocuk parametreyi hiç görmez. "Ana Ekrana Ekle" ekranında kısayolun adı da düzenlenebilir.
+
 ## Çalışma sekmesi
 
 - 1–10 arası her sayı kendi renginde bir sütun; her sütunun tepesinde bir hayvan ve `5 ×` başlığı.
@@ -27,7 +41,7 @@ Sesli okuma tarayıcının Türkçe konuşma motorunu kullanır (`tr-TR`).
 - Bitişte en çok bilinemeyen 5 çarpım "Gülce, bunları ezberleyelim" başlığıyla listelenir.
 - **Genelde Zorlandıkların** ekranı: tamamlanan antrenman sayısı, gün serisi, isabet oranı ve en çok takılınan çarpımlar.
 
-İlerleme yalnızca tarayıcının localStorage'ında saklanır; hiçbir veri dışarı gönderilmez.
+İlerleme yalnızca tarayıcının localStorage'ında saklanır; hiçbir veri dışarı gönderilmez. Kayıt **cihaza ve tarayıcıya özeldir** — cihazlar arası eşitleme yoktur, iPad'de yapılan antrenman başka bir cihazda görünmez. Bu yüzden hep aynı yerden (tercihen ana ekran kısayolundan) girilmesi gerekir.
 
 ## Dosyalar
 
