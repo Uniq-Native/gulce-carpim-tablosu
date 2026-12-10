@@ -17,3 +17,4 @@ jobs:
       - run: node scripts/validate-modules.mjs
       - run: node scripts/validate-content.mjs
       - run: node scripts/test-bolme.mjs
+      - run: node scripts/test-kelime.mjs

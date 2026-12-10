@@ -43,6 +43,17 @@
           "image": "img/moduller/ingilizce.png",
           "progressKey": "gulce.en",
           "daily": true
+        },
+        {
+          "id": "kelime",
+          "href": "kelime/",
+          "title": "Kelime Kâşifi",
+          "text": "Resimli kelime testi: dinle ve bul, harfleri diz, sesli söyle.",
+          "glyph": "🔭",
+          "color": "sky",
+          "image": null,
+          "progressKey": "gulce.kelime",
+          "daily": true
         }
       ]
     },
