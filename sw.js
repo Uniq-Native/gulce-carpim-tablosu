@@ -1,8 +1,9 @@
 /* Gülce sayfası service worker.
    - Uygulama dosyaları: önce önbellek, arkada tazele (offline açılır, güncelleme bir sonraki açılışta gelir).
    - İçerik (modules.json, */content/*.json): önce ağ, olmazsa önbellek (yeni dersler hemen görünsün).
-   Dosya eklenince/değişince VERSION artırılır. */
-var VERSION = "gulce-v5";
+   Dosya eklenince/değişince VERSION artırılır. Kurulum ve arka plan tazeleme tarayıcı HTTP önbelleğini atlar,
+   yoksa yeni sürüm eski dosyayı önbelleğe alabilir. */
+var VERSION = "gulce-v6";
 var SHELL = [
   "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css",
   "icons/icon-192.png", "icons/icon-512.png",
@@ -14,7 +15,7 @@ var SHELL = [
 ];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
@@ -27,7 +28,7 @@ self.addEventListener("fetch", function (e) {
   var path = new URL(req.url).pathname;
   var isContent = /\/content\/[^/]+\.json$/.test(path) || /\/modules\.json$/.test(path);
   if (isContent) {
-    e.respondWith(fetch(req).then(function (res) {
+    e.respondWith(fetch(req.url, { cache: "no-cache" }).then(function (res) {
       if (!res.ok) return caches.match(req, { ignoreSearch: true }).then(function (hit) { return hit || res; });
       var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); });
       return res;
@@ -35,7 +36,7 @@ self.addEventListener("fetch", function (e) {
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {
-    var net = fetch(req).then(function (res) {
+    var net = fetch(req.url, { cache: "no-cache" }).then(function (res) {
       if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req, copy); }); }
       return res;
     }).catch(function () { return hit; });
