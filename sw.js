@@ -3,11 +3,11 @@
    - İçerik (modules.json, */content/*.json): önce ağ, olmazsa önbellek (yeni dersler hemen görünsün).
    Dosya eklenince/değişince VERSION artırılır. Kurulum ve arka plan tazeleme tarayıcı HTTP önbelleğini atlar,
    yoksa yeni sürüm eski dosyayı önbelleğe alabilir. */
-var VERSION = "gulce-v6";
+var VERSION = "gulce-v7";
 var SHELL = [
   "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css",
   "icons/icon-192.png", "icons/icon-512.png",
-  "img/moduller/carpim.png", "img/moduller/ingilizce.png", "img/moduller/okuma.png", "img/moduller/hikaye.png", "img/moduller/fen.png",
+  "img/moduller/carpim.webp", "img/moduller/bolme.webp", "img/moduller/ingilizce.webp", "img/moduller/okuma.webp", "img/moduller/hikaye.webp", "img/moduller/fen.webp",
   "carpim/", "carpim/index.html",
   "ingilizce/", "ingilizce/index.html", "ingilizce/app.js", "ingilizce/style.css", "ingilizce/content/index.json",
   "bolme/", "bolme/index.html", "bolme/app.js", "bolme/logic.js", "bolme/style.css",

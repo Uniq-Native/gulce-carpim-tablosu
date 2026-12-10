@@ -12,7 +12,7 @@
           "text": "Çarpım tablosu: çalış, sonra 20 doğruluk oyunu.",
           "glyph": "×",
           "color": "lime",
-          "image": "img/moduller/carpim.png",
+          "image": "img/moduller/carpim.webp",
           "progressKey": "gulce.stats",
           "daily": true
         },
@@ -23,7 +23,7 @@
           "text": "Bölünen, bölen, bölüm, kalan: paylaştır, grupla, sağlamasını yap.",
           "glyph": "÷",
           "color": "lime",
-          "image": null,
+          "image": "img/moduller/bolme.webp",
           "progressKey": "gulce.bolme",
           "daily": true
         }
@@ -40,7 +40,7 @@
           "text": "Derslerinden günlük kısa set: dinle, seç, diz, sesli söyle.",
           "glyph": "Aa",
           "color": "sky",
-          "image": "img/moduller/ingilizce.png",
+          "image": "img/moduller/ingilizce.webp",
           "progressKey": "gulce.en",
           "daily": true
         },
@@ -67,7 +67,7 @@
           "text": "Okuduğun kitaplar, okuma hızı ve kitap sohbeti.",
           "glyph": "📖",
           "color": "amber",
-          "image": "img/moduller/okuma.png",
+          "image": "img/moduller/okuma.webp",
           "soon": true
         },
         {
@@ -76,7 +76,7 @@
           "text": "Kendi hikâyeni yaz, resimlerini birlikte çizelim.",
           "glyph": "✎",
           "color": "coral",
-          "image": "img/moduller/hikaye.png",
+          "image": "img/moduller/hikaye.webp",
           "soon": true
         }
       ]
@@ -91,7 +91,7 @@
           "text": "Canlılar, maddeler, gökyüzü: kısa deneyler ve sorular.",
           "glyph": "✦",
           "color": "sky",
-          "image": "img/moduller/fen.png",
+          "image": "img/moduller/fen.webp",
           "soon": true
         }
       ]
