@@ -1,6 +1,6 @@
-# Gülce'nin Sayfası
+# Gülce Hub
 
-Gülce'nin bütün çalışma uygulamalarını tek yerde toplayan sayfa. Ana sayfa bir pano: bugün yapılanlar, son 7 gün, üst üste gün sayısı ve derslere göre modül kartları. Kurulum, sunucu veya hesap gerektirmez; ilk açılıştan sonra internetsiz de çalışır.
+Gülce'nin bütün çalışma uygulamalarını tek yerde toplayan keşif üssü. Ana sayfa tek ekranlık bir pano: sırada olan görev ve Başla düğmesi, günün uzay bilgisi, bugünün görevleri, son 7 gün ve yan yana uygulama kutucukları. Tema gece gökyüzü: lacivert zemin, yıldız sarısı, mor ve aurora yeşili. Kurulum, sunucu veya hesap gerektirmez; ilk açılıştan sonra internetsiz de çalışır.
 
 **Yayında:** https://uniq-native.github.io/gulce-carpim-tablosu/
 
@@ -8,7 +8,8 @@ Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** 
 
 | Klasör | Ne |
 |---|---|
-| `/` | Ana sayfa (pano). Kartlar `modules.json` dosyasından gelir. |
+| `/` | Ana sayfa (pano). Kutucuklar `modules.json`, uzay bilgileri `content/uzay.json` dosyasından gelir. |
+| `img/moduller/` | Kutucuk görselleri (Flux), modül başına bir tane. |
 | `carpim/` | Matematik → Çarpım Makinesi (eski adres artık bu klasörde). |
 | `ingilizce/` | İngilizce → Novakid derslerinden günlük çalışma seti. |
 | `shared/` | Ortak parçalar: `gulce.js` (isim, kayıt, gün serisi), `mic.js` (sesli giriş), `ui.css` (renkler, düğmeler). |
@@ -42,7 +43,7 @@ https://uniq-native.github.io/gulce-carpim-tablosu/?ad=Mira
 - `soon: true` olan kayıt soluk "Yakında" kartı olarak görünür (`href`/`progressKey` gerekmez).
 - `daily: false` olan modül bugünkü görev sayısına girmez ama kartı ve gün kayıtları görünür.
 - `color`: `lime`, `sky`, `amber`, `coral`.
-- `image`: depodaki bir görselin göreli yolu (ör. `img/moduller/carpim.png`). Yoksa ya da yüklenemezse `glyph` gösterilir. Görseller ileride Flux ile üretilip `img/` altına konacak.
+- `image`: kutucuk görseli, `img/moduller/<id>.png`, **512×512 PNG**, kenarlara kadar dolu kare (köşeler sayfada yuvarlatılır, yazı yok). Yoksa ya da yüklenemezse `glyph` gösterilir.
 4. `sw.js` içindeki `SHELL` listesine modülün dosyalarını ekle ve `VERSION` değerini artır (yoksa tabletteki eski önbellek kalır).
 5. `node scripts/validate-modules.mjs` çalıştır.
 
@@ -125,7 +126,8 @@ Sesli okuma tarayıcının Türkçe konuşma motorunu kullanır (`tr-TR`).
 - `carpim/index.html`: `node scripts/build-carpim.mjs` ile `app.html`'den üretilir (ilk satırdaki `<title>` head'e alınır, meta etiketleri, manifest ve service worker eklenir). **Elle düzenlenmez.** `node scripts/build-carpim.mjs --check` güncel olup olmadığını söyler.
 - `modules.json`: panodaki dersler ve kartlar.
 - `ingilizce/content/*.json`: İngilizce dersleri.
-- `manifest.webmanifest`, `sw.js`, `icons/`: uygulama gibi kurulum ve internetsiz çalışma. Dosya değişince `sw.js` içindeki `VERSION` artırılır.
+- `content/uzay.json`: panodaki "Günün uzay bilgisi" listesi; her gün sıradaki bilgi gösterilir, "Bir tane daha" ile değişir.
+- `manifest.webmanifest`, `sw.js`, `icons/`: uygulama gibi kurulum ve internetsiz çalışma. Simgeler `icons/icon-1024.png` ile aynı tasarım (sarı gezegen, mor halka). Dosya değişince `sw.js` içindeki `VERSION` artırılır.
 - `public/index.html`, `firebase.json`: eski Firebase Hosting kopyası, kullanılmıyor.
 
 Derleme adımı yoktur; dosyalar olduğu gibi yayınlanır. Değişiklikten önce:
