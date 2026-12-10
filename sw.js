@@ -2,14 +2,15 @@
    - Uygulama dosyaları: önce önbellek, arkada tazele (offline açılır, güncelleme bir sonraki açılışta gelir).
    - İçerik (modules.json, */content/*.json): önce ağ, olmazsa önbellek (yeni dersler hemen görünsün).
    Dosya eklenince/değişince VERSION artırılır. */
-var VERSION = "gulce-v3";
+var VERSION = "gulce-v4";
 var SHELL = [
   "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css",
   "icons/icon-192.png", "icons/icon-512.png",
   "img/moduller/carpim.png", "img/moduller/ingilizce.png", "img/moduller/okuma.png", "img/moduller/hikaye.png", "img/moduller/fen.png",
   "carpim/", "carpim/index.html",
   "ingilizce/", "ingilizce/index.html", "ingilizce/app.js", "ingilizce/style.css", "ingilizce/content/index.json",
-  "bolme/", "bolme/index.html", "bolme/app.js", "bolme/logic.js", "bolme/style.css"
+  "bolme/", "bolme/index.html", "bolme/app.js", "bolme/logic.js", "bolme/style.css",
+  "kelime/", "kelime/index.html", "kelime/app.js", "kelime/logic.js", "kelime/style.css", "kelime/content/kelimeler.json"
 ];
 
 self.addEventListener("install", function (e) {

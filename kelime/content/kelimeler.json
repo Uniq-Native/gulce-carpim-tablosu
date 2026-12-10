@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "about": "Kelime Kâşifi kelime bankası. Novakid ders notlarından (Ekim-Aralık 2026). Yeni ders gelince ilgili gruba kelime ya da yeni grup eklenir; en yeni ders en üstte.",
+  "groups": [
+    {
+      "id": "lunapark", "title": "Theme park", "titleTr": "Lunapark", "lesson": "2026-12-08",
+      "words": [
+        { "id": "rollercoaster", "en": "rollercoaster", "tr": "hız treni", "emoji": "🎢", "ex": "The rollercoaster goes up and down very fast." },
+        { "id": "ferris-wheel", "en": "Ferris wheel", "tr": "dönme dolap", "emoji": "🎡", "ex": "We can see the city from the Ferris wheel." },
+        { "id": "carousel", "en": "carousel", "tr": "atlıkarınca", "emoji": "🎠", "ex": "I sat on a white horse on the carousel." },
+        { "id": "waterslide", "en": "waterslide", "tr": "su kaydırağı", "emoji": "🛝", "ex": "We went down the waterslide and got wet." },
+        { "id": "tower", "en": "tower", "tr": "kule", "emoji": "🗼", "ex": "You go up the tower and then you drop down." },
+        { "id": "bumper-cars", "en": "bumper cars", "tr": "çarpışan arabalar", "emoji": "🚗", "ex": "I love driving the bumper cars." },
+        { "id": "ticket", "en": "ticket", "tr": "bilet", "emoji": "🎟️", "ex": "Here is my ticket for the ride." },
+        { "id": "candy-floss", "en": "candy floss", "tr": "pamuk şeker", "emoji": "🍭", "ex": "Candy floss is pink and very sweet." }
+      ]
+    },
+    {
+      "id": "animals", "title": "The animal kingdom", "titleTr": "Hayvanlar alemi", "lesson": "2026-12-05",
+      "words": [
+        { "id": "museum", "en": "museum", "tr": "müze", "emoji": "🏛️", "ex": "We saw old bones at the museum." },
+        { "id": "dinosaur", "en": "dinosaur", "tr": "dinozor", "emoji": "🦖", "ex": "The dinosaur skeleton is very big." },
+        { "id": "bone", "en": "bone", "tr": "kemik", "emoji": "🦴", "ex": "This bone is millions of years old." },
+        { "id": "wing", "en": "wing", "tr": "kanat", "emoji": "🪽", "ex": "A bird has two wings." },
+        { "id": "feather", "en": "feather", "tr": "kuş tüyü", "emoji": "🪶", "ex": "The feather is light and soft." },
+        { "id": "shell", "en": "shell", "tr": "kabuk", "emoji": "🐚", "ex": "The turtle hides in its shell." },
+        { "id": "eagle", "en": "eagle", "tr": "kartal", "emoji": "🦅", "ex": "An eagle can fly very high." },
+        { "id": "cheetah", "en": "cheetah", "tr": "çita", "emoji": "🐆", "ex": "A cheetah can run very fast." },
+        { "id": "dolphin", "en": "dolphin", "tr": "yunus", "emoji": "🐬", "ex": "Dolphins can swim and jump." },
+        { "id": "owl", "en": "owl", "tr": "baykuş", "emoji": "🦉", "ex": "An owl can see at night." },
+        { "id": "like", "en": "like", "tr": "sevmek", "emoji": "👍", "flux": false, "ex": "I like dolphins." },
+        { "id": "dislike", "en": "dislike", "tr": "sevmemek", "emoji": "👎", "flux": false, "ex": "I dislike spiders." }
+      ]
+    },
+    {
+      "id": "restaurant", "title": "Unusual restaurants", "titleTr": "Restoranlar", "lesson": "2026-12-03",
+      "words": [
+        { "id": "menu", "en": "menu", "tr": "menü", "emoji": "📖", "ex": "Can I see the menu, please?" },
+        { "id": "chef", "en": "chef", "tr": "aşçı", "emoji": "🧑‍🍳", "ex": "The chef makes delicious pizza." },
+        { "id": "waiter", "en": "waiter", "tr": "garson", "emoji": "🤵", "ex": "The waiter brings our food." },
+        { "id": "bill", "en": "bill", "tr": "hesap", "emoji": "🧾", "ex": "Can we have the bill, please?" },
+        { "id": "price", "en": "price", "tr": "fiyat", "emoji": "🏷️", "ex": "What is the price of the cake?" },
+        { "id": "dessert", "en": "dessert", "tr": "tatlı", "emoji": "🍰", "ex": "I want ice cream for dessert." },
+        { "id": "plate", "en": "plate", "tr": "tabak", "emoji": "🍽️", "ex": "My plate is empty." },
+        { "id": "delicious", "en": "delicious", "tr": "çok lezzetli", "emoji": "😋", "flux": false, "ex": "This soup is delicious!" },
+        { "id": "expensive", "en": "expensive", "tr": "pahalı", "emoji": "💰", "flux": false, "ex": "This restaurant is very expensive." },
+        { "id": "cheap", "en": "cheap", "tr": "ucuz", "flux": false, "ex": "The pizza was cheap." }
+      ]
+    },
+    {
+      "id": "water-sports", "title": "Water sports", "titleTr": "Su sporları", "lesson": "2026-11-26",
+      "words": [
+        { "id": "surfing", "en": "surfing", "tr": "sörf", "emoji": "🏄", "ex": "We went surfing on big waves." },
+        { "id": "sailing", "en": "sailing", "tr": "yelken", "emoji": "⛵", "ex": "Sailing is fun on a windy day." },
+        { "id": "kayak", "en": "kayak", "tr": "kano", "emoji": "🛶", "ex": "I paddled a yellow kayak." },
+        { "id": "diving", "en": "diving", "tr": "dalış", "emoji": "🤿", "ex": "We saw fish when we went diving." },
+        { "id": "life-jacket", "en": "life jacket", "tr": "can yeleği", "emoji": "🦺", "ex": "Always wear a life jacket on a boat." },
+        { "id": "wave", "en": "wave", "tr": "dalga", "emoji": "🌊", "ex": "That wave is very big!" },
+        { "id": "swimming", "en": "swimming", "tr": "yüzme", "emoji": "🏊", "ex": "I went swimming in the sea." },
+        { "id": "beach", "en": "beach", "tr": "plaj", "emoji": "🏖️", "ex": "We played on the beach all day." }
+      ]
+    },
+    {
+      "id": "games", "title": "Video games", "titleTr": "Video oyunları", "lesson": "2026-11-12",
+      "words": [
+        { "id": "console", "en": "console", "tr": "oyun konsolu", "emoji": "🎮", "ex": "I play games on my console." },
+        { "id": "arcade", "en": "arcade", "tr": "oyun salonu", "emoji": "🕹️", "ex": "In the 1980s, children played in an arcade." },
+        { "id": "screen", "en": "screen", "tr": "ekran", "emoji": "🖥️", "ex": "The screen is very bright." },
+        { "id": "trophy", "en": "trophy", "tr": "kupa", "emoji": "🏆", "ex": "I won a trophy in the game." },
+        { "id": "score", "en": "score", "tr": "puan", "flux": false, "ex": "I got a high score!" },
+        { "id": "level", "en": "level", "tr": "bölüm", "flux": false, "ex": "I finished level five!" },
+        { "id": "player", "en": "player", "tr": "oyuncu", "flux": false, "ex": "Player one, start!" }
+      ]
+    },
+    {
+      "id": "sounds", "title": "Sounds: aw and silent b", "titleTr": "Sesler: aw ve sessiz b", "lesson": "2026-10-24",
+      "words": [
+        { "id": "straw", "en": "straw", "tr": "pipet", "emoji": "🥤", "ex": "I drink juice with a straw." },
+        { "id": "paw", "en": "paw", "tr": "pati", "emoji": "🐾", "ex": "My dog has a soft paw." },
+        { "id": "saw", "en": "saw", "tr": "testere", "emoji": "🪚", "ex": "Dad cuts wood with a saw." },
+        { "id": "yawn", "en": "yawn", "tr": "esnemek", "emoji": "🥱", "flux": false, "ex": "I yawn when I am tired." },
+        { "id": "draw", "en": "draw", "tr": "çizmek", "emoji": "✏️", "flux": false, "ex": "I can draw a rocket." },
+        { "id": "thumb", "en": "thumb", "tr": "başparmak", "emoji": "👍", "ex": "In thumb, the b is silent." },
+        { "id": "lamb", "en": "lamb", "tr": "kuzu", "emoji": "🐑", "ex": "The little lamb is white." },
+        { "id": "comb", "en": "comb", "tr": "tarak", "emoji": "🪮", "ex": "I comb my hair with a comb." },
+        { "id": "climb", "en": "climb", "tr": "tırmanmak", "emoji": "🧗", "flux": false, "ex": "I can climb a tree." }
+      ]
+    },
+    {
+      "id": "camping", "title": "Camping", "titleTr": "Kamp", "period": "2026-10",
+      "words": [
+        { "id": "tent", "en": "tent", "tr": "çadır", "emoji": "⛺", "ex": "We slept in a tent in the forest." },
+        { "id": "sleeping-bag", "en": "sleeping bag", "tr": "uyku tulumu", "emoji": "🛌", "ex": "My sleeping bag is warm." },
+        { "id": "backpack", "en": "backpack", "tr": "sırt çantası", "emoji": "🎒", "ex": "My backpack is heavy." },
+        { "id": "binoculars", "en": "binoculars", "tr": "dürbün", "ex": "I can see birds with binoculars." },
+        { "id": "compass", "en": "compass", "tr": "pusula", "emoji": "🧭", "ex": "The compass shows north." },
+        { "id": "fire", "en": "fire", "tr": "ateş", "emoji": "🔥", "ex": "We sat around the fire." },
+        { "id": "torch", "en": "torch", "tr": "el feneri", "emoji": "🔦", "ex": "It's dark. Where is my torch?" },
+        { "id": "map", "en": "map", "tr": "harita", "emoji": "🗺️", "ex": "Let's look at the map." }
+      ]
+    },
+    {
+      "id": "festival", "title": "Festivals and films", "titleTr": "Festival ve filmler", "period": "2026-10",
+      "words": [
+        { "id": "mask", "en": "mask", "tr": "maske", "emoji": "🎭", "ex": "I wore a mask at the festival." },
+        { "id": "fireworks", "en": "fireworks", "tr": "havai fişek", "emoji": "🎆", "ex": "We watched the fireworks at New Year." },
+        { "id": "dragon", "en": "dragon", "tr": "ejderha", "emoji": "🐉", "ex": "Dragons and magic! It's a fantasy film." },
+        { "id": "popcorn", "en": "popcorn", "tr": "patlamış mısır", "emoji": "🍿", "ex": "We ate popcorn at the cinema." },
+        { "id": "cinema", "en": "cinema", "tr": "sinema", "emoji": "🎬", "ex": "We are going to the cinema on Friday." },
+        { "id": "celebrate", "en": "celebrate", "tr": "kutlamak", "emoji": "🎉", "flux": false, "ex": "We celebrate New Year with fireworks." }
+      ]
+    },
+    {
+      "id": "feelings", "title": "Feelings: -ed words", "titleTr": "Duygular", "period": "2026-10",
+      "words": [
+        { "id": "excited", "en": "excited", "tr": "heyecanlı", "emoji": "🤩", "flux": false, "ex": "I'm so excited about my birthday party!" },
+        { "id": "bored", "en": "bored", "tr": "sıkılmış", "emoji": "😑", "flux": false, "ex": "I was bored, so I fell asleep." },
+        { "id": "tired", "en": "tired", "tr": "yorgun", "emoji": "😴", "flux": false, "ex": "After the long walk, I was very tired." },
+        { "id": "frightened", "en": "frightened", "tr": "korkmuş", "emoji": "😨", "flux": false, "ex": "I was frightened in the dark forest." },
+        { "id": "surprised", "en": "surprised", "tr": "şaşırmış", "emoji": "😲", "flux": false, "ex": "I was surprised by the big cake." }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** 
 | `carpim/` | Matematik → Çarpım Makinesi (eski adres artık bu klasörde). |
 | `bolme/` | Matematik → Bölme Atölyesi (bölünen, bölen, bölüm, kalan). |
 | `ingilizce/` | İngilizce → Novakid derslerinden günlük çalışma seti. |
+| `kelime/` | İngilizce → Kelime Kâşifi: resimli kelime testi, aralıklı tekrar. |
 | `shared/` | Ortak parçalar: `gulce.js` (isim, kayıt, gün serisi), `mic.js` (sesli giriş), `ui.css` (renkler, düğmeler). |
 
 ## Başka bir çocuğa vermek
@@ -92,6 +93,34 @@ Her ders `ingilizce/content/` altında bir JSON dosyasıdır ve `content/index.j
 
 Kurallar (`node scripts/validate-content.mjs` denetler): `id` dosya adıyla aynı; `lessonDate` (YYYY-MM-DD) ya da tarihsiz dersler için `period` (YYYY-MM); seçeneklerde 2–4 şık ve doğru cevap içlerinde; `prompt` içinde en fazla bir `___`; eşleştirmede 2–6 çift; dizilecek cümle en çok 12 kelime; bağlantı ya da HTML yok. İçerikte çocuğun adı dışında kişisel bilgi bulunmaz.
 
+## Kelime Kâşifi (`kelime/`)
+
+Novakid derslerindeki kelimelerle resimli kelime testi. Her gün en çok **12 kelime**: önce vakti gelen tekrarlar, sonra yeni kelimeler (en yeni ders önce, en çok 8).
+
+- **Aralıklı tekrar (Leitner)**: her kelime bir yörüngede durur: Fırlatma rampası → Ay → Mars → Jüpiter → Yıldızlar. Doğru bilince bir üst yörüngeye çıkar ve 1, 2, 4, 7, 14 gün sonra tekrar gelir. Yanlışta rampaya döner, aynı setin sonunda kolay bir soruyla bir kez daha ve ertesi gün yine sorulur.
+- **Soru türleri yörüngeyle zorlaşır**: tanıma (dinle ve doğru resmi bul, resme bak ve kelimeyi seç; resmi olmayan kelimede dinle ve anlamını seç) → hatırlama (harfleri sıraya diz, resme bakıp sesli söyle). Sesli söylemede ipucu dinlenirse kelime yörünge atlamaz.
+- Ses tanıma yoksa "Cevabı göster" ile kendi değerlendirmesini yapar (Bildim / Bilemedim).
+- Kelime defteri: ders ders bütün kelimeler, dokununca okunur; yanındaki simge yörüngesini gösterir.
+- Kayıt `gulce.kelime` anahtarında: `words` (kelime başına yörünge, sonraki tarih, doğru/yanlış), `sessions`, `run` (yarım kalan set, "Ara ver").
+
+### Kelime ekleme
+
+`kelime/content/kelimeler.json` içinde ders başına bir grup. Yeni ders gelince yeni grup (en az 4 kelime) ya da var olan gruba kelime eklenir; kod değişmez.
+
+```json
+{ "id": "lunapark", "title": "Theme park", "titleTr": "Lunapark", "lesson": "2026-12-08",
+  "words": [ { "id": "ferris-wheel", "en": "Ferris wheel", "tr": "dönme dolap", "emoji": "🎡", "ex": "We can see the city from the Ferris wheel." } ] }
+```
+
+- `id` aynı zamanda görsel adıdır (`img/kelime/<id>.webp`); küçük harf, rakam, tire.
+- `emoji` görsel gelene kadar resim yerine geçer; emojisi de görseli de olmayan kelime yalnız yazılı sorularda çıkar.
+- `flux: false`: soyut kelime (duygu, sıfat, fiil), Flux görseli istenmez.
+- `ex`: kelimeyi içeren en çok 14 kelimelik örnek cümle; doğru/yanlış sonrası gösterilir ve okunur.
+
+### Görseller
+
+Flux görselleri `img/kelime/<id>.webp` (384×384) olarak eklenir ve `img/kelime/index.json` (`{"<id>": "img/kelime/<id>.webp"}`) yazılır. Dizinde olan kelime görselini, olmayan emojisini gösterir. `node scripts/test-kelime.mjs` bankayı, görsel dizinini ve mantığı denetler.
+
 ## Çarpım Makinesi (`carpim/`)
 
 Yatay kullanım için çarpım tablosu.
@@ -145,6 +174,7 @@ MEB 3. sınıf bölme kazanımları (MAT.3.2.3, MAT.3.2.4): bölünen en çok 10
 - `carpim/index.html`: `node scripts/build-carpim.mjs` ile `app.html`'den üretilir (ilk satırdaki `<title>` head'e alınır, meta etiketleri, manifest ve service worker eklenir). **Elle düzenlenmez.** `node scripts/build-carpim.mjs --check` güncel olup olmadığını söyler.
 - `modules.json`: panodaki dersler ve kartlar.
 - `ingilizce/content/*.json`: İngilizce dersleri.
+- `kelime/content/kelimeler.json`: Kelime Kâşifi kelime bankası; `img/kelime/`: kelime görselleri.
 - `content/uzay.json`: panodaki "Günün uzay bilgisi" listesi; her gün sıradaki bilgi gösterilir, "Bir tane daha" ile değişir.
 - `manifest.webmanifest`, `sw.js`, `icons/`: uygulama gibi kurulum ve internetsiz çalışma. Simgeler `icons/icon-1024.png` ile aynı tasarım (sarı gezegen, mor halka). Dosya değişince `sw.js` içindeki `VERSION` artırılır.
 - `public/index.html`, `firebase.json`: eski Firebase Hosting kopyası, kullanılmıyor.
