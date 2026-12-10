@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "aciklama": "Kelime (İngilizce) ve kavram (fen, uzay) kartları için tek görsel şablonu. {tarif} yerine kısa, somut bir İngilizce tarif gelir.",
+  "boyut": {"uretim": 768, "cikti": 384, "bicim": "webp"},
+  "klasor": {"kelime": "img/kelime", "kavram": "img/kavram"},
+  "dizin": "<klasor>/index.json  ->  {\"<slug>\": \"<klasor>/<slug>.webp\"}",
+  "slug": "küçük harf, ascii, boşluk ve tire -> '-', ör. 'Ferris wheel' -> 'ferris-wheel'. Kelime başına bir görsel; derslere göre çoğaltılmaz.",
+  "yedek": "Görsel yoksa ya da yüklenemezse kart bugünkü gibi metin ve varsa emoji gösterir. Görsel yalnız dizinde olan kelimeler için istenir.",
+  "renk": {"kelime": "sky", "kavram": "sky"},
+  "prompt": "{tarif} It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of {acc_name} light ({acc_hex}) behind it. Lighting: soft key light from the upper left, a thin {acc_name} rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+  "kurallar": [
+    "Somut nesne, hayvan, yer ya da olay seçilir; soyut kelimeler (tomorrow, because, will) gorsel:false olur.",
+    "İnsan gerektiren kelimelerde (dancing, teacher) insan yerine nesne ya da sahne kullanılır: ör. 'a pair of ballet shoes on a stage floor'.",
+    "Tarif 15-40 kelime: nesne, malzeme, renk, tek ayırt edici ayrıntı. Yazı ve logo istenmez.",
+    "Gerçek marka, film karakteri ya da tanınır kişi tarif edilmez."
+  ],
+  "ornekler": [
+    {"kelime": "rollercoaster", "tarif": "A detailed miniature model of a bright red rollercoaster with one steep loop and a small open train car at the top of the first hill."},
+    {"kelime": "Ferris wheel", "tarif": "A miniature Ferris wheel with white spokes and small colorful round cabins, its rim dotted with tiny warm lights."},
+    {"kelime": "waterslide", "tarif": "A small curving blue waterslide model splashing into a little turquoise pool, with water droplets frozen in the air."},
+    {"kavram": "su döngüsü", "slug": "su-dongusu", "tarif": "A clear glass terrarium dome with a tiny landscape inside: a small pool of water, droplets of condensation on the glass and a little cloud of mist near the top."},
+    {"kavram": "Satürn", "slug": "saturn", "tarif": "A realistic planet Saturn with pale golden bands and wide, thin, tilted rings, softly lit from one side."}
+  ]
+}
