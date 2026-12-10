@@ -22,7 +22,7 @@
           "title": "Bölme Atölyesi",
           "text": "Bölünen, bölen, bölüm, kalan: paylaştır, grupla, sağlamasını yap.",
           "glyph": "÷",
-          "color": "amber",
+          "color": "lime",
           "image": null,
           "progressKey": "gulce.bolme",
           "daily": true
