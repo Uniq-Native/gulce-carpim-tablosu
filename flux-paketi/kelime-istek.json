@@ -1,0 +1,1026 @@
+{
+  "schema": 1,
+  "ad": "gulce-kelime-istek",
+  "uretim": {
+    "komut": "mflux-generate-flux2",
+    "model": "~/gorsel-test/modeller/flux2-klein-4b-q4",
+    "base_model": "flux2-klein-4b",
+    "steps": 4,
+    "tohumlar": [
+      7,
+      21
+    ],
+    "cikti_klasoru": "/Volumes/Bilbil/gulce/kelime",
+    "not": "Studio'daki kurulu ve çalışan Flux aynen kullanılır: aynı komut, model ve 4 adım; kurulum değişmez, yalnız ebat görsele göre seçilir. Klein 4 adımlı (distilled) model: negative prompt ve guidance kullanılmaz; istenmeyen şeyler olumlu cümleyle tarif edilir. Her görsel 2 tohumla üretilir, biri seçilir. Tohum sayısı süreyi doğrudan çarpar: 21 görsel x 2 = 42 üretim; TOHUMLAR ortam değişkeniyle değiştirilebilir."
+  },
+  "gorseller": [
+    {
+      "ad": "kelime-rollercoaster",
+      "tur": "kelime",
+      "hedef": "img/kelime/rollercoaster.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/rollercoaster.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A detailed miniature model of a bright red rollercoaster with one steep loop and a small open train car at the top of the first hill. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "rollercoaster"
+    },
+    {
+      "ad": "kelime-ferris-wheel",
+      "tur": "kelime",
+      "hedef": "img/kelime/ferris-wheel.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/ferris-wheel.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A miniature Ferris wheel with white spokes and small colorful round cabins, its rim dotted with tiny warm lights. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "Ferris wheel"
+    },
+    {
+      "ad": "kelime-carousel",
+      "tur": "kelime",
+      "hedef": "img/kelime/carousel.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/carousel.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A miniature merry-go-round with a striped red and white canopy and small painted wooden horses on golden poles, glowing with tiny warm lights. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "carousel"
+    },
+    {
+      "ad": "kelime-waterslide",
+      "tur": "kelime",
+      "hedef": "img/kelime/waterslide.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/waterslide.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A small curving blue waterslide model splashing into a little turquoise pool, with water droplets frozen in the air. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "waterslide"
+    },
+    {
+      "ad": "kelime-tower",
+      "tur": "kelime",
+      "hedef": "img/kelime/tower.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/tower.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A tall slender stone tower with a round top, small arched windows and a pointed red roof, standing on a little patch of grass. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "tower"
+    },
+    {
+      "ad": "kelime-bumper-cars",
+      "tur": "kelime",
+      "hedef": "img/kelime/bumper-cars.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/bumper-cars.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "Two small shiny bumper cars, one red and one yellow, with round rubber bumpers and tall antenna poles, touching nose to nose on a smooth floor. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "bumper cars"
+    },
+    {
+      "ad": "kelime-ticket",
+      "tur": "kelime",
+      "hedef": "img/kelime/ticket.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/ticket.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A single paper admission ticket in bright orange with a perforated tear-off stub and scalloped edges, slightly curled. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "ticket"
+    },
+    {
+      "ad": "kelime-candy-floss",
+      "tur": "kelime",
+      "hedef": "img/kelime/candy-floss.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/candy-floss.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A big fluffy cloud of pink candy floss wrapped around a thin paper stick, its sugar threads catching the light. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "candy floss"
+    },
+    {
+      "ad": "kelime-museum",
+      "tur": "kelime",
+      "hedef": "img/kelime/museum.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/museum.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A miniature model of a classical museum building with white stone columns, wide front steps and a triangular roof. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "museum"
+    },
+    {
+      "ad": "kelime-dinosaur",
+      "tur": "kelime",
+      "hedef": "img/kelime/dinosaur.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/dinosaur.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A realistic model of a green long-necked dinosaur standing on four thick legs, with textured scaly skin and a long tail. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "dinosaur"
+    },
+    {
+      "ad": "kelime-bone",
+      "tur": "kelime",
+      "hedef": "img/kelime/bone.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/bone.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A single large fossil bone, pale cream and brown with a rough, cracked surface, resting on its side like a museum specimen. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "bone"
+    },
+    {
+      "ad": "kelime-wing",
+      "tur": "kelime",
+      "hedef": "img/kelime/wing.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/wing.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "One wide open bird wing with long brown and white feathers spread out like a fan, showing each feather clearly. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "wing"
+    },
+    {
+      "ad": "kelime-feather",
+      "tur": "kelime",
+      "hedef": "img/kelime/feather.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/feather.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A single long feather with soft blue and white vanes and a thin white quill, floating gently at a slight angle. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "feather"
+    },
+    {
+      "ad": "kelime-shell",
+      "tur": "kelime",
+      "hedef": "img/kelime/shell.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/shell.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A spiral seashell with creamy pink and orange stripes and a glossy pearly opening, resting on a little bit of sand. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "shell"
+    },
+    {
+      "ad": "kelime-eagle",
+      "tur": "kelime",
+      "hedef": "img/kelime/eagle.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/eagle.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A realistic bald eagle with a white head, a sharp yellow beak and dark brown wings, perched on a short branch. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "eagle"
+    },
+    {
+      "ad": "kelime-cheetah",
+      "tur": "kelime",
+      "hedef": "img/kelime/cheetah.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/cheetah.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A realistic cheetah in mid-run, its golden coat covered in black spots and its long tail stretched out for balance. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "cheetah"
+    },
+    {
+      "ad": "kelime-dolphin",
+      "tur": "kelime",
+      "hedef": "img/kelime/dolphin.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/dolphin.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A realistic grey dolphin leaping out of a small splash of blue water, its body curved in a smooth arc. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "dolphin"
+    },
+    {
+      "ad": "kelime-owl",
+      "tur": "kelime",
+      "hedef": "img/kelime/owl.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/owl.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A realistic brown owl with big round orange eyes and fluffy speckled feathers, sitting on a mossy branch. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "owl"
+    },
+    {
+      "ad": "kelime-menu",
+      "tur": "kelime",
+      "hedef": "img/kelime/menu.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/menu.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A restaurant menu in a dark green leather folder, opened slightly to show cream pages with only decorative lines. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "menu"
+    },
+    {
+      "ad": "kelime-chef",
+      "tur": "kelime",
+      "hedef": "img/kelime/chef.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/chef.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A tall white chef's hat standing next to a wooden spoon and a small copper pan on a kitchen counter. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "chef"
+    },
+    {
+      "ad": "kelime-waiter",
+      "tur": "kelime",
+      "hedef": "img/kelime/waiter.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/waiter.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A round silver serving tray carrying a glass of water and a folded white napkin, with a small black bow tie beside it. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "waiter"
+    },
+    {
+      "ad": "kelime-bill",
+      "tur": "kelime",
+      "hedef": "img/kelime/bill.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/bill.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A small black leather bill folder lying open on a white tablecloth with a folded paper receipt and a few coins inside. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "bill"
+    },
+    {
+      "ad": "kelime-price",
+      "tur": "kelime",
+      "hedef": "img/kelime/price.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/price.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A small blank cardboard price tag tied with red string to a shiny red apple. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "price"
+    },
+    {
+      "ad": "kelime-dessert",
+      "tur": "kelime",
+      "hedef": "img/kelime/dessert.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/dessert.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A slice of layered strawberry cake with white cream on a small plate, topped with a fresh strawberry and a mint leaf. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "dessert"
+    },
+    {
+      "ad": "kelime-plate",
+      "tur": "kelime",
+      "hedef": "img/kelime/plate.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/plate.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "An empty round white ceramic dinner plate with a thin blue rim, beside a silver fork and knife. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "plate"
+    },
+    {
+      "ad": "kelime-surfing",
+      "tur": "kelime",
+      "hedef": "img/kelime/surfing.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/surfing.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A bright yellow surfboard riding the curling face of a small turquoise wave, with white foam splashing at its tail. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "surfing"
+    },
+    {
+      "ad": "kelime-sailing",
+      "tur": "kelime",
+      "hedef": "img/kelime/sailing.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/sailing.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A small sailboat with a white triangular sail and a blue wooden hull gliding on gentle sparkling water. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "sailing"
+    },
+    {
+      "ad": "kelime-kayak",
+      "tur": "kelime",
+      "hedef": "img/kelime/kayak.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/kayak.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A bright orange kayak floating on calm water with a double-bladed paddle resting across it. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "kayak"
+    },
+    {
+      "ad": "kelime-diving",
+      "tur": "kelime",
+      "hedef": "img/kelime/diving.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/diving.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A diving mask, a snorkel and a pair of blue flippers lying on wet rocks with small drops of water. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "diving"
+    },
+    {
+      "ad": "kelime-life-jacket",
+      "tur": "kelime",
+      "hedef": "img/kelime/life-jacket.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/life-jacket.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A bright orange life jacket with black straps and silver buckles, standing upright as if worn by an invisible person. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "life jacket"
+    },
+    {
+      "ad": "kelime-wave",
+      "tur": "kelime",
+      "hedef": "img/kelime/wave.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/wave.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A single curling ocean wave in deep turquoise, its crest breaking into white foam and spray. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "wave"
+    },
+    {
+      "ad": "kelime-swimming",
+      "tur": "kelime",
+      "hedef": "img/kelime/swimming.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/swimming.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "Swimming goggles and a blue swim cap resting on the edge of a pool, with clear rippling water and a lane rope beside them. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "swimming"
+    },
+    {
+      "ad": "kelime-beach",
+      "tur": "kelime",
+      "hedef": "img/kelime/beach.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/beach.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A tiny sandy beach scene with a striped beach umbrella, a bucket and spade, and a small gentle wave touching the sand. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "beach"
+    },
+    {
+      "ad": "kelime-console",
+      "tur": "kelime",
+      "hedef": "img/kelime/console.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/console.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A generic rounded game controller in white and sky-blue with two joysticks and four colored buttons, with no brand or logo. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "console"
+    },
+    {
+      "ad": "kelime-arcade",
+      "tur": "kelime",
+      "hedef": "img/kelime/arcade.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/arcade.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A miniature arcade game cabinet with a glowing blank screen, a red joystick and round colored buttons, its sides painted with simple stars. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "arcade"
+    },
+    {
+      "ad": "kelime-screen",
+      "tur": "kelime",
+      "hedef": "img/kelime/screen.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/screen.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A thin tablet screen standing on a small stand, its display glowing with a plain soft blue light. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "screen"
+    },
+    {
+      "ad": "kelime-trophy",
+      "tur": "kelime",
+      "hedef": "img/kelime/trophy.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/trophy.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A shiny golden trophy cup with two curved handles on a small black base, gleaming in the light. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "trophy"
+    },
+    {
+      "ad": "kelime-straw",
+      "tur": "kelime",
+      "hedef": "img/kelime/straw.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/straw.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A striped red and white drinking straw standing in a tall glass of orange juice with ice cubes. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "straw"
+    },
+    {
+      "ad": "kelime-paw",
+      "tur": "kelime",
+      "hedef": "img/kelime/paw.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/paw.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A realistic fluffy dog's paw with soft pink pads, resting on a smooth surface. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "paw"
+    },
+    {
+      "ad": "kelime-saw",
+      "tur": "kelime",
+      "hedef": "img/kelime/saw.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/saw.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A hand saw with a shiny steel blade, sharp teeth and a wooden handle, lying on a plank of wood with a few sawdust shavings. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "saw"
+    },
+    {
+      "ad": "kelime-thumb",
+      "tur": "kelime",
+      "hedef": "img/kelime/thumb.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/thumb.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A realistic sculpted wooden artist's hand model giving a thumbs-up, with the thumb clearly raised. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "thumb"
+    },
+    {
+      "ad": "kelime-lamb",
+      "tur": "kelime",
+      "hedef": "img/kelime/lamb.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/lamb.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A realistic fluffy white lamb with a small black nose standing on a patch of green grass. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "lamb"
+    },
+    {
+      "ad": "kelime-comb",
+      "tur": "kelime",
+      "hedef": "img/kelime/comb.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/comb.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A simple wooden hair comb with even fine teeth, lying at a slight angle. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "comb"
+    },
+    {
+      "ad": "kelime-tent",
+      "tur": "kelime",
+      "hedef": "img/kelime/tent.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/tent.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A small orange camping tent with its front door open, pitched on grass, with guy ropes and pegs in the ground. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "tent"
+    },
+    {
+      "ad": "kelime-sleeping-bag",
+      "tur": "kelime",
+      "hedef": "img/kelime/sleeping-bag.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/sleeping-bag.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A puffy green sleeping bag, half unzipped and rolled out, with a small pillow at one end. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "sleeping bag"
+    },
+    {
+      "ad": "kelime-backpack",
+      "tur": "kelime",
+      "hedef": "img/kelime/backpack.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/backpack.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A sturdy blue hiking backpack with side pockets, buckled straps and a rolled mat tied on top. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "backpack"
+    },
+    {
+      "ad": "kelime-binoculars",
+      "tur": "kelime",
+      "hedef": "img/kelime/binoculars.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/binoculars.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A pair of black binoculars with a thin neck strap, the lenses catching small reflections. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "binoculars"
+    },
+    {
+      "ad": "kelime-compass",
+      "tur": "kelime",
+      "hedef": "img/kelime/compass.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/compass.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A brass pocket compass lying open, with a red and white needle and simple tick marks on its face, and no letters. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "compass"
+    },
+    {
+      "ad": "kelime-fire",
+      "tur": "kelime",
+      "hedef": "img/kelime/fire.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/fire.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A small campfire of crossed logs with bright orange flames and glowing embers, inside a ring of grey stones. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "fire"
+    },
+    {
+      "ad": "kelime-torch",
+      "tur": "kelime",
+      "hedef": "img/kelime/torch.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/torch.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A metal handheld flashlight switched on, throwing a bright beam of warm white light. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "torch"
+    },
+    {
+      "ad": "kelime-map",
+      "tur": "kelime",
+      "hedef": "img/kelime/map.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/map.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "An unfolded paper treasure map with hand-drawn coastlines, a winding river and a dotted route ending in a red cross, with no lettering. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "map"
+    },
+    {
+      "ad": "kelime-mask",
+      "tur": "kelime",
+      "hedef": "img/kelime/mask.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/mask.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A colorful carnival mask with gold edges, purple and turquoise patterns and a few small feathers on one side. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "mask"
+    },
+    {
+      "ad": "kelime-fireworks",
+      "tur": "kelime",
+      "hedef": "img/kelime/fireworks.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/fireworks.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "Several bright fireworks bursting at once in gold, red and blue sparks, with glowing trails falling down. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "fireworks"
+    },
+    {
+      "ad": "kelime-dragon",
+      "tur": "kelime",
+      "hedef": "img/kelime/dragon.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/dragon.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A colorful festival dragon puppet head in red and gold with big eyes, a wide open mouth and flowing fringe. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "dragon"
+    },
+    {
+      "ad": "kelime-popcorn",
+      "tur": "kelime",
+      "hedef": "img/kelime/popcorn.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/popcorn.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A red and white striped paper bucket overflowing with fluffy golden popcorn, a few pieces scattered around it. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "popcorn"
+    },
+    {
+      "ad": "kelime-cinema",
+      "tur": "kelime",
+      "hedef": "img/kelime/cinema.webp",
+      "renk": "sky",
+      "genislik": 768,
+      "yukseklik": 768,
+      "cikti": [
+        {
+          "boyut": 384,
+          "bicim": "webp",
+          "yol": "img/kelime/cinema.webp"
+        }
+      ],
+      "durum": "kelime kartı",
+      "prompt": "A miniature cinema with two rows of red velvet seats facing a large glowing blank screen, with soft light in the room. It stands alone in the center of a square frame, seen from a slightly raised three-quarter angle, filling about 65 percent of the frame, so a child recognizes it at a glance. Background: a smooth deep night-blue studio backdrop (#0A0F24) with a soft round glow of sky blue light (#6FC8FF) behind it. Lighting: soft key light from the upper left, a thin sky blue rim light on the right edge, a soft contact shadow. Style: photorealistic studio photograph, 100mm lens at f/8, everything in sharp focus, true-to-life colors and textures. All surfaces are plain and unprinted, and there are no people. Mood: clear, friendly and curious.",
+      "kontrol": "cinema"
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "schema": 1,
+  "ad": "gulce-flux-paket",
+  "surum": "2026-12-11-v1",
+  "aciklama": "Gülce'nin Sayfası için gerçekçi görsel paketi. Taslak PR #5'teki 6 düz illüstrasyonun yerine geçer.",
+  "uretim": {
+    "komut": "mflux-generate-flux2",
+    "model": "~/gorsel-test/modeller/flux2-klein-4b-q4",
+    "base_model": "flux2-klein-4b",
+    "steps": 4,
+    "tohumlar": [
+      7,
+      21
+    ],
+    "cikti_klasoru": "/Volumes/Bilbil/gulce/paket-v1",
+    "not": "Studio'daki kurulu ve çalışan Flux aynen kullanılır: aynı komut, model ve 4 adım; kurulum değişmez, yalnız ebat görsele göre seçilir. Klein 4 adımlı (distilled) model: negative prompt ve guidance kullanılmaz; istenmeyen şeyler olumlu cümleyle tarif edilir. Her görsel 2 tohumla üretilir, biri seçilir. Tohum sayısı süreyi doğrudan çarpar: 21 görsel x 2 = 42 üretim; TOHUMLAR ortam değişkeniyle değiştirilebilir."
+  },
+  "stil": {
+    "kimlik": "Genç bir kâşifin masası: gerçek dokulu nesneler, gece mavisi fon, modül renginde yumuşak ışık halesi ve ince yıldız benekleri.",
+    "icon_kompozisyon": "The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small.",
+    "icon_stil": "Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of {acc_name} light ({acc_hex}) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing {acc_name} rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+    "sahne_stil": "Lighting: {light}. Style: photorealistic interior photograph, 35mm lens at f/2.8, natural textures, gentle depth of field, rich but true-to-life colors, clean uncluttered composition with calm empty space on the {space} for interface text. All surfaces are plain and unprinted. Mood: {mood}",
+    "renkler": {
+      "lime": {
+        "ad": "lime green",
+        "hex": "#A8E86A"
+      },
+      "sky": {
+        "ad": "sky blue",
+        "hex": "#6FC8FF"
+      },
+      "amber": {
+        "ad": "warm amber",
+        "hex": "#FFD166"
+      },
+      "coral": {
+        "ad": "coral orange",
+        "hex": "#FF8A6B"
+      }
+    },
+    "kurallar": [
+      "Tek nesne ya da tek küçük grup; 64 px'de siluet okunmalı.",
+      "Yazı, harf, rakam, logo yok; yüzeyler düz ve baskısız tarif edilir.",
+      "İnsan yok. Gerçekçi çocuk yüzü ya da Gülce'ye benzeyen kimse üretilmez.",
+      "Sayma gerektiren ayrıntılar (12 küp, eşit bilye) her tohumda doğru çıkmaz; seçimde kontrol edilir."
+    ]
+  },
+  "gorseller": [
+    {
+      "ad": "carpim",
+      "tur": "icon",
+      "hedef": "img/moduller/carpim.webp",
+      "renk": "lime",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/carpim.webp"
+        }
+      ],
+      "durum": "sayfada",
+      "prompt": "A neat rectangular grid of twelve small cubes made of glossy lime-green glass, arranged in three straight rows of four, standing on a dark polished surface. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Each cube glows faintly from inside like a tiny star, so the grid looks like a small, orderly star map. The cubes have softly rounded edges and gentle reflections. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of lime green light (#A8E86A) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing lime green rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Satır x sütun düzeni net mi? Küp sayısı 12 olmayabilir, düzenli ızgara yeterli."
+    },
+    {
+      "ad": "bolme",
+      "tur": "icon",
+      "hedef": "img/moduller/bolme.webp",
+      "renk": "lime",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/bolme.webp"
+        }
+      ],
+      "durum": "yapımda",
+      "prompt": "Three small round white ceramic dishes placed side by side, each holding the same small handful of shiny glass marbles that look like tiny planets. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. The marbles have swirling blue, orange and green patterns like miniature worlds, and every dish holds an equal share. Seen from a little above so all three dishes are visible. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of lime green light (#A8E86A) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing lime green rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Kaplarda eşit sayıda bilye görünüyor mu? Model sayamayabilir; en dengeli tohumu seç."
+    },
+    {
+      "ad": "kesir",
+      "tur": "icon",
+      "hedef": "img/moduller/kesir.webp",
+      "renk": "lime",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/kesir.webp"
+        }
+      ],
+      "durum": "yakında modül",
+      "prompt": "A round scientific model of a small planet with exactly one quarter wedge cut out, revealing neat layered rings inside: a glowing orange core, a red middle layer and a thin blue-green crust. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. The removed quarter wedge rests just beside the model, slightly pulled away, so the three-quarters and one quarter read clearly. Matte painted resin with fine texture. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of lime green light (#A8E86A) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing lime green rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Çeyrek dilim ayrı ve net mi?"
+    },
+    {
+      "ad": "saat",
+      "tur": "icon",
+      "hedef": "img/moduller/saat.webp",
+      "renk": "lime",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/saat.webp"
+        }
+      ],
+      "durum": "yakında modül",
+      "prompt": "A classic brass twin-bell alarm clock with a plain cream clock face marked only by twelve small dots, two bold dark hands and a tiny moon-phase window showing a crescent moon. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Polished brass with subtle wear, a little glass dome reflecting the light. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of lime green light (#A8E86A) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing lime green rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Kadranda rakam ya da yazı çıktıysa o tohumu ele."
+    },
+    {
+      "ad": "para",
+      "tur": "icon",
+      "hedef": "img/moduller/para.webp",
+      "renk": "lime",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/para.webp"
+        }
+      ],
+      "durum": "yakında modül",
+      "prompt": "A small woven wicker market basket holding a shiny red apple, with three plain gold coins without any markings stacked beside it. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Natural wicker texture, the apple with a single green leaf, the coins smooth and glinting. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of lime green light (#A8E86A) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing lime green rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Paralarda yazı ya da gerçek bir para birimi deseni olmasın."
+    },
+    {
+      "ad": "zeka",
+      "tur": "icon",
+      "hedef": "img/moduller/zeka.webp",
+      "renk": "coral",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/zeka.webp"
+        }
+      ],
+      "durum": "yakında modül",
+      "prompt": "Two chunky jigsaw puzzle pieces made of deep blue translucent glass, snapping together at a slight angle. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Inside the glass float tiny glittering flecks like a distant galaxy, and the joint between the pieces catches a bright highlight. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of coral orange light (#FF8A6B) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing coral orange rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": ""
+    },
+    {
+      "ad": "ingilizce",
+      "tur": "icon",
+      "hedef": "img/moduller/ingilizce.webp",
+      "renk": "sky",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/ingilizce.webp"
+        }
+      ],
+      "durum": "sayfada",
+      "prompt": "A small desk globe of planet Earth with deep blue oceans and soft green and sand-colored continents, on a slim brass stand, with a white rounded speech-bubble shape cut from thick paper floating just above it. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. The globe is lit like Earth seen from space, with a soft glowing edge of atmosphere. The speech bubble is blank, clean and slightly curved. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of sky blue light (#6FC8FF) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing sky blue rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Konuşma balonu boş mu? Harf çıkarsa ele."
+    },
+    {
+      "ad": "okuma",
+      "tur": "icon",
+      "hedef": "img/moduller/okuma.webp",
+      "renk": "amber",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/okuma.webp"
+        }
+      ],
+      "durum": "sayfada",
+      "prompt": "An open hardcover book standing slightly upright with its pages fanned, a ribbon bookmark hanging down, and a gentle stream of tiny warm glowing light motes rising from the pages like stars. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Cream pages with soft shadows in the fold, a deep amber cloth cover with visible weave. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of warm amber light (#FFD166) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing warm amber rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Sayfalarda okunur yazı olmasın; boş ya da çok bulanık satırlar olabilir."
+    },
+    {
+      "ad": "kitap-sohbeti",
+      "tur": "icon",
+      "hedef": "img/moduller/kitap-sohbeti.webp",
+      "renk": "amber",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/kitap-sohbeti.webp"
+        }
+      ],
+      "durum": "yakında modül",
+      "prompt": "An open hardcover book lying flat, with two blank rounded speech bubbles cut from thick white and amber paper floating above it, one slightly higher than the other. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. The paper bubbles cast soft shadows on the pages, as if the book and its reader are talking. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of warm amber light (#FFD166) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing warm amber rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": ""
+    },
+    {
+      "ad": "hikaye",
+      "tur": "icon",
+      "hedef": "img/moduller/hikaye.webp",
+      "renk": "coral",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/hikaye.webp"
+        }
+      ],
+      "durum": "sayfada",
+      "prompt": "A small handmade clay toy rocket in white and coral orange standing on an open sketchbook page, as if it has just stepped out of a pencil drawing. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Faint pencil sketch lines of the rocket's swirling flight path curve across the paper behind it, and a sharpened yellow pencil lies beside the book. Visible fingerprints in the clay, soft paper texture. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of coral orange light (#FF8A6B) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing coral orange rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Kâğıtta yazı olmasın; çizgiler sadece kurşun kalem izi."
+    },
+    {
+      "ad": "fen",
+      "tur": "icon",
+      "hedef": "img/moduller/fen.webp",
+      "renk": "sky",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/fen.webp"
+        }
+      ],
+      "durum": "sayfada",
+      "prompt": "A brass magnifying glass held at an angle over a fresh bright green leaf, with a small red ladybug sitting on the leaf, magnified clearly through the lens. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Dew drops on the leaf, fine leaf veins visible through the glass, warm brass rim with subtle reflections. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of sky blue light (#6FC8FF) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing sky blue rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": ""
+    },
+    {
+      "ad": "deney",
+      "tur": "icon",
+      "hedef": "img/moduller/deney.webp",
+      "renk": "sky",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/deney.webp"
+        }
+      ],
+      "durum": "yakında modül",
+      "prompt": "A clear glass laboratory flask filled halfway with glowing sky-blue liquid, with small bubbles rising and a little wisp of soft white vapor curling from the top. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Thick glass with bright clean reflections, the liquid lit from within. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of sky blue light (#6FC8FF) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing sky blue rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Şişede ölçü çizgisi ya da rakam olmasın."
+    },
+    {
+      "ad": "uzay",
+      "tur": "icon",
+      "hedef": "img/moduller/uzay.webp",
+      "renk": "sky",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/uzay.webp"
+        }
+      ],
+      "durum": "önerilen yeni modül",
+      "prompt": "A small white refracting telescope on a short wooden tripod, pointing up toward a glossy model of a ringed planet floating in the upper corner. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Brushed metal fittings, a dark lens cap resting at the tripod's foot, the planet model in soft cream and amber bands with a thin tilted ring. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of sky blue light (#6FC8FF) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing sky blue rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Yeni öneri: Gülce'nin uzay merakı için 'Gökyüzü gözlemevi' kartı."
+    },
+    {
+      "ad": "hayat-bilgisi",
+      "tur": "icon",
+      "hedef": "img/moduller/hayat-bilgisi.webp",
+      "renk": "amber",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/hayat-bilgisi.webp"
+        }
+      ],
+      "durum": "yakında modül",
+      "prompt": "A small handmade wooden toy house with a coral-red roof and a round warm-lit window, with a tiny felt tree beside it on a patch of moss. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Visible wood grain, soft felt fibers, the window glowing warmly as if someone is home. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of warm amber light (#FFD166) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing warm amber rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": ""
+    },
+    {
+      "ad": "hareket",
+      "tur": "icon",
+      "hedef": "img/moduller/hareket.webp",
+      "renk": "coral",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/moduller/hareket.webp"
+        }
+      ],
+      "durum": "yakında modül",
+      "prompt": "A pair of small white and coral running sneakers with a coiled jump rope with wooden handles lying in front of them. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Soft mesh fabric texture, clean laces, slightly worn soles as if they were used today. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of coral orange light (#FF8A6B) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing coral orange rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Ayakkabıda marka ya da logo olmasın."
+    },
+    {
+      "ad": "rozet-seri",
+      "tur": "icon",
+      "hedef": "img/rozet/seri.webp",
+      "renk": "amber",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/rozet/seri.webp"
+        }
+      ],
+      "durum": "rozet alanı eklenince",
+      "prompt": "A round enamel pin badge showing a bright comet with a long glowing tail streaking across a deep blue disc, with a polished gold rim. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Glossy hard enamel with crisp metal outlines, a tiny sparkle on the rim. The comet stands for a study streak. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of warm amber light (#FFD166) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing warm amber rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Rozet üstünde yazı olmasın."
+    },
+    {
+      "ad": "rozet-kitap",
+      "tur": "icon",
+      "hedef": "img/rozet/kitap.webp",
+      "renk": "amber",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 256,
+          "bicim": "webp",
+          "yol": "img/rozet/kitap.webp"
+        }
+      ],
+      "durum": "rozet alanı eklenince",
+      "prompt": "A round polished gold medal with a raised relief of an open book and a small five-pointed star above it, hanging from a short deep blue ribbon. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. Fine embossed metal detail, soft warm reflections, the ribbon in satin. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of warm amber light (#FFD166) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing warm amber rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Madalyada yazı olmasın."
+    },
+    {
+      "ad": "uygulama",
+      "tur": "uygulama-simgesi",
+      "hedef": "icons/icon-1024.png",
+      "renk": "lime",
+      "genislik": 1024,
+      "yukseklik": 1024,
+      "cikti": [
+        {
+          "boyut": 1024,
+          "bicim": "png",
+          "yol": "icons/icon-1024.png"
+        },
+        {
+          "boyut": 512,
+          "bicim": "png",
+          "yol": "icons/icon-512.png"
+        },
+        {
+          "boyut": 512,
+          "bicim": "png",
+          "yol": "icons/icon-maskable-512.png"
+        },
+        {
+          "boyut": 192,
+          "bicim": "png",
+          "yol": "icons/icon-192.png"
+        },
+        {
+          "boyut": 180,
+          "bicim": "png",
+          "yol": "icons/apple-touch-icon.png"
+        }
+      ],
+      "durum": "sayfada",
+      "prompt": "A glossy model of a small ringed planet in soft lime green and sky blue bands, with one tiny rose-pink moon beside it. The object sits alone in the exact center, seen from a slightly raised three-quarter angle, and fills about 70 percent of the square frame, with a bold, simple silhouette that reads clearly even when very small. The planet and its ring stay inside the central 60 percent of the frame, leaving calm space around the edges. Smooth lacquered surface with gentle reflections. Background: a smooth, deep night-blue studio backdrop (#0A0F24 fading to #161D3D), with a soft round glow of lime green light (#A8E86A) behind the object and a few tiny, out-of-focus star-like specks of light. Lighting: a large soft key light from the upper left, a thin glowing lime green rim light tracing the right edge of the object, gentle cool fill light from the front, a soft contact shadow under the object. Style: photorealistic studio product photograph, 100mm macro lens at f/8, the whole object in crisp sharp focus with clean edges, rich natural colors and real material textures. All surfaces are plain and unprinted. Mood: curious, bright and full of wonder, like a young explorer's favorite object.",
+      "kontrol": "Merkezdeki %60 güvenli alanda kalmalı (maskable). Sonra 512, 192, 180 ve maskable 512 olarak küçültülür."
+    },
+    {
+      "ad": "hos-geldin",
+      "tur": "sahne",
+      "hedef": "img/sahne/hos-geldin.webp",
+      "renk": null,
+      "genislik": 1280,
+      "yukseklik": 720,
+      "cikti": [
+        {
+          "boyut": 1280,
+          "bicim": "webp",
+          "yol": "img/sahne/hos-geldin.webp"
+        }
+      ],
+      "durum": "kapak alanı eklenince",
+      "prompt": "A young explorer's study desk beside a tall window at night, with nobody in the room. On the desk: a small white telescope on a tripod pointing at the window, a few stacked hardcover books, a desk globe, a rolled star chart, colored pencils in a cup and a small green plant. Through the window a clear starry sky and a bright crescent moon over distant city lights. Lighting: warm light from a small desk lamp on the right mixing with cool blue moonlight from the window. Style: photorealistic interior photograph, 35mm lens at f/2.8, natural textures, gentle depth of field, rich but true-to-life colors, clean uncluttered composition with calm empty space on the left side for interface text. All surfaces are plain and unprinted. Mood: calm, hopeful and full of curiosity, a place where big ideas start.",
+      "kontrol": "Odada insan olmasın. Kitap sırtlarında ve haritada okunur yazı olmasın."
+    },
+    {
+      "ad": "kapak-okuma",
+      "tur": "sahne",
+      "hedef": "img/sahne/okuma.webp",
+      "renk": null,
+      "genislik": 1280,
+      "yukseklik": 720,
+      "cikti": [
+        {
+          "boyut": 1280,
+          "bicim": "webp",
+          "yol": "img/sahne/okuma.webp"
+        }
+      ],
+      "durum": "kapak alanı eklenince",
+      "prompt": "A cozy reading nook by a window with no one in it: a soft armchair with a knitted blanket, a small stack of hardcover children's books, an open book resting on the armrest and a mug on a side table. Outside, the early evening sky with the first star appearing. Lighting: golden late-afternoon light from the window and a warm floor lamp. Style: photorealistic interior photograph, 35mm lens at f/2.8, natural textures, gentle depth of field, rich but true-to-life colors, clean uncluttered composition with calm empty space on the right side for interface text. All surfaces are plain and unprinted. Mood: quiet, warm and inviting.",
+      "kontrol": "Kitaplarda okunur yazı olmasın."
+    },
+    {
+      "ad": "kapak-hikaye",
+      "tur": "sahne",
+      "hedef": "img/sahne/hikaye.webp",
+      "renk": null,
+      "genislik": 1280,
+      "yukseklik": 720,
+      "cikti": [
+        {
+          "boyut": 1280,
+          "bicim": "webp",
+          "yol": "img/sahne/hikaye.webp"
+        }
+      ],
+      "durum": "kapak alanı eklenince",
+      "prompt": "A tidy creative workbench seen from slightly above: an open sketchbook with pencil drawings of planets and a rocket, colored pencils, a small clay rocket model, scissors and paper stars, with no people. Lighting: soft daylight from the left with a warm coral accent light. Style: photorealistic interior photograph, 35mm lens at f/2.8, natural textures, gentle depth of field, rich but true-to-life colors, clean uncluttered composition with calm empty space on the top for interface text. All surfaces are plain and unprinted. Mood: playful, inventive and ambitious.",
+      "kontrol": "Çizimlerde yazı ya da rakam olmasın."
+    }
+  ]
+}
