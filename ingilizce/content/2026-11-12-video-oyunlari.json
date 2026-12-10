@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "2026-11-12-video-oyunlari",
+  "lessonDate": "2026-11-12",
+  "source": "novakid",
+  "title": "Video oyunlarının tarihi",
+  "focus": "Öğretmen önerisi: 80'ler ve 90'larda video oyunlarında neler olduğunu anlatabilmek.",
+  "topics": [
+    {
+      "id": "games",
+      "title": "Video games",
+      "titleTr": "Video oyunları",
+      "tip": "1980s → the eighties, 1990s → the nineties.",
+      "items": [
+        {
+          "type": "match",
+          "id": "g1",
+          "pairs": [
+            [
+              "arcade",
+              "🕹️ oyun salonu"
+            ],
+            [
+              "console",
+              "🎮 konsol"
+            ],
+            [
+              "screen",
+              "🖥️ ekran"
+            ]
+          ]
+        },
+        {
+          "type": "match",
+          "id": "g2",
+          "pairs": [
+            [
+              "level",
+              "bölüm"
+            ],
+            [
+              "score",
+              "puan"
+            ],
+            [
+              "player",
+              "oyuncu"
+            ]
+          ]
+        },
+        {
+          "type": "choose",
+          "id": "g3",
+          "prompt": "In the 1980s, children played games in an ___.",
+          "options": [
+            "arcade",
+            "level",
+            "score"
+          ],
+          "answer": "arcade",
+          "tr": "1980'lerde çocuklar oyun salonlarında oyun oynardı."
+        },
+        {
+          "type": "choose",
+          "id": "g4",
+          "prompt": "Yes! I got a high ___!",
+          "options": [
+            "score",
+            "screen",
+            "console"
+          ],
+          "answer": "score",
+          "tr": "Evet! Yüksek puan aldım!"
+        },
+        {
+          "type": "choose",
+          "id": "g5",
+          "prompt": "I finished ___ five!",
+          "options": [
+            "level",
+            "arcade",
+            "controller"
+          ],
+          "answer": "level",
+          "tr": "Beşinci bölümü bitirdim!"
+        },
+        {
+          "type": "listen",
+          "id": "g6",
+          "say": "in the nineteen eighties",
+          "options": [
+            "1980'lerde",
+            "1890'larda",
+            "1990'larda"
+          ],
+          "answer": "1980'lerde"
+        },
+        {
+          "type": "order",
+          "id": "g7",
+          "sentence": "Video games were very popular in the eighties.",
+          "tr": "Video oyunları seksenlerde çok popülerdi."
+        },
+        {
+          "type": "speak",
+          "id": "g8",
+          "sentence": "I play games on my console.",
+          "tr": "Konsolumda oyun oynarım."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "lessons": [
+    {
+      "file": "2026-10-01-gelecek-planlari.json",
+      "id": "2026-10-01-gelecek-planlari",
+      "title": "Gelecek planları",
+      "lessonDate": "2026-10-01"
+    },
+    {
+      "file": "2026-10-dilbilgisi.json",
+      "id": "2026-10-dilbilgisi",
+      "title": "Ekim dilbilgisi tekrarı",
+      "period": "2026-10"
+    },
+    {
+      "file": "2026-10-kelimeler.json",
+      "id": "2026-10-kelimeler",
+      "title": "Kamp, festival, filmler",
+      "period": "2026-10"
+    },
+    {
+      "file": "2026-10-24-sesler.json",
+      "id": "2026-10-24-sesler",
+      "title": "Sesler ve sessiz harfler",
+      "lessonDate": "2026-10-24"
+    },
+    {
+      "file": "2026-11-12-video-oyunlari.json",
+      "id": "2026-11-12-video-oyunlari",
+      "title": "Video oyunlarının tarihi",
+      "lessonDate": "2026-11-12"
+    },
+    {
+      "file": "2026-12-08-luna-park.json",
+      "id": "2026-12-08-luna-park",
+      "title": "Lunapark",
+      "lessonDate": "2026-12-08"
+    }
+  ]
+}

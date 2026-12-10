@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "subjects": [
+    {
+      "id": "matematik",
+      "title": "Matematik",
+      "modules": [
+        {
+          "id": "carpim",
+          "href": "carpim/",
+          "title": "Çarpım Makinesi",
+          "text": "Çarpım tablosu: çalış, sonra 20 doğruluk oyunu.",
+          "glyph": "×",
+          "color": "lime",
+          "image": null,
+          "progressKey": "gulce.stats",
+          "daily": true
+        }
+      ]
+    },
+    {
+      "id": "ingilizce",
+      "title": "İngilizce",
+      "modules": [
+        {
+          "id": "ingilizce",
+          "href": "ingilizce/",
+          "title": "Novakid çalışması",
+          "text": "Derslerinden günlük kısa set: dinle, seç, diz, sesli söyle.",
+          "glyph": "Aa",
+          "color": "sky",
+          "image": null,
+          "progressKey": "gulce.en",
+          "daily": true
+        }
+      ]
+    },
+    {
+      "id": "turkce",
+      "title": "Türkçe ve okuma",
+      "modules": [
+        {
+          "id": "okuma",
+          "title": "Okuma köşesi",
+          "text": "Okuduğun kitaplar, okuma hızı ve kitap sohbeti.",
+          "glyph": "📖",
+          "color": "amber",
+          "image": null,
+          "soon": true
+        },
+        {
+          "id": "hikaye",
+          "title": "Hikâye atölyesi",
+          "text": "Kendi hikâyeni yaz, resimlerini birlikte çizelim.",
+          "glyph": "✎",
+          "color": "coral",
+          "image": null,
+          "soon": true
+        }
+      ]
+    },
+    {
+      "id": "fen",
+      "title": "Fen bilimleri",
+      "modules": [
+        {
+          "id": "fen",
+          "title": "Keşif defteri",
+          "text": "Canlılar, maddeler, gökyüzü: kısa deneyler ve sorular.",
+          "glyph": "✦",
+          "color": "sky",
+          "image": null,
+          "soon": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "id": "2026-12-08-luna-park",
+  "lessonDate": "2026-12-08",
+  "source": "novakid",
+  "title": "Lunapark",
+  "focus": "Öğretmen önerisi: eğlence araçlarının adlarını hatırlamak (waterslide, rollercoaster, tower).",
+  "topics": [
+    {
+      "id": "rides",
+      "title": "Theme park rides",
+      "titleTr": "Lunapark araçları",
+      "tip": "ride: binmek. Let's ride the rollercoaster! = Hadi hız trenine binelim!",
+      "items": [
+        {
+          "type": "match",
+          "id": "r1",
+          "pairs": [
+            [
+              "rollercoaster",
+              "🎢 hız treni"
+            ],
+            [
+              "waterslide",
+              "su kaydırağı"
+            ],
+            [
+              "tower",
+              "kule"
+            ]
+          ]
+        },
+        {
+          "type": "match",
+          "id": "r2",
+          "pairs": [
+            [
+              "Ferris wheel",
+              "🎡 dönme dolap"
+            ],
+            [
+              "carousel",
+              "🎠 atlıkarınca"
+            ],
+            [
+              "bumper cars",
+              "çarpışan arabalar"
+            ]
+          ]
+        },
+        {
+          "type": "choose",
+          "id": "r3",
+          "prompt": "The ___ goes up and down very fast!",
+          "options": [
+            "rollercoaster",
+            "carousel",
+            "ticket"
+          ],
+          "answer": "rollercoaster",
+          "tr": "Hız treni çok hızlı inip çıkıyor!"
+        },
+        {
+          "type": "choose",
+          "id": "r4",
+          "prompt": "We went down the ___ and got wet!",
+          "options": [
+            "waterslide",
+            "tower",
+            "Ferris wheel"
+          ],
+          "answer": "waterslide",
+          "tr": "Su kaydırağından kaydık ve ıslandık!"
+        },
+        {
+          "type": "choose",
+          "id": "r5",
+          "prompt": "You go up the ___ and then you drop down!",
+          "options": [
+            "tower",
+            "carousel",
+            "bumper cars"
+          ],
+          "answer": "tower",
+          "tr": "Kuleye çıkıyorsun ve sonra aşağı düşüyorsun!"
+        },
+        {
+          "type": "listen",
+          "id": "r6",
+          "say": "Let's ride the Ferris wheel!",
+          "options": [
+            "Hadi dönme dolaba binelim!",
+            "Hadi hız trenine binelim!",
+            "Hadi eve gidelim!"
+          ],
+          "answer": "Hadi dönme dolaba binelim!"
+        },
+        {
+          "type": "choose",
+          "id": "r7",
+          "prompt": "The tower ride was ___!",
+          "options": [
+            "frightening",
+            "frightened"
+          ],
+          "answer": "frightening",
+          "tr": "Kule çok korkutucuydu!"
+        },
+        {
+          "type": "speak",
+          "id": "r8",
+          "sentence": "I want to go on the rollercoaster!",
+          "tr": "Hız trenine binmek istiyorum!"
+        }
+      ]
+    }
+  ]
+}
