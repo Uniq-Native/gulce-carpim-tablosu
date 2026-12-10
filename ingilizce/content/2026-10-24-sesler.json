@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "id": "2026-10-24-sesler",
+  "lessonDate": "2026-10-24",
+  "source": "novakid",
+  "title": "Sesler ve sessiz harfler",
+  "focus": "Okuma pratiği: 'aw' sesi ve 'mb' içindeki sessiz b.",
+  "topics": [
+    {
+      "id": "aw",
+      "title": "the 'aw' sound",
+      "titleTr": "'aw' sesi",
+      "tip": "aw: saw, draw, paw, straw. Ağzını yuvarlak açarak 'oo' gibi söylenir.",
+      "items": [
+        {
+          "type": "listen",
+          "id": "a1",
+          "say": "saw",
+          "options": [
+            "saw",
+            "so",
+            "see"
+          ],
+          "answer": "saw"
+        },
+        {
+          "type": "listen",
+          "id": "a2",
+          "say": "draw",
+          "options": [
+            "draw",
+            "drew",
+            "dry"
+          ],
+          "answer": "draw"
+        },
+        {
+          "type": "listen",
+          "id": "a3",
+          "say": "paw",
+          "options": [
+            "paw",
+            "pay",
+            "pie"
+          ],
+          "answer": "paw"
+        },
+        {
+          "type": "choose",
+          "id": "a4",
+          "prompt": "Which word has the 'aw' sound?",
+          "options": [
+            "straw",
+            "stay",
+            "star"
+          ],
+          "answer": "straw",
+          "tr": "Hangi kelimede 'aw' sesi var?"
+        },
+        {
+          "type": "speak",
+          "id": "a5",
+          "sentence": "I can draw a dog's paw.",
+          "tr": "Bir köpek patisi çizebilirim."
+        }
+      ]
+    },
+    {
+      "id": "mb",
+      "title": "silent b in 'mb'",
+      "titleTr": "Sessiz b",
+      "tip": "mb ile biten kelimelerde b okunmaz: lamb, thumb, climb, comb.",
+      "items": [
+        {
+          "type": "choose",
+          "id": "b1",
+          "prompt": "In the word 'thumb', which letter is silent?",
+          "options": [
+            "b",
+            "m",
+            "t"
+          ],
+          "answer": "b",
+          "tr": "'thumb' kelimesinde hangi harf okunmaz?",
+          "say": "thumb"
+        },
+        {
+          "type": "choose",
+          "id": "b2",
+          "prompt": "Which word has a silent 'b'?",
+          "options": [
+            "lamb",
+            "bag",
+            "baby"
+          ],
+          "answer": "lamb",
+          "tr": "Hangi kelimede okunmayan bir b var?"
+        },
+        {
+          "type": "listen",
+          "id": "b3",
+          "say": "climb",
+          "options": [
+            "climb",
+            "clip",
+            "claw"
+          ],
+          "answer": "climb"
+        },
+        {
+          "type": "listen",
+          "id": "b4",
+          "say": "comb",
+          "options": [
+            "comb",
+            "come",
+            "cone"
+          ],
+          "answer": "comb"
+        },
+        {
+          "type": "speak",
+          "id": "b5",
+          "sentence": "The little lamb can climb.",
+          "tr": "Küçük kuzu tırmanabiliyor."
+        }
+      ]
+    }
+  ]
+}

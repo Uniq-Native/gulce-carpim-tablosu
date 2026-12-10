@@ -1,25 +1,100 @@
-# Gülce'nin Çarpım Makinesi
+# Gülce'nin Sayfası
 
-iPad'de **yatay** kullanım için tek dosyalık çarpım tablosu uygulaması. Kurulum, sunucu veya hesap gerektirmez; açıldıktan sonra internetsiz de çalışır.
+Gülce'nin bütün çalışma uygulamalarını tek yerde toplayan sayfa. Ana sayfa bir pano: bugün yapılanlar, son 7 gün, üst üste gün sayısı ve derslere göre modül kartları. Kurulum, sunucu veya hesap gerektirmez; ilk açılıştan sonra internetsiz de çalışır.
 
 **Yayında:** https://uniq-native.github.io/gulce-carpim-tablosu/
-Safari'de açıp paylaş menüsünden **"Ana Ekrana Ekle"** denince tam ekran, uygulama gibi çalışır.
+
+Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** denince tam ekran, uygulama gibi çalışır (iPad'de Safari paylaş menüsü → "Ana Ekrana Ekle").
+
+| Klasör | Ne |
+|---|---|
+| `/` | Ana sayfa (pano). Kartlar `modules.json` dosyasından gelir. |
+| `carpim/` | Matematik → Çarpım Makinesi (eski adres artık bu klasörde). |
+| `ingilizce/` | İngilizce → Novakid derslerinden günlük çalışma seti. |
+| `shared/` | Ortak parçalar: `gulce.js` (isim, kayıt, gün serisi), `mic.js` (sesli giriş), `ui.css` (renkler, düğmeler). |
 
 ## Başka bir çocuğa vermek
 
-Adresin sonuna `?ad=` eklemek yeter — yeni bir kopya çıkarmaya gerek yok:
+Adresin sonuna `?ad=` eklemek yeter:
 
 ```
 https://uniq-native.github.io/gulce-carpim-tablosu/?ad=Mira
 ```
 
-- Uygulamadaki bütün hitaplar o isimle değişir. Başlıktaki tamlayan eki Türkçe ünlü uyumuna göre kurulur: *Mira'nın, Zeynep'in, Öykü'nün, Su'nun, Toprak'ın.*
-- Her isim **kendi istatistiğini** tutar (`gulce.stats.<isim>` anahtarı). Aynı iPad'de iki çocuk kullansa bile kayıtlar karışmaz.
-- Parametresiz açılış Gülce'dir ve onun mevcut kaydı eski anahtarında (`gulce.stats`) kalır — isim özelliği eklendiğinde hiçbir veri taşınmadı.
-- İsim 16 karaktere kadar; harf, boşluk ve tire dışındaki her şey ayıklanır, baş harfler büyütülür (`?ad=zeynep%20nur` → *Zeynep Nur*).
-- Ana ekrana bir kez eklendikten sonra kısayol adresi hatırlar; çocuk parametreyi hiç görmez. "Ana Ekrana Ekle" ekranında kısayolun adı da düzenlenebilir.
+- Ad bütün modüllere taşınır (kart bağlantıları `?ad=` ile açılır), hitaplar o isimle değişir. Tamlayan eki ünlü uyumuna göre kurulur: *Mira'nın, Zeynep'in, Öykü'nün.*
+- Her isim **kendi kaydını** tutar (`gulce.stats.<isim>`, `gulce.en.<isim>` …). Parametresiz açılış Gülce'dir ve onun kayıtları eski anahtarlarında kalır.
+- İsim 16 karaktere kadar; harf, boşluk ve tire dışındaki her şey ayıklanır.
+- Android'de "Uygulamayı yükle" ile kurulan simge her zaman Gülce olarak açılır; başka çocuk için tarayıcıdaki `?ad=` bağlantısı (ya da ona ait bir ana ekran kısayolu) kullanılır.
 
-## Çalışma sekmesi
+İlerleme yalnızca tarayıcının localStorage'ında saklanır; hiçbir veri dışarı gönderilmez. Kayıt **cihaza ve tarayıcıya özeldir**, cihazlar arası eşitleme yoktur. Bütün modüller aynı adreste (`uniq-native.github.io`) olduğu için çarpım tablosunun eski kayıtları taşınmadan yerinde durur.
+
+## Yeni modül ekleme
+
+1. Modülü kendi klasöründe yaz (`klasor/index.html`). Ortak parçaları `../shared/` altından kullan; ana sayfaya dönüş için `../` bağlantısına `Gulce.withKid("../")` ver.
+2. Modül ilerlemesini `Gulce.store` ile `gulce.<modul>` anahtarına kaydet; içinde `sessions: [{ date: "YYYY-MM-DD", ... }]` dizisi olsun. Pano "bugün tamam" ve gün serisini buradan okur.
+3. `modules.json` içinde ilgili derse bir kayıt ekle:
+
+```json
+{ "id": "bolme", "href": "bolme/", "title": "Bölme Atölyesi", "text": "Bölen, bölünen, bölüm…",
+  "glyph": "÷", "color": "amber", "image": null, "progressKey": "gulce.bolme", "daily": true }
+```
+
+- `soon: true` olan kayıt soluk "Yakında" kartı olarak görünür (`href`/`progressKey` gerekmez).
+- `daily: false` olan modül bugünkü görev sayısına girmez ama kartı ve gün kayıtları görünür.
+- `color`: `lime`, `sky`, `amber`, `coral`.
+- `image`: depodaki bir görselin göreli yolu (ör. `img/moduller/carpim.png`). Yoksa ya da yüklenemezse `glyph` gösterilir. Görseller ileride Flux ile üretilip `img/` altına konacak.
+4. `sw.js` içindeki `SHELL` listesine modülün dosyalarını ekle ve `VERSION` değerini artır (yoksa tabletteki eski önbellek kalır).
+5. `node scripts/validate-modules.mjs` çalıştır.
+
+## Ortak sesli giriş (`shared/mic.js`)
+
+Ekranda görünen bir mikrofon düğmesi; cihazın kendi konuşma tanımasını (Web Speech, Chrome) kullanır. Konuşma bitip **2,5 saniye sessizlik** olunca söylenen kendiliğinden gönderilir; gönder düğmesi yoktur. Dinlerken düğmeye dokunmak hemen gönderir (hiç ses duyulmadıysa iptal eder). Tanıma desteklenmiyorsa düğme gizlenir ve modül sessiz yola geçer. Mantık BilBil uygulamasındaki sesli girişten uyarlandı.
+
+```js
+GulceMic.create(button, {
+  lang: "en-GB",
+  onText(text) { /* ara sonuç */ },
+  onSend(text, alternatives) { /* 2,5 sn sessizlikten sonra */ },
+  onHint(code, message) { /* duyamadim, izin_yok, calismiyor */ }
+});
+```
+
+## İngilizce (`ingilizce/`)
+
+Novakid derslerinin geri bildirimlerinden çıkan konulardan her gün **10 soruluk** set: dinle-seç, boşluk doldur, kelime eşleştir, cümle diz ve cümleyi sesli söyle. Önce daha önce yanlış yaptıkları ("Zorlandıkların"), sonra yeni sorular gelir; yanlış soru aynı sette bir kez daha sorulur. Sesler cihazın İngilizce (en-GB) sesiyle okunur.
+
+### Yeni ders içeriği
+
+Her ders `ingilizce/content/` altında bir JSON dosyasıdır ve `content/index.json` listesine eklenir. Yeni geri bildirim geldiğinde yapılacak tek şey yeni bir dosya + listeye bir satırdır; uygulama kodu değişmez. En yeni ders listede en üstte görünür.
+
+```json
+{
+  "schema": 1,
+  "id": "2026-12-08-luna-park",
+  "lessonDate": "2026-12-08",
+  "source": "novakid",
+  "title": "Lunaparkta",
+  "focus": "remember + geçmiş zaman, lunapark kelimeleri",
+  "topics": [
+    { "id": "rides", "title": "Rides", "titleTr": "Oyuncaklar", "tip": "Kısa Türkçe ipucu",
+      "items": [
+        { "type": "choose", "prompt": "I ___ the big rollercoaster.", "options": ["remember", "remembers"], "answer": "remember", "tr": "…", "explain": "…" },
+        { "type": "listen", "say": "waterslide", "options": ["waterslide", "rollercoaster"], "answer": "waterslide" },
+        { "type": "match", "pairs": [["tower", "kule"], ["ride", "binmek"]] },
+        { "type": "order", "sentence": "We went on the big wheel.", "tr": "…" },
+        { "type": "speak", "sentence": "I remember the tower.", "tr": "…" }
+      ] }
+  ]
+}
+```
+
+Kurallar (`node scripts/validate-content.mjs` denetler): `id` dosya adıyla aynı; `lessonDate` (YYYY-MM-DD) ya da tarihsiz dersler için `period` (YYYY-MM); seçeneklerde 2–4 şık ve doğru cevap içlerinde; `prompt` içinde en fazla bir `___`; eşleştirmede 2–6 çift; dizilecek cümle en çok 12 kelime; bağlantı ya da HTML yok. İçerikte çocuğun adı dışında kişisel bilgi bulunmaz.
+
+## Çarpım Makinesi (`carpim/`)
+
+Yatay kullanım için çarpım tablosu.
+
+### Çalışma sekmesi
 
 - 1–10 arası her sayı kendi renginde bir sütun; her sütunun tepesinde bir hayvan ve `5 ×` başlığı.
 - Tüm tablo tek ekranda görünür, kaydırma gerekmez.
@@ -29,7 +104,7 @@ https://uniq-native.github.io/gulce-carpim-tablosu/?ad=Mira
 
 Sesli okuma tarayıcının Türkçe konuşma motorunu kullanır (`tr-TR`).
 
-## Oyun sekmesi
+### Oyun sekmesi
 
 - Soru başına **8 saniye** (sabit). Tüm rakamlar sorulur; ayar sorulmaz.
 - **20 doğru** cevapta antrenman tamamlanır ve o gün için kaydedilir. Başlıktaki rozet "Bugün N kez · son saat" gösterir.
@@ -43,14 +118,22 @@ Sesli okuma tarayıcının Türkçe konuşma motorunu kullanır (`tr-TR`).
 
 İlerleme yalnızca tarayıcının localStorage'ında saklanır; hiçbir veri dışarı gönderilmez. Kayıt **cihaza ve tarayıcıya özeldir** — cihazlar arası eşitleme yoktur, iPad'de yapılan antrenman başka bir cihazda görünmez. Bu yüzden hep aynı yerden (tercihen ana ekran kısayolundan) girilmesi gerekir.
 
-## Dosyalar
 
-- `app.html` — **kaynak dosya**. Değişiklikler buraya yapılır.
-- `index.html` — `app.html`'den üretilen, yayınlanan bağımsız sürüm (iOS meta etiketleri eklenmiş).
-- `public/index.html` — Firebase Hosting için kopya (`firebase.json` ile birlikte hazır bekliyor).
+## Dosyalar ve üretim
 
-`index.html` şu sarmalayıcı ile üretilir: `app.html`'in ilk satırındaki `<title>` head'e alınır, başına `<!doctype html><html lang="tr"><head>` + viewport ve iOS meta etiketleri, sonuna `</body></html>` eklenir. **`index.html` elle düzenlenmez** — yoksa `app.html` ile ayrışır.
+- `carpim/app.html`: çarpım uygulamasının **kaynak dosyası**. Değişiklikler buraya yapılır.
+- `carpim/index.html`: `node scripts/build-carpim.mjs` ile `app.html`'den üretilir (ilk satırdaki `<title>` head'e alınır, meta etiketleri, manifest ve service worker eklenir). **Elle düzenlenmez.** `node scripts/build-carpim.mjs --check` güncel olup olmadığını söyler.
+- `modules.json`: panodaki dersler ve kartlar.
+- `ingilizce/content/*.json`: İngilizce dersleri.
+- `manifest.webmanifest`, `sw.js`, `icons/`: uygulama gibi kurulum ve internetsiz çalışma. Dosya değişince `sw.js` içindeki `VERSION` artırılır.
+- `public/index.html`, `firebase.json`: eski Firebase Hosting kopyası, kullanılmıyor.
+
+Derleme adımı yoktur; dosyalar olduğu gibi yayınlanır. Değişiklikten önce:
+
+```
+node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs
+```
 
 ## Yayınlama
 
-`main` dalına gelen değişiklikler GitHub Pages tarafından otomatik yayınlanır (kök dizinden). Firebase Hosting yapılandırması da repoda duruyor, ancak hesabın Google Cloud proje kotası dolu olduğu için kullanılmıyor.
+`main` dalına gelen değişiklikler GitHub Pages tarafından kök dizinden otomatik yayınlanır. Firebase Hosting yapılandırması repoda duruyor, ancak hesabın Google Cloud proje kotası dolu olduğu için kullanılmıyor.

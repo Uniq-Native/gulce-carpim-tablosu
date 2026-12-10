@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "id": "2026-10-01-gelecek-planlari",
+  "lessonDate": "2026-10-01",
+  "source": "novakid",
+  "title": "Gelecek planları",
+  "focus": "Öğretmen önerisi: 'going to' ile şimdiki zaman (-ing) arasındaki farkı pekiştirmek.",
+  "topics": [
+    {
+      "id": "future",
+      "title": "going to / -ing / will",
+      "titleTr": "Gelecekten bahsetmek",
+      "tip": "Plan yaptıysan: going to. Saati, bileti belli bir buluşma: am/is/are + -ing. O an karar verdiysen: will ('ll).",
+      "items": [
+        {
+          "type": "choose",
+          "id": "f1",
+          "prompt": "It's my birthday next week. I ___ have a party!",
+          "options": [
+            "am going to",
+            "going to",
+            "am go to"
+          ],
+          "answer": "am going to",
+          "tr": "Gelecek hafta doğum günüm. Parti yapacağım!",
+          "explain": "Plan → am going to"
+        },
+        {
+          "type": "choose",
+          "id": "f2",
+          "prompt": "Tom ___ going to play football after school.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": "is",
+          "tr": "Tom okuldan sonra futbol oynayacak."
+        },
+        {
+          "type": "choose",
+          "id": "f3",
+          "prompt": "What ___ you going to do on your birthday?",
+          "options": [
+            "are",
+            "is",
+            "do"
+          ],
+          "answer": "are",
+          "tr": "Doğum gününde ne yapacaksın?"
+        },
+        {
+          "type": "choose",
+          "id": "f4",
+          "prompt": "The phone is ringing! Don't worry, I ___ answer it.",
+          "options": [
+            "'ll",
+            "am going",
+            "answering"
+          ],
+          "answer": "'ll",
+          "tr": "Telefon çalıyor! Merak etme, ben açarım.",
+          "explain": "O an karar verdin → will ('ll)"
+        },
+        {
+          "type": "choose",
+          "id": "f5",
+          "prompt": "We ___ to the cinema on Friday at six. We have the tickets!",
+          "options": [
+            "are going",
+            "goes",
+            "is go"
+          ],
+          "answer": "are going",
+          "tr": "Cuma saat altıda sinemaya gidiyoruz. Biletlerimiz var!",
+          "explain": "Saati ve bileti belli → are going"
+        },
+        {
+          "type": "choose",
+          "id": "f6",
+          "prompt": "I'm thirsty. I think I ___ have some water.",
+          "options": [
+            "will",
+            "am",
+            "going"
+          ],
+          "answer": "will",
+          "tr": "Susadım. Sanırım biraz su içeceğim."
+        },
+        {
+          "type": "listen",
+          "id": "f7",
+          "say": "I'm going to visit my grandma tomorrow.",
+          "options": [
+            "Yarın büyükannemi ziyaret edeceğim.",
+            "Dün büyükannemi ziyaret ettim.",
+            "Şu an büyükannemi ziyaret ediyorum."
+          ],
+          "answer": "Yarın büyükannemi ziyaret edeceğim."
+        },
+        {
+          "type": "order",
+          "id": "f8",
+          "sentence": "What are you going to do this weekend?",
+          "tr": "Bu hafta sonu ne yapacaksın?"
+        },
+        {
+          "type": "order",
+          "id": "f9",
+          "sentence": "I'm meeting my friends on Saturday.",
+          "tr": "Cumartesi arkadaşlarımla buluşuyorum."
+        },
+        {
+          "type": "speak",
+          "id": "f10",
+          "sentence": "I'm going to have a big birthday cake.",
+          "tr": "Kocaman bir doğum günü pastam olacak."
+        }
+      ]
+    }
+  ]
+}

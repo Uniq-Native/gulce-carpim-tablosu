@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "id": "2026-10-dilbilgisi",
+  "lessonDate": null,
+  "period": "2026-10",
+  "source": "novakid",
+  "title": "Ekim dilbilgisi tekrarı",
+  "focus": "Ekim derslerinden: belirsiz zamirler, so/because/and/or, sıralama kelimeleriyle geçmiş zaman.",
+  "topics": [
+    {
+      "id": "pronouns",
+      "title": "someone / something / somewhere",
+      "titleTr": "Biri, bir şey, bir yer",
+      "tip": "some- ile başlayanlar 'bir', no- ile başlayanlar 'hiç' demek. -one kişi, -thing şey, -where yer.",
+      "items": [
+        {
+          "type": "choose",
+          "id": "p1",
+          "prompt": "I can hear ___ at the door. Who is it?",
+          "options": [
+            "someone",
+            "something",
+            "somewhere"
+          ],
+          "answer": "someone",
+          "tr": "Kapıda birini duyuyorum. Kim o?"
+        },
+        {
+          "type": "choose",
+          "id": "p2",
+          "prompt": "The box is empty. There is ___ in it.",
+          "options": [
+            "nothing",
+            "no one",
+            "nowhere"
+          ],
+          "answer": "nothing",
+          "tr": "Kutu boş. İçinde hiçbir şey yok."
+        },
+        {
+          "type": "choose",
+          "id": "p3",
+          "prompt": "Let's go ___ nice for our holiday.",
+          "options": [
+            "somewhere",
+            "someone",
+            "something"
+          ],
+          "answer": "somewhere",
+          "tr": "Tatil için güzel bir yere gidelim."
+        },
+        {
+          "type": "choose",
+          "id": "p4",
+          "prompt": "I knocked on the door, but ___ answered.",
+          "options": [
+            "no one",
+            "nothing",
+            "nowhere"
+          ],
+          "answer": "no one",
+          "tr": "Kapıyı çaldım ama kimse açmadı."
+        },
+        {
+          "type": "choose",
+          "id": "p5",
+          "prompt": "There is ___ to sit. All the chairs are taken.",
+          "options": [
+            "nowhere",
+            "nothing",
+            "no one"
+          ],
+          "answer": "nowhere",
+          "tr": "Oturacak hiçbir yer yok. Bütün sandalyeler dolu."
+        },
+        {
+          "type": "choose",
+          "id": "p6",
+          "prompt": "I want to tell you ___. It's a secret!",
+          "options": [
+            "something",
+            "somewhere",
+            "someone"
+          ],
+          "answer": "something",
+          "tr": "Sana bir şey söylemek istiyorum. Bu bir sır!"
+        },
+        {
+          "type": "match",
+          "id": "p7",
+          "pairs": [
+            [
+              "someone",
+              "biri"
+            ],
+            [
+              "something",
+              "bir şey"
+            ],
+            [
+              "somewhere",
+              "bir yer"
+            ],
+            [
+              "nothing",
+              "hiçbir şey"
+            ],
+            [
+              "no one",
+              "hiç kimse"
+            ]
+          ]
+        },
+        {
+          "type": "speak",
+          "id": "p8",
+          "sentence": "There is someone at the door.",
+          "tr": "Kapıda biri var."
+        }
+      ]
+    },
+    {
+      "id": "linkers",
+      "title": "so / because / and / or",
+      "titleTr": "Cümleleri bağlamak",
+      "tip": "because: çünkü (sebep). so: bu yüzden (sonuç). and: ve. or: veya.",
+      "items": [
+        {
+          "type": "choose",
+          "id": "l1",
+          "prompt": "I was tired, ___ I went to bed early.",
+          "options": [
+            "so",
+            "because",
+            "or"
+          ],
+          "answer": "so",
+          "tr": "Yorgundum, bu yüzden erken yattım."
+        },
+        {
+          "type": "choose",
+          "id": "l2",
+          "prompt": "I went to bed early ___ I was tired.",
+          "options": [
+            "because",
+            "so",
+            "and"
+          ],
+          "answer": "because",
+          "tr": "Erken yattım çünkü yorgundum."
+        },
+        {
+          "type": "choose",
+          "id": "l3",
+          "prompt": "Do you want milk ___ juice?",
+          "options": [
+            "or",
+            "and",
+            "so"
+          ],
+          "answer": "or",
+          "tr": "Süt mü istersin meyve suyu mu?"
+        },
+        {
+          "type": "choose",
+          "id": "l4",
+          "prompt": "I like cats ___ dogs.",
+          "options": [
+            "and",
+            "or",
+            "because"
+          ],
+          "answer": "and",
+          "tr": "Kedileri ve köpekleri severim."
+        },
+        {
+          "type": "choose",
+          "id": "l5",
+          "prompt": "It was raining, ___ we stayed at home.",
+          "options": [
+            "so",
+            "because",
+            "or"
+          ],
+          "answer": "so",
+          "tr": "Yağmur yağıyordu, bu yüzden evde kaldık."
+        },
+        {
+          "type": "order",
+          "id": "l6",
+          "sentence": "I wore my coat because it was cold.",
+          "tr": "Montumu giydim çünkü hava soğuktu."
+        },
+        {
+          "type": "speak",
+          "id": "l7",
+          "sentence": "I stayed at home because it was raining.",
+          "tr": "Evde kaldım çünkü yağmur yağıyordu."
+        }
+      ]
+    },
+    {
+      "id": "sequence",
+      "title": "first / then / after that / finally",
+      "titleTr": "Olanları sırayla anlatmak",
+      "tip": "Geçmişi anlatırken sırayla: First (önce), Then (sonra), After that (ondan sonra), Finally (en sonunda). Fiiller geçmiş zamanda: went, ate, played.",
+      "items": [
+        {
+          "type": "choose",
+          "id": "s1",
+          "prompt": "First we went to the park. ___, we ate ice cream. Finally, we went home.",
+          "options": [
+            "Then",
+            "Finally",
+            "First"
+          ],
+          "answer": "Then",
+          "tr": "Önce parka gittik. Sonra dondurma yedik. En sonunda eve gittik."
+        },
+        {
+          "type": "choose",
+          "id": "s2",
+          "prompt": "Yesterday I ___ to school by bus.",
+          "options": [
+            "went",
+            "go",
+            "goes"
+          ],
+          "answer": "went",
+          "tr": "Dün okula otobüsle gittim."
+        },
+        {
+          "type": "choose",
+          "id": "s3",
+          "prompt": "Last weekend we ___ a film.",
+          "options": [
+            "watched",
+            "watch",
+            "watching"
+          ],
+          "answer": "watched",
+          "tr": "Geçen hafta sonu bir film izledik."
+        },
+        {
+          "type": "choose",
+          "id": "s4",
+          "prompt": "___, we were very tired and we went to bed.",
+          "options": [
+            "Finally",
+            "First",
+            "Next morning"
+          ],
+          "answer": "Finally",
+          "tr": "En sonunda çok yorulduk ve yattık."
+        },
+        {
+          "type": "choose",
+          "id": "s5",
+          "prompt": "On Sunday we ___ pizza for dinner.",
+          "options": [
+            "ate",
+            "eat",
+            "eating"
+          ],
+          "answer": "ate",
+          "tr": "Pazar günü akşam yemeğinde pizza yedik."
+        },
+        {
+          "type": "listen",
+          "id": "s6",
+          "say": "After that, we played in the garden.",
+          "options": [
+            "Ondan sonra bahçede oynadık.",
+            "Önce bahçede oynadık.",
+            "Bahçede oynuyoruz."
+          ],
+          "answer": "Ondan sonra bahçede oynadık."
+        },
+        {
+          "type": "order",
+          "id": "s7",
+          "sentence": "First, I brushed my teeth.",
+          "tr": "Önce dişlerimi fırçaladım."
+        },
+        {
+          "type": "speak",
+          "id": "s8",
+          "sentence": "First I had breakfast, then I went to school.",
+          "tr": "Önce kahvaltı yaptım, sonra okula gittim."
+        }
+      ]
+    }
+  ]
+}

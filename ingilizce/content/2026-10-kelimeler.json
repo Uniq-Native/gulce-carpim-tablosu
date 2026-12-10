@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "id": "2026-10-kelimeler",
+  "lessonDate": null,
+  "period": "2026-10",
+  "source": "novakid",
+  "title": "Kamp, festival, filmler",
+  "focus": "Ekim-Kasım derslerindeki kelimeler; -ed/-ing sıfatlar ve yılları okumak.",
+  "topics": [
+    {
+      "id": "camp",
+      "title": "Camping",
+      "titleTr": "Kamp eşyaları",
+      "tip": "Kampa giderken yanına neler alırsın?",
+      "items": [
+        {
+          "type": "match",
+          "id": "c1",
+          "pairs": [
+            [
+              "tent",
+              "⛺ çadır"
+            ],
+            [
+              "sleeping bag",
+              "uyku tulumu"
+            ],
+            [
+              "backpack",
+              "🎒 sırt çantası"
+            ]
+          ]
+        },
+        {
+          "type": "match",
+          "id": "c2",
+          "pairs": [
+            [
+              "binoculars",
+              "dürbün"
+            ],
+            [
+              "compass",
+              "🧭 pusula"
+            ],
+            [
+              "fire",
+              "🔥 ateş"
+            ]
+          ]
+        },
+        {
+          "type": "listen",
+          "id": "c3",
+          "say": "binoculars",
+          "options": [
+            "dürbün",
+            "pusula",
+            "çadır"
+          ],
+          "answer": "dürbün"
+        },
+        {
+          "type": "listen",
+          "id": "c4",
+          "say": "compass",
+          "options": [
+            "pusula",
+            "sırt çantası",
+            "ateş"
+          ],
+          "answer": "pusula"
+        },
+        {
+          "type": "choose",
+          "id": "c5",
+          "prompt": "We slept in a ___ in the forest.",
+          "options": [
+            "tent",
+            "fire",
+            "compass"
+          ],
+          "answer": "tent",
+          "tr": "Ormanda çadırda uyuduk."
+        },
+        {
+          "type": "speak",
+          "id": "c6",
+          "sentence": "We sat around the fire.",
+          "tr": "Ateşin etrafında oturduk."
+        }
+      ]
+    },
+    {
+      "id": "festival",
+      "title": "Festival",
+      "titleTr": "Festival kelimeleri",
+      "tip": "messy: dağınık, tiny: minicik, spare: yedek.",
+      "items": [
+        {
+          "type": "match",
+          "id": "e1",
+          "pairs": [
+            [
+              "festival",
+              "🎉 festival"
+            ],
+            [
+              "celebrate",
+              "kutlamak"
+            ],
+            [
+              "mask",
+              "🎭 maske"
+            ]
+          ]
+        },
+        {
+          "type": "match",
+          "id": "e2",
+          "pairs": [
+            [
+              "messy",
+              "dağınık"
+            ],
+            [
+              "tiny",
+              "minicik"
+            ],
+            [
+              "spare",
+              "yedek"
+            ]
+          ]
+        },
+        {
+          "type": "choose",
+          "id": "e3",
+          "prompt": "My room is very ___. There are toys everywhere!",
+          "options": [
+            "messy",
+            "tiny",
+            "spare"
+          ],
+          "answer": "messy",
+          "tr": "Odam çok dağınık. Her yerde oyuncak var!"
+        },
+        {
+          "type": "choose",
+          "id": "e4",
+          "prompt": "Look at the baby mouse. It's ___!",
+          "options": [
+            "tiny",
+            "messy",
+            "spare"
+          ],
+          "answer": "tiny",
+          "tr": "Yavru fareye bak. Minicik!"
+        },
+        {
+          "type": "choose",
+          "id": "e5",
+          "prompt": "Do you have a ___ pencil? I lost mine.",
+          "options": [
+            "spare",
+            "tiny",
+            "messy"
+          ],
+          "answer": "spare",
+          "tr": "Yedek kalemin var mı? Benimkini kaybettim."
+        },
+        {
+          "type": "choose",
+          "id": "e6",
+          "prompt": "We ___ New Year with fireworks.",
+          "options": [
+            "celebrate",
+            "mask",
+            "festival"
+          ],
+          "answer": "celebrate",
+          "tr": "Yeni yılı havai fişeklerle kutlarız."
+        }
+      ]
+    },
+    {
+      "id": "films",
+      "title": "Film types",
+      "titleTr": "Film türleri",
+      "tip": "comedy: güldürür, thriller: heyecanlandırır, fantasy: büyü ve ejderhalar.",
+      "items": [
+        {
+          "type": "match",
+          "id": "m1",
+          "pairs": [
+            [
+              "comedy",
+              "😂 komedi"
+            ],
+            [
+              "thriller",
+              "😱 gerilim"
+            ],
+            [
+              "action",
+              "💥 aksiyon"
+            ]
+          ]
+        },
+        {
+          "type": "match",
+          "id": "m2",
+          "pairs": [
+            [
+              "romantic",
+              "❤️ romantik"
+            ],
+            [
+              "fantasy",
+              "🐉 fantastik"
+            ],
+            [
+              "comedy",
+              "😂 komedi"
+            ]
+          ]
+        },
+        {
+          "type": "choose",
+          "id": "m3",
+          "prompt": "Dragons and magic! It's a ___ film.",
+          "options": [
+            "fantasy",
+            "comedy",
+            "romantic"
+          ],
+          "answer": "fantasy",
+          "tr": "Ejderhalar ve büyü! Bu fantastik bir film."
+        },
+        {
+          "type": "choose",
+          "id": "m4",
+          "prompt": "It was so funny! I love ___.",
+          "options": [
+            "comedies",
+            "thrillers",
+            "action"
+          ],
+          "answer": "comedies",
+          "tr": "Çok komikti! Komedileri seviyorum."
+        },
+        {
+          "type": "speak",
+          "id": "m5",
+          "sentence": "My favourite films are comedies.",
+          "tr": "En sevdiğim filmler komediler."
+        }
+      ]
+    },
+    {
+      "id": "edings",
+      "title": "bored / boring",
+      "titleTr": "-ed ve -ing sıfatlar",
+      "tip": "-ed: ben nasıl hissediyorum (I'm bored). -ing: o şey nasıl (The film is boring).",
+      "items": [
+        {
+          "type": "choose",
+          "id": "d1",
+          "prompt": "The film was very ___. I fell asleep!",
+          "options": [
+            "boring",
+            "bored"
+          ],
+          "answer": "boring",
+          "tr": "Film çok sıkıcıydı. Uyuyakaldım!"
+        },
+        {
+          "type": "choose",
+          "id": "d2",
+          "prompt": "I was ___, so I fell asleep.",
+          "options": [
+            "bored",
+            "boring"
+          ],
+          "answer": "bored",
+          "tr": "Sıkılmıştım, bu yüzden uyuyakaldım."
+        },
+        {
+          "type": "choose",
+          "id": "d3",
+          "prompt": "The rollercoaster was ___!",
+          "options": [
+            "exciting",
+            "excited"
+          ],
+          "answer": "exciting",
+          "tr": "Hız treni çok heyecan vericiydi!"
+        },
+        {
+          "type": "choose",
+          "id": "d4",
+          "prompt": "I'm so ___ about my birthday party!",
+          "options": [
+            "excited",
+            "exciting"
+          ],
+          "answer": "excited",
+          "tr": "Doğum günü partim için çok heyecanlıyım!"
+        },
+        {
+          "type": "choose",
+          "id": "d5",
+          "prompt": "This maths question is ___.",
+          "options": [
+            "confusing",
+            "confused"
+          ],
+          "answer": "confusing",
+          "tr": "Bu matematik sorusu kafa karıştırıcı."
+        },
+        {
+          "type": "choose",
+          "id": "d6",
+          "prompt": "The dark forest was ___.",
+          "options": [
+            "frightening",
+            "frightened"
+          ],
+          "answer": "frightening",
+          "tr": "Karanlık orman korkutucuydu."
+        },
+        {
+          "type": "choose",
+          "id": "d7",
+          "prompt": "I'm ___ in dinosaurs.",
+          "options": [
+            "interested",
+            "interesting"
+          ],
+          "answer": "interested",
+          "tr": "Dinozorlarla ilgileniyorum."
+        },
+        {
+          "type": "choose",
+          "id": "d8",
+          "prompt": "After the long walk, I was very ___.",
+          "options": [
+            "tired",
+            "tiring"
+          ],
+          "answer": "tired",
+          "tr": "Uzun yürüyüşten sonra çok yorgundum."
+        }
+      ]
+    },
+    {
+      "id": "years",
+      "title": "Saying years",
+      "titleTr": "Yılları okumak",
+      "tip": "1940 → nineteen forty. 2009 → two thousand and nine. 2013 → twenty thirteen. 2024 → twenty twenty-four.",
+      "items": [
+        {
+          "type": "listen",
+          "id": "y1",
+          "say": "two thousand and nine",
+          "options": [
+            "2009",
+            "1990",
+            "2019"
+          ],
+          "answer": "2009"
+        },
+        {
+          "type": "listen",
+          "id": "y2",
+          "say": "nineteen forty",
+          "options": [
+            "1940",
+            "1914",
+            "2040"
+          ],
+          "answer": "1940"
+        },
+        {
+          "type": "listen",
+          "id": "y3",
+          "say": "twenty thirteen",
+          "options": [
+            "2013",
+            "2030",
+            "1913"
+          ],
+          "answer": "2013"
+        },
+        {
+          "type": "choose",
+          "id": "y4",
+          "prompt": "2024",
+          "options": [
+            "twenty twenty-four",
+            "two zero two four",
+            "twenty hundred four"
+          ],
+          "answer": "twenty twenty-four",
+          "tr": "2024 nasıl okunur?"
+        },
+        {
+          "type": "speak",
+          "id": "y5",
+          "sentence": "My grandpa was born in nineteen sixty.",
+          "tr": "Dedem 1960'ta doğdu."
+        }
+      ]
+    }
+  ]
+}
