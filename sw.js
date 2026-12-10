@@ -2,10 +2,11 @@
    - Uygulama dosyaları: önce önbellek, arkada tazele (offline açılır, güncelleme bir sonraki açılışta gelir).
    - İçerik (modules.json, */content/*.json): önce ağ, olmazsa önbellek (yeni dersler hemen görünsün).
    Dosya eklenince/değişince VERSION artırılır. */
-var VERSION = "gulce-v1";
+var VERSION = "gulce-v2";
 var SHELL = [
-  "./", "index.html", "modules.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css",
+  "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css",
   "icons/icon-192.png", "icons/icon-512.png",
+  "img/moduller/carpim.png", "img/moduller/ingilizce.png", "img/moduller/okuma.png", "img/moduller/hikaye.png", "img/moduller/fen.png",
   "carpim/", "carpim/index.html",
   "ingilizce/", "ingilizce/index.html", "ingilizce/app.js", "ingilizce/style.css", "ingilizce/content/index.json"
 ];

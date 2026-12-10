@@ -1,8 +1,10 @@
 /* Gülce sayfası ortak görünüm: Çarpım Makinesi'nin koyu "cep konsolu" paleti */
 :root {
-  --ink: #12181D; --panel: #1E262E; --panel-hi: #26313A; --key: #2E3A46; --key-top: #3A4855; --key-deep: #131A20;
-  --line: #33414E; --lime: #C8F04E; --lime-deep: #8FB02F; --coral: #FF6B4A; --amber: #FFC24B; --sky: #6FC8FF;
-  --text: #E9F0F4; --muted: #8E9EAB; --faint: #5F6E7A;
+  /* Gülce Hub: gece gökyüzü ve keşif paleti (ana sayfayla aynı) */
+  --ink: #0A0F24; --panel: #161D3D; --panel-hi: #1E2750; --key: #27305C; --key-top: #343F73; --key-deep: #070B1C;
+  --line: #2E3866; --lime: #A8E86A; --lime-deep: #6FA83A; --coral: #FF8A6B; --amber: #FFD166; --sky: #6FC8FF;
+  --star: #FFD166; --star-deep: #C99A2E; --nova: #9B8CFF; --aurora: #5EE6C8;
+  --text: #EEF1FF; --muted: #A3AACD; --faint: #6A7299;
   --ui: "Avenir Next", "Avenir", "Segoe UI", Roboto, sans-serif;
   --num: "Futura", "Avenir Next", "Trebuchet MS", sans-serif;
   --r: 18px;
@@ -11,7 +13,15 @@
 html, body { margin: 0; background: var(--ink); }
 body {
   min-height: 100vh; color: var(--text); font-family: var(--ui); font-size: 17px;
-  background: radial-gradient(120% 90% at 50% -10%, #1E2932 0%, var(--ink) 60%), var(--ink);
+  background:
+    radial-gradient(1.5px 1.5px at 14% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 52% 12%, #cfd6ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 83% 30%, #ffe9a8 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 80%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 24% 86%, #cfd6ff 50%, transparent 51%),
+    radial-gradient(60% 50% at 100% 100%, rgba(155,140,255,.16) 0%, transparent 70%),
+    linear-gradient(180deg, #0E1433 0%, var(--ink) 70%);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   padding: calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + clamp(14px, 3vw, 36px))
            calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + clamp(14px, 3vw, 36px));
@@ -19,11 +29,14 @@ body {
 button { font: inherit; color: inherit; }
 .bar { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .bar h1 { margin: 0; font-size: clamp(18px, 2.6vw, 24px); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Ana sayfaya dönüş: yazılı, parlak, her modülde aynı yerde (sol üst) */
 .home {
-  flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
-  background: var(--key); box-shadow: inset 0 1px 0 var(--key-top), 0 3px 0 var(--key-deep);
-  color: var(--text); font-size: 24px; line-height: 1; text-decoration: none;
+  flex: none; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 14px; border-radius: 999px;
+  background: var(--star); color: #2A1E00; font-weight: 800; font-size: 17px; line-height: 1; text-decoration: none; white-space: nowrap;
+  box-shadow: inset 0 1px 0 #FFF1C2, 0 4px 0 var(--star-deep), 0 8px 20px rgba(255,209,102,.25);
 }
+.home svg { width: 24px; height: 24px; flex: none; }
+.home:active { transform: translateY(3px); box-shadow: inset 0 1px 0 #FFF1C2, 0 1px 0 var(--star-deep); }
 .badge { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px;
   border: 1px solid var(--line); color: var(--faint); background: rgba(255,255,255,.04); white-space: nowrap; }
 .badge.on { color: var(--ink); background: var(--lime); border-color: var(--lime); }
@@ -34,7 +47,7 @@ button { font: inherit; color: inherit; }
   background: var(--key); box-shadow: inset 0 1px 0 var(--key-top), 0 4px 0 var(--key-deep); transition: transform .06s;
 }
 .key:active { transform: translateY(3px); box-shadow: inset 0 1px 0 var(--key-top), 0 1px 0 var(--key-deep); }
-.key.primary { background: var(--lime); color: var(--ink); box-shadow: inset 0 1px 0 #E4FF8E, 0 4px 0 var(--lime-deep); }
+.key.primary { background: var(--star); color: #2A1E00; box-shadow: inset 0 1px 0 #FFF1C2, 0 4px 0 var(--star-deep); }
 .key:disabled { opacity: .45; }
 
 /* Mikrofon tuşu (shared/mic.js) */
