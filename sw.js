@@ -8,7 +8,8 @@ var SHELL = [
   "icons/icon-192.png", "icons/icon-512.png",
   "img/moduller/carpim.png", "img/moduller/ingilizce.png", "img/moduller/okuma.png", "img/moduller/hikaye.png", "img/moduller/fen.png",
   "carpim/", "carpim/index.html",
-  "ingilizce/", "ingilizce/index.html", "ingilizce/app.js", "ingilizce/style.css", "ingilizce/content/index.json"
+  "ingilizce/", "ingilizce/index.html", "ingilizce/app.js", "ingilizce/style.css", "ingilizce/content/index.json",
+  "bolme/", "bolme/index.html", "bolme/app.js", "bolme/logic.js", "bolme/style.css"
 ];
 
 self.addEventListener("install", function (e) {

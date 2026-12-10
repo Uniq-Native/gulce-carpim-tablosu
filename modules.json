@@ -15,6 +15,17 @@
           "image": "img/moduller/carpim.png",
           "progressKey": "gulce.stats",
           "daily": true
+        },
+        {
+          "id": "bolme",
+          "href": "bolme/",
+          "title": "Bölme Atölyesi",
+          "text": "Bölünen, bölen, bölüm, kalan: paylaştır, grupla, sağlamasını yap.",
+          "glyph": "÷",
+          "color": "amber",
+          "image": null,
+          "progressKey": "gulce.bolme",
+          "daily": true
         }
       ]
     },
