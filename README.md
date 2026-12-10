@@ -2,7 +2,7 @@
 
 Gülce'nin bütün çalışma uygulamalarını tek yerde toplayan keşif üssü. Ana sayfa tek ekranlık bir pano: sırada olan görev ve Başla düğmesi, günün uzay bilgisi, bugünün görevleri, son 7 gün ve yan yana uygulama kutucukları. Tema gece gökyüzü: lacivert zemin, yıldız sarısı, mor ve aurora yeşili. Kurulum, sunucu veya hesap gerektirmez; ilk açılıştan sonra internetsiz de çalışır.
 
-**Yayında:** https://uniq-native.github.io/gulce-carpim-tablosu/
+**Yayında:** https://uniq-native.github.io/gulce-evren/
 
 Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** denince tam ekran, uygulama gibi çalışır (iPad'de Safari paylaş menüsü → "Ana Ekrana Ekle").
 
@@ -20,7 +20,7 @@ Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** 
 Adresin sonuna `?ad=` eklemek yeter:
 
 ```
-https://uniq-native.github.io/gulce-carpim-tablosu/?ad=Mira
+https://uniq-native.github.io/gulce-evren/?ad=Mira
 ```
 
 - Ad bütün modüllere taşınır (kart bağlantıları `?ad=` ile açılır), hitaplar o isimle değişir. Tamlayan eki ünlü uyumuna göre kurulur: *Mira'nın, Zeynep'in, Öykü'nün.*
