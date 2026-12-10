@@ -11,6 +11,7 @@ Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** 
 | `/` | Ana sayfa (pano). Kutucuklar `modules.json`, uzay bilgileri `content/uzay.json` dosyasından gelir. |
 | `img/moduller/` | Kutucuk görselleri (Flux), modül başına bir tane. |
 | `carpim/` | Matematik → Çarpım Makinesi (eski adres artık bu klasörde). |
+| `bolme/` | Matematik → Bölme Atölyesi (bölünen, bölen, bölüm, kalan). |
 | `ingilizce/` | İngilizce → Novakid derslerinden günlük çalışma seti. |
 | `shared/` | Ortak parçalar: `gulce.js` (isim, kayıt, gün serisi), `mic.js` (sesli giriş), `ui.css` (renkler, düğmeler). |
 
@@ -120,6 +121,24 @@ Sesli okuma tarayıcının Türkçe konuşma motorunu kullanır (`tr-TR`).
 İlerleme yalnızca tarayıcının localStorage'ında saklanır; hiçbir veri dışarı gönderilmez. Kayıt **cihaza ve tarayıcıya özeldir** — cihazlar arası eşitleme yoktur, iPad'de yapılan antrenman başka bir cihazda görünmez. Bu yüzden hep aynı yerden (tercihen ana ekran kısayolundan) girilmesi gerekir.
 
 
+## Bölme Atölyesi (`bolme/`)
+
+MEB 3. sınıf bölme kazanımları (MAT.3.2.3, MAT.3.2.4): bölünen en çok 100, bölen 2–10, bölüm 1–10, kalan bölenden küçük. Terimlerin rengi her ekranda aynıdır: **bölünen mavi, bölen sarı, bölüm yeşil, kalan mercan**.
+
+- **Terim kartı** (ana ekran): aynı bölme hem yan yana (`23 ÷ 5 = 4, kalan 3`) hem alt alta (okulda yazıldığı gibi) gösterilir, altında sağlaması durur. Sayıya ya da terim adına dokununca sesli okunur ve tanımı yazılır. "Başka örnek" yeni bir bölme getirir.
+- **Günlük set**: 8 soru, her gün bir paylaştırma oyunu içerir. Yanlış bilinen soru aynı setin sonunda bir kez daha sorulur, sonraki günlerde de iki kez üst üste doğru bilinene kadar "Zorlandıkların" listesinden sete girer. "Ara ver" ile çıkılıp aynı gün kaldığı yerden devam edilir.
+- **Oyunlar** (5 soruluk serbest oyun, günlük seti tamamlamış saymaz):
+  - *Eşit paylaştır*: çilekleri tabaklara, yıldız taşlarını roketlere, enerji hücrelerini uydulara sürükleyerek ya da tabağa dokunarak dağıtır. Fazla verilen tabağa izin verilmez; her birine yetmeyenler kalan kutusuna gider. İlk turdan sonra "Her birine birer tane daha" düğmesi açılır. Sonunda bölüm ve kalan sorulur.
+  - *Grupla*: kalemleri demetlere, astronotları kapsüllere tek tek seçerek ayırır (bölmenin "kaç tane sığar" anlamı).
+  - *Terim avı*: işlemde parlayan sayının adı.
+  - *Sağlama*: bölüm × bölen + kalan = ?
+  - *Doğru mu?*: kalanı bölenden büyük ya da sağlaması tutmayan bölmeleri yakalar.
+  - *Terim bulmacası*: "Bölen 6, bölüm 4, kalan 2. Bölünen kaç?" ve tersleri.
+- Sayı cevapları tuş takımıyla ya da mikrofonla verilir: "yirmi üç" ya da "23" demek yeter, 2,5 saniye sessizlikte kendiliğinden gönderilir (`tr-TR`).
+- Sesli okuma düğmesi Çarpım Makinesi ile aynı ayarı paylaşır. Dokunarak istenen okumalar ayar kapalıyken de çalışır.
+- Kayıt `gulce.bolme` anahtarında: `items` (soru başına doğru/yanlış/seri), `sessions` (yalnız günlük setler), `run` (yarım kalan set).
+- Soru üretimi ve sesli sayı çözümü `bolme/logic.js`'te; `node scripts/test-bolme.mjs` binlerce rastgele soruyu sınırlara ve cevaplara karşı denetler.
+
 ## Dosyalar ve üretim
 
 - `carpim/app.html`: çarpım uygulamasının **kaynak dosyası**. Değişiklikler buraya yapılır.
@@ -133,7 +152,7 @@ Sesli okuma tarayıcının Türkçe konuşma motorunu kullanır (`tr-TR`).
 Derleme adımı yoktur; dosyalar olduğu gibi yayınlanır. Değişiklikten önce:
 
 ```
-node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs
+node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs && node scripts/test-bolme.mjs
 ```
 
 ## Yayınlama

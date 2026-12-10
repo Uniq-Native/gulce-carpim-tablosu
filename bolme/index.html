@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0F24">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Gülce'nin Bölme Atölyesi</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/gulce.js"></script>
+<script src="../shared/mic.js"></script>
+<script src="logic.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="home" id="homeLink" href="../" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.2V20h4.9v-5.6h3V20h4.9v-9.8L12 5.2z" fill="currentColor"/></svg><span>Ana sayfa</span></a>
+  <h1 id="title">Gülce'nin Bölme Atölyesi</h1>
+  <button class="badge voice" id="voiceBtn" aria-pressed="false">🔈 Sesli oku</button>
+  <span class="badge" id="todayBadge">Bugün yapılmadı</span>
+</header>
+
+<!-- ANA EKRAN -->
+<section id="home" class="screen on">
+  <div class="hero panel">
+    <div>
+      <div class="big" id="heroLine">Bugünün seti hazır</div>
+      <div class="muted" id="heroSub">8 soru, yaklaşık 6 dakika</div>
+    </div>
+    <button class="key primary" id="startBtn">Başla</button>
+  </div>
+  <div class="stats">
+    <div class="stat panel"><b id="stStreak">0</b><span>gün üst üste</span></div>
+    <div class="stat panel"><b id="stDone">0</b><span>tamamlanan set</span></div>
+    <div class="stat panel"><b id="stAcc">%0</b><span>doğru oranı</span></div>
+  </div>
+
+  <h2>Terim kartı</h2>
+  <div class="panel termcard" id="termCard"></div>
+
+  <h2>Oyunlar</h2>
+  <div class="games" id="games"></div>
+
+  <h2>Zorlandıkların</h2>
+  <div id="hardList" class="list"></div>
+</section>
+
+<!-- SORU EKRANI -->
+<section id="quiz" class="screen">
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="qhead">
+    <span class="chip" id="qTopic"></span>
+    <span class="qright">
+      <button class="key small" id="quitBtn">Ara ver</button>
+      <span class="muted" id="qCount"></span>
+    </span>
+  </div>
+  <div class="panel qcard" id="qCard"></div>
+  <div class="feedback" id="feedback" hidden>
+    <div id="fbText"></div>
+    <button class="key primary" id="nextBtn">Devam</button>
+  </div>
+</section>
+
+<!-- BİTİŞ -->
+<section id="done" class="screen">
+  <div class="panel donecard">
+    <div class="huge">🚀</div>
+    <div class="big" id="doneTitle">Tebrikler Gülce!</div>
+    <div class="muted" id="doneSub"></div>
+    <div id="doneHard" class="list"></div>
+    <button class="key primary" id="backBtn">Ana ekrana dön</button>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
