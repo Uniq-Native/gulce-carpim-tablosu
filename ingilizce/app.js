@@ -38,10 +38,10 @@
     voice = pref(gb) || pref(en) || null;
   }
   if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-  function say(text, rate) {
+  function say(text, rate, queue) {
     if (!window.speechSynthesis || !text) return;
     try {
-      speechSynthesis.cancel();
+      if (!queue) speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = "en-GB"; if (voice) u.voice = voice;
       u.rate = rate || 0.85;
@@ -301,7 +301,9 @@
       missed.forEach(function (id) { dh.appendChild(itemRow(id)); });
     }
     show("done");
-    say("Well done!", 0.95); G.sayTr(G.KID); /* isim İngilizce sesle bozuk okunuyordu */
+    /* "Gülce, well done!": önce isim Türkçe sesle (İngilizce sesle bozuk okunuyordu), ardından sıraya İngilizce övgü */
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    G.sayTr(G.KID); say("Well done!", 0.95, true);
   }
 
   /* ---------------- soru türleri ---------------- */
