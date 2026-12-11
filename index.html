@@ -130,7 +130,8 @@ h1 { margin: 2px 0 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.02em;
 
 .msg { color: var(--muted); }
 footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: center; }
-footer a.veli { display: inline-block; margin-left: 6px; padding: 8px 14px; border-radius: 999px; background: var(--sky); color: var(--ink); font-weight: 800; font-size: 14px; text-decoration: none; }
+.veliserit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin: 0 0 12px; padding: 8px 12px; border-radius: 14px; border: 1px dashed var(--sky); color: var(--muted); font-size: 14px; }
+.veliserit a.veli, footer a.veli { display: inline-block; margin-left: 6px; padding: 8px 14px; border-radius: 999px; background: var(--sky); color: var(--ink); font-weight: 800; font-size: 14px; text-decoration: none; }
 </style>
 <script src="shared/bulut-ayar.js"></script>
 <script src="shared/bulut.js"></script>
@@ -293,6 +294,11 @@ footer a.veli { display: inline-block; margin-left: 6px; padding: 8px 14px; bord
     if (B.profile() === "veli") {
       foot.appendChild(document.createTextNode("Veli cihazı: buradaki denemeler Gülce'nin kaydına karışmaz. "));
       var v = el("a", "veli", "Veli ekranı"); v.href = "veli/"; foot.appendChild(v);
+      /* Veli deneme modu: üstte görünür şerit + veli ekranına dönüş */
+      var serit = el("div", "veliserit");
+      serit.appendChild(el("span", null, "Veli deneme modu · Gülce'nin ilerlemesine karışmaz"));
+      var don = el("a", "veli", "Veli ekranına dön"); don.href = "veli/"; serit.appendChild(don);
+      document.body.insertBefore(serit, document.body.firstChild);
     } else foot.textContent = "İlerleme bu tablette ve bulutta saklanır.";
   }
 
