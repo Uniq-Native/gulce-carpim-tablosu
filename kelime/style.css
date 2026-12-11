@@ -99,3 +99,7 @@ details.group .wordgrid { padding: 0 12px 12px; }
   .letter { width: 52px; height: 52px; font-size: 26px; }
   .slot { width: 44px; height: 54px; font-size: 26px; }
 }
+
+/* ARASAAC lisans atfı */
+.credit { text-align: center; font-size: 11px; opacity: .45; margin: 18px 16px 12px; }
+.credit a { color: inherit; }

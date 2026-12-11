@@ -234,7 +234,9 @@
       missed.forEach(function (id) { dh.appendChild(wordTile(lib.byId[id])); });
     }
     show("done");
-    say("Well done!", 0.95); G.sayTr(G.KID); /* isim İngilizce sesle bozuk okunuyordu */
+    /* "Gülce, well done!": önce isim Türkçe sesle (İngilizce sesle bozuk okunuyordu), ardından sıraya İngilizce övgü */
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    G.sayTr(G.KID); say("Well done!", 0.95, true);
   }
 
   /* ---------------- soru türleri ---------------- */

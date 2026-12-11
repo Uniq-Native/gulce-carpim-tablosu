@@ -122,6 +122,10 @@ Novakid derslerindeki kelimelerle resimli kelime testi. Her gün en çok **12 ke
 
 Flux görselleri `img/kelime/<id>.webp` (384×384) olarak eklenir ve `img/kelime/index.json` (`{"<id>": "img/kelime/<id>.webp"}`) yazılır. Dizinde olan kelime görselini, olmayan emojisini gösterir. `node scripts/test-kelime.mjs` bankayı, görsel dizinini ve mantığı denetler.
 
+Flux'la üretilmeyen ya da Flux görseli kelimeyi anlatmayan kelimelerde hazır **ARASAAC** piktogramı kullanılır: seçim `flux-paketi/arasaac-secim.json` (kelime → piktogram no), kurulum `python3 flux-paketi/arasaac.py` (indirir, beyaz zeminli 384 webp yazar, `index.json`'u yeniler). Yeni ders gelince önce ARASAAC'ta bakılır (`https://api.arasaac.org/api/pictograms/en/search/<kelime>`), yanlış anlam çıkarsa (ör. *lens* → göz merceği) emoji kalır ya da Flux üretilir.
+
+> Piktogramlar: Sergio Palao. Kaynak: ARASAAC (https://arasaac.org). Lisans: CC BY-NC-SA 4.0. Sahibi: Gobierno de Aragón (İspanya). Ticari olmayan kullanım içindir.
+
 ## Çarpım Makinesi (`carpim/`)
 
 Yatay kullanım için çarpım tablosu.
