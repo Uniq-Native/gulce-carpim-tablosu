@@ -1,12 +1,8 @@
-/* Gülce Hub bulut ayarı (Firebase web uygulaması yapılandırması).
-   null iken bulut kapalıdır: şifre ekranı çıkmaz, ilerleme yalnız bu cihazda kalır.
-   scripts/firebase-kurulum.sh Firebase projesini açınca bu dosyayı doldurur.
+/* Gülce Hub bulut ayarı (Firebase web uygulaması yapılandırması), scripts/firebase-kurulum.sh yazdı.
+   null yapılırsa bulut kapanır: şifre ekranı çıkmaz, ilerleme yalnız cihazda kalır.
    apiKey gizli değildir (Firebase web anahtarı); veriyi firestore.rules korur. */
-window.GULCE_BULUT = null;
-/* Doldurulmuş hali:
 window.GULCE_BULUT = {
-  apiKey: "AIza...",
-  projectId: "gulce-evren",
+  apiKey: "AIzaSyChrQbBHnj8PRBn5fLhcxYIk8E1icLoWTY",
+  projectId: "project-9d70f88b-8cf8-4430-aa4",
   email: "gulce.evren@example.com"
 };
-*/
