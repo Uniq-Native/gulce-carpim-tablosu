@@ -80,12 +80,14 @@
       "modules": [
         {
           "id": "okuma",
+          "href": "okuma/",
           "title": "Okuma köşesi",
-          "text": "Okuduğun kitaplar, okuma hızı ve kitap sohbeti.",
+          "text": "İngilizce resimli hikâyeler: oku, dinle, bitir.",
           "glyph": "📖",
           "color": "amber",
           "image": "img/moduller/okuma.webp",
-          "soon": true
+          "progressKey": "gulce.okuma",
+          "daily": true
         },
         {
           "id": "hikaye",

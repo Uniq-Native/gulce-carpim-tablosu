@@ -8,8 +8,8 @@
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  var KEYS = ["gulce.stats", "gulce.bolme", "gulce.en", "gulce.kelime", "gulce.bilsem"];
-  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi", "gulce.bilsem": "BİLSEM denemesi" };
+  var KEYS = ["gulce.stats", "gulce.bolme", "gulce.en", "gulce.kelime", "gulce.bilsem", "gulce.okuma"];
+  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi", "gulce.bilsem": "BİLSEM denemesi", "gulce.okuma": "Okuma köşesi" };
 
   function localData() {
     var out = {};
@@ -18,7 +18,7 @@
   }
   function sessionsOf(key, d) {
     return ((d && d.sessions) || []).filter(function (s) { return s && s.date; }).map(function (s) {
-      return { key: key, date: s.date, time: s.time || "", total: Number(key === "gulce.stats" ? s.asked : s.total) || 0, correct: Number(s.correct) || 0, secs: Number(s.secs) || 0 };
+      return { key: key, date: s.date, time: s.time || "", total: Number(key === "gulce.stats" ? s.asked : s.total) || 0, correct: Number(s.correct) || 0, secs: Number(s.secs) || 0, title: s.title || "" };
     });
   }
   function dayList() {
@@ -29,7 +29,7 @@
   function pct(c, t) { return t ? Math.round(100 * c / t) : 0; }
   function accCell(c, t) {
     var p = pct(c, t), td = el("td", "n");
-    td.appendChild(el("span", "acc " + (p >= 85 ? "ok" : p >= 65 ? "mid" : "low"), t ? "%" + p : "-"));
+    td.appendChild(el("span", t ? "acc " + (p >= 85 ? "ok" : p >= 65 ? "mid" : "low") : "muted", t ? "%" + p : "-"));
     return td;
   }
   function mins(secs) { var m = Math.round(secs / 60); return m < 1 && secs > 0 ? "<1 dk" : m + " dk"; }
@@ -51,8 +51,8 @@
     rows.forEach(function (r) {
       var tr = el("tr");
       tr.appendChild(el("td", null, NAMES[r.k]));
-      tr.appendChild(el("td", "n", String(r.n)));
-      tr.appendChild(el("td", "n", r.c + "/" + r.t));
+      tr.appendChild(el("td", "n", r.k === "gulce.okuma" ? r.n + " hikâye" : String(r.n)));
+      tr.appendChild(el("td", "n", r.t ? r.c + "/" + r.t : "-"));
       tr.appendChild(accCell(r.c, r.t));
       tr.appendChild(el("td", "n", mins(r.secs)));
       tb.appendChild(tr);
@@ -81,9 +81,15 @@
     list.forEach(function (s) {
       var tr = el("tr");
       tr.appendChild(el("td", null, s.date.slice(8) + "." + s.date.slice(5, 7) + (s.time ? " " + s.time : "")));
-      tr.appendChild(el("td", null, NAMES[s.key]));
-      tr.appendChild(el("td", "n", s.correct + "/" + s.total));
-      tr.appendChild(accCell(s.correct, s.total));
+      if (s.key === "gulce.okuma") {
+        tr.appendChild(el("td", null, NAMES[s.key] + (s.title ? ": " + s.title : "")));
+        tr.appendChild(el("td", "n", mins(s.secs)));
+        tr.appendChild(el("td", "n", "✓"));
+      } else {
+        tr.appendChild(el("td", null, NAMES[s.key]));
+        tr.appendChild(el("td", "n", s.correct + "/" + s.total));
+        tr.appendChild(accCell(s.correct, s.total));
+      }
       tb.appendChild(tr);
     });
     box.appendChild(tb);
@@ -184,7 +190,42 @@
     });
   }
 
+  /* Okuma köşesi: bugün / son 7 gün okunan hikâye sayısı ve okunan hikâyeler (kaç kez, son tarih) */
+  function renderOkuma(d) {
+    var box = $("okuma"); box.textContent = "";
+    var ses = ((d && d.sessions) || []).filter(function (s) { return s && s.date; });
+    var days = dayList(), today = G.today();
+    var nToday = ses.filter(function (s) { return s.date === today; }).length;
+    var nWeek = ses.filter(function (s) { return days.indexOf(s.date) >= 0; }).length;
+    var stats = el("div", "okustat");
+    [["Bugün", nToday], ["Son 7 gün", nWeek], ["Toplam", ses.length]].forEach(function (x) {
+      var c = el("div"); c.appendChild(el("b", null, String(x[1]))); c.appendChild(el("span", null, x[0] + " · hikâye")); stats.appendChild(c);
+    });
+    box.appendChild(stats);
+    var by = {};
+    ses.forEach(function (s) {
+      var id = s.story || s.title; if (!id) return;
+      var x = by[id] || (by[id] = { title: s.title || id, level: s.level, n: 0, last: "" });
+      x.n++; if (s.date > x.last) x.last = s.date;
+    });
+    var list = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.last.localeCompare(a.last); });
+    if (!list.length) { box.appendChild(el("p", "empty", "Henüz bitirilen hikâye yok.")); return; }
+    var tb = el("table"), h = el("tr");
+    ["Hikâye", "Seviye", "Kaç kez", "Son"].forEach(function (x, i) { h.appendChild(el("th", i ? "n" : null, x)); });
+    tb.appendChild(h);
+    list.forEach(function (x) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, x.title));
+      tr.appendChild(el("td", "n", x.level ? String(x.level) : "-"));
+      tr.appendChild(el("td", "n", String(x.n)));
+      tr.appendChild(el("td", "n", x.last.slice(8) + "." + x.last.slice(5, 7)));
+      tb.appendChild(tr);
+    });
+    box.appendChild(tb);
+  }
+
   function render(data) {
+    renderOkuma(data["gulce.okuma"]);
     var all = [];
     KEYS.forEach(function (k) { all = all.concat(sessionsOf(k, data[k])); });
     var days = dayList();

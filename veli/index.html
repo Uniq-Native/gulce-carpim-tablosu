@@ -44,6 +44,10 @@ tr:last-child td { border-bottom: 0; }
 .deneme .sil { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
 .deneme .sil.onay { border-color: var(--coral); color: var(--coral); }
 #note.err { color: var(--coral); }
+.okustat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.okustat div { text-align: center; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+.okustat b { display: block; font-size: 24px; color: var(--star); }
+.okustat span { font-size: 13px; color: var(--muted); }
 .acc { font-weight: 800; }
 .acc.ok { color: var(--aurora); } .acc.mid { color: var(--star); } .acc.low { color: var(--coral); }
 </style>
@@ -73,6 +77,7 @@ tr:last-child td { border-bottom: 0; }
     <section class="panel hard"><h2>Tekrar listesi</h2><div id="hard"></div></section>
     <section class="panel"><h2>Son çalışmalar</h2><div id="recent"></div></section>
   </div>
+  <section class="panel"><h2>Okuma köşesi</h2><div id="okuma"></div></section>
 </main>
 <script src="app.js"></script>
 </body>

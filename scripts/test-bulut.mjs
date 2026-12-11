@@ -50,7 +50,7 @@ if (A) ok(readFileSync(join(root, "firestore.rules"), "utf8").includes('"' + A.e
 if (A && A.veliEmail) ok(readFileSync(join(root, "firestore.rules"), "utf8").includes('"' + A.veliEmail + '"'), "firestore.rules ayardaki veliEmail'i içermeli");
 
 // gulce.js kullanan her sayfa önce bulut betiklerini yüklemeli; çarpım kendi deposunu kullanır
-const pages = ["index.html", "bolme/index.html", "kelime/index.html", "ingilizce/index.html", "veli/index.html"];
+const pages = ["index.html", "bolme/index.html", "kelime/index.html", "ingilizce/index.html", "veli/index.html", "okuma/index.html"];
 for (const p of pages) {
   const s = readFileSync(join(root, p), "utf8");
   const a = s.indexOf("bulut-ayar.js"), b = s.indexOf("shared/bulut.js"), g = s.indexOf("shared/gulce.js");

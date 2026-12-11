@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0F24">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Gülce'nin Okuma Köşesi</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/bulut-ayar.js"></script>
+<script src="../shared/bulut.js"></script>
+<script src="../shared/gulce.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="home" id="homeLink" href="../" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.2V20h4.9v-5.6h3V20h4.9v-9.8L12 5.2z" fill="currentColor"/></svg><span>Ana sayfa</span></a>
+  <h1 id="title">Gülce'nin Okuma Köşesi</h1>
+  <span class="badge" id="todayBadge">Bugün okunmadı</span>
+</header>
+
+<!-- RAF -->
+<section id="shelf" class="screen on">
+  <div class="hero panel">
+    <div class="hero-ic" aria-hidden="true">📖</div>
+    <div>
+      <div class="big" id="heroLine">Bugün hangi hikâyeyi okuyacaksın?</div>
+      <div class="muted" id="heroSub">İngilizce resimli hikâyeler. Her sayfayı dinleyebilirsin.</div>
+    </div>
+  </div>
+  <div id="levels"></div>
+  <details class="credits panel" id="creditsBox">
+    <summary>Hikâyeler ve lisanslar</summary>
+    <p class="muted small">Hikâyeler <a href="https://global-asp.github.io/storybooks-english/" target="_blank" rel="noopener">Global Storybooks</a> sitesinden, aslen <a href="https://africanstorybook.org/" target="_blank" rel="noopener">African Storybook</a> hikâyeleri. Metin, resim ve sesler Creative Commons Atıf (CC BY) lisansıyla paylaşılıyor; resimler WebP biçimine çevrildi, metin ve sesler değiştirilmedi.</p>
+    <ul id="creditList"></ul>
+  </details>
+</section>
+
+<!-- OKUYUCU -->
+<section id="reader" class="screen" aria-label="Hikâye">
+  <div class="rtop">
+    <button class="key small" id="backBtn" type="button">‹ Raf</button>
+    <div class="rtitle" id="rTitle"></div>
+    <button class="toggle" id="autoBtn" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span>Sesli oku</span></button>
+  </div>
+  <div class="stage" id="stage">
+    <div class="page" id="page">
+      <div class="pic"><img id="pImg" alt=""></div>
+      <div class="ptext">
+        <p class="words" id="pText" lang="en"></p>
+        <button class="listen" id="listenBtn" type="button"><span class="ic" aria-hidden="true">🔊</span><span id="listenLabel">Dinle</span></button>
+        <div class="finish" id="finish" hidden>
+          <button class="key primary bitti" id="doneBtn" type="button">Bitti ✓</button>
+          <div class="credit-box" id="pageCredit"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="rnav">
+    <button class="navbtn" id="prevBtn" type="button" aria-label="Önceki sayfa">‹</button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <span class="pcount" id="pCount"></span>
+    <button class="navbtn next" id="nextBtn" type="button" aria-label="Sonraki sayfa">›</button>
+  </nav>
+  <audio id="audio" preload="auto"></audio>
+</section>
+
+<!-- KUTLAMA -->
+<div class="party" id="party" hidden>
+  <div class="burst" id="burst" aria-hidden="true"></div>
+  <div class="panel partycard">
+    <div class="huge" aria-hidden="true">🌟</div>
+    <div class="big" id="partyTitle">Harika!</div>
+    <div class="muted" id="partySub"></div>
+    <div class="partybtns">
+      <button class="key" id="againBtn" type="button">Baştan oku</button>
+      <button class="key primary" id="shelfBtn" type="button">Rafa dön</button>
+    </div>
+  </div>
+</div>
+
+<div class="loading" id="loading">Yükleniyor…</div>
+<script src="app.js"></script>
+</body>
+</html>
