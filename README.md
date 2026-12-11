@@ -14,6 +14,7 @@ Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** 
 | `bolme/` | Matematik → Bölme Atölyesi (bölünen, bölen, bölüm, kalan). |
 | `ingilizce/` | İngilizce → Novakid derslerinden günlük çalışma seti. |
 | `kelime/` | İngilizce → Kelime Kâşifi: resimli kelime testi, aralıklı tekrar. |
+| `bilsem/` | BİLSEM hazırlık → Deneme Uçuşu: tablet sınavına benzer süreli deneme (40 ya da 18 soru) ve 9 soru türünde çalışma. Sorular her açılışta `bilsem/logic.js` tarafından yeniden üretilir. MEB soru sayısını, süresini ve içeriğini yayımlamadığı için sayı ve süreler tahmindir. |
 | `shared/` | Ortak parçalar: `gulce.js` (isim, kayıt, gün serisi), `mic.js` (sesli giriş), `ui.css` (renkler, düğmeler). |
 
 ## Başka bir çocuğa vermek

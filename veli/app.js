@@ -7,8 +7,8 @@
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  var KEYS = ["gulce.stats", "gulce.bolme", "gulce.en", "gulce.kelime"];
-  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi" };
+  var KEYS = ["gulce.stats", "gulce.bolme", "gulce.en", "gulce.kelime", "gulce.bilsem"];
+  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi", "gulce.bilsem": "BİLSEM denemesi" };
 
   function localData() {
     var out = {};
@@ -129,6 +129,18 @@
     return out.sort(function (a, b) { return b.last.localeCompare(a.last); }).slice(0, 12);
   }
 
+  /* BİLSEM: son 5 oturumda başarısı %60'ın altında kalan soru türleri */
+  var BILSEM_TUR = { oruntu: "Örüntü", matris: "Tablo", analoji: "Şekil benzetme", farkli: "Farklı olan", sayi: "Sayı dizisi", kodlama: "Şifre çözme", ayna: "Ayna ve su", kup: "Küp sayma", hafiza: "Görsel hafıza" };
+  function hardBilsem(d) {
+    var sum = {};
+    ((d && d.sessions) || []).slice(-5).forEach(function (s) {
+      Object.keys(s.byType || {}).forEach(function (t) { var x = s.byType[t]; sum[t] = sum[t] || [0, 0]; sum[t][0] += x[0]; sum[t][1] += x[1]; });
+    });
+    return Object.keys(sum).filter(function (t) { return sum[t][1] >= 2 && sum[t][0] / sum[t][1] < 0.6; })
+      .sort(function (a, b) { return sum[a][0] / sum[a][1] - sum[b][0] / sum[b][1]; })
+      .map(function (t) { return { text: BILSEM_TUR[t] || t, small: "son denemelerde " + sum[t][0] + "/" + sum[t][1] + " doğru" }; });
+  }
+
   function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   /* İngilizce soru metinleri: "dersId:soruId" -> soru */
   function loadLessons() {
@@ -158,7 +170,8 @@
         ["gulce.stats", hardCarpim(data["gulce.stats"])],
         ["gulce.bolme", hardBolme(data["gulce.bolme"])],
         ["gulce.en", hardEn(data["gulce.en"], r[0])],
-        ["gulce.kelime", hardKelime(data["gulce.kelime"], r[1])]
+        ["gulce.kelime", hardKelime(data["gulce.kelime"], r[1])],
+        ["gulce.bilsem", hardBilsem(data["gulce.bilsem"])]
       ].filter(function (g) { return g[1].length; });
       if (!groups.length) { box.appendChild(el("p", "empty", "Tekrar edilecek bir şey yok.")); return; }
       groups.forEach(function (g) {
