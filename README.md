@@ -97,7 +97,9 @@ Kurallar (`node scripts/validate-content.mjs` denetler): `id` dosya adıyla ayn�
 
 ## Kelime Kâşifi (`kelime/`)
 
-Novakid derslerindeki kelimelerle resimli kelime testi. Her gün en çok **12 kelime**: önce vakti gelen tekrarlar, sonra yeni kelimeler (en yeni ders önce, en çok 8).
+Novakid derslerindeki kelimelerle resimli kelime testi; Novakid kelimeleri bitince Cambridge Young Learners **A1 Movers** ve **A2 Flyers** konu paketleri devreye girer. Her gün en çok **12 kelime**: önce vakti gelen tekrarlar, sonra yeni kelimeler (en yeni Novakid dersi önce, en çok 8).
+
+- **Novakid önce**: yeni kelime seçilirken önce Novakid gruplarına bakılır; Cambridge paketlerinden yeni kelime yalnız Novakid'de yeni kelime kalmayınca, önce Movers sonra Flyers sırasıyla gelir. Yeni bir Novakid dersi eklenince ertesi setten itibaren yine o öne geçer. Kelime defterinde de Novakid dersleri üstte, Cambridge paketleri altta ("Cambridge A1 Movers" / "Cambridge A2 Flyers" etiketiyle) durur.
 
 - **Aralıklı tekrar (Leitner)**: her kelime bir yörüngede durur: Fırlatma rampası → Ay → Mars → Jüpiter → Yıldızlar. Doğru bilince bir üst yörüngeye çıkar ve 1, 2, 4, 7, 14 gün sonra tekrar gelir. Yanlışta rampaya döner, aynı setin sonunda kolay bir soruyla bir kez daha ve ertesi gün yine sorulur.
 - **Soru türleri yörüngeyle zorlaşır**: tanıma (dinle ve doğru resmi bul, resme bak ve kelimeyi seç; resmi olmayan kelimede dinle ve anlamını seç) → hatırlama (harfleri sıraya diz, resme bakıp sesli söyle). Sesli söylemede ipucu dinlenirse kelime yörünge atlamaz.
@@ -118,6 +120,8 @@ Novakid derslerindeki kelimelerle resimli kelime testi. Her gün en çok **12 ke
 - `emoji` görsel gelene kadar resim yerine geçer; emojisi de görseli de olmayan kelime yalnız yazılı sorularda çıkar.
 - `flux: false`: soyut kelime (duygu, sıfat, fiil), Flux görseli istenmez.
 - `ex`: kelimeyi içeren en çok 14 kelimelik örnek cümle; doğru/yanlış sonrası gösterilir ve okunur.
+
+**Cambridge paketleri** (`source: "yle-movers"` ya da `"yle-flyers"`): Cambridge'in *Pre A1 Starters, A1 Movers and A2 Flyers Wordlists* belgesindeki konu listesinden (thematic vocabulary list) konu başına 6–14 kelimelik gruplar. Bu gruplarda `lesson`/`period` yoktur; `source` alanı yalnız bu iki değeri alabilir, Novakid gruplarında hiç yazılmaz. Novakid'de zaten olan kelimeler, dilbilgisi kelimeleri (edat, zarf, sayı), özel adlar ve eş anlamlı tekrarlar alınmadı. Yeni Novakid dersi her zamanki gibi `lesson` tarihiyle eklenir; Cambridge gruplarına dokunmak gerekmez.
 
 ### Görseller
 
