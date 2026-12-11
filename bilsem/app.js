@@ -17,38 +17,11 @@
   /* ---------------- kayıt ---------------- */
   var data = G.store.get("gulce.bilsem", null) || {};
   if (!Array.isArray(data.sessions)) data.sessions = [];   // {date, time, mode, total, correct, blank, secs, byType:{tür:[doğru, toplam]}}
-  if (data.voice === undefined) data.voice = true;
+  delete data.voice;   // sesli okuma kaldırıldı: soruları Gülce kendisi okuyor
   function save() { if (data.sessions.length > 200) data.sessions = data.sessions.slice(-200); G.store.set("gulce.bilsem", data); }
 
   if (G.KID !== G.DEFAULT_KID) $("homeLink").href = G.withKid("../");
 
-  /* ---------------- sesli yönerge ---------------- */
-  var voice = null;
-  function pickVoice() {
-    if (!window.speechSynthesis) return;
-    var tr = (speechSynthesis.getVoices() || []).filter(function (v) { return /^tr/i.test(v.lang); });
-    voice = tr.filter(function (v) { return /google|natural|enhanced|premium/i.test(v.name); })[0] || tr[0] || null;
-  }
-  if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-  function say(text, force) {
-    if (!window.speechSynthesis || !text || (!data.voice && !force)) return;
-    try {
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = "tr-TR"; if (voice) u.voice = voice; u.rate = 0.95;
-      speechSynthesis.speak(u);
-    } catch (e) {}
-  }
-  function hush() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
-  function renderVoice() {
-    var b = $("voiceBtn");
-    b.textContent = data.voice ? "🔊 Sesli yönerge" : "🔈 Sesli yönerge";
-    b.classList.toggle("on", !!data.voice);
-    b.setAttribute("aria-pressed", data.voice ? "true" : "false");
-    if (!window.speechSynthesis) { b.hidden = true; $("listenBtn").hidden = true; }
-  }
-  $("voiceBtn").onclick = function () { data.voice = !data.voice; save(); renderVoice(); if (data.voice) say("Sesli yönerge açık"); else hush(); };
-  renderVoice();
 
   /* ---------------- yardımcılar ---------------- */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -118,7 +91,7 @@
     $("skipBtn").hidden = mode === "calis";
     $("timeBar").parentNode.classList.toggle("off", mode === "calis");
     show("quiz");
-    if (mode !== "calis") say("Deneme başlıyor. Her sorunun bir süresi var. Bilmediğin soruyu boş bırakabilirsin. Başarılar " + G.KID + "!");
+
     setTimeout(function () { if (run) ask(); }, mode === "calis" ? 0 : 3500);
     if (mode !== "calis") { $("qAsk").textContent = "Deneme başlıyor…"; $("qStem").textContent = ""; $("qOpts").textContent = ""; $("qCount").textContent = ""; }
   }
@@ -148,7 +121,6 @@
       $("qAsk").textContent = q.memoAsk;
       var st = $("qStem"); st.innerHTML = q.memo; st.classList.add("memo");
       $("qOpts").textContent = ""; $("skipBtn").disabled = true;
-      say(q.memoAsk);
       run.busy = true;
       countdown(q.memoSecs, function () { st.classList.remove("memo"); render(q, exam); }, false);
       return;
@@ -169,7 +141,6 @@
       b.onclick = function () { choose(k, b); };
       box.appendChild(b);
     });
-    say(q.ask);
     run.qStart = Date.now();
     if (exam) countdown(q.secs, function () { choose(-1, null); }, true);
     else stopTimer();
@@ -194,7 +165,6 @@
     fb.appendChild(el("span", ok ? "ok" : "no", ok ? "Doğru! " : "Doğrusu " + LETTERS[q.answer] + ". "));
     fb.appendChild(document.createTextNode(q.why));
     $("feedback").hidden = false;
-    say((ok ? "Doğru! " : "Doğrusu " + LETTERS[q.answer] + ". ") + q.why);
   }
   function next() {
     run.i++;
@@ -203,10 +173,9 @@
   }
   $("nextBtn").onclick = next;
   $("skipBtn").onclick = function () { choose(-1, null); };
-  $("listenBtn").onclick = function () { if (run) { var q = run.qs[run.i]; say(q.memo && run.busy && $("qStem").classList.contains("memo") ? q.memoAsk : q.ask, true); } };
   $("quitBtn").onclick = function () {
     if (run && run.mode !== "calis" && run.i > 0 && !confirm("Denemeden çıkılsın mı? Bu deneme kaydedilmez.")) return;
-    stopTimer(); hush(); run = null; renderHome(); show("home");
+    stopTimer(); run = null; renderHome(); show("home");
   };
 
   function finish() {
@@ -243,7 +212,6 @@
     var wrong = run.qs.filter(function (q, i) { return run.picks[i] !== q.answer; }).length;
     $("reviewBtn").hidden = !wrong || run.mode === "calis";
     $("review").hidden = true; $("review").textContent = "";
-    say("Deneme bitti. " + total + " sorudan " + correct + " doğru.");
     show("done");
   }
   $("reviewBtn").onclick = function () {
@@ -267,7 +235,7 @@
     box.hidden = false;
     box.scrollIntoView({ behavior: "smooth" });
   };
-  $("backBtn").onclick = function () { hush(); run = null; renderHome(); show("home"); };
+  $("backBtn").onclick = function () { run = null; renderHome(); show("home"); };
   $("fullBtn").onclick = function () { start("tam"); };
   $("shortBtn").onclick = function () { start("kisa"); };
 

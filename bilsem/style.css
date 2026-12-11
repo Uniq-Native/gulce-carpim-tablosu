@@ -3,7 +3,6 @@
 .screen.on { display: block; }
 h2 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 26px 0 8px; }
 .sub { margin: 0 0 12px; font-size: 15px; }
-.bar .voice { cursor: pointer; }
 .hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 22px;
   background: radial-gradient(80% 120% at 100% 0%, rgba(155,140,255,.22), transparent 60%), linear-gradient(180deg, var(--panel-hi), var(--panel)); }
 .hero-text { flex: 1 1 340px; display: grid; gap: 6px; }
