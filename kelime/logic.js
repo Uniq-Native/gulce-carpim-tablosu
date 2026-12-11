@@ -46,16 +46,22 @@
     return a;
   }
 
-  /* Kelime bankasını düz listeye çevirir; yeni dersler önce. */
+  /* Kaynak katmanı: 0 Novakid dersleri, 1 Cambridge A1 Movers, 2 Cambridge A2 Flyers.
+     Novakid her zaman önce gelir; Cambridge paketleri yalnız boş kalan yerleri doldurur. */
+  var TIER = { "yle-movers": 1, "yle-flyers": 2 };
+  function tier(g) { return TIER[g && g.source] || 0; }
+
+  /* Kelime bankasını düz listeye çevirir; Novakid önce (yeni dersler önce), sonra Movers, sonra Flyers. */
   function flatten(bank) {
-    var groups = (bank.groups || []).slice().sort(function (a, b) {
-      return (b.lesson || (b.period || "") + "-00").localeCompare(a.lesson || (a.period || "") + "-00");
-    });
+    var groups = (bank.groups || []).map(function (g, i) { return { g: g, i: i }; }).sort(function (a, b) {
+      return (tier(a.g) - tier(b.g)) ||
+        (b.g.lesson || (b.g.period || "") + "-00").localeCompare(a.g.lesson || (a.g.period || "") + "-00") || (a.i - b.i);
+    }).map(function (x) { return x.g; });
     var words = [], byId = {};
     groups.forEach(function (g, gi) {
       g.words.forEach(function (w) {
         var x = { id: w.id, en: w.en, tr: w.tr, emoji: w.emoji || "", ex: w.ex || "", flux: w.flux !== false,
-          group: g.id, groupTr: g.titleTr, order: gi };
+          group: g.id, groupTr: g.titleTr, order: gi, tier: tier(g) };
         words.push(x); byId[x.id] = x;
       });
     });
@@ -73,7 +79,8 @@
   function isHard(s) { return !!s && s.wrong > 0 && s.box <= 1 && s.seen > 0; }
 
   /* Günlük set: önce vakti gelen tekrarlar (düşük yörünge önce), sonra yeni kelimeler
-     (gruplar arasında sırayla, yeni dersler önce), yer kalırsa en düşük yörüngedekiler. */
+     (gruplar arasında sırayla, yeni dersler önce; Novakid'in yeni kelimesi bitmeden Cambridge
+     paketine geçilmez), yer kalırsa en düşük yörüngedekiler. */
   function buildSet(lib, data, today, images, rnd) {
     var due = lib.words.filter(function (w) { return isDue(data.words[w.id], today); }).sort(function (a, b) {
       var sa = data.words[a.id], sb = data.words[b.id];
@@ -88,9 +95,14 @@
     });
     // tekrar az ise daha çok yeni kelime; tekrar birikince yeni kelime 2'ye iner
     var newCount = Math.max(2, Math.min(MAX_NEW, SET_SIZE - due.length));
-    while (fresh.length < newCount && gOrder.some(function (g) { return byGroup[g].length; })) {
-      gOrder.forEach(function (g) { if (fresh.length < newCount && byGroup[g].length) fresh.push(byGroup[g].shift()); });
-    }
+    var tierOf = {};
+    lib.words.forEach(function (w) { tierOf[w.group] = w.tier || 0; });
+    [0, 1, 2].forEach(function (t) {
+      var gs = gOrder.filter(function (g) { return tierOf[g] === t; });
+      while (fresh.length < newCount && gs.some(function (g) { return byGroup[g].length; })) {
+        gs.forEach(function (g) { if (fresh.length < newCount && byGroup[g].length) fresh.push(byGroup[g].shift()); });
+      }
+    });
     var chosen = due.slice(0, SET_SIZE - fresh.length).map(function (w) { return w.id; });
     fresh.forEach(function (id) { if (chosen.length < SET_SIZE) chosen.push(id); });
     if (chosen.length < SET_SIZE) {
@@ -174,7 +186,7 @@
 
   return {
     SET_SIZE: SET_SIZE, MAX_NEW: MAX_NEW, BOXES: BOXES, INTERVAL: INTERVAL, ORBIT: ORBIT, TYPES: TYPES,
-    dayKey: dayKey, addDays: addDays, shuffle: shuffle, flatten: flatten, hasPic: hasPic, canSpell: canSpell,
+    dayKey: dayKey, tier: tier, addDays: addDays, shuffle: shuffle, flatten: flatten, hasPic: hasPic, canSpell: canSpell,
     state: state, isDue: isDue, isHard: isHard, buildSet: buildSet, pickType: pickType, distractors: distractors,
     record: record, scramble: scramble, heardMatch: heardMatch, norm: norm, orbitCounts: orbitCounts
   };

@@ -23,7 +23,9 @@ for (const g of bank.groups || []) {
   if (!ID.test(g.id || "")) err(gw, "id küçük harf/rakam/tire olmalı");
   if (gids.has(g.id)) err(gw, "id tekrar ediyor"); gids.add(g.id);
   if (!g.title || !g.titleTr) err(gw, "title ve titleTr gerekli");
-  if (!(/^\d{4}-\d{2}-\d{2}$/.test(g.lesson || "") || /^\d{4}-\d{2}$/.test(g.period || ""))) err(gw, "lesson (YYYY-MM-DD) ya da period (YYYY-MM) gerekli");
+  if (g.source != null && !["yle-movers", "yle-flyers"].includes(g.source)) err(gw, "source yalnız yle-movers ya da yle-flyers olabilir (Novakid gruplarında yok)");
+  if (g.source) { if (g.lesson || g.period) err(gw, "Cambridge grubunda lesson/period olmaz"); }
+  else if (!(/^\d{4}-\d{2}-\d{2}$/.test(g.lesson || "") || /^\d{4}-\d{2}$/.test(g.period || ""))) err(gw, "lesson (YYYY-MM-DD) ya da period (YYYY-MM) gerekli");
   if (!Array.isArray(g.words) || g.words.length < 4) { err(gw, "en az 4 kelime gerekli (yanlış şıklar için)"); continue; }
   for (const w of g.words) {
     const ww = gw + "/" + w.id;
@@ -50,6 +52,21 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 const lib = K.flatten(bank);
 ok(lib.words.length === wids.size, "flatten tüm kelimeleri alır");
 ok(lib.groups[0].lesson >= (lib.groups[1].lesson || lib.groups[1].period), "en yeni ders önce");
+{
+  const tiers = lib.groups.map((g) => K.tier(g));
+  ok(tiers.every((t, i) => i === 0 || tiers[i - 1] <= t), "Novakid grupları önce, sonra Movers, sonra Flyers");
+  ok(tiers[0] === 0, "listenin başında Novakid dersi");
+  // yeni kelimeler: Novakid'in yeni kelimesi varken Cambridge kelimesi sete girmez
+  const d = { words: {} };
+  const novakid = lib.words.filter((w) => w.tier === 0);
+  const set = K.buildSet(lib, d, "2026-12-11", images, rng(7));
+  if (novakid.length >= K.MAX_NEW) ok(set.every((q) => lib.byId[q.id].tier === 0), "ilk set yalnız Novakid kelimesi");
+  novakid.forEach((w) => { d.words[w.id] = { box: 3, due: "2027-01-01", seen: 1, right: 1, wrong: 0, last: "" }; });
+  const set2 = K.buildSet(lib, d, "2026-12-11", images, rng(7));
+  const movers = lib.words.filter((w) => w.tier === 1);
+  const fresh2 = set2.filter((q) => !d.words[q.id]);
+  if (movers.length >= K.MAX_NEW) ok(fresh2.length === K.MAX_NEW && fresh2.every((q) => lib.byId[q.id].tier === 1), "Novakid bitince Movers gelir, Movers bitmeden Flyers gelmez");
+}
 
 // tarih
 ok(K.addDays("2026-12-31", 1) === "2027-01-01", "addDays yıl geçişi");

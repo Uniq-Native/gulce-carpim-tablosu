@@ -1,4 +1,4 @@
-/* Kelime Kâşifi: Novakid derslerindeki kelimelerle resimli kelime testi.
+/* Kelime Kâşifi: Novakid derslerindeki (ve Cambridge Movers/Flyers listelerindeki) kelimelerle resimli kelime testi.
    Kelimeler: content/kelimeler.json. Görseller: ../img/kelime/index.json (Flux; yoksa emoji).
    İlerleme: localStorage "gulce.kelime" (+ isim soneki), cihazdan dışarı çıkmaz. */
 (function () {
@@ -149,7 +149,9 @@
     });
   }
   var AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  var YLE = { "yle-movers": "Cambridge A1 Movers", "yle-flyers": "Cambridge A2 Flyers" };
   function lessonText(g) {
+    if (YLE[g.source]) return YLE[g.source];
     if (g.lesson) { var p = g.lesson.split("-"); return +p[2] + " " + AY[+p[1] - 1] + " dersi"; }
     if (g.period) { var q = g.period.split("-"); return AY[+q[1] - 1] + " dersleri"; }
     return "";
