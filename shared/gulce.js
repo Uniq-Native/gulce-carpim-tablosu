@@ -90,9 +90,20 @@
     }
   }
 
+  /* Türkçe kısa söz (ör. isim) İngilizce cümlenin ardından Türkçe sesle okunur; sırayı bozmaz, önceki sesi kesmez. */
+  function sayTr(text) {
+    if (!("speechSynthesis" in global) || !text) return;
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      var tr = (speechSynthesis.getVoices() || []).filter(function (v) { return /^tr/i.test(v.lang); });
+      u.lang = "tr-TR"; if (tr[0]) u.voice = tr[0]; u.rate = 0.95;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
   global.Gulce = {
     DEFAULT_KID: DEFAULT_KID, KID: KID, KIDS: genitive(KID), NS: NS,
     store: store, dayKey: dayKey, today: today, dayStreak: dayStreak,
-    doneOn: doneOn, withKid: withKid, registerSW: registerSW
+    doneOn: doneOn, withKid: withKid, registerSW: registerSW, sayTr: sayTr
   };
 })(window);

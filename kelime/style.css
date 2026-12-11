@@ -18,11 +18,11 @@ h2 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: va
 .orbit.new b { color: var(--faint); }
 
 /* kelime kutucukları */
-.wordgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.wordgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 8px; }
 .wtile { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); text-align: left; cursor: pointer; }
 .wtile .mini { width: 40px; height: 40px; flex: none; }
 .wtile .grow { min-width: 0; }
-.wtile b { display: block; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wtile b { display: block; font-size: 16px; line-height: 1.15; overflow-wrap: break-word; }
 .wtile small { color: var(--muted); font-size: 13px; }
 .wtile .dot { margin-left: auto; font-size: 14px; flex: none; }
 .empty { color: var(--faint); padding: 6px 2px; grid-column: 1 / -1; }

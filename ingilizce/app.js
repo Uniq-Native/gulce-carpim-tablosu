@@ -301,7 +301,7 @@
       missed.forEach(function (id) { dh.appendChild(itemRow(id)); });
     }
     show("done");
-    say("Well done, " + G.KID + "!", 0.95);
+    say("Well done!", 0.95); G.sayTr(G.KID); /* isim İngilizce sesle bozuk okunuyordu */
   }
 
   /* ---------------- soru türleri ---------------- */
