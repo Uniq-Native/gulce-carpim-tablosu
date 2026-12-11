@@ -1,13 +1,12 @@
 rules_version = '2';
-// Gülce Hub: her hesap yalnız kendi kullanicilar/{uid} ağacını okuyup yazar.
-// Ek olarak yalnız şifre ekranının bağlandığı hesap (shared/bulut-ayar.js email) kabul edilir;
-// başka biri bu projede hesap açsa da hiçbir şey okuyamaz, yazamaz.
-// E-posta, scripts/firebase-kurulum.sh tarafından aşağıdaki satıra yazılır.
+// Gülce Hub: kayıt hub/gulce/kayit altında. Gülce hesabı (shared/bulut-ayar.js email) okur ve yazar,
+// veli hesabı (veliEmail) yalnız okur. Projede başka biri hesap açsa da hiçbir şey okuyamaz, yazamaz.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /kullanicilar/{uid}/{document=**} {
-      allow read, write: if request.auth != null
-        && request.auth.uid == uid
+    match /hub/gulce/{document=**} {
+      allow read: if request.auth != null
+        && request.auth.token.email in ["gulce.evren@example.com", "gulce.veli@example.com"];
+      allow write: if request.auth != null
         && request.auth.token.email == "gulce.evren@example.com";
     }
   }

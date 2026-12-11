@@ -3,14 +3,18 @@
    (dosya küçük kalır, internet yokken sayfa yine açılır).
 
    - Ayar shared/bulut-ayar.js'te (window.GULCE_BULUT). Ayar yoksa bu dosya hiçbir şey yapmaz.
-   - Şifre: ekranda girilen kod, sabit bir Firebase hesabına (ayardaki email) bağlanır.
+   - Şifre: iki sabit Firebase hesabı var: Gülce (ayardaki email) ve veli (ayardaki veliEmail).
+     Girilen kod hangisinin şifresiyse o profil açılır: Gülce'nin şifresi Gülce'nin panosunu,
+     velinin şifresi veli ekranını açar. Şifre ekranında seçim düğmesi yoktur.
      Firebase parolası kodun kendisi değil, koddan türetilen uzun bir dizedir (SHA-256),
-     kod repoda yazmaz. Hesap ilk girişte, kod iki kez yazılınca açılır.
-   - Cihaz profili: "gulce" (varsayılan) ya da "veli". Veli cihazında modüller ayrı
+     kodlar repoda yazmaz. Bir hesap ilk kez, yeni kod iki kez yazılıp "Bu şifre kimin?"
+     sorusu yanıtlanınca açılır; iki hesap da açıldıktan sonra yeni kod "yanlış"tır.
+   - Cihaz profili: "gulce" ya da "veli" (girişteki hesaptan). Veli cihazında modüller ayrı
      anahtarlara (.veli eki) yazar ve buluta hiçbir şey göndermez; Gülce'nin verisine karışmaz.
    - Eşitleme yalnız Gülce profilinde ve "gulce.<ad>" biçimindeki anahtarlarda çalışır
      (isimli kayıtlar "gulce.stats.mira" ve iç anahtarlar "gulce.bulut.*" dışarıda kalır).
-     Her anahtar Firestore'da kullanicilar/{uid}/gulce/{anahtar} belgesidir: {json, guncel, cihaz}.
+     Her anahtar Firestore'da hub/gulce/kayit/{anahtar} belgesidir: {json, guncel, cihaz}.
+     Gülce hesabı yazar ve okur, veli hesabı yalnız okur (firestore.rules).
      Yerelde her anahtarın son değişiklik zamanı tutulur; yeni olan kazanır.
    Tarayıcıda window.GulceBulut, Node'da module.exports (scripts/test-bulut.mjs). */
 (function (root, factory) {
@@ -86,6 +90,8 @@
 
   var AYAR = root.GULCE_BULUT || null;
   var enabled = !!(AYAR && AYAR.apiKey && AYAR.projectId && AYAR.email);
+  /* Sitenin kökü (bulut.js'in bir üst klasörü): veli ekranına ve panoya yönlendirmek için */
+  var KOK = (function () { try { return new URL("../", document.currentScript.src).href; } catch (e) { return null; } })();
   var LS = (function () { try { var s = root.localStorage; s.setItem("gulce.bulut.t", "1"); s.removeItem("gulce.bulut.t"); return s; } catch (e) { return null; } })();
   function lget(k, d) { if (!LS) return d; try { var v = LS.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function lset(k, v) { if (!LS) return; try { if (v == null) LS.removeItem(k); else LS.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -97,7 +103,8 @@
   var AUTH = "https://identitytoolkit.googleapis.com/v1/accounts:";
   var TOKEN = "https://securetoken.googleapis.com/v1/token?key=";
   function docsBase() { return "https://firestore.googleapis.com/v1/projects/" + AYAR.projectId + "/databases/(default)/documents"; }
-  function colPath(uid) { return "projects/" + AYAR.projectId + "/databases/(default)/documents/kullanicilar/" + uid + "/gulce"; }
+  function colPath() { return "projects/" + AYAR.projectId + "/databases/(default)/documents/hub/gulce/kayit"; }
+  function emailOf(who) { return who === "veli" ? AYAR.veliEmail : AYAR.email; }
 
   function errCode(j) { var m = j && j.error && j.error.message; return m ? String(m).split(" ")[0] : "HATA"; }
   function postJSON(url, body) {
@@ -133,33 +140,38 @@
     return refreshing;
   }
 
-  /* Giriş. Hesap yoksa (ilk kurulum) create true ile açılır.
-     Dönüş: "ok" | "yanlis" | "ilk" (kodu tekrar iste) | "cok" (çok deneme) | "ag" (internet yok) */
+  /* Giriş. Kod önce Gülce, sonra veli hesabında denenir; tutan hesabın profili döner.
+     create ("gulce" | "veli") verilirse o hesap bu kodla açılır (ilk kurulum).
+     Dönüş: {res: "ok" | "yanlis" | "ilk" (kodu tekrar iste) | "cok" (çok deneme) | "ag" (internet yok), who} */
   function login(code, create) {
-    if (!enabled) return Promise.resolve("ag");
-    if (!root.crypto || !root.crypto.subtle) return Promise.resolve("ag");
+    if (!enabled || !root.crypto || !root.crypto.subtle) return Promise.resolve({ res: "ag" });
+    var key = "?key=" + encodeURIComponent(AYAR.apiKey);
     return derivePassword(code, root.crypto.subtle).then(function (pw) {
-      var body = { email: AYAR.email, password: pw, returnSecureToken: true };
-      var key = "?key=" + encodeURIComponent(AYAR.apiKey);
-      var done = function (j) { saveSession(j.localId, j.idToken, j.refreshToken, j.expiresIn); return "ok"; };
+      function done(who) { return function (j) { saveSession(j.localId, j.idToken, j.refreshToken, j.expiresIn); return { res: "ok", who: who }; }; }
       if (create) {
-        return postJSON(AUTH + "signUp" + key, body).then(done, function (e) {
-          return e.code === "EMAIL_EXISTS" || /OPERATION_NOT_ALLOWED|ADMIN_ONLY/.test(e.code) ? "yanlis" : failure(e);
+        if (!emailOf(create)) return { res: "yanlis" };
+        return postJSON(AUTH + "signUp" + key, { email: emailOf(create), password: pw, returnSecureToken: true }).then(done(create), function (e) {
+          return e.code === "EMAIL_EXISTS" || /OPERATION_NOT_ALLOWED|ADMIN_ONLY/.test(e.code) ? { res: "yanlis" } : failure(e);
         });
       }
-      return postJSON(AUTH + "signInWithPassword" + key, body).then(done, function (e) {
-        if (e.code === "EMAIL_NOT_FOUND") return "ilk";
-        /* E-posta koruması açık projelerde "hesap yok" ile "parola yanlış" aynı koddur:
-           kod bir kez daha istenir, hesap açılmaya çalışılır; hesap varsa "yanlış" denir. */
-        if (e.code === "INVALID_LOGIN_CREDENTIALS") return "ilk";
-        if (e.code === "INVALID_PASSWORD") return "yanlis";
-        return failure(e);
-      });
+      var sira = AYAR.veliEmail ? ["gulce", "veli"] : ["gulce"];
+      function dene(i) {
+        if (i >= sira.length) return { res: "ilk" };
+        var who = sira[i];
+        return postJSON(AUTH + "signInWithPassword" + key, { email: emailOf(who), password: pw, returnSecureToken: true }).then(done(who), function (e) {
+          /* "Hesap yok" ve "parola yanlış" (e-posta korumalı projelerde ikisi de INVALID_LOGIN_CREDENTIALS):
+             sıradaki hesap denenir; hiçbiri tutmazsa kod bir kez daha istenir, sonra kimin olduğu sorulur.
+             İki hesap da açıksa hesap açma EMAIL_EXISTS ile "yanlış" olur. */
+          if (/EMAIL_NOT_FOUND|INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD/.test(e.code)) return dene(i + 1);
+          return failure(e);
+        });
+      }
+      return dene(0);
     }).catch(failure);
     function failure(e) {
-      if (e && /TOO_MANY_ATTEMPTS/.test(e.code || e.message)) return "cok";
-      if (e && e.code && e.code !== "HATA") return "yanlis";
-      return "ag";
+      if (e && /TOO_MANY_ATTEMPTS/.test(e.code || e.message)) return { res: "cok" };
+      if (e && e.code && e.code !== "HATA") return { res: "yanlis" };
+      return { res: "ag" };
     }
   }
 
@@ -169,7 +181,7 @@
     return token().then(function (s) {
       var out = {};
       function page(tok) {
-        var url = docsBase() + "/kullanicilar/" + s.uid + "/gulce?pageSize=300" + (tok ? "&pageToken=" + encodeURIComponent(tok) : "");
+        var url = docsBase() + "/hub/gulce/kayit?pageSize=300" + (tok ? "&pageToken=" + encodeURIComponent(tok) : "");
         return fetch(url, { headers: { Authorization: "Bearer " + s.idToken } })
           .then(function (r) { if (!r.ok) throw new Error("LISTE_" + r.status); return r.json(); })
           .then(function (j) {
@@ -188,7 +200,7 @@
       keys.forEach(function (k) {
         var raw = LS.getItem(k); if (raw == null) return;
         var t = meta[k] || Date.now(); meta[k] = t; sent[k] = t;
-        writes.push({ update: { name: colPath(s.uid) + "/" + k, fields: toFields(raw, t, navigator.userAgent.slice(0, 80)) } });
+        writes.push({ update: { name: colPath() + "/" + k, fields: toFields(raw, t, navigator.userAgent.slice(0, 80)) } });
       });
       lset(K_META, meta);
       if (!writes.length) return;
@@ -277,18 +289,18 @@
     "#gb-gate .gb-k:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #343F73,0 1px 0 #070B1C}" +
     "#gb-gate .gb-k.gb-go{background:#FFD166;color:#2A1E00;box-shadow:inset 0 1px 0 #FFF1C2,0 4px 0 #C99A2E;font-size:20px}" +
     "#gb-gate .gb-k[disabled]{opacity:.5}" +
-    "#gb-gate .gb-who{margin-top:22px;display:inline-flex;border:1px solid #2E3866;border-radius:999px;padding:4px;gap:4px}" +
-    "#gb-gate .gb-who button{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;background:transparent;color:#A3AACD}" +
-    "#gb-gate .gb-who button.on{background:#6FC8FF;color:#0A0F24}" +
+    "#gb-gate .gb-who{margin-top:22px;display:none;gap:12px;justify-content:center}" +
+    "#gb-gate .gb-who.on{display:flex}" +
+    "#gb-gate .gb-who button{padding:12px 22px;border-radius:999px;font-size:17px;font-weight:800;background:#6FC8FF;color:#0A0F24}" +
     "#gb-gate .gb-note{color:#6A7299;font-size:13px;margin-top:10px;min-height:18px}";
 
   function gate() {
-    var who = "gulce", code = "", firstCode = null, busy = false;
+    var code = "", firstCode = null, pending = null, busy = false;
     var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
     var g = document.createElement("div"); g.id = "gb-gate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-label", "Giriş");
     g.innerHTML = '<div class="gb-box"><div class="gb-planet" aria-hidden="true"></div><h1>Gülce Hub</h1>' +
       '<p class="gb-sub" id="gb-sub">Şifreni gir</p><div class="gb-dots" id="gb-dots"></div><div class="gb-pad" id="gb-pad"></div>' +
-      '<div class="gb-who" id="gb-who"><button type="button" data-w="gulce" class="on">Gülce</button><button type="button" data-w="veli">Veli</button></div>' +
+      '<div class="gb-who" id="gb-who"><button type="button" data-w="gulce">Gülce</button><button type="button" data-w="veli">Veli</button></div>' +
       '<div class="gb-note" id="gb-note"></div></div>';
     document.body.appendChild(g);
     document.documentElement.style.overflow = "hidden";
@@ -299,12 +311,11 @@
       b.textContent = k === "sil" ? "⌫" : k === "gir" ? "Gir" : k; b.setAttribute("aria-label", k === "sil" ? "Sil" : k === "gir" ? "Gir" : k);
       b.onclick = function () { press(k); }; pad.appendChild(b);
     });
-    Array.prototype.forEach.call($("gb-who").children, function (b) {
-      b.onclick = function () {
-        who = b.getAttribute("data-w");
-        Array.prototype.forEach.call($("gb-who").children, function (x) { x.classList.toggle("on", x === b); });
-        $("gb-note").textContent = who === "veli" ? "Veli cihazı: denemeler Gülce'nin kaydına karışmaz." : "";
-      };
+    /* Yalnız ilk kurulumda görünür: yeni şifre iki kez yazılınca kimin olduğu sorulur */
+    var whoBox = $("gb-who");
+    if (!AYAR.veliEmail) whoBox.removeChild(whoBox.lastChild);
+    Array.prototype.forEach.call(whoBox.children, function (b) {
+      b.onclick = function () { if (pending !== null && !busy) create(pending, b.getAttribute("data-w")); };
     });
     addEventListener("keydown", function (e) {
       if (!document.getElementById("gb-gate")) return;
@@ -315,33 +326,58 @@
       for (var i = 0; i < Math.max(4, code.length); i++) { var x = document.createElement("i"); if (i < code.length) x.className = "on"; d.appendChild(x); }
     }
     function say(t, err) { var s = $("gb-sub"); s.textContent = t; s.classList.toggle("err", !!err); }
+    function ask(on) { whoBox.classList.toggle("on", on); $("gb-note").textContent = on ? "İlk kurulum: bu şifre kimin olacak?" : ""; }
     function press(k) {
       if (busy) return;
+      if (pending !== null) { pending = null; ask(false); say("Şifreni gir"); }
       if (k === "sil") { code = code.slice(0, -1); dots(); return; }
       if (k === "gir") { submit(); return; }
       if (code.length < 8) { code += k; dots(); }
     }
+    function result(r) {
+      busy = false; code = ""; dots(); firstCode = null; pending = null;
+      if (r.res === "ok") { welcome(r.who); return; }
+      if (r.res === "cok") say("Çok deneme oldu, biraz sonra tekrar dene", true);
+      else if (r.res === "ag") say("İnternete bağlanıp tekrar dene", true);
+      else say("Şifre yanlış", true);
+    }
+    function welcome(who) {
+      lset(K_CIHAZ, who);
+      say(who === "veli" ? "Veli ekranı açılıyor…" : "Hoş geldin!");
+      busy = true;
+      var go = function () { if (!yonlendir(who)) location.reload(); };
+      if (who === "gulce") sync().then(go, go); else go();
+    }
+    function create(c, who) {
+      busy = true; ask(false); say("Bağlanıyor…");
+      login(c, who).then(result);
+    }
     function submit() {
       if (code.length < 4) { say("Şifre en az 4 rakam", true); return; }
-      var c = code; busy = true; say("Bağlanıyor…");
-      var create = firstCode !== null;
-      if (create && c !== firstCode) { busy = false; firstCode = null; code = ""; dots(); say("İki şifre aynı değil, baştan gir", true); return; }
-      login(c, create).then(function (res) {
-        busy = false; code = ""; dots();
-        if (res === "ok") {
-          lset(K_CIHAZ, who);
-          say("Hoş geldin!");
-          var go = function () { location.reload(); };
-          if (who === "gulce") sync().then(go, go); else go();
-          busy = true;
-        } else if (res === "ilk" && !create) {
-          firstCode = c; say("Şifreyi bir kez daha gir");
-        } else if (res === "cok") { firstCode = null; say("Çok deneme oldu, biraz sonra tekrar dene", true); }
-        else if (res === "ag") { firstCode = null; say("İnternete bağlanıp tekrar dene", true); }
-        else { firstCode = null; say("Şifre yanlış", true); }
+      var c = code;
+      if (firstCode !== null) {
+        var f = firstCode; firstCode = null; code = ""; dots();
+        if (c !== f) { say("İki şifre aynı değil, baştan gir", true); return; }
+        pending = c; say("Bu şifre kimin?"); ask(true);
+        return;
+      }
+      busy = true; say("Bağlanıyor…");
+      login(c, null).then(function (r) {
+        if (r.res === "ilk") { busy = false; code = ""; dots(); firstCode = c; say("Şifreyi bir kez daha gir"); return; }
+        result(r);
       });
     }
     dots();
+  }
+
+  /* Profile uygun sayfaya gönderir: veli → veli ekranı, Gülce veli ekranındaysa → pano.
+     Yönlendirdiyse true döner. */
+  function yonlendir(who) {
+    if (!KOK) return false;
+    var veliSayfasi = location.href.indexOf(KOK + "veli/") === 0;
+    if (who === "veli" && !veliSayfasi) { location.href = KOK + "veli/"; return true; }
+    if (who === "gulce" && veliSayfasi) { location.href = KOK; return true; }
+    return false;
   }
 
   /* ---------------- başlangıç ---------------- */
@@ -350,6 +386,7 @@
     var start = function () {
       if (!session()) { gate(); return; }
       if (profile() !== "gulce") return;
+      if (yonlendir("gulce")) return;
       sync().then(function (changedKeys) {
         if (!changedKeys.length) return;
         /* Başka cihazdaki yeni ilerleme geldi: sayfa güncel veriyle açılsın (döngüye girmeden) */
