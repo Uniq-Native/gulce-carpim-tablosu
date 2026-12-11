@@ -1,0 +1,6 @@
+name = "gulce-konusma"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Gizli değişken (repoda YOK): GEMINI_API_KEY — `wrangler secret put GEMINI_API_KEY`
