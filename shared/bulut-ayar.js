@@ -6,6 +6,7 @@ window.GULCE_BULUT = null;
 window.GULCE_BULUT = {
   apiKey: "AIzaSyChrQbBHnj8PRBn5fLhcxYIk8E1icLoWTY",
   projectId: "project-9d70f88b-8cf8-4430-aa4",
-  email: "gulce.evren@example.com"
+  email: "gulce.evren@example.com",
+  veliEmail: "gulce.veli@example.com"
 };
 */

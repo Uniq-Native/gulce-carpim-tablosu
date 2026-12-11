@@ -34,7 +34,7 @@ same(B.plan({ "gulce.bolme": '{"sessions":[1,2,3,4]}' }, {}, { "gulce.bolme": R(
 same(B.plan({ "gulce.stats.veli": "x" }, {}, { "gulce.bulut.oturum": R("y", 1) }), { adopt: [], push: [], backup: [] }, "eşitlenmeyenler");
 
 // Firestore belge biçimi gidiş-dönüş
-const doc = { name: "projects/p/databases/(default)/documents/kullanicilar/u/gulce/gulce.stats", fields: B.toFields('{"a":1}', 1234567890123, "tablet") };
+const doc = { name: "projects/p/databases/(default)/documents/hub/gulce/kayit/gulce.stats", fields: B.toFields('{"a":1}', 1234567890123, "tablet") };
 same(B.fromDoc(doc), { key: "gulce.stats", json: '{"a":1}', guncel: 1234567890123 }, "belge biçimi");
 
 // Parola türetme: kararlı, 64 onaltılık, koddan farklı
@@ -47,6 +47,7 @@ new Function("window", readFileSync(join(root, "shared/bulut-ayar.js"), "utf8"))
 const A = global.window.GULCE_BULUT;
 ok(A === null || (A && A.apiKey && A.projectId && /@/.test(A.email)), "bulut-ayar.js null ya da {apiKey, projectId, email} olmalı");
 if (A) ok(readFileSync(join(root, "firestore.rules"), "utf8").includes('"' + A.email + '"'), "firestore.rules ayardaki email'i içermeli");
+if (A && A.veliEmail) ok(readFileSync(join(root, "firestore.rules"), "utf8").includes('"' + A.veliEmail + '"'), "firestore.rules ayardaki veliEmail'i içermeli");
 
 // gulce.js kullanan her sayfa önce bulut betiklerini yüklemeli; çarpım kendi deposunu kullanır
 const pages = ["index.html", "bolme/index.html", "kelime/index.html", "ingilizce/index.html", "veli/index.html"];

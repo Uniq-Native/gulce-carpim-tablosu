@@ -17,6 +17,7 @@ set -euo pipefail
 
 ID="${1:-gulce-evren}"
 EMAIL="gulce.evren@example.com"
+VELI_EMAIL="gulce.veli@example.com"
 LOCATION="europe-west1"
 cd "$(dirname "$0")/.."
 
@@ -86,7 +87,8 @@ cat > shared/bulut-ayar.js <<EOF2
 window.GULCE_BULUT = {
   apiKey: "$API_KEY",
   projectId: "$ID",
-  email: "$EMAIL"
+  email: "$EMAIL",
+  veliEmail: "$VELI_EMAIL"
 };
 EOF2
 echo
