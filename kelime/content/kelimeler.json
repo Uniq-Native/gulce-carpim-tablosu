@@ -3,6 +3,21 @@
   "about": "Kelime Kâşifi kelime bankası. Novakid ders notlarından (Ekim-Aralık 2026). Yeni ders gelince ilgili gruba kelime ya da yeni grup eklenir; en yeni ders en üstte.",
   "groups": [
     {
+      "id": "creative-tech", "title": "Creative technology", "titleTr": "Yaratıcı teknoloji", "lesson": "2026-12-10",
+      "words": [
+        { "id": "printer", "en": "printer", "tr": "yazıcı (3D yazıcı)", "emoji": "🖨️", "ex": "The 3D printer makes a small toy." },
+        { "id": "camera", "en": "camera", "tr": "kamera, fotoğraf makinesi", "emoji": "📷", "ex": "I take photos with my camera." },
+        { "id": "tablet", "en": "tablet", "tr": "tablet", "emoji": "📱", "ex": "I draw pictures on my tablet." },
+        { "id": "photo", "en": "photo", "tr": "fotoğraf", "emoji": "🖼️", "ex": "This photo of the sea is beautiful." },
+        { "id": "lens", "en": "lens", "tr": "objektif, mercek", "emoji": "🔍", "ex": "Clean the lens before you take a photo." },
+        { "id": "video", "en": "video", "tr": "video", "emoji": "🎬", "ex": "We made a short video about space." },
+        { "id": "tool", "en": "tool", "tr": "alet", "emoji": "🛠️", "ex": "A hammer is a useful tool." },
+        { "id": "settings", "en": "settings", "tr": "ayarlar", "emoji": "⚙️", "flux": false, "ex": "Change the settings on your camera." },
+        { "id": "invent", "en": "invent", "tr": "icat etmek", "emoji": "💡", "flux": false, "ex": "I want to invent a flying car." },
+        { "id": "creative", "en": "creative", "tr": "yaratıcı", "emoji": "🎨", "flux": false, "ex": "Artists are very creative people." }
+      ]
+    },
+    {
       "id": "lunapark", "title": "Theme park", "titleTr": "Lunapark", "lesson": "2026-12-08",
       "words": [
         { "id": "rollercoaster", "en": "rollercoaster", "tr": "hız treni", "emoji": "🎢", "ex": "The rollercoaster goes up and down very fast." },
@@ -61,6 +76,32 @@
       ]
     },
     {
+      "id": "egypt", "title": "Ancient Egypt", "titleTr": "Antik Mısır", "lesson": "2026-11-19",
+      "words": [
+        { "id": "pyramid", "en": "pyramid", "tr": "piramit", "emoji": "🔺", "ex": "The pyramids in Egypt are very old." },
+        { "id": "mummy", "en": "mummy", "tr": "mumya", "emoji": "🏺", "ex": "We saw a mummy in the museum." },
+        { "id": "pharaoh", "en": "pharaoh", "tr": "firavun", "emoji": "👑", "ex": "The pharaoh lived in a big palace." },
+        { "id": "desert", "en": "desert", "tr": "çöl", "emoji": "🏜️", "ex": "It is very hot in the desert." },
+        { "id": "river", "en": "river", "tr": "nehir", "emoji": "🏞️", "ex": "The Nile is a very long river." },
+        { "id": "camel", "en": "camel", "tr": "deve", "emoji": "🐪", "ex": "The camel walks across the desert." },
+        { "id": "hieroglyphs", "en": "hieroglyphs", "tr": "hiyeroglif (resimli yazı)", "emoji": "📜", "ex": "Hieroglyphs are pictures for words." },
+        { "id": "ancient", "en": "ancient", "tr": "antik, çok eski", "emoji": "🏛️", "flux": false, "ex": "Egypt has many ancient buildings." }
+      ]
+    },
+    {
+      "id": "films", "title": "Films", "titleTr": "Filmler", "lesson": "2026-11-17",
+      "words": [
+        { "id": "comedy", "en": "comedy", "tr": "komedi", "emoji": "😂", "ex": "A comedy makes me laugh." },
+        { "id": "fantasy", "en": "fantasy", "tr": "fantastik (film)", "emoji": "🧚", "ex": "Harry Potter films are fantasy films." },
+        { "id": "action", "en": "action", "tr": "aksiyon", "emoji": "💥", "ex": "I like action films with fast cars." },
+        { "id": "cartoon", "en": "cartoon", "tr": "çizgi film", "emoji": "📺", "ex": "We watched a funny cartoon." },
+        { "id": "actor", "en": "actor", "tr": "oyuncu", "emoji": "🎭", "ex": "The actor is on the big screen." },
+        { "id": "boring", "en": "boring", "tr": "sıkıcı", "emoji": "😴", "flux": false, "ex": "This film is boring." },
+        { "id": "interesting", "en": "interesting", "tr": "ilginç", "emoji": "🤔", "flux": false, "ex": "Space is very interesting." },
+        { "id": "confused", "en": "confused", "tr": "kafası karışık", "emoji": "😕", "flux": false, "ex": "I was confused at the end of the film." }
+      ]
+    },
+    {
       "id": "games", "title": "Video games", "titleTr": "Video oyunları", "lesson": "2026-11-12",
       "words": [
         { "id": "console", "en": "console", "tr": "oyun konsolu", "emoji": "🎮", "ex": "I play games on my console." },
@@ -70,6 +111,18 @@
         { "id": "score", "en": "score", "tr": "puan", "flux": false, "ex": "I got a high score!" },
         { "id": "level", "en": "level", "tr": "bölüm", "flux": false, "ex": "I finished level five!" },
         { "id": "player", "en": "player", "tr": "oyuncu", "flux": false, "ex": "Player one, start!" }
+      ]
+    },
+    {
+      "id": "mystery", "title": "Myths and legends", "titleTr": "Efsaneler ve gizemler", "lesson": "2026-10-27",
+      "words": [
+        { "id": "monster", "en": "monster", "tr": "canavar", "emoji": "🐉", "ex": "People say a monster lives in the lake." },
+        { "id": "lake", "en": "lake", "tr": "göl", "emoji": "🌊", "ex": "Loch Ness is a big lake in Scotland." },
+        { "id": "ufo", "en": "UFO", "tr": "UFO (tanımlanamayan uçan cisim)", "emoji": "🛸", "ex": "A UFO is a flying object we do not know." },
+        { "id": "alien", "en": "alien", "tr": "uzaylı", "emoji": "👽", "ex": "The alien came from another planet." },
+        { "id": "legend", "en": "legend", "tr": "efsane", "emoji": "📖", "flux": false, "ex": "There is an old legend about a dragon." },
+        { "id": "mystery", "en": "mystery", "tr": "gizem", "emoji": "❓", "flux": false, "ex": "Nobody can solve this mystery." },
+        { "id": "exist", "en": "exist", "tr": "var olmak", "emoji": "🤷", "flux": false, "ex": "Do you think aliens exist?" }
       ]
     },
     {
