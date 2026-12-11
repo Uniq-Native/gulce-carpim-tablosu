@@ -8,8 +8,8 @@
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  var KEYS = ["gulce.stats", "gulce.bolme", "gulce.en", "gulce.kelime", "gulce.bilsem", "gulce.okuma"];
-  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi", "gulce.bilsem": "BİLSEM denemesi", "gulce.okuma": "Okuma köşesi" };
+  var KEYS = ["gulce.stats", "gulce.bolme", "gulce.en", "gulce.kelime", "gulce.bilsem", "gulce.okuma", "gulce.konusma"];
+  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi", "gulce.bilsem": "BİLSEM denemesi", "gulce.okuma": "Okuma köşesi", "gulce.konusma": "Konuşma Kapsülü" };
 
   function localData() {
     var out = {};
@@ -51,7 +51,7 @@
     rows.forEach(function (r) {
       var tr = el("tr");
       tr.appendChild(el("td", null, NAMES[r.k]));
-      tr.appendChild(el("td", "n", r.k === "gulce.okuma" ? r.n + " hikâye" : String(r.n)));
+      tr.appendChild(el("td", "n", r.k === "gulce.okuma" ? r.n + " hikâye" : r.k === "gulce.konusma" ? r.n + " sohbet" : String(r.n)));
       tr.appendChild(el("td", "n", r.t ? r.c + "/" + r.t : "-"));
       tr.appendChild(accCell(r.c, r.t));
       tr.appendChild(el("td", "n", mins(r.secs)));
@@ -81,7 +81,7 @@
     list.forEach(function (s) {
       var tr = el("tr");
       tr.appendChild(el("td", null, s.date.slice(8) + "." + s.date.slice(5, 7) + (s.time ? " " + s.time : "")));
-      if (s.key === "gulce.okuma") {
+      if (s.key === "gulce.okuma" || s.key === "gulce.konusma") {
         tr.appendChild(el("td", null, NAMES[s.key] + (s.title ? ": " + s.title : "")));
         tr.appendChild(el("td", "n", mins(s.secs)));
         tr.appendChild(el("td", "n", "✓"));
@@ -224,8 +224,24 @@
     box.appendChild(tb);
   }
 
+  /* Konuşma Kapsülü: bugün / son 7 gün konuşulan dakika ve sohbet sayısı */
+  function renderKonusma(d) {
+    var box = $("konusma"); box.textContent = "";
+    var ses = ((d && d.sessions) || []).filter(function (s) { return s && s.date; });
+    var days = dayList(), today = G.today();
+    var top = function (list) { return list.reduce(function (a, s) { return a + (Number(s.secs) || 0); }, 0); };
+    var bugun = ses.filter(function (s) { return s.date === today; }), hafta = ses.filter(function (s) { return days.indexOf(s.date) >= 0; });
+    var stats = el("div", "okustat");
+    [[mins(top(bugun)), "Bugün · " + bugun.length + " sohbet"], [mins(top(hafta)), "Son 7 gün · " + hafta.length + " sohbet"], [String(ses.length), "Toplam · sohbet"]].forEach(function (x) {
+      var c = el("div"); c.appendChild(el("b", null, x[0])); c.appendChild(el("span", null, x[1])); stats.appendChild(c);
+    });
+    box.appendChild(stats);
+    if (!ses.length) box.appendChild(el("p", "empty", "Henüz konuşma yok."));
+  }
+
   function render(data) {
     renderOkuma(data["gulce.okuma"]);
+    renderKonusma(data["gulce.konusma"]);
     var all = [];
     KEYS.forEach(function (k) { all = all.concat(sessionsOf(k, data[k])); });
     var days = dayList();

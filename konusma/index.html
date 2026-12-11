@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0F24">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Gülce'nin Konuşma Kapsülü</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/bulut-ayar.js"></script>
+<script src="../shared/bulut.js"></script>
+<script src="../shared/gulce.js"></script>
+<script src="canli.js"></script>
+<script src="talimat.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="home" id="homeLink" href="../" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.2V20h4.9v-5.6h3V20h4.9v-9.8L12 5.2z" fill="currentColor"/></svg><span>Ana sayfa</span></a>
+  <h1 id="title">Gülce'nin Konuşma Kapsülü</h1>
+  <span class="badge" id="todayBadge">Bugün konuşulmadı</span>
+</header>
+
+<main class="kapsul" id="kapsul" data-durum="hazir">
+  <div class="sahne" aria-hidden="true">
+    <div class="halka h1"></div><div class="halka h2"></div><div class="halka h3"></div>
+    <div class="yorunge"><i></i><i></i><i></i></div>
+    <div class="gezegen" id="gezegen"><span class="yuz">🚀</span></div>
+  </div>
+
+  <div class="durum" role="status" aria-live="polite">
+    <div class="big" id="durumYazi">Kaptan Nova seni bekliyor</div>
+    <div class="muted" id="durumAlt">İngilizce sohbet: sen konuş, o dinlesin. En çok 12 dakika.</div>
+  </div>
+
+  <div class="dugmeler">
+    <button class="key primary basla" id="baslaBtn" type="button">🎙️ Konuşmaya başla</button>
+    <button class="key bitir" id="bitirBtn" type="button" hidden>Bitir</button>
+    <span class="kalan" id="kalan" hidden>12:00</span>
+  </div>
+
+  <p class="ipucu muted small" id="ipucu">İlk seferde tarayıcı mikrofon izni ister: <b>Allow</b> (İzin ver) düğmesine dokun.</p>
+
+  <section class="panel altyazi" id="altyaziKutu" hidden>
+    <div class="altbas">
+      <b>Altyazı</b>
+      <button class="toggle" id="altyaziBtn" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span>Göster</span></button>
+    </div>
+    <div class="satirlar" id="satirlar" lang="en"></div>
+  </section>
+
+  <section class="panel konular" id="konularKutu" hidden>
+    <b>Bugünkü konular</b>
+    <div class="cipler" id="konular"></div>
+  </section>
+
+  <section class="panel giris" id="girisKutu" hidden>
+    <div class="big">Konuşmak için önce giriş yapılmalı</div>
+    <p class="muted" id="girisAlt">Konuşma Kapsülü internete ve Gülce Hub girişine ihtiyaç duyar. Ana sayfada şifreyle giriş yapıp tekrar gel.</p>
+  </section>
+</main>
+
+<div class="party" id="party" hidden>
+  <div class="panel partycard">
+    <div class="huge" aria-hidden="true">🌟</div>
+    <div class="big" id="partyTitle">Harika!</div>
+    <div class="muted" id="partySub"></div>
+    <div class="partybtns">
+      <button class="key" id="tekrarBtn" type="button">Yeniden konuş</button>
+      <a class="key primary" id="evBtn" href="../">Ana sayfa</a>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

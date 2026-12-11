@@ -2,8 +2,10 @@
    - Uygulama dosyaları: önce önbellek, arkada tazele (offline açılır, güncelleme bir sonraki açılışta gelir).
    - İçerik (modules.json, <modül>/content/<ad>.json, shared/bulut-ayar.js): önce ağ, olmazsa önbellek (yeni dersler hemen görünsün).
    Dosya eklenince/değişince VERSION artırılır. Kurulum ve arka plan tazeleme tarayıcı HTTP önbelleğini atlar,
-   yoksa yeni sürüm eski dosyayı önbelleğe alabilir. */
-var VERSION = "gulce-v21";
+   yoksa yeni sürüm eski dosyayı önbelleğe alabilir.
+   Konuşma Kapsülü: token Worker'ı (workers.dev) ve Gemini Live (WebSocket) başka kökendir; aşağıdaki
+   fetch dinleyicisi başka kökenli ve GET olmayan istekleri hiç ele almaz, önbelleğe asla girmezler. */
+var VERSION = "gulce-v22";
 var SHELL = [
   "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css", "shared/bulut.js", "shared/bulut-ayar.js",
   "icons/icon-192.png", "icons/icon-512.png",
@@ -14,7 +16,8 @@ var SHELL = [
   "veli/", "veli/index.html", "veli/app.js",
   "kelime/", "kelime/index.html", "kelime/app.js", "kelime/logic.js", "kelime/style.css", "kelime/content/kelimeler.json",
   "bilsem/", "bilsem/index.html", "bilsem/app.js", "bilsem/logic.js", "bilsem/style.css",
-  "okuma/", "okuma/index.html", "okuma/app.js", "okuma/style.css", "okuma/content/hikayeler.json"
+  "okuma/", "okuma/index.html", "okuma/app.js", "okuma/style.css", "okuma/content/hikayeler.json",
+  "konusma/", "konusma/index.html", "konusma/app.js", "konusma/canli.js", "konusma/talimat.js", "konusma/ses-worklet.js", "konusma/style.css"
 ];
 
 self.addEventListener("install", function (e) {

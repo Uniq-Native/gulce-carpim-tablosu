@@ -14,6 +14,7 @@ Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** 
 | `bolme/` | Matematik → Bölme Atölyesi (bölünen, bölen, bölüm, kalan). |
 | `ingilizce/` | İngilizce → Novakid derslerinden günlük çalışma seti. |
 | `kelime/` | İngilizce → Kelime Kâşifi: resimli kelime testi, aralıklı tekrar. |
+| `konusma/` | İngilizce → Konuşma Kapsülü: Gemini Live ile gerçek zamanlı sesli İngilizce sohbet (internet ve giriş gerekir). |
 | `okuma/` | Türkçe ve okuma → Okuma köşesi: Global Storybooks İngilizce resimli hikâyeleri, sayfa sayfa sesli okuma. |
 | `bilsem/` | BİLSEM hazırlık → Deneme Uçuşu: tablet sınavına benzer süreli deneme (40 ya da 18 soru) ve 9 soru türünde çalışma. Sorular her açılışta `bilsem/logic.js` tarafından yeniden üretilir. MEB soru sayısını, süresini ve içeriğini yayımlamadığı için sayı ve süreler tahmindir. |
 | `shared/` | Ortak parçalar: `gulce.js` (isim, kayıt, gün serisi), `mic.js` (sesli giriş), `ui.css` (renkler, düğmeler). |
@@ -131,6 +132,18 @@ Flux'la üretilmeyen ya da Flux görseli kelimeyi anlatmayan kelimelerde hazır 
 
 > Piktogramlar: Sergio Palao. Kaynak: ARASAAC (https://arasaac.org). Lisans: CC BY-NC-SA 4.0. Sahibi: Gobierno de Aragón (İspanya). Ticari olmayan kullanım içindir.
 
+## Konuşma Kapsülü (`konusma/`)
+
+"Kaptan Nova" adlı uzay kâşifiyle gerçek zamanlı, sesten sese İngilizce sohbet (Gemini Live, `models/gemini-4-live`). Büyük **Konuşmaya başla** düğmesi; ilk seferde tarayıcı mikrofon izni ister. Durumlar: bağlanıyor (yörünge döner), dinliyorum (yeşil gezegen sesle büyür), konuşuyor (sarı dalgalar). Gülce konuşunca model susar (sunucu tarafı ses algılama, `interrupted`). İsteğe bağlı altyazı son 3 satırı gösterir. Günlük görev değildir (`daily: false`).
+
+- **Süre**: oturum en çok 12 dakika; 10. dakikada modelden vedalaşması istenir, veda turu bitince ya da 12. dakikada oturum kapanır. Sekme arkaya giderse oturum kapanır.
+- **Token**: sayfa API anahtarı görmez. Giriş yapılmış hesabın Firebase ID token'ıyla (`GulceBulut.idToken()`) `konusma-worker`'dan tek kullanımlık token alınır. Giriş yoksa "Konuşmak için önce giriş yapılmalı" görünür.
+- **Protokol** (`konusma/canli.js`): SDK yok, çıplak WebSocket: `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=<token>`. Giriş sesi 16 kHz 16-bit PCM (`realtimeInput.audio`, `audio/pcm;rate=16000`), çıkış 24 kHz. Bağlantı ~10 dakikada kapanır: `sessionResumption` açık, `goAway` gelince son handle ile yeni bağlantı açılır (belgeye göre aynı token `expireTime` içinde yeniden bağlanmada kullanılabilir; reddedilirse Worker'dan yeni token alınır). `contextWindowCompression` açık.
+- **Ses** (`konusma/ses-worklet.js`): AudioWorklet. Mikrofon 16 kHz'e indirilip 100 ms'lik parçalarla gönderilir (yankı giderme, gürültü azaltma, otomatik kazanç açık); model sesi sırayla, 100 ms tamponla çalınır, araya girmede sıra temizlenir.
+- **Talimat** (`konusma/talimat.js`, düzenlemek için tek dosya): A1-A2 kısa cümleler, her seferinde tek soru, nazik düzeltme, gerekirse çok kısa Türkçe yardım; çocuk güvenliği kuralları (kişisel bilgi yok, yaşa uygun konular, tıbbi/hukuki tavsiye yok). Konular `kelime/content/kelimeler.json`'dan: en yeni 3 Novakid dersi + rastgele 2 Cambridge grubu; kişisel bilgi çağrıştıran kelimeler (address, phone…) katılmaz.
+- Kayıt `gulce.konusma` anahtarında (`Gulce.store`): `sessions` (`date`, `time`, `secs`, `topics`, `end`), `altyazi`. Veli ekranında "Konuşma Kapsülü" bölümü bugün / son 7 gün dakika ve sohbet sayısını gösterir.
+- Test: `node scripts/test-konusma.mjs` (talimat seçimi, süre sınırları, protokol mesajları, sahte WebSocket'le yeniden bağlanma, ses işçileri, sayfa düzeni).
+
 ## Okuma köşesi (`okuma/`)
 
 Global Storybooks İngilizce hikâyeleri: rafta seviyelere göre kitaplar, okuyucuda büyük resim ve büyük İngilizce metin. Sayfa düğmelerle ya da sağa/sola kaydırarak çevrilir; her sayfada **Dinle** düğmesi o sayfanın kaydını çalar, **Sesli oku** açıkken her sayfa açılınca kendiliğinden okunur (ayar kayıtta kalır). Son sayfada **Bitti** ile kısa bir kutlama çıkar ve hikâye rafta "Okundu" olarak işaretlenir. Yarım bırakılan hikâye kaldığı sayfadan açılır.
@@ -210,7 +223,7 @@ Gülce'nin ilerlemesi Firebase'de (ayrı bir proje, Uniq ve Bilbil'den bağıms�
 - **Açılış şifresi**: bulut açıkken giriş yapılmamış her sayfada tuş takımlı şifre ekranı çıkar. Girilen kod, `shared/bulut-ayar.js`'teki sabit Firebase hesabına (e-posta/parola) bağlanır: Firebase parolası kodun kendisi değil, koddan türetilen 64 haneli SHA-256 dizesidir; kod repoda yazmaz. Hesap ilk girişte, kod iki kez yazılınca açılır. Bir cihazda bir kez giriş yapılır, oturum kalır.
 - **İki şifre, iki panel**: şifre ekranında seçim yok; girilen şifre kiminse o açılır. Gülce'nin şifresi Gülce'nin panosunu, velinin şifresi doğrudan veli ekranını açar. Şifreler repoda yazmaz: her biri ilk kez iki kez yazılıp "Bu şifre kimin?" sorusuna Gülce ya da Veli denince kaydedilir (iki hesap açıldıktan sonra bu soru bir daha çıkmaz).
 - **Cihaz profili**: girişteki şifreden gelir. Veli cihazında modüller ayrı anahtarlara (`.veli` eki) yazar ve buluta bir şey göndermez; denemeler Gülce'nin kaydına karışmaz. Panonun altında **Veli ekranı** bağlantısı çıkar.
-- **Eşitleme** (`shared/bulut.js`, Firebase SDK'sız REST): yalnız Gülce profilinde ve `gulce.<ad>` anahtarlarında (`gulce.stats`, `gulce.bolme`, `gulce.en`, `gulce.kelime`, `gulce.bilsem`, `gulce.okuma`, ayarlar). Her değişiklik 2 sn içinde, sayfa kapanırken de Firestore'a yazılır (`kullanicilar/{uid}/gulce/{anahtar}`: `json`, `guncel`, `cihaz`). Açılışta buluttaki kayıtla karşılaştırılır, yeni olan kazanır; internet yoksa sayfa yerel kayıtla çalışır, bekleyen değişiklikler bağlantı gelince gider. Eşitleme açılmadan önceki yerel kayıt ilk girişte buluta taşınır; bulutta da kayıt varsa uzun olan (daha çok ilerleme) kalır, diğeri `gulce.yedek.<ad>` olarak cihazda saklanır.
+- **Eşitleme** (`shared/bulut.js`, Firebase SDK'sız REST): yalnız Gülce profilinde ve `gulce.<ad>` anahtarlarında (`gulce.stats`, `gulce.bolme`, `gulce.en`, `gulce.kelime`, `gulce.bilsem`, `gulce.okuma`, `gulce.konusma`, ayarlar). Her değişiklik 2 sn içinde, sayfa kapanırken de Firestore'a yazılır (`kullanicilar/{uid}/gulce/{anahtar}`: `json`, `guncel`, `cihaz`). Açılışta buluttaki kayıtla karşılaştırılır, yeni olan kazanır; internet yoksa sayfa yerel kayıtla çalışır, bekleyen değişiklikler bağlantı gelince gider. Eşitleme açılmadan önceki yerel kayıt ilk girişte buluta taşınır; bulutta da kayıt varsa uzun olan (daha çok ilerleme) kalır, diğeri `gulce.yedek.<ad>` olarak cihazda saklanır.
 - **Veli ekranı** (`veli/`): bulut kaydından son 7 gün, bugün ve bu hafta uygulama başına set, doğru/soru, başarı, süre; tekrar listesi (çarpım: en çok yanlış yapılanlar; bölme, İngilizce: iki kez üst üste doğru bilinene kadar; kelime: 1. yörüngedeki yanlışlar) ve son çalışmalar. Sadece okur.
 - **Güvenlik**: `firestore.rules` yalnız hesabın kendi `kullanicilar/{uid}` ağacına ve yalnız ayardaki e-postaya izin verir. `apiKey` gizli değildir.
 - **Kurulum**: `bash scripts/firebase-kurulum.sh [proje-id]` (firebase CLI'ın giriş yapılmış olduğu makinede) projeyi, web uygulamasını, Firestore'u (europe-west1), e-posta/parola girişini ve kuralları kurar, `shared/bulut-ayar.js`'i doldurur. Ayar `null` iken her şey eskisi gibi çalışır, şifre ekranı çıkmaz.
@@ -231,7 +244,7 @@ Gülce'nin ilerlemesi Firebase'de (ayrı bir proje, Uniq ve Bilbil'den bağıms�
 Derleme adımı yoktur; dosyalar olduğu gibi yayınlanır. Değişiklikten önce:
 
 ```
-node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs && node scripts/test-bolme.mjs && node scripts/test-kelime.mjs && node scripts/test-bulut.mjs && node scripts/test-bilsem.mjs && node scripts/test-okuma.mjs
+node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs && node scripts/test-bolme.mjs && node scripts/test-kelime.mjs && node scripts/test-bulut.mjs && node scripts/test-bilsem.mjs && node scripts/test-okuma.mjs && node scripts/test-konusma.mjs
 ```
 
 ## Yayınlama

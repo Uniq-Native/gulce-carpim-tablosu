@@ -409,6 +409,11 @@
   api.sync = sync;
   api.flush = flush;
   api.readCloud = readCloud;
+  /* Oturumdaki geçerli Firebase ID token'ı (konuşma Worker'ı için). Oturum yoksa reddeder. */
+  api.idToken = function () {
+    if (!enabled) return Promise.reject(new Error("BULUT_KAPALI"));
+    return token().then(function (s) { return s.idToken; });
+  };
   api.lastSync = function () { return lget(K_SON, 0); };
   return api;
 });
