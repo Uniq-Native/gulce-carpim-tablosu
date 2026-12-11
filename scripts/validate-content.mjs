@@ -57,6 +57,7 @@ for (const entry of index.lessons || []) {
       if (it.type === "choose" && !isStr(it.prompt)) err(iw, "prompt gerekli");
       if (it.type === "choose" && (it.prompt || "").split("___").length > 2) err(iw, "prompt'ta en fazla bir ___ olabilir");
       if (it.type === "listen" && !isStr(it.say)) err(iw, "say gerekli");
+      if (it.type === "listen" && it.answer === it.say && !isStr(it.tr)) err(iw, "İngilizce kelime seçilen listen sorusunda tr (Türkçe anlam) gerekli");
       if (it.type === "match") {
         if (!Array.isArray(it.pairs) || it.pairs.length < 2 || it.pairs.length > 6) err(iw, "pairs 2-6 olmalı");
         else for (const p of it.pairs) if (!Array.isArray(p) || p.length !== 2 || !isStr(p[0]) || !isStr(p[1])) err(iw, "pair [en, tr] olmalı");

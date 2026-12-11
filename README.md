@@ -83,7 +83,7 @@ Her ders `ingilizce/content/` altında bir JSON dosyasıdır ve `content/index.j
     { "id": "rides", "title": "Rides", "titleTr": "Oyuncaklar", "tip": "Kısa Türkçe ipucu",
       "items": [
         { "type": "choose", "prompt": "I ___ the big rollercoaster.", "options": ["remember", "remembers"], "answer": "remember", "tr": "…", "explain": "…" },
-        { "type": "listen", "say": "waterslide", "options": ["waterslide", "rollercoaster"], "answer": "waterslide" },
+        { "type": "listen", "say": "waterslide", "options": ["waterslide", "rollercoaster"], "answer": "waterslide", "tr": "su kaydırağı" },
         { "type": "match", "pairs": [["tower", "kule"], ["ride", "binmek"]] },
         { "type": "order", "sentence": "We went on the big wheel.", "tr": "…" },
         { "type": "speak", "sentence": "I remember the tower.", "tr": "…" }

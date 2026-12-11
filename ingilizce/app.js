@@ -353,7 +353,8 @@
       card.appendChild(el("div", "ask", "Dinle ve duyduğunu seç"));
       card.appendChild(listenBtn(it.say, "Tekrar dinleyebilirsin"));
       optionButtons(card, it.options, it.answer, function (ok) {
-        result(ok, ok ? "Doğru!" : "Doğrusu: " + it.answer, "“" + it.say + "”");
+        /* duyulan İngilizce kelime seçildiyse Türkçe anlamı da yazılır (it.tr) */
+        result(ok, ok ? "Doğru!" : "Doğrusu: " + it.answer, "“" + it.say + "”" + (it.tr ? " = " + it.tr : ""));
       });
       setTimeout(function () { say(it.say); }, 350);
     },
