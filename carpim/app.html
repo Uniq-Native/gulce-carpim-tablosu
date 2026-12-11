@@ -1207,7 +1207,7 @@ button:focus-visible,
   /* Gülce dışındaki her isim kendi kaydını tutar; Gülce'nin mevcut
      verisi bozulmasın diye onun anahtarları eskisi gibi eksiz kalır. */
   var NS = (function () {
-    if (KID === DEFAULT_KID) return "";
+    if (KID === DEFAULT_KID) return window.GulceBulut && window.GulceBulut.profile() === "veli" ? ".veli" : "";   // veli cihazı ayrı kayıt
     var map = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u" };
     var s = KID.toLocaleLowerCase("tr-TR").replace(/[çğıöşü]/g, function (c) { return map[c]; });
     return "." + (s.replace(/[^a-z0-9]/g, "") || "x");
@@ -1228,7 +1228,9 @@ button:focus-visible,
     set: function (k, v) {
       k += NS;
       memory[k] = v;
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+      var raw = JSON.stringify(v), old = null;
+      try { old = localStorage.getItem(k); localStorage.setItem(k, raw); } catch (e) {}
+      if (old !== raw && window.GulceBulut) window.GulceBulut.changed(k);   // bulut eşitleme (shared/bulut.js)
     }
   };
 

@@ -1,6 +1,7 @@
 /* Gülce sayfası ortak yardımcıları (ana sayfa ve İngilizce modülü).
    Çarpım Makinesi kendi içinde aynı kuralları uygular: ?ad= ile isim,
-   Gülce dışındaki isimler için anahtar soneki, localStorage. */
+   Gülce dışındaki isimler için anahtar soneki, localStorage.
+   shared/bulut.js yüklüyse her değişiklik buluta da yazılır. */
 (function (global) {
   "use strict";
   var DEFAULT_KID = "Gülce";
@@ -33,8 +34,9 @@
     return name + "'" + tail + suf;
   }
 
+  /* Veli cihazında (shared/bulut.js) Gülce'nin anahtarları ".veli" ekiyle ayrılır */
   var NS = (function () {
-    if (KID === DEFAULT_KID) return "";
+    if (KID === DEFAULT_KID) return global.GulceBulut && global.GulceBulut.profile() === "veli" ? ".veli" : "";
     var map = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u" };
     var s = KID.toLocaleLowerCase("tr-TR").replace(/[çğıöşü]/g, function (c) { return map[c]; });
     return "." + (s.replace(/[^a-z0-9]/g, "") || "x");
@@ -52,7 +54,9 @@
     set: function (k, v) {
       k += NS;
       memory[k] = v;
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+      var raw = JSON.stringify(v), old = null;
+      try { old = localStorage.getItem(k); localStorage.setItem(k, raw); } catch (e) {}
+      if (old !== raw && global.GulceBulut) global.GulceBulut.changed(k);
     }
   };
 
