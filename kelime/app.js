@@ -29,14 +29,24 @@
     voice = pref(gb) || pref(en) || null;
   }
   if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-  function say(text, rate) {
+  function say(text, rate, queue) {
     if (!window.speechSynthesis || !text) return;
     try {
-      speechSynthesis.cancel();
+      if (!queue) speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = "en-GB"; if (voice) u.voice = voice; u.rate = rate || 0.85;
       speechSynthesis.speak(u);
     } catch (e) {}
+  }
+  /* Cevaptan sonra: önce kelime, ardından örnek cümle */
+  function sayWordAndExample(w) { say(w.en); if (w.ex) say(w.ex, 0.8, true); }
+  /* Soru yönergesi İngilizce; altında küçük Türkçe ipucu. speak: yönergeyi sesli de söyle */
+  function ask(card, en, tr, speak) {
+    var a = el("div", "ask");
+    a.appendChild(el("span", "ask-en", en));
+    if (tr) a.appendChild(el("span", "ask-tr", tr));
+    card.appendChild(a);
+    if (speak) setTimeout(function () { say(en, 0.9); }, 300);
   }
   var actx = null;
   function beep(good) {
@@ -198,15 +208,15 @@
     var box = $("fbWord"); box.innerHTML = "";
     box.appendChild(pic(w, "mini"));
     var t = el("div");
-    t.appendChild(el("b", null, (ok ? "Doğru! " : "Doğrusu: ") + w.en));
+    t.appendChild(el("b", null, (ok ? "Correct! " : "The answer is: ") + w.en));
     t.appendChild(el("span", "tip", w.tr + (ok && s.box > before ? " · " + K.ORBIT[s.box - 1].name + " yörüngesine çıktı" : "")));
     if (w.ex) t.appendChild(el("span", "ex", "“" + w.ex + "”"));
     box.appendChild(t);
-    var sb = el("button", "say", "🔊"); sb.setAttribute("aria-label", "Örnek cümleyi dinle");
-    sb.onclick = function () { say(w.ex || w.en); };
+    var sb = el("button", "say", "🔊"); sb.setAttribute("aria-label", "Kelimeyi ve örnek cümleyi dinle");
+    sb.onclick = function () { sayWordAndExample(w); };
     box.appendChild(sb);
     fb.hidden = false;
-    setTimeout(function () { say(w.en); }, 250);
+    setTimeout(function () { sayWordAndExample(w); }, 250);
     $("nextBtn").focus();
   }
   function finish() {
@@ -255,7 +265,7 @@
 
   var RENDER = {
     listenPic: function (card, w) {
-      card.appendChild(el("div", "ask", "Dinle ve doğru resmi bul"));
+      ask(card, "Listen and find the picture.", "Dinle ve doğru resmi bul");
       card.appendChild(listenBtn(w.en));
       var opts = K.shuffle([w].concat(K.distractors(lib, w, 3, true, images)));
       var box = el("div", "picopts"), locked = false;
@@ -275,24 +285,24 @@
       setTimeout(function () { say(w.en); }, 350);
     },
     picWord: function (card, w) {
-      card.appendChild(el("div", "ask", "Bu ne? İngilizcesini seç"));
+      ask(card, "What is this?", "Bu ne? İngilizcesini seç", true);
       card.appendChild(pic(w, "bigpic"));
       textOptions(card, w, function (o) { return o.en; }, false);
     },
     listenTr: function (card, w) {
-      card.appendChild(el("div", "ask", "Dinle ve anlamını seç"));
+      ask(card, "Listen. What does it mean?", "Dinle ve anlamını seç");
       card.appendChild(listenBtn(w.en));
       textOptions(card, w, function (o) { return o.tr; }, false);
       setTimeout(function () { say(w.en); }, 350);
     },
     trWord: function (card, w) {
-      card.appendChild(el("div", "ask", "İngilizcesi hangisi?"));
+      ask(card, "How do you say it in English?", "İngilizcesi hangisi?", true);
       var p = el("div", "prompt", w.tr + (w.emoji ? " " + w.emoji : ""));
       card.appendChild(p);
       textOptions(card, w, function (o) { return o.en; }, false);
     },
     spell: function (card, w) {
-      card.appendChild(el("div", "ask", "Harfleri sıraya diz"));
+      ask(card, "Spell the word.", "Harfleri sıraya diz", true);
       var row = el("div", "row2");
       row.appendChild(pic(w, "bigpic"));
       var right = el("div");
@@ -325,7 +335,7 @@
       card.appendChild(el("div", "muted small", "Bir kez karıştırmak sorun değil."));
     },
     say: function (card, w) {
-      card.appendChild(el("div", "ask", "Bunun İngilizcesini sesli söyle"));
+      ask(card, "What is this? Say it in English!", "Bunun İngilizcesini sesli söyle", true);
       card.appendChild(pic(w, "bigpic"));
       card.appendChild(el("div", "tr", w.tr));
       var heard = el("div", "heard");

@@ -46,7 +46,9 @@ details.group .wordgrid { padding: 0 12px 12px; }
 .qhead .muted { margin-left: auto; }
 .chip { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 99px; background: rgba(111,200,255,.12); color: var(--sky); border: 1px solid rgba(111,200,255,.35); }
 .qcard { padding: clamp(18px, 3vw, 28px); min-height: 360px; display: flex; flex-direction: column; gap: 16px; }
-.ask { font-size: 16px; color: var(--muted); letter-spacing: .03em; }
+.ask { display: flex; flex-direction: column; gap: 2px; }
+.ask-en { font-size: clamp(20px, 2.6vw, 26px); font-weight: 700; color: var(--text); }
+.ask-tr { font-size: 14px; color: var(--faint); }
 .prompt { font-size: clamp(26px, 4vw, 38px); font-weight: 700; text-align: center; }
 .tr { color: var(--muted); font-size: 18px; text-align: center; }
 .listen { display: flex; align-items: center; gap: 12px; justify-content: center; }
