@@ -147,7 +147,7 @@ Sesli okuma tarayıcının Türkçe konuşma motorunu kullanır (`tr-TR`).
 - Bitişte en çok bilinemeyen 5 çarpım "Gülce, bunları ezberleyelim" başlığıyla listelenir.
 - **Genelde Zorlandıkların** ekranı: tamamlanan antrenman sayısı, gün serisi, isabet oranı ve en çok takılınan çarpımlar.
 
-İlerleme yalnızca tarayıcının localStorage'ında saklanır; hiçbir veri dışarı gönderilmez. Kayıt **cihaza ve tarayıcıya özeldir** — cihazlar arası eşitleme yoktur, iPad'de yapılan antrenman başka bir cihazda görünmez. Bu yüzden hep aynı yerden (tercihen ana ekran kısayolundan) girilmesi gerekir.
+İlerleme tarayıcının localStorage'ında tutulur. Bulut kaydı açıksa (aşağıda "Bulut kaydı ve veli ekranı") Gülce'nin kaydı Firestore'a da yazılır ve başka cihazda girişte geri gelir; kapalıysa kayıt cihaza ve tarayıcıya özeldir.
 
 
 ## Bölme Atölyesi (`bolme/`)
@@ -168,6 +168,18 @@ MEB 3. sınıf bölme kazanımları (MAT.3.2.3, MAT.3.2.4): bölünen en çok 10
 - Kayıt `gulce.bolme` anahtarında: `items` (soru başına doğru/yanlış/seri), `sessions` (yalnız günlük setler), `run` (yarım kalan set).
 - Soru üretimi ve sesli sayı çözümü `bolme/logic.js`'te; `node scripts/test-bolme.mjs` binlerce rastgele soruyu sınırlara ve cevaplara karşı denetler.
 
+## Bulut kaydı ve veli ekranı
+
+Gülce'nin ilerlemesi Firebase'de (ayrı bir proje, Uniq ve Bilbil'den bağımsız) yedeklenir; tablet bozulsa da yeni cihazda şifreyle girince geri gelir.
+
+- **Açılış şifresi**: bulut açıkken giriş yapılmamış her sayfada tuş takımlı şifre ekranı çıkar. Girilen kod, `shared/bulut-ayar.js`'teki sabit Firebase hesabına (e-posta/parola) bağlanır: Firebase parolası kodun kendisi değil, koddan türetilen 64 haneli SHA-256 dizesidir; kod repoda yazmaz. Hesap ilk girişte, kod iki kez yazılınca açılır. Bir cihazda bir kez giriş yapılır, oturum kalır.
+- **Cihaz profili**: şifre ekranında "Gülce" ya da "Veli" seçilir. Veli cihazında modüller ayrı anahtarlara (`.veli` eki) yazar ve buluta bir şey göndermez; denemeler Gülce'nin kaydına karışmaz. Panonun altında **Veli ekranı** bağlantısı çıkar.
+- **Eşitleme** (`shared/bulut.js`, Firebase SDK'sız REST): yalnız Gülce profilinde ve `gulce.<ad>` anahtarlarında (`gulce.stats`, `gulce.bolme`, `gulce.en`, `gulce.kelime`, ayarlar). Her değişiklik 2 sn içinde, sayfa kapanırken de Firestore'a yazılır (`kullanicilar/{uid}/gulce/{anahtar}`: `json`, `guncel`, `cihaz`). Açılışta buluttaki kayıtla karşılaştırılır, yeni olan kazanır; internet yoksa sayfa yerel kayıtla çalışır, bekleyen değişiklikler bağlantı gelince gider. Eşitleme açılmadan önceki yerel kayıt ilk girişte buluta taşınır; bulutta da kayıt varsa uzun olan (daha çok ilerleme) kalır, diğeri `gulce.yedek.<ad>` olarak cihazda saklanır.
+- **Veli ekranı** (`veli/`): bulut kaydından son 7 gün, bugün ve bu hafta uygulama başına set, doğru/soru, başarı, süre; tekrar listesi (çarpım: en çok yanlış yapılanlar; bölme, İngilizce: iki kez üst üste doğru bilinene kadar; kelime: 1. yörüngedeki yanlışlar) ve son çalışmalar. Sadece okur.
+- **Güvenlik**: `firestore.rules` yalnız hesabın kendi `kullanicilar/{uid}` ağacına ve yalnız ayardaki e-postaya izin verir. `apiKey` gizli değildir.
+- **Kurulum**: `bash scripts/firebase-kurulum.sh [proje-id]` (firebase CLI'ın giriş yapılmış olduğu makinede) projeyi, web uygulamasını, Firestore'u (europe-west1), e-posta/parola girişini ve kuralları kurar, `shared/bulut-ayar.js`'i doldurur. Ayar `null` iken her şey eskisi gibi çalışır, şifre ekranı çıkmaz.
+- Test: `node scripts/test-bulut.mjs` (eşitleme kararı, parola türetme, sayfaların betik sırası).
+
 ## Dosyalar ve üretim
 
 - `carpim/app.html`: çarpım uygulamasının **kaynak dosyası**. Değişiklikler buraya yapılır.
@@ -177,12 +189,13 @@ MEB 3. sınıf bölme kazanımları (MAT.3.2.3, MAT.3.2.4): bölünen en çok 10
 - `kelime/content/kelimeler.json`: Kelime Kâşifi kelime bankası; `img/kelime/`: kelime görselleri.
 - `content/uzay.json`: panodaki "Günün uzay bilgisi" listesi; her gün sıradaki bilgi gösterilir, "Bir tane daha" ile değişir.
 - `manifest.webmanifest`, `sw.js`, `icons/`: uygulama gibi kurulum ve internetsiz çalışma. Simgeler `icons/icon-1024.png` ile aynı tasarım (sarı gezegen, mor halka). Dosya değişince `sw.js` içindeki `VERSION` artırılır.
-- `public/index.html`, `firebase.json`: eski Firebase Hosting kopyası, kullanılmıyor.
+- `public/index.html`: eski Firebase Hosting kopyası, kullanılmıyor. `firebase.json`: yalnız `firestore.rules` yayını için kullanılır.
+- `shared/bulut.js`, `shared/bulut-ayar.js`, `firestore.rules`, `veli/`: bulut kaydı ve veli ekranı.
 
 Derleme adımı yoktur; dosyalar olduğu gibi yayınlanır. Değişiklikten önce:
 
 ```
-node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs && node scripts/test-bolme.mjs
+node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs && node scripts/test-bolme.mjs && node scripts/test-kelime.mjs && node scripts/test-bulut.mjs
 ```
 
 ## Yayınlama

@@ -1,16 +1,17 @@
 /* Gülce sayfası service worker.
    - Uygulama dosyaları: önce önbellek, arkada tazele (offline açılır, güncelleme bir sonraki açılışta gelir).
-   - İçerik (modules.json, */content/*.json): önce ağ, olmazsa önbellek (yeni dersler hemen görünsün).
+   - İçerik (modules.json, */content/*.json, shared/bulut-ayar.js): önce ağ, olmazsa önbellek (yeni dersler hemen görünsün).
    Dosya eklenince/değişince VERSION artırılır. Kurulum ve arka plan tazeleme tarayıcı HTTP önbelleğini atlar,
    yoksa yeni sürüm eski dosyayı önbelleğe alabilir. */
-var VERSION = "gulce-v7";
+var VERSION = "gulce-v8";
 var SHELL = [
-  "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css",
+  "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css", "shared/bulut.js", "shared/bulut-ayar.js",
   "icons/icon-192.png", "icons/icon-512.png",
   "img/moduller/carpim.webp", "img/moduller/bolme.webp", "img/moduller/ingilizce.webp", "img/moduller/okuma.webp", "img/moduller/hikaye.webp", "img/moduller/fen.webp",
   "carpim/", "carpim/index.html",
   "ingilizce/", "ingilizce/index.html", "ingilizce/app.js", "ingilizce/style.css", "ingilizce/content/index.json",
   "bolme/", "bolme/index.html", "bolme/app.js", "bolme/logic.js", "bolme/style.css",
+  "veli/", "veli/index.html", "veli/app.js",
   "kelime/", "kelime/index.html", "kelime/app.js", "kelime/logic.js", "kelime/style.css", "kelime/content/kelimeler.json"
 ];
 
@@ -26,7 +27,7 @@ self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   var path = new URL(req.url).pathname;
-  var isContent = /\/content\/[^/]+\.json$/.test(path) || /\/modules\.json$/.test(path);
+  var isContent = /\/content\/[^/]+\.json$/.test(path) || /\/modules\.json$/.test(path) || /\/shared\/bulut-ayar\.js$/.test(path);
   if (isContent) {
     e.respondWith(fetch(req.url, { cache: "no-cache" }).then(function (res) {
       if (!res.ok) return caches.match(req, { ignoreSearch: true }).then(function (hit) { return hit || res; });

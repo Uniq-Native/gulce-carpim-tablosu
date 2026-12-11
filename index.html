@@ -130,7 +130,10 @@ h1 { margin: 2px 0 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.02em;
 
 .msg { color: var(--muted); }
 footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: center; }
+footer a.veli { display: inline-block; margin-left: 6px; padding: 8px 14px; border-radius: 999px; background: var(--sky); color: var(--ink); font-weight: 800; font-size: 14px; text-decoration: none; }
 </style>
+<script src="shared/bulut-ayar.js"></script>
+<script src="shared/bulut.js"></script>
 <script src="shared/gulce.js"></script>
 </head>
 <body>
@@ -158,7 +161,7 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
 </section>
 <div class="section">Uygulamalar</div>
 <main class="tiles" id="tiles"></main>
-<footer>İlerleme sadece bu tablette saklanır.</footer>
+<footer id="foot">İlerleme sadece bu tablette saklanır.</footer>
 <script>
 (function () {
   "use strict";
@@ -282,6 +285,16 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
       var t = document.getElementById("tiles"); t.textContent = "";
       t.appendChild(el("p", "msg", "Sayfa yüklenemedi. İnternete bağlanıp yeniden dene."));
     });
+
+  /* Bulut ve veli cihazı (shared/bulut.js) */
+  var B = window.GulceBulut;
+  if (B && B.enabled && B.session()) {
+    var foot = document.getElementById("foot"); foot.textContent = "";
+    if (B.profile() === "veli") {
+      foot.appendChild(document.createTextNode("Veli cihazı: buradaki denemeler Gülce'nin kaydına karışmaz. "));
+      var v = el("a", "veli", "Veli ekranı"); v.href = "veli/"; foot.appendChild(v);
+    } else foot.textContent = "İlerleme bu tablette ve bulutta saklanır.";
+  }
 
   /* Başka sekmeden dönünce durum tazelensin */
   addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
