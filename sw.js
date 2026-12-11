@@ -3,7 +3,7 @@
    - İçerik (modules.json, */content/*.json, shared/bulut-ayar.js): önce ağ, olmazsa önbellek (yeni dersler hemen görünsün).
    Dosya eklenince/değişince VERSION artırılır. Kurulum ve arka plan tazeleme tarayıcı HTTP önbelleğini atlar,
    yoksa yeni sürüm eski dosyayı önbelleğe alabilir. */
-var VERSION = "gulce-v8";
+var VERSION = "gulce-v9";
 var SHELL = [
   "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css", "shared/bulut.js", "shared/bulut-ayar.js",
   "icons/icon-192.png", "icons/icon-512.png",
@@ -12,7 +12,8 @@ var SHELL = [
   "ingilizce/", "ingilizce/index.html", "ingilizce/app.js", "ingilizce/style.css", "ingilizce/content/index.json",
   "bolme/", "bolme/index.html", "bolme/app.js", "bolme/logic.js", "bolme/style.css",
   "veli/", "veli/index.html", "veli/app.js",
-  "kelime/", "kelime/index.html", "kelime/app.js", "kelime/logic.js", "kelime/style.css", "kelime/content/kelimeler.json"
+  "kelime/", "kelime/index.html", "kelime/app.js", "kelime/logic.js", "kelime/style.css", "kelime/content/kelimeler.json",
+  "bilsem/", "bilsem/index.html", "bilsem/app.js", "bilsem/logic.js", "bilsem/style.css"
 ];
 
 self.addEventListener("install", function (e) {

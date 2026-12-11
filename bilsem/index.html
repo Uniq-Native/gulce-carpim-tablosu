@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0F24">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>BİLSEM Deneme Uçuşu</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/bulut-ayar.js"></script>
+<script src="../shared/bulut.js"></script>
+<script src="../shared/gulce.js"></script>
+<script src="logic.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="home" id="homeLink" href="../" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.2V20h4.9v-5.6h3V20h4.9v-9.8L12 5.2z" fill="currentColor"/></svg><span>Ana sayfa</span></a>
+  <h1 id="title">BİLSEM Deneme Uçuşu</h1>
+  <button class="badge voice" id="voiceBtn" aria-pressed="true">🔊 Sesli yönerge</button>
+</header>
+
+<!-- ANA EKRAN -->
+<section id="home" class="screen on">
+  <div class="hero panel">
+    <div class="hero-text">
+      <div class="kicker">Kâşif testi</div>
+      <div class="big">Hazırsan kalkışa geçelim!</div>
+      <div class="muted">Tabletteki sınava benzer: her sorunun süresi var, son 10 saniye sağ üstte sayılır, geri dönülmez.</div>
+    </div>
+    <div class="launch">
+      <button class="key primary" id="fullBtn">Tam deneme · 40 soru</button>
+      <button class="key" id="shortBtn">Kısa deneme · 18 soru</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat panel"><b id="stCount">0</b><span>deneme</span></div>
+    <div class="stat panel"><b id="stLast">-</b><span>son deneme</span></div>
+    <div class="stat panel"><b id="stBest">-</b><span>en iyi</span></div>
+  </div>
+
+  <h2>Soru türleriyle çalış</h2>
+  <p class="muted sub">6 soru, süre yok. Her cevaptan sonra kuralı görürsün.</p>
+  <div class="types" id="types"></div>
+
+  <h2>Son denemeler</h2>
+  <div id="recent" class="list"></div>
+
+  <details class="panel parent">
+    <summary>Veliler için: sınav takvimi</summary>
+    <p>MEB 2026-2027 Kılavuzu'na göre ön değerlendirme tablet ile yapılır. Giriş belgeleri <b>15 Aralık 2026</b>'da yayımlanır, uygulamalar <b>21 Aralık 2026 - 26 Şubat 2027</b> arasında, hafta içi 09.00, 10.15, 11.30, 13.30 ve 14.45 oturumlarında. Bireysel değerlendirmeye kalanlar <b>5 Mart 2027</b>'de açıklanır.</p>
+    <p class="muted">MEB soru sayısını, süreyi ve soru içeriğini yayımlamıyor. Buradaki 40 soru, süreler ve soru türleri hazırlık kaynaklarından derlenmiş bir tahmindir.</p>
+  </details>
+</section>
+
+<!-- HAFIZA / SORU EKRANI -->
+<section id="quiz" class="screen">
+  <div class="qtop">
+    <div class="progress"><i id="progBar"></i></div>
+    <div class="qhead">
+      <span class="chip" id="qTopic"></span>
+      <span class="qright">
+        <button class="key small" id="listenBtn" aria-label="Yönergeyi tekrar dinle">🔊 Dinle</button>
+        <button class="key small" id="quitBtn">Çık</button>
+        <span class="muted" id="qCount"></span>
+        <span class="clock" id="clock" hidden></span>
+      </span>
+    </div>
+    <div class="timebar"><i id="timeBar"></i></div>
+  </div>
+  <div class="panel qcard">
+    <div class="ask" id="qAsk"></div>
+    <div class="stem" id="qStem"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="qfoot">
+      <button class="key small ghost" id="skipBtn">Boş bırak</button>
+    </div>
+  </div>
+  <div class="feedback panel" id="feedback" hidden>
+    <div id="fbText"></div>
+    <button class="key primary" id="nextBtn">Devam</button>
+  </div>
+</section>
+
+<!-- BİTİŞ -->
+<section id="done" class="screen">
+  <div class="panel donecard">
+    <div class="huge">🚀</div>
+    <div class="big" id="doneTitle">Uçuş tamam!</div>
+    <div class="score"><b id="doneScore"></b><span id="doneSub" class="muted"></span></div>
+    <table class="bytype" id="byType"></table>
+    <div class="actions">
+      <button class="key" id="reviewBtn">Yanlışlarıma bak</button>
+      <button class="key primary" id="backBtn">Ana ekrana dön</button>
+    </div>
+  </div>
+  <div id="review" class="review" hidden></div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>

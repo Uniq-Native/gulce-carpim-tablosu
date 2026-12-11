@@ -30,6 +30,23 @@
       ]
     },
     {
+      "id": "bilsem",
+      "title": "BİLSEM hazırlık",
+      "modules": [
+        {
+          "id": "bilsem",
+          "href": "bilsem/",
+          "title": "BİLSEM Deneme Uçuşu",
+          "text": "Tablet sınavına benzer süreli deneme: örüntü, şekil, sayı, küp ve hafıza soruları.",
+          "glyph": "◈",
+          "color": "coral",
+          "image": null,
+          "progressKey": "gulce.bilsem",
+          "daily": false
+        }
+      ]
+    },
+    {
       "id": "ingilizce",
       "title": "İngilizce",
       "modules": [
