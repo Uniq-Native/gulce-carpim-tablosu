@@ -1,6 +1,7 @@
 /* Veli ekranı: Gülce'nin ilerlemesi (bugün, son 7 gün, tekrar listesi, son çalışmalar).
    Veri buluttan okunur (shared/bulut.js). Bulut kapalıysa ya da internet yoksa
-   bu cihazdaki Gülce kaydı gösterilir. Hiçbir şey yazmaz. */
+   bu cihazdaki Gülce kaydı gösterilir. Gülce kaydına hiçbir şey yazmaz; veli cihazında
+   "Uygulamayı dene" panoya götürür, "Deneme kayıtlarımı sil" yalnız gulce.*.veli anahtarlarını siler. */
 (function () {
   "use strict";
   var G = window.Gulce, B = window.GulceBulut;
@@ -216,6 +217,30 @@
     });
   } else {
     showLocal(B && B.enabled ? "" : "Bulut henüz açık değil; bu cihazdaki kayıt gösteriliyor.");
+  }
+  /* Veli cihazında: normal moda (panoya) geçiş ve velinin kendi deneme kayıtları.
+     Deneme kayıtları gulce.*.veli anahtarlarıdır (shared/gulce.js NS); buluta gitmez, Gülce'ninkine dokunulmaz. */
+  if (B && B.enabled && B.session() && B.profile() === "veli") {
+    var DENEME = /^gulce\..+\.veli$/;
+    var denemeAnahtarlari = function () {
+      var out = [];
+      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (DENEME.test(k)) out.push(k); } } catch (e) {}
+      return out;
+    };
+    var sil = $("denemeSil"), onay = 0;
+    var ozet = function () {
+      var n = denemeAnahtarlari().length;
+      sil.hidden = !n;
+      $("denemeOzet").textContent = n ? "Bu cihazda deneme kaydın var." : "";
+    };
+    sil.addEventListener("click", function () {
+      if (Date.now() - onay > 4000) { onay = Date.now(); sil.textContent = "Emin misin? Silmek için yine dokun"; sil.classList.add("onay"); return; }
+      denemeAnahtarlari().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      onay = 0; sil.textContent = "Deneme kayıtlarımı sil"; sil.classList.remove("onay"); ozet();
+      $("denemeOzet").textContent = "Deneme kayıtların silindi.";
+    });
+    $("deneme").hidden = false;
+    ozet();
   }
   G.registerSW("../sw.js");
 })();

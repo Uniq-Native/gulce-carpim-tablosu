@@ -59,6 +59,31 @@ for (const p of pages) {
 const carpim = readFileSync(join(root, "carpim/index.html"), "utf8");
 ok(carpim.includes("shared/bulut.js") && carpim.includes("GulceBulut.changed"), "carpim: bulut betiği ve değişiklik kancası olmalı");
 
+// Veli deneme modu: veli cihazında Gülce'nin anahtarları .veli ekiyle ayrılır, buluta gitmez
+{
+  const ls = new Map(), changed = [];
+  const fakeLS = { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k) };
+  const run = (profil) => {
+    const w = { GulceBulut: { profile: () => profil, changed: (k) => changed.push(k) } };
+    new Function("window", "localStorage", "location", readFileSync(join(root, "shared/gulce.js"), "utf8"))(w, fakeLS, { search: "" });
+    return w.Gulce;
+  };
+  const V = run("veli");
+  ok(V.NS === ".veli", "veli cihazında NS .veli olmalı");
+  V.store.set("gulce.stats", { sessions: [{ date: "2026-12-11" }] });
+  ok(ls.has("gulce.stats.veli") && !ls.has("gulce.stats"), "veli denemesi gulce.stats.veli'ye yazılmalı, Gülce'ninkine değil");
+  ok(changed.length && !B.syncable(changed[changed.length - 1]), "veli deneme anahtarı eşitlenmemeli");
+  ok(run("gulce").NS === "", "Gülce cihazında NS boş olmalı");
+  const DENEME = /^gulce\..+\.veli$/;
+  ok(DENEME.test("gulce.stats.veli") && DENEME.test("gulce.kelime.veli") && !DENEME.test("gulce.stats") && !DENEME.test("gulce.bulut.oturum") && !DENEME.test("gulce.stats.mira"), "deneme silme yalnız .veli anahtarlarını seçmeli");
+  ok(readFileSync(join(root, "veli/app.js"), "utf8").includes(String.raw`/^gulce\..+\.veli$/`), "veli/app.js aynı deneme desenini kullanmalı");
+}
+// Modüller kayda yalnız Gulce.store ile yazmalı (yoksa veli denemesi Gülce'nin kaydına karışır)
+for (const f of ["index.html", "bolme/app.js", "kelime/app.js", "ingilizce/app.js", "bilsem/app.js"]) {
+  ok(!/localStorage\.setItem/.test(readFileSync(join(root, f), "utf8")), f + ": localStorage'a doğrudan yazmamalı");
+}
+ok(/id="deneme"[\s\S]*href="\.\.\/"/.test(readFileSync(join(root, "veli/index.html"), "utf8")), "veli ekranında 'Uygulamayı dene' bağlantısı olmalı");
+
 // Service worker listesindeki dosyalar var olmalı
 const sw = readFileSync(join(root, "sw.js"), "utf8");
 const shell = JSON.parse("[" + /var SHELL = \[([\s\S]*?)\];/.exec(sw)[1] + "]");
