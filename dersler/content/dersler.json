@@ -163,7 +163,7 @@
       "id": "telling-time", "konu": "math", "baslik": "Telling Time", "baslikTr": "Saati söyleme", "seviye": "G2", "emoji": "🕒", "standart": "2.MD.C.7",
       "hedefler": ["Say hour hand and minute hand", "Tell o'clock and half past times", "Tell quarter past and quarter to times"],
       "terimler": [
-        { "en": "clock", "tr": "saat (duvar saati)", "emoji": "🕒", "ex": "The clock is on the wall." },
+        { "en": "clock", "tr": "saat (duvar saati)", "ex": "The clock is on the wall." },
         { "en": "hour hand", "tr": "akrep (kısa kol)", "ex": "The hour hand is short." },
         { "en": "minute hand", "tr": "yelkovan (uzun kol)", "ex": "The minute hand is long." },
         { "en": "o'clock", "tr": "saat tam (ör. saat üç)", "ex": "It is three o'clock." },
@@ -183,7 +183,7 @@
       "id": "money", "konu": "math", "baslik": "Money", "baslikTr": "Para (ABD)", "seviye": "G2", "emoji": "🪙", "standart": "2.MD.C.8",
       "hedefler": ["Name the coins: penny, nickel, dime, quarter", "Say how many cents each coin is worth", "Count coins and find the change"],
       "terimler": [
-        { "en": "coin", "tr": "madeni para", "emoji": "🪙", "ex": "A penny is a coin." },
+        { "en": "coin", "tr": "madeni para", "ex": "A penny is a coin." },
         { "en": "cent", "tr": "sent (doların yüzde biri)", "ex": "A penny is one cent." },
         { "en": "penny", "tr": "1 sentlik madeni para", "ex": "A penny is worth one cent." },
         { "en": "nickel", "tr": "5 sentlik madeni para", "ex": "A nickel is worth five cents." },
@@ -206,7 +206,7 @@
       "terimler": [
         { "en": "measure", "tr": "ölçmek", "ex": "Let's measure the table." },
         { "en": "length", "tr": "uzunluk", "ex": "What is the length of your pencil?" },
-        { "en": "ruler", "tr": "cetvel", "emoji": "📏", "ex": "Use a ruler to measure the line." },
+        { "en": "ruler", "tr": "cetvel", "ex": "Use a ruler to measure the line." },
         { "en": "inch", "tr": "inç (yaklaşık 2,5 cm)", "ex": "My eraser is two inches long." },
         { "en": "foot", "tr": "fit (12 inç, uzunluk birimi)", "ex": "A ruler is one foot long." },
         { "en": "centimeter", "tr": "santimetre", "ex": "The bug is one centimeter long." },
@@ -227,7 +227,7 @@
         { "en": "shape", "tr": "şekil", "ex": "A circle is a round shape." },
         { "en": "side", "tr": "kenar", "ex": "A triangle has three sides." },
         { "en": "corner", "tr": "köşe", "ex": "A square has four corners." },
-        { "en": "triangle", "tr": "üçgen", "emoji": "🔺", "ex": "A triangle has three corners." },
+        { "en": "triangle", "tr": "üçgen", "ex": "A triangle has three corners." },
         { "en": "square", "tr": "kare", "ex": "A square has four equal sides." },
         { "en": "rectangle", "tr": "dikdörtgen", "ex": "A door is a rectangle." },
         { "en": "pentagon", "tr": "beşgen", "ex": "A pentagon has five sides." },
@@ -268,7 +268,7 @@
         { "en": "root", "tr": "kök", "ex": "The root takes water from the soil." },
         { "en": "stem", "tr": "gövde, sap", "ex": "The stem holds the plant up." },
         { "en": "leaf", "tr": "yaprak", "ex": "A leaf uses sunlight to make food." },
-        { "en": "flower", "tr": "çiçek", "emoji": "🌸", "ex": "The flower makes seeds." },
+        { "en": "flower", "tr": "çiçek", "ex": "The flower makes seeds." },
         { "en": "seed", "tr": "tohum", "ex": "A seed can grow into a new plant." },
         { "en": "soil", "tr": "toprak", "ex": "We put the seed in the soil." },
         { "en": "sunlight", "tr": "güneş ışığı", "ex": "Plants need sunlight to grow." },
@@ -308,14 +308,14 @@
       "hedefler": ["Say egg, larva, pupa and adult", "Tell the life cycle of a butterfly", "Tell the life cycle of a frog"],
       "terimler": [
         { "en": "life cycle", "tr": "yaşam döngüsü", "ex": "A butterfly has a life cycle with four stages." },
-        { "en": "egg", "tr": "yumurta", "emoji": "🥚", "ex": "A butterfly starts as a tiny egg." },
+        { "en": "egg", "tr": "yumurta", "ex": "A butterfly starts as a tiny egg." },
         { "en": "larva", "tr": "larva, tırtıl evresi", "ex": "The egg hatches into a larva." },
-        { "en": "caterpillar", "tr": "tırtıl", "emoji": "🐛", "ex": "A caterpillar eats lots of leaves." },
+        { "en": "caterpillar", "tr": "tırtıl", "ex": "A caterpillar eats lots of leaves." },
         { "en": "pupa", "tr": "pupa, koza evresi", "ex": "The pupa rests inside a chrysalis." },
         { "en": "chrysalis", "tr": "koza (kelebeğin)", "ex": "The caterpillar makes a chrysalis." },
         { "en": "adult", "tr": "yetişkin", "ex": "The adult butterfly can fly." },
         { "en": "tadpole", "tr": "iribaş", "ex": "A tadpole lives in water and has a tail." },
-        { "en": "frog", "tr": "kurbağa", "emoji": "🐸", "ex": "The tadpole grows into a frog." }
+        { "en": "frog", "tr": "kurbağa", "ex": "The tadpole grows into a frog." }
       ],
       "ornekler": [
         { "soru": "How does a butterfly start its life?", "cevap": "As a tiny egg." },
@@ -371,14 +371,14 @@
       "id": "magnets", "konu": "science", "baslik": "Magnets", "baslikTr": "Mıknatıslar", "seviye": "G3", "emoji": "🧲", "standart": "3-PS2-3, 3-PS2-4",
       "hedefler": ["Say magnet, attract and repel", "Say which things a magnet attracts", "Say what poles do"],
       "terimler": [
-        { "en": "magnet", "tr": "mıknatıs", "emoji": "🧲", "ex": "The magnet sticks to the fridge." },
+        { "en": "magnet", "tr": "mıknatıs", "ex": "The magnet sticks to the fridge." },
         { "en": "attract", "tr": "çekmek (mıknatıs)", "ex": "A magnet attracts a paper clip." },
         { "en": "repel", "tr": "itmek (mıknatıs)", "ex": "Two north poles repel each other." },
         { "en": "pole", "tr": "kutup (mıknatısın ucu)", "ex": "A magnet has two poles." },
         { "en": "north pole", "tr": "kuzey kutbu (N)", "ex": "The north pole of a magnet has the letter N." },
         { "en": "south pole", "tr": "güney kutbu (S)", "ex": "The south pole of a magnet has the letter S." },
         { "en": "iron", "tr": "demir", "ex": "A magnet attracts iron." },
-        { "en": "paper clip", "tr": "ataş", "emoji": "📎", "ex": "The paper clip jumps to the magnet." }
+        { "en": "paper clip", "tr": "ataş", "ex": "The paper clip jumps to the magnet." }
       ],
       "ornekler": [
         { "soru": "Does a magnet attract a steel paper clip?", "cevap": "Yes." },
@@ -395,7 +395,7 @@
         { "en": "weather", "tr": "hava durumu", "ex": "The weather is sunny today." },
         { "en": "season", "tr": "mevsim", "ex": "Winter is my favorite season." },
         { "en": "temperature", "tr": "sıcaklık", "ex": "The temperature is low in winter." },
-        { "en": "thermometer", "tr": "termometre", "emoji": "🌡️", "ex": "A thermometer shows the temperature." },
+        { "en": "thermometer", "tr": "termometre", "ex": "A thermometer shows the temperature." },
         { "en": "forecast", "tr": "hava tahmini", "ex": "The forecast says it will rain tomorrow." },
         { "en": "rainy", "tr": "yağmurlu", "ex": "Take an umbrella on a rainy day." },
         { "en": "snowy", "tr": "karlı", "ex": "We build a snowman on a snowy day." },
@@ -413,7 +413,7 @@
       "id": "day-night", "konu": "science", "baslik": "Day and Night", "baslikTr": "Gece ve gündüz", "seviye": "G3", "emoji": "🌗", "standart": "1-ESS1-1, 5-ESS1-2",
       "hedefler": ["Say the Earth spins", "Explain why we have day and night", "Say sunrise and sunset"],
       "terimler": [
-        { "en": "Sun", "tr": "Güneş", "emoji": "☀️", "ex": "The Sun gives us light and heat." },
+        { "en": "Sun", "tr": "Güneş", "ex": "The Sun gives us light and heat." },
         { "en": "Earth", "tr": "Dünya", "ex": "We live on the Earth." },
         { "en": "spin", "tr": "kendi etrafında dönmek", "ex": "The Earth spins like a top." },
         { "en": "day", "tr": "gündüz, gün", "ex": "It is day when our side faces the Sun." },
@@ -434,11 +434,11 @@
       "id": "human-body", "konu": "science", "baslik": "The Human Body", "baslikTr": "İnsan vücudu", "seviye": "G3", "emoji": "🫀", "standart": "4-LS1-1 (hazırlık), K-LS1-1",
       "hedefler": ["Name the heart, lungs, brain, bones and muscles", "Say what each part does", "Say how exercise changes your heartbeat"],
       "terimler": [
-        { "en": "heart", "tr": "kalp", "emoji": "🫀", "ex": "Your heart pumps blood around your body." },
+        { "en": "heart", "tr": "kalp", "ex": "Your heart pumps blood around your body." },
         { "en": "blood", "tr": "kan", "ex": "Blood carries food and air to your body." },
-        { "en": "lungs", "tr": "akciğerler", "emoji": "🫁", "ex": "Your lungs fill with air when you breathe in." },
+        { "en": "lungs", "tr": "akciğerler", "ex": "Your lungs fill with air when you breathe in." },
         { "en": "breathe", "tr": "nefes almak", "ex": "Breathe in slowly through your nose." },
-        { "en": "brain", "tr": "beyin", "emoji": "🧠", "ex": "Your brain helps you think and remember." },
+        { "en": "brain", "tr": "beyin", "ex": "Your brain helps you think and remember." },
         { "en": "bones", "tr": "kemikler", "ex": "Bones hold your body up." },
         { "en": "skeleton", "tr": "iskelet", "ex": "All your bones together make your skeleton." },
         { "en": "muscles", "tr": "kaslar", "ex": "Muscles pull on bones to help you move." }

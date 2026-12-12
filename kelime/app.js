@@ -1,5 +1,5 @@
 /* Kelime Kâşifi: Novakid derslerindeki (ve Cambridge Movers/Flyers listelerindeki) kelimelerle resimli kelime testi.
-   Kelimeler: content/kelimeler.json. Görseller: ../img/kelime/index.json (Flux; yoksa emoji).
+   Kelimeler: content/kelimeler.json. Görseller: ../img/kelime/index.json (onaylı sembol setleri; görselsiz kelimede resim yok).
    "Nova'dan tekrar": Kaptan Nova sohbet analizlerinin tekrar kelimeleri (Gulce.store "gulce.nova", shared/nova.js)
    dinamik grup olarak kitaplığa katılır (görselsiz; yazılı sorular). Yıldıza çıkanlar listeden düşer.
    "Nova ile Dersler": ders terimleri (source "nova-ders") yalnız ders bitince açılır (gulce.dersler, dersKilidi).
@@ -102,10 +102,10 @@
     return kayit.kelimeler;
   }
 
-  /* Resim kutusu: Flux görseli varsa o, yoksa emoji, o da yoksa kelimenin baş harfi */
+  /* Resim kutusu: onaylı görsel varsa o; yoksa (kelime listesinde) kelimenin baş harfi. Emoji gösterilmez. */
   function pic(w, cls) {
     var box = el("div", "pic " + (cls || ""));
-    var fallback = function () { box.innerHTML = ""; box.appendChild(el("span", "emo", w.emoji || w.en.charAt(0).toUpperCase())); };
+    var fallback = function () { box.innerHTML = ""; box.appendChild(el("span", "emo", w.en.charAt(0).toUpperCase())); };
     var src = images[w.id];
     if (src && /^img\/kelime\/[a-z0-9-]+\.(webp|png|jpg)$/.test(src)) {
       var im = new Image(); im.alt = ""; im.src = "../" + src; im.onerror = fallback;
@@ -325,14 +325,14 @@
     },
     trWord: function (card, w) {
       ask(card, "How do you say it in English?", "İngilizcesi hangisi?", true);
-      var p = el("div", "prompt", w.tr + (w.emoji ? " " + w.emoji : ""));
+      var p = el("div", "prompt", w.tr);
       card.appendChild(p);
       textOptions(card, w, function (o) { return o.en; }, false);
     },
     spell: function (card, w) {
       ask(card, "Spell the word.", "Harfleri sıraya diz", true);
       var row = el("div", "row2");
-      row.appendChild(pic(w, "bigpic"));
+      if (K.hasPic(w, images)) row.appendChild(pic(w, "bigpic"));
       var right = el("div");
       right.appendChild(el("div", "tr", w.tr));
       right.appendChild(listenBtn(w.en));
@@ -363,8 +363,9 @@
       card.appendChild(el("div", "muted small", "Bir kez karıştırmak sorun değil."));
     },
     say: function (card, w) {
-      ask(card, "What is this? Say it in English!", "Bunun İngilizcesini sesli söyle", true);
-      card.appendChild(pic(w, "bigpic"));
+      var resimli = K.hasPic(w, images);
+      ask(card, resimli ? "What is this? Say it in English!" : "Say it in English!", "Bunun İngilizcesini sesli söyle", true);
+      if (resimli) card.appendChild(pic(w, "bigpic"));
       card.appendChild(el("div", "tr", w.tr));
       var heard = el("div", "heard");
       if (!window.GulceMic || !GulceMic.supported) { selfCheck(card, w); return; }

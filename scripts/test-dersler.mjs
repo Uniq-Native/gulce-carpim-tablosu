@@ -38,7 +38,7 @@ for (const d of L) {
     ok(typeof t.tr === "string" && t.tr && !/[<>]|https?:/.test(t.tr), tw + ": tr gerekli, HTML yok");
     ok(typeof t.ex === "string" && t.ex.split(/\s+/).length <= 14 && !/[<>]/.test(t.ex), tw + ": ex en çok 14 kelime");
     ok(new RegExp("\\b" + t.en.split(" ")[0].replace(/[-']/g, "."), "i").test(t.ex), tw + ": ex terimi içerir");
-    ok(t.emoji == null || (typeof t.emoji === "string" && t.emoji.length <= 8), tw + ": emoji tek emoji (yalnız birebir aynı şeyse)");
+    ok(t.emoji == null, tw + ": terimde emoji yok (kart görseli kelime/content/gorsel-secim.json'da)");
   }
   ok(Array.isArray(d.ornekler) && d.ornekler.length >= 4 && d.ornekler.length <= 6 && d.ornekler.every((x) => x && x.soru && x.cevap && x.soru.length <= 200 && x.cevap.length <= 200), w + ": 4-6 örnek, cevaplı");
 }
@@ -72,12 +72,16 @@ for (const g of gruplar) {
   const d = L.find((x) => x.id === g.ders);
   ok(g.words.length >= 4, g.id + ": en az 4 kelime");
   ok(g.title === (d.konu === "math" ? "Math words: " : "Science words: ") + d.baslik, g.id + ": başlık");
-  ok(g.words.every((w) => w.flux === false && d.terimler.some((t) => t.en === w.en && t.tr === w.tr && t.ex === w.ex && (t.emoji || null) === (w.emoji || null))), g.id + ": kelimeler dersin terimleri, Flux yok");
+  ok(g.words.every((w) => w.flux == null && w.emoji == null && d.terimler.some((t) => t.en === w.en && t.tr === w.tr && t.ex === w.ex)), g.id + ": kelimeler dersin terimleri, emoji/flux alanı yok");
 }
 ok(gruplar.flatMap((g) => g.words).filter((w) => w.cefr).length > 50, "ders kelimelerinde CEFR etiketleri (scripts/cefr-ekle.py)");
-// Soyut terimlerde emoji yok (kurucu kuralı)
-const soyut = ["product", "factor", "quotient", "gravity", "attract", "repel", "sum", "difference", "numerator", "denominator", "evaporation", "force"];
-ok(L.flatMap((d) => d.terimler).filter((t) => soyut.includes(t.en)).every((t) => !t.emoji), "soyut terimlerde emoji yok");
+// Soyut terimler görselsiz (kurucu kuralı): gorsel-secim.json'da "yok"
+{
+  const secim = JSON.parse(readFileSync(join(root, "kelime", "content", "gorsel-secim.json"), "utf8"));
+  const soyut = ["product", "factor", "quotient", "gravity", "attract", "repel", "sum", "difference", "numerator", "denominator", "evaporation", "force"];
+  const ws = gruplar.flatMap((g) => g.words).filter((w) => soyut.includes(w.en));
+  ok(ws.length > 0 && ws.every((w) => secim[w.id] && secim[w.id].karar === "yok"), "soyut terimler görselsiz (gorsel-secim.json: yok)");
+}
 
 /* ---------------- araçlar ve çift tetikleme ---------------- */
 const m = L.find((x) => x.id === "multiplication");
