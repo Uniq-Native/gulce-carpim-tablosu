@@ -13,7 +13,8 @@ const ok = (c, msg) => { checks++; if (!c) { fails++; console.error("HATA: " + m
 const same = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), msg + " -> " + JSON.stringify(a) + " beklenen " + JSON.stringify(b));
 
 // Hangi anahtarlar eşitlenir
-ok(B.syncable("gulce.stats") && B.syncable("gulce.kelime"), "Gülce anahtarları eşitlenmeli");
+ok(B.syncable("gulce.stats") && B.syncable("gulce.kelime") && B.syncable("gulce.konusma"), "Gülce anahtarları eşitlenmeli");
+ok(!B.syncable("gulce.konusma.veli"), "konuşma deneme kaydı eşitlenmemeli");
 ok(!B.syncable("gulce.stats.mira") && !B.syncable("gulce.stats.veli"), "isimli/veli kayıtları eşitlenmemeli");
 ok(!B.syncable("gulce.bulut.oturum") && !B.syncable("gulce.yedek.stats") && !B.syncable("baska"), "iç anahtarlar eşitlenmemeli");
 
@@ -50,7 +51,7 @@ if (A) ok(readFileSync(join(root, "firestore.rules"), "utf8").includes('"' + A.e
 if (A && A.veliEmail) ok(readFileSync(join(root, "firestore.rules"), "utf8").includes('"' + A.veliEmail + '"'), "firestore.rules ayardaki veliEmail'i içermeli");
 
 // gulce.js kullanan her sayfa önce bulut betiklerini yüklemeli; çarpım kendi deposunu kullanır
-const pages = ["index.html", "bolme/index.html", "kelime/index.html", "ingilizce/index.html", "veli/index.html", "okuma/index.html"];
+const pages = ["index.html", "bolme/index.html", "kelime/index.html", "ingilizce/index.html", "veli/index.html", "okuma/index.html", "konusma/index.html"];
 for (const p of pages) {
   const s = readFileSync(join(root, p), "utf8");
   const a = s.indexOf("bulut-ayar.js"), b = s.indexOf("shared/bulut.js"), g = s.indexOf("shared/gulce.js");
@@ -79,10 +80,14 @@ ok(carpim.includes("shared/bulut.js") && carpim.includes("GulceBulut.changed"), 
   ok(readFileSync(join(root, "veli/app.js"), "utf8").includes(String.raw`/^gulce\..+\.veli$/`), "veli/app.js aynı deneme desenini kullanmalı");
 }
 // Modüller kayda yalnız Gulce.store ile yazmalı (yoksa veli denemesi Gülce'nin kaydına karışır)
-for (const f of ["index.html", "bolme/app.js", "kelime/app.js", "ingilizce/app.js", "bilsem/app.js"]) {
+for (const f of ["index.html", "bolme/app.js", "kelime/app.js", "ingilizce/app.js", "bilsem/app.js", "konusma/app.js"]) {
   ok(!/localStorage\.setItem/.test(readFileSync(join(root, f), "utf8")), f + ": localStorage'a doğrudan yazmamalı");
 }
 ok(/id="deneme"[\s\S]*href="\.\.\/"/.test(readFileSync(join(root, "veli/index.html"), "utf8")), "veli ekranında 'Uygulamayı dene' bağlantısı olmalı");
+
+// Konuşma Worker'ı için ID token dışa açık olmalı (iç token() yenileme mantığını kullanır)
+ok(/api\.idToken = function/.test(readFileSync(join(root, "shared/bulut.js"), "utf8")), "bulut.js: api.idToken dışa açık olmalı");
+ok(typeof B.idToken === "undefined", "Node'da (tarayıcı dışı) idToken olmamalı");
 
 // Service worker listesindeki dosyalar var olmalı
 const sw = readFileSync(join(root, "sw.js"), "utf8");

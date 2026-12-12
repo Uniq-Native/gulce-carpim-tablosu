@@ -71,6 +71,17 @@
           "image": null,
           "progressKey": "gulce.kelime",
           "daily": true
+        },
+        {
+          "id": "konusma",
+          "href": "konusma/",
+          "title": "Konuşma Kapsülü",
+          "text": "Kaptan Nova ile İngilizce sesli sohbet: konuş, dinle, cevap ver.",
+          "glyph": "🎙️",
+          "color": "sky",
+          "image": null,
+          "progressKey": "gulce.konusma",
+          "daily": false
         }
       ]
     },

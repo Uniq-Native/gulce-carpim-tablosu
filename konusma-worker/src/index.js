@@ -2,7 +2,8 @@
    - API anahtarı yalnız Worker'ın gizli değişkeninde (GEMINI_API_KEY); sayfaya hiç gitmez.
    - Token yalnız Gülce Hub'a giriş yapmış iki hesaba verilir: istek Firebase ID token'ı taşır
      (Authorization: Bearer <idToken>), imza Google'ın securetoken anahtarlarıyla doğrulanır.
-   - Token tek kullanımlık; oturum 1 dakika içinde başlamalı, en çok 30 dakika sürer. Model kilitli.
+   - Token tek kullanımlık; oturum 1 dakika içinde başlamalı, en çok 30 dakika sürer. Yalnız model kilitli
+     (fieldMask "model"); sistem talimatı ve diğer ayarlar sayfanın setup mesajından gelir.
    Yayın: konusma-worker/ içinde `wrangler deploy` (README'de). */
 
 const PROJE = "project-9d70f88b-8cf8-4430-aa4";
@@ -67,6 +68,9 @@ async function geminiToken(env) {
       expireTime: new Date(now + 30 * 60e3).toISOString(),
       newSessionExpireTime: new Date(now + 60e3).toISOString(),
       bidiGenerateContentSetup: { model: MODEL },
+      /* Yalnız model kilitli. fieldMask boşken Google sayfanın setup'ını (sistem talimatı,
+         sessionResumption, ses algılama) tümüyle yok sayıp yalnız buradakini kullanıyor. */
+      fieldMask: "model",
     }),
   });
   const j = await r.json().catch(() => ({}));

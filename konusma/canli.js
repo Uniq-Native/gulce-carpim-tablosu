@@ -1,0 +1,251 @@
+/* Konuşma Kapsülü: Gemini Live protokolü (çıplak WebSocket, SDK yok).
+   Tarayıcıda window.GulceCanli, Node'da module.exports (scripts/test-konusma.mjs ve gerçek bağlantı denemesi
+   aynı kodu kullanır).
+
+   Belgeler (resmî): ai.google.dev/gemini-api/docs/live-guide, live-api/ephemeral-tokens, live-api/session-management,
+   ai.google.dev/api/live. Kısaca:
+   - Kısa ömürlü token (auth_tokens/...) yalnız v1beta'da ve "BidiGenerateContentConstrained" ucunda,
+     access_token sorgu parametresiyle kullanılır.
+   - İlk mesaj {setup}; sunucu {setupComplete} der. Ses: realtimeInput.audio {data: base64, mimeType: "audio/pcm;rate=16000"}
+     (16-bit PCM, 16 kHz, little-endian). Model sesi serverContent.modelTurn.parts[].inlineData (24 kHz 16-bit PCM).
+   - Araya girme: sunucu tarafı ses etkinliği algılama (VAD) Gülce'nin konuşmasını görünce üretimi keser,
+     serverContent.interrupted gelir; çalınmayı bekleyen ses atılır.
+   - Bağlantı ~10 dakikada kapanır (önce goAway {timeLeft}). sessionResumption açıkken sunucu
+     sessionResumptionUpdate {newHandle, resumable} yollar; yeni bağlantının setup'ına handle verilince konuşma
+     kaldığı yerden sürer. Belgeye göre aynı token (uses: 1 olsa da) expireTime içinde yeniden bağlanmak için
+     kullanılabilir; yine de olmazsa getToken() ile yeni token alınır. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.GulceCanli = api;
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var HOST = "wss://generativelanguage.googleapis.com";
+  var GIRIS_HIZI = 16000, CIKIS_HIZI = 24000;
+  var GIRIS_MIME = "audio/pcm;rate=16000";
+
+  /* Süre: oturum en çok 12 dk; 10. dakikada vedalaşma istenir. */
+  var SURE = { toplam: 12 * 60, veda: 10 * 60 };
+  function sureDurumu(gecen) {
+    gecen = Math.max(0, gecen || 0);
+    return { gecen: gecen, kalan: Math.max(0, SURE.toplam - gecen), veda: gecen >= SURE.veda, bitti: gecen >= SURE.toplam };
+  }
+  function sureYazi(sn) {
+    sn = Math.max(0, Math.ceil(sn));
+    var m = Math.floor(sn / 60), s = sn % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function wsUrl(token, surum) {
+    return HOST + "/ws/google.ai.generativelanguage." + (surum || "v1beta") +
+      ".GenerativeService.BidiGenerateContentConstrained?access_token=" + encodeURIComponent(token);
+  }
+
+  /* setup mesajı. Alan yerleri SDK'nın (liveConnectConfigToMldev) tel biçimiyle aynı:
+     responseModalities ve speechConfig generationConfig içinde, transkripsiyon ve sessionResumption setup'ın kökünde. */
+  function setupMesaji(o) {
+    o = o || {};
+    var s = {
+      model: o.model || "models/gemini-4-live",
+      generationConfig: { responseModalities: ["AUDIO"] },
+      systemInstruction: { parts: [{ text: String(o.talimat || "") }] },
+      realtimeInputConfig: {
+        automaticActivityDetection: {
+          /* Çocuk düşünürken durur: model hemen atlamasın */
+          endOfSpeechSensitivity: "END_SENSITIVITY_LOW",
+          silenceDurationMs: 800
+        }
+      },
+      sessionResumption: o.handle ? { handle: o.handle } : {},
+      contextWindowCompression: { slidingWindow: {} }
+    };
+    if (o.ses) s.generationConfig.speechConfig = { voiceConfig: { prebuiltVoiceConfig: { voiceName: o.ses } } };
+    if (o.altyazi !== false) { s.inputAudioTranscription = {}; s.outputAudioTranscription = {}; }
+    return { setup: s };
+  }
+
+  function sesMesaji(b64) { return { realtimeInput: { audio: { data: b64, mimeType: GIRIS_MIME } } }; }
+  function sesBittiMesaji() { return { realtimeInput: { audioStreamEnd: true } }; }
+  function metinMesaji(t) { return { realtimeInput: { text: String(t) } }; }
+
+  /* Sunucu mesajını sade olaylara çevirir. */
+  function coz(m) {
+    var o = { ses: [] };
+    if (!m || typeof m !== "object") return o;
+    if (m.setupComplete) o.hazir = true;
+    var sc = m.serverContent;
+    if (sc) {
+      var parts = (sc.modelTurn && sc.modelTurn.parts) || [];
+      parts.forEach(function (p) {
+        var d = p && (p.inlineData || p.inline_data);
+        if (d && d.data && /^audio\//.test(d.mimeType || d.mime_type || "audio/")) o.ses.push(d.data);
+      });
+      if (sc.interrupted) o.kesildi = true;
+      if (sc.turnComplete) o.turBitti = true;
+      if (sc.generationComplete) o.uretimBitti = true;
+      if (sc.inputTranscription && sc.inputTranscription.text) o.girisYazi = sc.inputTranscription.text;
+      if (sc.outputTranscription && sc.outputTranscription.text) o.cikisYazi = sc.outputTranscription.text;
+    }
+    if (m.goAway) o.ayril = sureSn(m.goAway.timeLeft);
+    var r = m.sessionResumptionUpdate;
+    if (r) o.devam = { handle: r.newHandle || null, resumable: !!r.resumable };
+    if (m.error) o.hata = m.error;
+    return o;
+  }
+  /* "8s", "1.5s" ya da {seconds} → saniye */
+  function sureSn(v) {
+    if (v == null) return 0;
+    if (typeof v === "number") return v;
+    if (typeof v === "string") return parseFloat(v) || 0;
+    if (typeof v === "object") return Number(v.seconds || 0) + Number(v.nanos || 0) / 1e9;
+    return 0;
+  }
+
+  /* ---------------- ses yardımcıları ---------------- */
+  function b64Bayt(bytes) {
+    var s = "", N = 0x8000;
+    for (var i = 0; i < bytes.length; i += N) s += String.fromCharCode.apply(null, bytes.subarray(i, i + N));
+    return btoa(s);
+  }
+  function baytB64(b64) {
+    var s = atob(b64), out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+  /* Int16 little-endian PCM → Float32 [-1, 1] */
+  function pcmFloat(bytes) {
+    var n = bytes.length >> 1, out = new Float32Array(n), dv = new DataView(bytes.buffer, bytes.byteOffset, n * 2);
+    for (var i = 0; i < n; i++) out[i] = dv.getInt16(i * 2, true) / 32768;
+    return out;
+  }
+
+  /* ---------------- oturum ---------------- */
+  /* Oturum({ getToken: () => Promise<token>, WebSocket, setup: {talimat, model, ses, altyazi}, surum,
+              olay: function(ad, veri) })
+     Olaylar: "durum" (baglaniyor | hazir | yeniden | kapandi), "kapandi" (neden), "ses" (base64 PCM 24k), "kesildi", "turBitti",
+              "girisYazi", "cikisYazi", "hata" ({kod, mesaj}), "ham" (her sunucu mesajı, deneme için). */
+  function Oturum(o) {
+    this.o = o;
+    this.WS = o.WebSocket || (typeof WebSocket !== "undefined" ? WebSocket : null);
+    this.token = null;
+    this.handle = null;
+    this.ws = null;
+    this.hazir = false;
+    this.bitti = false;
+    this.deneme = 0;
+    this.baglanti = 0;
+  }
+  Oturum.prototype.olay = function (ad, veri) { if (this.o.olay) try { this.o.olay(ad, veri); } catch (e) {} };
+
+  Oturum.prototype.baslat = function () {
+    var self = this;
+    this.olay("durum", "baglaniyor");
+    return Promise.resolve(this.o.getToken()).then(function (t) { self.token = t; return self._baglan(false); });
+  };
+
+  /* yeniden: true ise handle ile devam edilir. Dönüş: setupComplete gelince çözülen söz. */
+  Oturum.prototype._baglan = function (yeniden) {
+    var self = this, WS = this.WS;
+    var no = ++this.baglanti;
+    return new Promise(function (coz_, red) {
+      var ws, acildi = false, tamam = false;
+      try { ws = new WS(wsUrl(self.token, self.o.surum)); }
+      catch (e) { red(e); return; }
+      ws.binaryType = "arraybuffer";
+      var eski = self.ws;
+      ws.onopen = function () {
+        acildi = true;
+        ws.send(JSON.stringify(setupMesaji({
+          talimat: self.o.setup.talimat, model: self.o.setup.model, ses: self.o.setup.ses,
+          altyazi: self.o.setup.altyazi, handle: yeniden ? self.handle : null
+        })));
+      };
+      ws.onmessage = function (ev) {
+        metin(ev.data).then(function (txt) {
+          var m; try { m = JSON.parse(txt); } catch (e) { return; }
+          self.olay("ham", m);
+          var x = coz(m);
+          if (x.hazir && !tamam) {
+            tamam = true;
+            self.ws = ws; self.hazir = true; self.deneme = 0;
+            if (eski && eski !== ws) { try { eski.close(1000, "devam"); } catch (e) {} }
+            self.olay("durum", "hazir");
+            coz_();
+          }
+          if (ws !== self.ws) return; /* eski bağlantıdan gelen artıklar */
+          if (x.devam && x.devam.resumable && x.devam.handle) self.handle = x.devam.handle;
+          x.ses.forEach(function (b) { self.olay("ses", b); });
+          if (x.kesildi) self.olay("kesildi");
+          if (x.girisYazi) self.olay("girisYazi", x.girisYazi);
+          if (x.cikisYazi) self.olay("cikisYazi", x.cikisYazi);
+          if (x.turBitti) self.olay("turBitti");
+          if (x.hata) self.olay("hata", { kod: "sunucu", mesaj: JSON.stringify(x.hata) });
+          if (x.ayril != null && !self.bitti) self._yenidenBaglan();
+        });
+      };
+      ws.onerror = function () {};
+      ws.onclose = function (ev) {
+        if (!tamam) {
+          red(Object.assign(new Error("baglanti " + (ev && ev.code) + " " + (ev && ev.reason || "")), { code: ev && ev.code, acildi: acildi }));
+          return;
+        }
+        if (ws !== self.ws || self.bitti) return;
+        self.hazir = false;
+        self._yenidenBaglan();
+      };
+    });
+  };
+
+  /* goAway ya da beklenmedik kapanış: handle ile yeniden bağlan. Önce aynı token, olmazsa yeni token. */
+  Oturum.prototype._yenidenBaglan = function () {
+    var self = this;
+    if (this.bitti || this._baglaniyor) return;
+    if (!this.handle) { this.kapat("devam-yok"); return; }
+    this._baglaniyor = true;
+    this.olay("durum", "yeniden");
+    function dene(yeniToken) {
+      var p = yeniToken ? Promise.resolve(self.o.getToken()).then(function (t) { self.token = t; }) : Promise.resolve();
+      return p.then(function () { return self._baglan(true); });
+    }
+    dene(false).catch(function () { return dene(true); }).then(function () {
+      self._baglaniyor = false;
+    }, function (e) {
+      self._baglaniyor = false;
+      self.olay("hata", { kod: "yeniden", mesaj: String(e && e.message) });
+      self.kapat("yeniden-olmadi");
+    });
+  };
+
+  Oturum.prototype.gonder = function (m) {
+    if (!this.hazir || !this.ws || this.ws.readyState !== 1) return false;
+    this.ws.send(JSON.stringify(m));
+    return true;
+  };
+  Oturum.prototype.ses = function (b64) { return this.gonder(sesMesaji(b64)); };
+  Oturum.prototype.metin = function (t) { return this.gonder(metinMesaji(t)); };
+  Oturum.prototype.sesBitti = function () { return this.gonder(sesBittiMesaji()); };
+
+  Oturum.prototype.kapat = function (neden) {
+    if (this.bitti) return;
+    this.bitti = true; this.hazir = false;
+    try { if (this.ws) this.ws.close(1000, "bitti"); } catch (e) {}
+    this.olay("durum", "kapandi");
+    this.olay("kapandi", neden || "");
+  };
+
+  function metin(d) {
+    if (typeof d === "string") return Promise.resolve(d);
+    if (d && typeof d.text === "function") return d.text();
+    if (d instanceof ArrayBuffer) return Promise.resolve(new TextDecoder().decode(new Uint8Array(d)));
+    if (d && d.buffer) return Promise.resolve(new TextDecoder().decode(d));
+    return Promise.resolve(String(d));
+  }
+
+  return {
+    HOST: HOST, GIRIS_HIZI: GIRIS_HIZI, CIKIS_HIZI: CIKIS_HIZI, GIRIS_MIME: GIRIS_MIME, SURE: SURE,
+    sureDurumu: sureDurumu, sureYazi: sureYazi, wsUrl: wsUrl, setupMesaji: setupMesaji,
+    sesMesaji: sesMesaji, sesBittiMesaji: sesBittiMesaji, metinMesaji: metinMesaji, coz: coz,
+    b64Bayt: b64Bayt, baytB64: baytB64, pcmFloat: pcmFloat, Oturum: Oturum
+  };
+});

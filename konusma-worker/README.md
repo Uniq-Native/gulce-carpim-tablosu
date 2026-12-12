@@ -3,7 +3,7 @@
 Konuşma antrenmanı için Gemini Live kısa ömürlü token'ı (ephemeral token) verir. API anahtarı sayfaya hiç gitmez.
 
 - Adres: https://gulce-konusma.erkayaemre.workers.dev
-- `POST /token`, başlık `Authorization: Bearer <Firebase ID token>`: yalnız Gülce ve veli hesabına (`src/index.js` `IZINLI`) tek kullanımlık token döner: `{token, model, expireTime}`. Oturum 1 dakika içinde başlamalı, en çok 30 dakika. Model `gemini-4-live` kilitli.
+- `POST /token`, başlık `Authorization: Bearer <Firebase ID token>`: yalnız Gülce ve veli hesabına (`src/index.js` `IZINLI`) tek kullanımlık token döner: `{token, model, expireTime}`. Oturum 1 dakika içinde başlamalı, en çok 30 dakika. Yalnız model (`gemini-4-live`) kilitli: `fieldMask: "model"`. Maske boş bırakılırsa Google sayfanın setup mesajını (sistem talimatı, oturum devamı) yok sayar (12 Ara 2026 denemesi).
 - `GET /saglik`: `{ok, anahtar}` (anahtar yüklü mü).
 - İzinli kaynaklar: `https://uniq-native.github.io`, yerelde `localhost` / `127.0.0.1`.
 
