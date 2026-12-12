@@ -56,7 +56,7 @@ ok(/last chat/.test(T.basNotu("Gülce", true)) && !/last chat/.test(T.basNotu("G
 /* ---------------- sesli okuma talimatı (Okuma köşesi) ---------------- */
 {
   const ot = T.okumaTalimati({ ad: "Gülce", hikaye: "What are you doing?", sayfaNo: 2, sayfaSayisi: 9, metin: "I am singing." });
-  for (const p of ["Gülce", "8-9", "Turkey", "A1-A2", "reads a picture-book page aloud", "Listen", "skips a word", "misreads", "say JUST that word", "let her repeat", "Great! Next one.", "Well done, next page!", "sonraki_sayfa", "only once per page", "On the last page do not call", "very short", "Do not chat", "What are you doing?", "page 2 of 9", "\"I am singing.\"", "SAFETY", "personal information", "Gemini", "goodbye", "Are you still there?"])
+  for (const p of ["Gülce", "8-9", "Turkey", "A1-A2", "reads a picture-book page aloud", "Listen", "skips a word", "misreads", "say JUST that word", "let her repeat", "Great! Next page!", "Well done, next page!", "turns the page herself", "sonraki_sayfa", "only once per page", "On the last page do not call", "very short", "Do not chat", "What are you doing?", "page 2 of 9", "\"I am singing.\"", "SAFETY", "personal information", "Gemini", "goodbye", "Are you still there?"])
     ok(ot.includes(p), "okuma talimatında geçmeli: " + p);
   ok(!/How was your day/.test(ot) && !/WORDS TO PRACTISE/.test(ot) && !/LAST TIME/.test(ot), "okuma talimatı sohbete dalmaz (gün sorusu, kelime listesi, hafıza yok)");
   ok(!/pronounc|Gül-jeh|telaffuz/i.test(ot), "isim telaffuzu tarifi yok");

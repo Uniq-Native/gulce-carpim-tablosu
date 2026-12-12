@@ -7,8 +7,8 @@
    (girişsiz, günlük süre dolmuş, mikrofon izni yok, internet yok) sayfalar yine okunur; kısa bir not nedenini söyler.
    Gülce sayfayı kendi sesiyle okur, Captain Nova (Gemini Live; Captain Nova Konuşma Atölyesi'nin oturum motoru
    konusma/oturum.js) dinler, takıldığı kelimeyi söyler, sayfa sonunda kısa över. Talimat konusma/talimat.js okumaTalimati;
-   sayfa değişince yeni metin modele bağlam notu olarak gider (clientContent). Sayfa doğru okununca Nova kısa över ve
-   sonraki_sayfa aracını çağırır (Gemini Live function calling); sözü bitince sayfa kendiliğinden geçer (aracCagrisi).
+   sayfa değişince yeni metin modele bağlam notu olarak gider (clientContent). Sayfa doğru okununca Nova "Great! Next page!" der ve
+   sonraki_sayfa aracını çağırır (Gemini Live function calling); ileri düğmesi parlar, sayfayı Gülce çevirir (aracCagrisi).
    Türkçesi (hikayeler.json "tr") İngilizcenin altında küçük ve soluk: sesli okumada varsayılan açık (trNova), normal okumada
    "Türkçesi" anahtarıyla (trAcik). Türkçe metin Nova'ya gitmez. Gülce'nin transkripsiyonu sayfa metniyle
    hizalanır (hizala.js): okunan yeşil, atlanan/takılınan turuncu. Aynı günlük Nova süresinden düşer. En az 1 dk süren
@@ -145,6 +145,7 @@
   }
 
   function go(n, dir) {
+    ileriParla(false);
     if (!story) return;
     n = Math.max(0, Math.min(story.pages.length - 1, n));
     idx = n;
@@ -219,7 +220,7 @@
     },
     ui: {
       basliyor: function () {
-        nv = { story: story, idx: idx, sayfalar: {}, novaTur: "", gecis: -1 };
+        nv = { story: story, idx: idx, sayfalar: {}, novaTur: "" };
         sayfaKaydi(idx);
         $("novaSoz").textContent = "";
         $("novaBar").hidden = false; $("novaKalan").textContent = "";
@@ -238,7 +239,6 @@
       },
       arac: aracCagrisi,
       turKapat: function () {
-        if (nv && nv.gecis === idx) nv.gecisHazir = true; /* "Great! Next one." turu bitti: ses susunca sayfa geçer */
         if (!nv || !nv.novaTur.trim()) return;
         var k = sayfaKaydi(idx);
         /* Gülce bu sayfayı okumaya başladıktan sonraki kısa Nova turları yardım sayılır (açılış cümlesi sayılmaz) */
@@ -256,31 +256,17 @@
   var NOVA_YAZI = { izin: "Nova geliyor… Tarayıcı mikrofonu sorarsa Allow (İzin ver) de.", baglaniyor: "Nova geliyor…",
     dinliyorum: "Oku, Captain Nova dinliyor", konusuyor: "Captain Nova konuşuyor", yeniden: "Bağlantı tazeleniyor…" };
 
-  /* Nova sayfanın doğru okunduğuna karar verip sonraki_sayfa'yı çağırdı: kısa övgüsü bitince sayfa kendiliğinden geçer.
-     Çift tetikleme koruması: sayfa başına tek bekleyen geçiş; Gülce bu arada elle geçerse (sayfaDegisti) bekleyen silinir.
-     Son sayfada geçiş yok (kapanış övgüsü kalır). Yanıt SILENT: model yanıta konuşmaz. */
-  var gecisSaat = 0;
+  /* Nova sayfanın doğru okunduğuna karar verip sonraki_sayfa'yı çağırdı ("Great! Next page!"): sayfa kendiliğinden GEÇMEZ,
+     ileri düğmesi parlar; sayfayı Gülce çevirir (go → parlama söner). Son sayfada parlama yok (kapanış övgüsü kalır).
+     Yanıt SILENT: model yanıta konuşmaz. */
   function aracCagrisi(a) {
     var sessiz = { result: "ok", scheduling: "SILENT" };
     if (!nv || !story || nv.story !== story || a.ad !== T.SONRAKI_SAYFA) return sessiz;
     if (idx >= story.pages.length - 1) return { result: "This is the last page. Praise the whole story instead.", scheduling: "SILENT" };
-    if (nv.gecis === idx || sayfaKaydi(idx).otoGecti) return sessiz;
-    nv.gecis = idx; nv.gecisHazir = false; nv.gecisZaman = Date.now();
-    clearInterval(gecisSaat);
-    gecisSaat = setInterval(gecisDenetle, 150);
+    ileriParla(true);
     return sessiz;
   }
-  function gecisDenetle() {
-    if (!nv || nv.gecis !== idx || !novaAktif()) { clearInterval(gecisSaat); if (nv) nv.gecis = -1; return; }
-    var gecen = Date.now() - nv.gecisZaman;
-    /* tur bitti ve ses sustu; tur sonu hiç gelmezse 8 sn sonra yine geçer */
-    if ((nv.gecisHazir && !K.caliyor() && gecen > 400) || gecen > 8000) {
-      clearInterval(gecisSaat);
-      var n = nv.gecis; nv.gecis = -1;
-      sayfaKaydi(n).otoGecti = true;
-      if (story && idx === n && n < story.pages.length - 1) go(n + 1, 1);
-    }
-  }
+  function ileriParla(acik) { var b = $("nextBtn"); if (b) b.classList.toggle("parla", !!acik); }
 
   function novaAktif() { return !!(K && K.aktif()); }
   function sayfaKaydi(i) { return nv.sayfalar[i] || (nv.sayfalar[i] = { okunan: "", novaTurlar: [], yardim: [], gecildi: false }); }
@@ -349,7 +335,7 @@
   function sayfaDegisti(n) {
     var onceki = nv.sayfalar[nv.idx];
     if (onceki && onceki.okunan.trim()) onceki.gecildi = true;
-    nv.idx = n; nv.novaTur = ""; nv.gecis = -1; nv.gecisHazir = false;
+    nv.idx = n; nv.novaTur = ""; ileriParla(false);
     sayfaKaydi(n);
     $("novaSoz").textContent = "";
     var not_ = T.sayfaNotu({ ad: G.KID, sayfaNo: n + 1, sayfaSayisi: story.pages.length, metin: story.pages[n].text });

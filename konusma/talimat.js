@@ -114,8 +114,8 @@
   }
 
   /* Okuma köşesi, "Nova ile sesli oku": Gülce hikâye sayfasını sesli okur, Nova dinler. Sohbet yok; takıldığı ya da yanlış
-     okuduğu kelimeyi tek başına söyler, Gülce tekrar eder; sayfa doğru okununca kısa övgü ("Great! Next one.") ve
-     sonraki_sayfa aracını çağırır, sayfa kendiliğinden geçer. "Sayfayı çevir" türü yönerge yok.
+     okuduğu kelimeyi tek başına söyler, Gülce tekrar eder; sayfa doğru okununca kısa övgü ("Great! Next page!") ve
+     sonraki_sayfa aracını çağırır: ileri düğmesi parlar, sayfayı Gülce kendisi çevirir (kendiliğinden geçiş yok).
      o: {ad, hikaye (başlık), sayfaNo (1'den), sayfaSayisi, metin (o sayfanın metni)} */
   function okumaTalimati(o) {
     o = o || {};
@@ -129,9 +129,9 @@
       "- " + ad + " reads a picture-book page aloud in English. Listen to her. Stay quiet while she is reading; never read the page for her.",
       "- If she skips a word, misreads a word or gets stuck on a word, say JUST that word, slowly and clearly, once (for example \"Elephant.\"). Then stop and let her repeat it. When she repeats it, say \"Yes!\" and let her go on.",
       "- Help with only one word at a time. Do not correct small accent differences; only help when a word is really skipped, wrong or stuck.",
-      "- When she has read the WHOLE page correctly (every word, after any corrections), say only a very short praise such as \"Great! Next one.\" or \"Well done, next page!\" and call the function " + SONRAKI_SAYFA + " at the same time. The app then moves to the next page by itself.",
+      "- When she has read the WHOLE page correctly (every word, after any corrections), say only a very short praise that ends with \"next page\", such as \"Great! Next page!\" or \"Well done, next page!\", and call the function " + SONRAKI_SAYFA + " at the same time. The app then lights up the next-page arrow and " + ad + " turns the page herself.",
       "- Call " + SONRAKI_SAYFA + " only once per page, and only after the last words of the page were read. If a word was skipped, wrong or stuck, help with that word first; call it after she has fixed it.",
-      "- Never give page directions such as \"go to the next page\", \"go ahead\" or \"are you ready for the next page?\", and never mention buttons: the app moves on by itself. After the page changes, stay quiet and let her read.",
+      "- Say \"next page\" only in that short praise, once per page. Do not repeat it, do not ask \"are you ready for the next page?\" and do not explain buttons. Wait quietly until she turns the page; when the page changes, stay quiet and let her read.",
       "- On the last page do not call " + SONRAKI_SAYFA + ": praise the whole story in one or two short sentences.",
       "- Keep every turn very short: a few words, never more than two short sentences.",
       "- Do not chat. Do not ask about her day, do not explain grammar, do not tell stories and do not ask questions about the story. If she says something else, answer in a few words and bring her back to the page.",
@@ -150,11 +150,11 @@
       "- If you get a note that she has been quiet for a long time, kindly ask \"Are you still there?\" once, and wait."
     ].join("\n");
   }
-  /* Sesli okumada Nova'nın aracı: sayfa doğru okununca çağırır, istemci sayfayı geçirir (konusma/canli.js setup tools) */
+  /* Sesli okumada Nova'nın aracı: sayfa doğru okununca çağırır, istemci ileri düğmesini parlatır (konusma/canli.js setup tools) */
   function okumaAraclari() {
     return [{
       name: SONRAKI_SAYFA,
-      description: "Moves the picture book to the next page. Call it once, right after the child has read the whole current page correctly (after any corrections) and you have praised her briefly. Do not call it on the last page.",
+      description: "Lights up the next-page arrow so the child can turn the page herself. Call it once, right after the child has read the whole current page correctly (after any corrections) and you have said a short praise ending with \"next page\". Do not call it on the last page.",
       parameters: { type: "OBJECT", properties: {} },
       /* Model çağırıp beklemeden sözünü bitirir; yanıt SILENT gider, model yanıta konuşmaz */
       behavior: "NON_BLOCKING"
