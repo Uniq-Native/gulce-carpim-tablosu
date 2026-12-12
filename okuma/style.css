@@ -70,6 +70,44 @@ body.reading .bar { display: none; }
 .listen:active { transform: translateY(3px); box-shadow: 0 1px 0 #3A8CC2; }
 .listen.on { background: var(--aurora); box-shadow: 0 4px 0 #2BA88D; animation: glow 1.2s ease-in-out infinite; }
 @keyframes glow { 50% { filter: brightness(1.12); } }
+.pbtns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+@media (orientation: portrait), (max-width: 699px) { .pbtns { justify-content: center; } }
+
+/* ---------- Nova ile sesli oku ---------- */
+.nova-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px 12px 16px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--nova); color: #140B4A; font-weight: 800; font-size: 18px; box-shadow: 0 4px 0 #6B5CD6; }
+.nova-btn .ic { font-size: 22px; line-height: 1; }
+.nova-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #6B5CD6; }
+.nova-btn:disabled { opacity: .45; cursor: default; transform: none; box-shadow: 0 4px 0 #6B5CD6; }
+.listen:disabled { opacity: .45; cursor: default; transform: none; }
+.nova-not { margin: -6px 0 0; color: var(--muted); max-width: 46ch; line-height: 1.4; }
+.nova-not.err { color: var(--coral); }
+.nova-not.ok { color: var(--aurora); }
+.nova-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 10px 12px; border-radius: 16px;
+  border: 1px solid rgba(155,140,255,.5); background: linear-gradient(90deg, rgba(155,140,255,.18), rgba(155,140,255,.06)); }
+.nova-yuz { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: rgba(155,140,255,.25);
+  transform: scale(calc(1 + var(--duzey, 0) * .25)); transition: transform .08s; }
+.nova-bar[data-durum="konusuyor"] .nova-yuz { background: rgba(255,209,102,.35); animation: glow 1.2s ease-in-out infinite; }
+.nova-bar[data-durum="baglaniyor"] .nova-yuz, .nova-bar[data-durum="izin"] .nova-yuz, .nova-bar[data-durum="yeniden"] .nova-yuz { animation: glow .8s ease-in-out infinite; }
+.nova-yazi { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nova-yazi b { font-size: 16px; }
+.nova-yazi span { color: var(--muted); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nova-kalan { flex: none; font-family: var(--num); font-weight: 800; font-size: 18px; color: var(--sky); font-variant-numeric: tabular-nums; }
+.nova-kalan.az { color: var(--star); }
+/* Hizalama: okunan yeşil, atlanan ya da takılınan turuncu (altı çizili; renk körlüğüne karşı) */
+.words .w-okundu, .lejant .w-okundu { color: var(--lime); }
+.words .w-atlandi, .words .w-yardim, .lejant .w-atlandi { color: #FFA24C; text-decoration: underline wavy rgba(255,162,76,.8); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.words .w-bekliyor { color: var(--text); }
+.lejant { margin: -8px 0 0; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+.lejant .w-okundu::before, .lejant .w-atlandi::before { content: "●"; margin-right: 4px; text-decoration: none; display: inline-block; }
+.lejant .w-atlandi { text-underline-offset: 4px; }
+.partynot { font-size: 15px; color: var(--aurora); }
+@media (max-width: 520px) {
+  .nova-bar { gap: 8px; padding: 8px; }
+  .nova-yuz { width: 36px; height: 36px; font-size: 20px; }
+  .nova-yazi span { display: none; }
+}
+
 .finish { display: flex; flex-direction: column; gap: 14px; width: 100%; }
 .bitti { align-self: flex-start; font-size: 22px; padding: 16px 34px; }
 .credit-box { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }

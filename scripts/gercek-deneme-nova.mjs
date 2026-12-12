@@ -3,6 +3,9 @@
 //   node scripts/gercek-deneme-nova.mjs analiz   sahte bir dökümü Worker'ın analiz işleviyle (konusma-worker/src/analiz.js) çözümler
 //   node scripts/gercek-deneme-nova.mjs canli    konusma/canli.js + talimat.js ile Gemini Live'a bağlanır (Worker'daki token gövdesi),
 //        hafızalı açılışı ve kısa token ömrünün (OMUR, varsayılan 120 sn) oturumu kesişini gösterir. Ses macOS `say` ile üretilir.
+//   node scripts/gercek-deneme-nova.mjs okuma    Okuma köşesindeki "Nova ile sesli oku": okumaTalimati ile bağlanır, bir sayfayı bir
+//        kelimeyi atlayıp birini yanlış okuyarak seslendirir (say), Nova'nın düzeltmesini, tekrarı, sayfa notunu (clientContent)
+//        ve son sayfa övgüsünü gösterir; sonra okuma/hizala.js hizalamasını ve tur:"okuma" analizini (Worker'ın işlevi) yazar.
 import { createRequire } from "node:module";
 import { readFileSync, rmSync, mkdtempSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -44,7 +47,8 @@ if (kip === "analiz") {
   console.log(JSON.stringify(a, null, 1));
   process.exit(0);
 }
-if (kip !== "canli") { console.error("kip: analiz | canli"); process.exit(1); }
+if (kip === "okuma") { await okumaDenemesi(); process.exit(0); }
+if (kip !== "canli") { console.error("kip: analiz | canli | okuma"); process.exit(1); }
 
 const C = req(W + "konusma/canli.js"), T = req(W + "konusma/talimat.js"), N = req(W + "shared/nova.js");
 const gecici = mkdtempSync(join(tmpdir(), "nova-"));
@@ -98,3 +102,89 @@ while (!kapandi && Date.now() - t0 < (OMUR + 150) * 1000) { o.ses(sessiz.toStrin
 const d = C.sureDurumu(OMUR - 60, (Date.now() - t0) / 1000);
 console.log(ts(), "sonuç: kapandi=", kapandi, "son kopma=", JSON.stringify(o.sonKopma || null), "istemcinin kararı (kalan sn " + d.kalan.toFixed(0) + "):", kapandi ? C.kapanisNedeni(d.kalan) : "-");
 o.kapat("bitti"); process.exit(0);
+
+/* ---------------- okuma: Nova ile sesli oku ---------------- */
+async function okumaDenemesi() {
+  const C = req(W + "konusma/canli.js"), T = req(W + "konusma/talimat.js"), H = req(W + "okuma/hizala.js");
+  const bank = JSON.parse(readFileSync(W + "okuma/content/hikayeler.json", "utf8"));
+  const hikaye = bank.stories.find((x) => x.id === "0001"); // "A very tall man", 12 sayfa
+  const S1 = 10, S2 = 11; // "He sat on a very high chair. He ate with a very long fork." → son sayfa
+  // Gülce'nin okuması: "high" atlanır, "fork" yerine "fox" okunur; sonra Nova'nın söylediğini tekrar eder; son sayfayı doğru okur
+  const sesler = {
+    hatali: "He sat on a very chair. He ate with a very long fox.",
+    tekrar: "Fork.",
+    sonSayfa: hikaye.pages[S2].text
+  };
+  const gecici = mkdtempSync(join(tmpdir(), "nova-okuma-"));
+  process.on("exit", () => rmSync(gecici, { recursive: true, force: true }));
+  const pcm = {};
+  for (const [ad, metin] of Object.entries(sesler)) {
+    const yol = join(gecici, ad + ".wav");
+    execFileSync("say", ["-v", "Samantha", "-r", "150", metin, "-o", yol, "--data-format=LEI16@16000"]);
+    const wav = readFileSync(yol); pcm[ad] = wav.subarray(wav.indexOf(Buffer.from("data")) + 8);
+  }
+  const t0 = Date.now(); const ts = () => ((Date.now() - t0) / 1000).toFixed(1) + "s";
+  async function token() {
+    const now = Date.now();
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/auth_tokens", { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+      body: JSON.stringify({ uses: 1, expireTime: new Date(now + 240e3).toISOString(), newSessionExpireTime: new Date(now + 60e3).toISOString(), bidiGenerateContentSetup: { model: "models/gemini-4-live" }, fieldMask: "model" }) });
+    const j = await r.json(); if (!r.ok) throw new Error("token " + r.status + " " + (j.error && j.error.message));
+    return j.name;
+  }
+  let sayfa = S1, nova = "", ben = "", kapandi = null;
+  const turlar = [], dokum = [], sayfaKaydi = { [S1]: { okunan: "", novaTurlar: [] }, [S2]: { okunan: "", novaTurlar: [] } };
+  const dokumEkle = (kim, v) => { const son = dokum[dokum.length - 1]; if (son && son.kim === kim) son.metin += v; else dokum.push({ kim, metin: v }); };
+  const o = new C.Oturum({ getToken: token,
+    setup: { talimat: T.okumaTalimati({ ad: "Gülce", hikaye: hikaye.title, sayfaNo: S1 + 1, sayfaSayisi: hikaye.pages.length, metin: hikaye.pages[S1].text }) },
+    olay: (ad, v) => {
+      if (ad === "cikisYazi") { nova += v; dokumEkle("nova", v); }
+      else if (ad === "girisYazi") { ben += v; sayfaKaydi[sayfa].okunan += v; dokumEkle("cocuk", v); }
+      else if (ad === "turBitti" || ad === "kesildi") {
+        if (ben.trim()) console.log(ts(), "GÜLCE (ASR):", ben.trim());
+        if (nova.trim()) { console.log(ts(), "NOVA" + (ad === "kesildi" ? " (kesildi)" : "") + ":", nova.trim()); turlar.push(nova.trim()); if (sayfaKaydi[sayfa].okunan.trim()) sayfaKaydi[sayfa].novaTurlar.push(nova.trim()); }
+        nova = ""; ben = "";
+      }
+      else if (ad === "hata") console.log(ts(), "hata:", JSON.stringify(v).slice(0, 300));
+      else if (ad === "kapandi") { kapandi = v; }
+    } });
+  await o.baslat();
+  console.log(ts(), "bağlandı; sayfa", S1 + 1, JSON.stringify(hikaye.pages[S1].text));
+  const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+  const sessiz = Buffer.alloc(3200).toString("base64");
+  const turBekle = async (n, ms) => { const s = Date.now(); while (turlar.length < n && Date.now() - s < ms && !kapandi) { o.ses(sessiz); await bekle(100); } };
+  const konus = async (b) => { for (let i = 0; i < b.length; i += 3200) { o.ses(b.subarray(i, i + 3200).toString("base64")); await bekle(100); } };
+  const sus = async (ms) => { const s = Date.now(); while (Date.now() - s < ms && !kapandi) { o.ses(sessiz); await bekle(100); } };
+  o.metin(T.okumaBasNotu("Gülce", S1 + 1));
+  await turBekle(1, 20000);
+  console.log(ts(), "— Gülce okuyor (\"high\" atlandı, \"fork\" yerine \"fox\"):", sesler.hatali);
+  let n = turlar.length;
+  await konus(pcm.hatali); await turBekle(n + 1, 20000); await sus(4000);
+  console.log(ts(), "— Gülce tekrar ediyor: Fork.");
+  n = turlar.length;
+  await konus(pcm.tekrar); await turBekle(n + 1, 15000); await sus(4000);
+  sayfa = S2;
+  const not_ = T.sayfaNotu({ ad: "Gülce", sayfaNo: S2 + 1, sayfaSayisi: hikaye.pages.length, metin: hikaye.pages[S2].text });
+  console.log(ts(), "— sayfa çevrildi, bağlam notu (clientContent) gitti:", o.bilgi(not_));
+  n = turlar.length;
+  await sus(3000);
+  console.log(ts(), "sayfa notundan sonra 3 sn içinde Nova turu:", turlar.length - n, "(beklenen 0)");
+  console.log(ts(), "— Gülce son sayfayı doğru okuyor");
+  n = turlar.length;
+  await konus(pcm.sonSayfa); await turBekle(n + 1, 20000); await sus(3000);
+  const secs = Math.round((Date.now() - t0) / 1000);
+  o.kapat("bitti");
+  console.log("\n=== Hizalama (okuma/hizala.js) ===");
+  const sayfalar = [];
+  for (const i of [S1, S2]) {
+    const k = sayfaKaydi[i], yardim = H.yardimKelimeleri(k.novaTurlar, hikaye.pages[i].text);
+    const r = H.hizala(hikaye.pages[i].text, k.okunan, { yardim, bitti: true });
+    console.log("sayfa " + (i + 1) + ":", r.kelimeler.map((w) => (w.durum === "okundu" ? w.yazi : w.durum === "bos" ? w.yazi : "[" + w.yazi + ":" + w.durum + "]")).join(" "), "| oran", r.oran);
+    sayfalar.push({ no: i + 1, metin: hikaye.pages[i].text, oran: r.oran, atlanan: r.atlanan, yardim: r.yardim });
+  }
+  console.log("\n=== Analiz (tur: okuma, " + secs + " sn) ===");
+  const d = dokumDogrula({ tur: "okuma", hikaye: hikaye.title, dokum, sureSn: secs, ad: "Gülce", sayfalar }, 5000);
+  const t = Date.now();
+  const a = await analizYap(process.env.GEMINI_API_KEY, d);
+  console.log("süre ms", Date.now() - t);
+  console.log(JSON.stringify(a, null, 1));
+}

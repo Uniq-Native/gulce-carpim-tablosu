@@ -245,7 +245,9 @@
     renderNova(nova);
   }
 
-  /* Sohbet raporları: son 7 günün en sık zorlandıkları + her sohbetin özeti (en yeni önce) */
+  /* Sohbet raporları: son 7 günün en sık zorlandıkları + her sohbetin özeti (en yeni önce).
+     Okuma köşesindeki "Nova ile sesli oku" oturumları da burada, "Sesli okuma" etiketiyle (hikâye, akıcılık, takıldıkları). */
+  var AKICILIK = { akici: "Akıcı", gelisiyor: "Gelişiyor", zorlaniyor: "Zorlanıyor" };
   function renderNova(nova) {
     var box = $("novaRapor"); box.textContent = "";
     var kayit = N.oku(nova), list = kayit.oturumlar.slice().reverse();
@@ -257,18 +259,27 @@
       sik.forEach(function (x) { cp.appendChild(el("span", "cip", x.metin + (x.sayi > 1 ? " ×" + x.sayi : ""))); });
       box.appendChild(cp);
     }
-    box.appendChild(el("h3", null, "Sohbetler"));
+    box.appendChild(el("h3", null, "Sohbetler ve sesli okumalar"));
     list.forEach(function (o, i) {
       var det = el("details", "sohbet"); if (i === 0) det.open = true;
+      var okuma = N.okumaMi(o), ok = o.okuma || {};
       var sm = el("summary");
       sm.appendChild(el("b", null, o.date.slice(8) + "." + o.date.slice(5, 7) + (o.time ? " " + o.time : "")));
+      if (okuma) sm.appendChild(el("span", "tur-etiket", "Sesli okuma"));
       sm.appendChild(el("span", null, mins(o.secs) + (o.seviye ? " · " + o.seviye : "")));
       det.appendChild(sm);
-      if (o.ozet) det.appendChild(el("p", null, o.ozet));
       var satir = function (baslik, items) {
         if (!items || !items.length) return;
         var p = el("p", "rsatir"); p.appendChild(el("b", null, baslik + ": ")); p.appendChild(document.createTextNode(items.join(", "))); det.appendChild(p);
       };
+      if (okuma) {
+        if (o.hikaye) satir("Hikâye", [o.hikaye]);
+        var ak = AKICILIK[ok.akicilik];
+        if (ak || ok.oran != null) satir("Akıcılık", [(ak || "") + (ak && ok.oran != null ? " · " : "") + (ok.oran != null ? "okunan kelime %" + Math.round(ok.oran * 100) : "")]);
+        if (ok.veliOzeti) det.appendChild(el("p", null, ok.veliOzeti));
+        satir("Takıldığı kelimeler", ok.takildigi);
+      }
+      if (o.ozet && !(okuma && ok.veliOzeti)) det.appendChild(el("p", null, o.ozet));
       satir("Zorlandıkları", o.zorlandigi);
       if (o.hatalar && o.hatalar.length) {
         det.appendChild(el("b", "rbas", "Hatalar"));

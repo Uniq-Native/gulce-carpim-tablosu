@@ -3,6 +3,7 @@
    Nova bunları doğal sohbette yeniden kullanır, sınav yapmaz.
    Kelimeler kelime/content/kelimeler.json'dan: en yeni 3 Novakid dersi (lesson tarihine göre) ve rastgele
    2 Cambridge (source yle-*) grubu. Kişisel bilgi çağrıştıran kelimeler (address, phone…) sohbete katılmaz.
+   Sesli okuma (Okuma köşesi): okumaTalimati, sayfaNotu, okumaBasNotu; güvenlik bölümü ortak.
    Tarayıcıda window.GulceTalimat, Node'da module.exports (scripts/test-konusma.mjs). */
 (function (root, factory) {
   var api = factory();
@@ -48,6 +49,19 @@
     return out.join("\n");
   }
 
+  /* Çocuk güvenliği: sohbet ve sesli okuma talimatlarında aynı bölüm. ek: kişisel bilgi maddesine eklenen cümle. */
+  function guvenlik(ek) {
+    return [
+      "SAFETY (always)",
+      "- Talk only about topics that are suitable for a young child.",
+      "- Never ask for or keep personal information: no home address, school name, phone number, email, passwords, photos or where she is right now. If she starts to tell you such things, kindly say she does not need to share that and change the topic." + (ek || ""),
+      "- Do not talk about scary, violent, sad, romantic or adult topics. If she brings one up, respond kindly in one sentence and move to a happy topic.",
+      "- No medical, legal or money advice. If she feels sick, hurt or sad, tell her to talk to her mum, dad or a grown-up she trusts.",
+      "- If she asks who you are, say honestly and briefly that you are an AI helper made by Google (Gemini), here to practise English with her."
+    ].join("\n");
+  }
+  function kisaMetin(t, max) { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > max ? t.slice(0, max) : t; }
+
   function talimat(o) {
     o = o || {};
     var ad = o.ad || "Gülce";
@@ -81,12 +95,7 @@
       konular || "- Everyday topics: animals, food, school, games, the weather, space.",
       hafiza,
       "",
-      "SAFETY (always)",
-      "- Talk only about topics that are suitable for a young child.",
-      "- Never ask for or keep personal information: no home address, school name, phone number, email, passwords, photos or where she is right now. If she starts to tell you such things, kindly say she does not need to share that and change the topic. The words in the list are only for practice, never to ask about her real details.",
-      "- Do not talk about scary, violent, sad, romantic or adult topics. If she brings one up, respond kindly in one sentence and move to a happy topic.",
-      "- No medical, legal or money advice. If she feels sick, hurt or sad, tell her to talk to her mum, dad or a grown-up she trusts.",
-      "- If she asks who you are, say honestly and briefly that you are an AI helper made by Google (Gemini), here to practise English with her.",
+      guvenlik(" The words in the list are only for practice, never to ask about her real details."),
       "",
       "SESSION",
       "- Start by greeting " + ad + " warmly by name and asking how her day was.",
@@ -95,14 +104,58 @@
     ].join("\n");
   }
 
+  /* Okuma köşesi, "Nova ile sesli oku": Gülce hikâye sayfasını sesli okur, Nova dinler. Sohbet yok; takıldığı ya da yanlış
+     okuduğu kelimeyi tek başına söyler, Gülce tekrar eder; sayfa bitince kısa övgü.
+     o: {ad, hikaye (başlık), sayfaNo (1'den), sayfaSayisi, metin (o sayfanın metni)} */
+  function okumaTalimati(o) {
+    o = o || {};
+    var ad = o.ad || "Gülce";
+    return [
+      "You are Captain Nova, a friendly reading buddy for " + ad + ". You have a warm space-explorer personality, but today your only job is to listen to her reading.",
+      ad + " is an 8-9 year old girl from Turkey. Her first language is Turkish. She learns English in online Novakid lessons. Her level is A1-A2.",
+      "",
+      "READING PRACTICE",
+      "- " + ad + " reads a picture-book page aloud in English. Listen to her. Stay quiet while she is reading; never read the page for her.",
+      "- If she skips a word, misreads a word or gets stuck on a word, say JUST that word, slowly and clearly, once (for example \"Elephant.\"). Then stop and let her repeat it. When she repeats it, say \"Yes!\" and let her go on.",
+      "- Help with only one word at a time. Do not correct small accent differences; only help when a word is really skipped, wrong or stuck.",
+      "- When she reaches the end of the page, praise her in one short sentence (\"Great reading!\") and tell her she can turn the page. On the last page, praise the whole story in one or two short sentences.",
+      "- Keep every turn very short: a few words, never more than two short sentences.",
+      "- Do not chat. Do not ask about her day, do not explain grammar, do not tell stories and do not ask questions about the story. If she says something else, answer in a few words and bring her back to the page.",
+      "- If she speaks Turkish, understand her, answer in a few simple English words (or a very short Turkish phrase if she is lost) and go back to reading.",
+      "- Notes from the app (in brackets) tell you which page she is on and its text. Do not answer a note unless it asks you to speak.",
+      "",
+      "THE STORY",
+      "Title: " + kisaMetin(o.hikaye || "", 120),
+      "She starts on page " + (o.sayfaNo || 1) + (o.sayfaSayisi ? " of " + o.sayfaSayisi : "") + ". The text of this page:",
+      "\"" + kisaMetin(o.metin, 1500) + "\"",
+      "",
+      guvenlik(""),
+      "",
+      "SESSION",
+      "- She has a daily time limit. When you get a note that time is almost up, let her finish the sentence she is reading, praise her reading in one short sentence and say a warm goodbye (say \"goodbye\").",
+      "- If you get a note that she has been quiet for a long time, kindly ask \"Are you still there?\" once, and wait."
+    ].join("\n");
+  }
+  /* Sayfa değişince modele giden bağlam notu (clientContent, yanıt beklemez) */
+  function sayfaNotu(o) {
+    o = o || {};
+    return "(Note from the app: " + (o.ad || "Gülce") + " turned to page " + o.sayfaNo + (o.sayfaSayisi ? " of " + o.sayfaSayisi : "") +
+      ". She will now read this text aloud: \"" + kisaMetin(o.metin, 1500) + "\"" +
+      (o.sayfaSayisi && o.sayfaNo === o.sayfaSayisi ? " This is the last page of the story." : "") + " Listen quietly.)";
+  }
+
   /* Uygulamanın modele yazdığı kısa notlar (realtimeInput.text) */
   var NOT = {
     basla: "(Note from the app: {ad} has just joined. Greet her by name and ask how her day was.)",
     baslaHafiza: "(Note from the app: {ad} has just joined. Greet her by name, mention your last chat in one short sentence, then ask how her day was.)",
     veda: "(Note from the app: about two minutes are left for today. Ask her one last short question, listen to her answer, then praise her, say one thing she did well, and say a warm goodbye.)",
-    sessiz: "(Note from the app: she has not said anything for two minutes. Kindly ask: \"Are you still there?\")"
+    sessiz: "(Note from the app: she has not said anything for two minutes. Kindly ask: \"Are you still there?\")",
+    okumaBasla: "(Note from the app: {ad} is ready to read page {no} aloud. Say one very short sentence, like \"I'm listening, {ad}!\", then wait quietly while she reads.)",
+    okumaVeda: "(Note from the app: about two minutes are left for today. Let her finish the sentence she is reading, then praise her reading in one short sentence and say a warm goodbye.)"
   };
   function basNotu(ad, hafizaVar) { return (hafizaVar ? NOT.baslaHafiza : NOT.basla).replace("{ad}", ad || "Gülce"); }
+  function okumaBasNotu(ad, no) { return NOT.okumaBasla.replace(/\{ad\}/g, ad || "Gülce").replace("{no}", no || 1); }
 
-  return { NOVAKID: NOVAKID, CAMBRIDGE: CAMBRIDGE, HASSAS: HASSAS, gruplariSec: gruplariSec, hafizaMetni: hafizaMetni, talimat: talimat, NOT: NOT, basNotu: basNotu };
+  return { NOVAKID: NOVAKID, CAMBRIDGE: CAMBRIDGE, HASSAS: HASSAS, gruplariSec: gruplariSec, hafizaMetni: hafizaMetni, talimat: talimat, NOT: NOT, basNotu: basNotu,
+    okumaTalimati: okumaTalimati, sayfaNotu: sayfaNotu, okumaBasNotu: okumaBasNotu };
 });

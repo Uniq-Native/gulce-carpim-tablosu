@@ -101,6 +101,33 @@ ok(t.seviye === "A1", "geçersiz seviye A1'e düşer");
 ok(M.analizTemizle(null) === null && M.analizTemizle({}) === null && M.analizTemizle("x") === null, "bozuk analiz null");
 ok(M.yanitMetni({ candidates: [{ content: { parts: [{ text: "düşünce", thought: true }, { text: '{"a":' }, { text: "1}" }] } }] }) === '{"a":1}', "yanıt metni (düşünce hariç)");
 
+/* ---------------- sesli okuma analizi (tur: "okuma") ---------------- */
+{
+  const g = { tur: "okuma", hikaye: "What are you doing?<b>", ad: "Gülce", sureSn: 95,
+    dokum: [dk("nova", "I'm listening, Gülce!"), dk("cocuk", "She is wa... wav"), dk("nova", "Waving."), dk("cocuk", "waving")],
+    sayfalar: [{ no: 3, metin: "She is waving.", oran: 0.67, atlanan: [], yardim: ["waving"] }, null, { no: 4, metin: "", oran: 1 },
+      { metin: "I am clapping.", oran: 7, atlanan: Array(50).fill("x"), yardim: "yok" }] };
+  const od = M.dokumDogrula(g, 500);
+  ok(!od.hata && od.tur === "okuma" && od.hikaye === "What are you doing?b" && od.sayfalar.length === 2, "okuma gövdesi: tur, hikâye, boş/bozuk sayfalar ayıklanır: " + JSON.stringify(od.sayfalar));
+  ok(od.sayfalar[0].no === 3 && od.sayfalar[0].yardim.join() === "waving" && od.sayfalar[1].oran === 1 && od.sayfalar[1].atlanan.length === 30 && od.sayfalar[1].yardim.length === 0 && od.sayfalar[1].no === 4, "sayfa alanları sınırlanır (oran 0-1, en çok 30 kelime)");
+  ok(M.dokumDogrula({ ...g, sayfalar: Array.from({ length: 60 }, (_, i) => ({ no: i + 1, metin: "x" })) }, 500).sayfalar.length === M.SAYFA_UST, "en çok 40 sayfa");
+  ok(M.dokumDogrula({ ...g, tur: "baska" }, 500).tur === "sohbet" && !("sayfalar" in M.dokumDogrula({ ...g, tur: "baska" }, 500)), "bilinmeyen tur sohbet sayılır");
+  ok(d.tur === "sohbet", "tur verilmezse sohbet (eski sayfa)");
+  const oi = M.analizIstegi(od);
+  ok(oi.generationConfig.responseSchema === M.OKUMA_SEMASI && M.analizIstegi(d).generationConfig.responseSchema === M.ANALIZ_SEMASI, "okuma şeması yalnız okumada");
+  const ot = oi.systemInstruction.parts[0].text, og = oi.contents[0].parts[0].text;
+  for (const p of ["reading-aloud", "8-9", "Turkish", "ASR", "Never invent", "personal information", "IN TURKISH", "akici", "gelisiyor", "zorlaniyor", "veliOzeti", "takildigi"]) ok(ot.includes(p), "okuma analiz talimatında: " + p);
+  ok(/Story: What are you doing\?b/.test(og) && /Page 3: "She is waving\."/.test(og) && /67% of words read/.test(og) && /Nova helped with: waving/.test(og) && /CHILD: waving/.test(og), "okuma isteği: hikâye, sayfa, hizalama, döküm");
+  const os = M.OKUMA_SEMASI;
+  ok(["ozet", "zorlandigi", "hatalar", "iyiKullandigi", "tekrarKelimeleri", "sonrakiSohbet", "seviye", "okuma"].every((f) => os.required.includes(f) && os.properties[f]), "okuma şeması ortak alanları da içerir (uyumlu)");
+  ok(JSON.stringify(os.properties.okuma.properties.akicilik.enum) === '["akici","gelisiyor","zorlaniyor"]' && os.properties.okuma.properties.takildigi.maxItems === 10 && os.properties.okuma.required.length === 3, "okuma alanı: akıcılık, takıldıkları, veli özeti");
+  ok(!("okuma" in M.ANALIZ_SEMASI.properties), "sohbet şeması değişmedi");
+  const ham2 = { ...ham, okuma: { akicilik: "harika", takildigi: ["waving", "", ...Array(15).fill("x")], veliOzeti: "Güzel <i>okudu</i>." } };
+  const ok2 = M.analizTemizle(ham2, "okuma");
+  ok(ok2.okuma.akicilik === "gelisiyor" && ok2.okuma.takildigi.length === 10 && ok2.okuma.veliOzeti === "Güzel iokudu/i." && ok2.tekrarKelimeleri.length === 3, "okuma çıktısı denetlenir");
+  ok(!("okuma" in M.analizTemizle(ham2)) && !("okuma" in M.analizTemizle(ham, "okuma")), "okuma alanı yalnız okumada ve varsa");
+}
+
 /* analizYap: sahte fetch */
 {
   let giden = null;
@@ -125,7 +152,11 @@ globalThis.fetch = async (u, o) => {
   u = String(u);
   geminiIstekleri.push({ u, govde: o && o.body ? JSON.parse(o.body) : null });
   if (u.includes("/auth_tokens")) return new Response(JSON.stringify({ name: "auth_tokens/sahte" }), { status: 200 });
-  if (u.includes(":generateContent")) return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(ham) }] } }] }), { status: 200 });
+  if (u.includes(":generateContent")) {
+    const okumaMi = !!(o && o.body && JSON.parse(o.body).generationConfig.responseSchema.properties.okuma);
+    const yanit = okumaMi ? { ...ham, okuma: { akicilik: "gelisiyor", takildigi: ["waving"], veliOzeti: "Sayfaları okudu, bir kelimede takıldı." } } : ham;
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(yanit) }] } }] }), { status: 200 });
+  }
   return new Response("{}", { status: 404 });
 };
 const kv = new SahteKV();
@@ -196,6 +227,12 @@ const gun = M.gunAnahtari();
   r = await cagir("POST", "/analiz", "gulce", { dokum: [dk("nova", "Hi"), dk("cocuk", "I goed to park")], sureSn: 90 });
   ok(r.s === 200 && r.j.analiz && r.j.analiz.tekrarKelimeleri.length === 3 && r.j.model === "gemini-3.5-flash-lite", "/analiz");
   ok(![...kv.m.keys()].some((k) => /dokum|analiz/.test(k)) && ![...kv.m.values()].some((v) => v.includes("goed")), "döküm KV'de saklanmaz");
+  ok(r.j.tur === "sohbet" && !("okuma" in r.j.analiz), "tur verilmezse sohbet analizi (eski sayfa)");
+  r = await cagir("POST", "/analiz", "gulce", { tur: "okuma", hikaye: "What are you doing?", dokum: [dk("nova", "I'm listening!"), dk("cocuk", "She is wa... waving")], sureSn: 90,
+    sayfalar: [{ no: 3, metin: "She is waving.", oran: 0.67, atlanan: [], yardim: ["waving"] }] });
+  ok(r.s === 200 && r.j.tur === "okuma" && r.j.analiz.okuma && r.j.analiz.okuma.akicilik === "gelisiyor" && r.j.analiz.tekrarKelimeleri.length === 3, "/analiz sesli okuma: ortak alanlar + okuma");
+  const okumaIstegi = geminiIstekleri[geminiIstekleri.length - 1].govde;
+  ok(/PAGES SHE READ/.test(okumaIstegi.contents[0].parts[0].text) && /Nova helped with: waving/.test(okumaIstegi.contents[0].parts[0].text), "sesli okumada sayfa metni ve hizalama Gemini'ye gider");
   r = await cagir("POST", "/analiz", "gulce", { dokum: [dk("cocuk", "a".repeat(42 * 1024))] });
   ok(r.s === 413, "büyük döküm 413");
   r = await cagir("POST", "/analiz", null, { dokum: [dk("cocuk", "hi")] });

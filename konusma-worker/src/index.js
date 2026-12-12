@@ -10,6 +10,7 @@
      GET  /durum   her iki hesap: bugünkü kullanım, sınır, ek süre (Gülce ve veli ayrı).
      POST /ayar    yalnız veli: {gunlukDk} (15/30/45/60/90) ya da {bugunEkDk}.
      POST /analiz  sohbet dökümü (en çok 40 KB) → Gemini metin modeli (ANALIZ_MODEL) → denetlenmiş JSON. Döküm saklanmaz.
+                   tur:"okuma" (Okuma köşesinde sesli okuma) ise sayfa metinleri ve hizalama da alınır, çıktıya okuma eklenir.
      GET  /saglik
    Yerel test kancası: YALNIZ `wrangler dev --var YEREL_TEST:1` ile ve istek adresi localhost/127.0.0.1 iken
    "X-Test-Rol: gulce|veli" başlığı Firebase doğrulamasının yerine geçer. Canlıda adres workers.dev olduğu için
@@ -178,7 +179,7 @@ export default {
     const d = dokumDogrula(g, bayt);
     if (d.hata) return json({ hata: d.hata }, d.durum, origin);
     try {
-      return json({ analiz: await analizYap(env.GEMINI_API_KEY, d), model: ANALIZ_MODEL }, 200, origin);
+      return json({ analiz: await analizYap(env.GEMINI_API_KEY, d), model: ANALIZ_MODEL, tur: d.tur }, 200, origin);
     } catch (e) {
       console.log("analiz hatası", String(e && e.message));
       return json({ hata: "analiz" }, 502, origin);
