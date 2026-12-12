@@ -64,6 +64,10 @@
 .cip { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 99px; background: rgba(111,200,255,.12); color: var(--sky); border: 1px solid rgba(111,200,255,.35); }
 .cip.cam { background: rgba(155,140,255,.12); color: var(--nova); border-color: rgba(155,140,255,.35); }
 .panel.giris { text-align: center; border-color: var(--star); }
+.panel.sinir { width: 100%; padding: 22px 18px; text-align: center; border-color: var(--nova); display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.panel.sinir .big { font-size: 22px; }
+.panel.sinir p { margin: 0; max-width: 460px; }
+.partynot { font-size: 15px; color: var(--aurora); }
 .panel.giris .big { font-size: 22px; }
 
 .party { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: rgba(5,8,22,.72); }

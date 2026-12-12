@@ -46,20 +46,37 @@
     return a;
   }
 
-  /* Kaynak katmanı: 0 Novakid dersleri, 1 Cambridge A1 Movers, 2 Cambridge A2 Flyers.
-     Novakid her zaman önce gelir; Cambridge paketleri yalnız boş kalan yerleri doldurur. */
-  var TIER = { "yle-movers": 1, "yle-flyers": 2 };
+  /* Kaynak katmanı: 0 Novakid dersleri, 1 "Nova'dan tekrar" (Kaptan Nova sohbet analizinden, dinamik),
+     2 Cambridge A1 Movers, 3 Cambridge A2 Flyers.
+     Novakid her zaman önce gelir; Nova'dan tekrar sonra (günlük sette ayrılmış yeri de var), Cambridge paketleri
+     yalnız boş kalan yerleri doldurur. */
+  var TIER = { "nova": 1, "yle-movers": 2, "yle-flyers": 3 };
+  var TIERS = [0, 1, 2, 3];
+  var NOVA_SLOT = 3;      // Nova'dan tekrar kelimeleri için günlük sette ayrılan yeni kelime yeri
   function tier(g) { return TIER[g && g.source] || 0; }
 
-  /* Kelime bankasını düz listeye çevirir; Novakid önce (yeni dersler önce), sonra Movers, sonra Flyers. */
-  function flatten(bank) {
-    var groups = (bank.groups || []).map(function (g, i) { return { g: g, i: i }; }).sort(function (a, b) {
+  /* "Nova'dan tekrar" dinamik grubu: shared/nova.js kaydındaki kelimeler [{id, en, tr, ex}] (görselsiz).
+     Statik kelimeler.json'a girmez; source "nova" yalnız burada geçerli. Kelime yoksa null. */
+  var NOVA_GROUP = "nova-tekrar";
+  function novaGroup(kelimeler) {
+    var words = (kelimeler || []).filter(function (w) { return w && /^nova-[a-z0-9-]+$/.test(w.id || "") && w.en && w.tr; })
+      .map(function (w) { return { id: w.id, en: w.en, tr: w.tr, ex: w.ex || "", emoji: "", flux: false }; });
+    if (!words.length) return null;
+    return { id: NOVA_GROUP, title: "Review from Nova", titleTr: "Nova'dan tekrar", source: "nova", words: words };
+  }
+
+  /* Kelime bankasını düz listeye çevirir; Novakid önce (yeni dersler önce), sonra Nova'dan tekrar, Movers, Flyers.
+     extra: dinamik gruplar (novaGroup); kimliği bankada olan kelime alınmaz. */
+  function flatten(bank, extra) {
+    var all = (bank.groups || []).concat((extra || []).filter(Boolean));
+    var groups = all.map(function (g, i) { return { g: g, i: i }; }).sort(function (a, b) {
       return (tier(a.g) - tier(b.g)) ||
         (b.g.lesson || (b.g.period || "") + "-00").localeCompare(a.g.lesson || (a.g.period || "") + "-00") || (a.i - b.i);
     }).map(function (x) { return x.g; });
     var words = [], byId = {};
     groups.forEach(function (g, gi) {
       g.words.forEach(function (w) {
+        if (byId[w.id]) return;
         var x = { id: w.id, en: w.en, tr: w.tr, emoji: w.emoji || "", ex: w.ex || "", flux: w.flux !== false,
           group: g.id, groupTr: g.titleTr, order: gi, tier: tier(g) };
         words.push(x); byId[x.id] = x;
@@ -97,10 +114,14 @@
     var newCount = Math.max(2, Math.min(MAX_NEW, SET_SIZE - due.length));
     var tierOf = {};
     lib.words.forEach(function (w) { tierOf[w.group] = w.tier || 0; });
-    [0, 1, 2].forEach(function (t) {
+    // Nova'dan tekrar: Novakid'in yeni kelimesi çok olsa da en çok NOVA_SLOT yer ona ayrılır
+    var novaFresh = gOrder.filter(function (g) { return tierOf[g] === 1; }).reduce(function (a, g) { return a + byGroup[g].length; }, 0);
+    var reserve = Math.min(NOVA_SLOT, novaFresh, newCount);
+    TIERS.forEach(function (t) {
       var gs = gOrder.filter(function (g) { return tierOf[g] === t; });
-      while (fresh.length < newCount && gs.some(function (g) { return byGroup[g].length; })) {
-        gs.forEach(function (g) { if (fresh.length < newCount && byGroup[g].length) fresh.push(byGroup[g].shift()); });
+      var limit = t === 0 ? newCount - reserve : newCount;
+      while (fresh.length < limit && gs.some(function (g) { return byGroup[g].length; })) {
+        gs.forEach(function (g) { if (fresh.length < limit && byGroup[g].length) fresh.push(byGroup[g].shift()); });
       }
     });
     var chosen = due.slice(0, SET_SIZE - fresh.length).map(function (w) { return w.id; });
@@ -186,6 +207,7 @@
 
   return {
     SET_SIZE: SET_SIZE, MAX_NEW: MAX_NEW, BOXES: BOXES, INTERVAL: INTERVAL, ORBIT: ORBIT, TYPES: TYPES,
+    NOVA_SLOT: NOVA_SLOT, NOVA_GROUP: NOVA_GROUP, novaGroup: novaGroup,
     dayKey: dayKey, tier: tier, addDays: addDays, shuffle: shuffle, flatten: flatten, hasPic: hasPic, canSpell: canSpell,
     state: state, isDue: isDue, isHard: isHard, buildSet: buildSet, pickType: pickType, distractors: distractors,
     record: record, scramble: scramble, heardMatch: heardMatch, norm: norm, orbitCounts: orbitCounts

@@ -25,12 +25,28 @@
   var GIRIS_HIZI = 16000, CIKIS_HIZI = 24000;
   var GIRIS_MIME = "audio/pcm;rate=16000";
 
-  /* Süre: oturum en çok 15 dk; 13. dakikada son soru + vedalaşma istenir. */
-  var SURE = { toplam: 15 * 60, veda: 13 * 60 };
-  function sureDurumu(gecen) {
+  /* Süre: günlük sınır Worker'da (konusma-worker, KV). Token isteği o günün kalan süresini (kalanSn) söyler;
+     istemci geri sayar, 2 dk kala modele veda notu yollar, süre bitince kapatır. Token'ın ömrü kalan + 1 dk olduğundan
+     istemci kapatmasa da Gemini keser.
+     Sessizlik: Gülce 2 dk hiç konuşmazsa (girişte ses etkinliği yok) model "Are you still there?" diye sorar,
+     sonraki 1 dk da sessizse oturum kapanır. Sayaç: bağlıyken dakikada bir Worker'a kullanılan süre bildirilir. */
+  var SURE = { veda: 120, vedaEnErken: 15, sessizSor: 120, sessizKapat: 60, sayac: 60, sonPay: 15 };
+  /* kalanBas: oturum başındaki kalan saniye, gecen: oturumda geçen saniye */
+  function sureDurumu(kalanBas, gecen) {
     gecen = Math.max(0, gecen || 0);
-    return { gecen: gecen, kalan: Math.max(0, SURE.toplam - gecen), veda: gecen >= SURE.veda, bitti: gecen >= SURE.toplam };
+    var kalan = Math.max(0, (Number(kalanBas) || 0) - gecen);
+    return { gecen: gecen, kalan: kalan, veda: kalan <= SURE.veda && gecen >= SURE.vedaEnErken, bitti: kalan <= 0 };
   }
+  /* son: Gülce'nin son konuştuğu an (ya da oturum başı), soruldu: "still there" notunun gittiği an (yoksa 0); saniye.
+     Dönüş: "sor" | "kapat" | null */
+  function sessizlik(son, simdi, soruldu) {
+    if (soruldu) return simdi - soruldu >= SURE.sessizKapat && simdi - son >= SURE.sessizKapat ? "kapat" : null;
+    return simdi - son >= SURE.sessizSor ? "sor" : null;
+  }
+  /* Bağlantı beklenmedik kapanınca: kalan süre bitmek üzereyse Gemini süre dolduğu için kesmiştir */
+  function kapanisNedeni(kalan) { return kalan <= SURE.sonPay ? "sure" : "koptu"; }
+  /* Veda notundan sonra modelin vedalaştığı tur */
+  function vedaMi(t) { return /\b(good ?bye|bye|see you)\b/i.test(String(t || "")); }
   function sureYazi(sn) {
     sn = Math.max(0, Math.ceil(sn));
     var m = Math.floor(sn / 60), s = sn % 60;
@@ -123,7 +139,8 @@
   /* ---------------- oturum ---------------- */
   /* Oturum({ getToken: () => Promise<token>, WebSocket, setup: {talimat, model, ses, altyazi}, surum,
               olay: function(ad, veri) })
-     Olaylar: "durum" (baglaniyor | hazir | yeniden | kapandi), "kapandi" (neden), "ses" (base64 PCM 24k), "kesildi", "turBitti",
+     Olaylar: "durum" (baglaniyor | hazir | yeniden | kapandi), "kapandi" (neden), "koptu" ({code, reason}: sunucu kapattı,
+              yeniden bağlanma denenecek; token süresi dolunca da gelir), "ses" (base64 PCM 24k), "kesildi", "turBitti",
               "girisYazi", "cikisYazi", "hata" ({kod, mesaj}), "ham" (her sunucu mesajı, deneme için). */
   function Oturum(o) {
     this.o = o;
@@ -192,6 +209,8 @@
         }
         if (ws !== self.ws || self.bitti) return;
         self.hazir = false;
+        self.sonKopma = { code: ev && ev.code, reason: (ev && ev.reason) || "" };
+        self.olay("koptu", self.sonKopma);
         self._yenidenBaglan();
       };
     });
@@ -244,7 +263,7 @@
 
   return {
     HOST: HOST, GIRIS_HIZI: GIRIS_HIZI, CIKIS_HIZI: CIKIS_HIZI, GIRIS_MIME: GIRIS_MIME, SURE: SURE,
-    sureDurumu: sureDurumu, sureYazi: sureYazi, wsUrl: wsUrl, setupMesaji: setupMesaji,
+    sureDurumu: sureDurumu, sureYazi: sureYazi, sessizlik: sessizlik, kapanisNedeni: kapanisNedeni, vedaMi: vedaMi, wsUrl: wsUrl, setupMesaji: setupMesaji,
     sesMesaji: sesMesaji, sesBittiMesaji: sesBittiMesaji, metinMesaji: metinMesaji, coz: coz,
     b64Bayt: b64Bayt, baytB64: baytB64, pcmFloat: pcmFloat, Oturum: Oturum
   };

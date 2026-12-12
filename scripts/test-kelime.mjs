@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const K = require(join(root, "kelime", "logic.js"));
+const Nv = require(join(root, "shared", "nova.js"));
 const bank = JSON.parse(readFileSync(join(root, "kelime", "content", "kelimeler.json"), "utf8"));
 const imgIndex = join(root, "img", "kelime", "index.json");
 const images = existsSync(imgIndex) ? JSON.parse(readFileSync(imgIndex, "utf8")) : {};
@@ -23,13 +24,15 @@ for (const g of bank.groups || []) {
   if (!ID.test(g.id || "")) err(gw, "id küçük harf/rakam/tire olmalı");
   if (gids.has(g.id)) err(gw, "id tekrar ediyor"); gids.add(g.id);
   if (!g.title || !g.titleTr) err(gw, "title ve titleTr gerekli");
-  if (g.source != null && !["yle-movers", "yle-flyers"].includes(g.source)) err(gw, "source yalnız yle-movers ya da yle-flyers olabilir (Novakid gruplarında yok)");
+  if (g.source != null && !["yle-movers", "yle-flyers"].includes(g.source)) err(gw, "source yalnız yle-movers ya da yle-flyers olabilir (Novakid gruplarında yok; \"nova\" yalnız dinamik grupta)");
+  if (/^nova-/.test(g.id || "") || g.id === K.NOVA_GROUP) err(gw, "nova- kimlikleri dinamik Nova grubuna ayrılmıştır");
   if (g.source) { if (g.lesson || g.period) err(gw, "Cambridge grubunda lesson/period olmaz"); }
   else if (!(/^\d{4}-\d{2}-\d{2}$/.test(g.lesson || "") || /^\d{4}-\d{2}$/.test(g.period || ""))) err(gw, "lesson (YYYY-MM-DD) ya da period (YYYY-MM) gerekli");
   if (!Array.isArray(g.words) || g.words.length < 4) { err(gw, "en az 4 kelime gerekli (yanlış şıklar için)"); continue; }
   for (const w of g.words) {
     const ww = gw + "/" + w.id;
     if (!ID.test(w.id || "")) err(ww, "id (görsel adı) küçük harf/rakam/tire olmalı");
+    if (/^nova-/.test(w.id || "")) err(ww, "nova- kimlikleri dinamik Nova grubuna ayrılmıştır");
     if (wids.has(w.id)) err(ww, "id başka kelimede de var"); wids.add(w.id);
     if (!/^[A-Za-z][A-Za-z ' -]*$/.test(w.en || "")) err(ww, "en yalnız İngilizce harf içermeli");
     if (ens.has((w.en || "").toLowerCase())) err(ww, "aynı İngilizce kelime iki kez"); ens.add((w.en || "").toLowerCase());
@@ -65,7 +68,56 @@ ok(lib.groups[0].lesson >= (lib.groups[1].lesson || lib.groups[1].period), "en y
   const set2 = K.buildSet(lib, d, "2026-12-11", images, rng(7));
   const movers = lib.words.filter((w) => w.tier === 1);
   const fresh2 = set2.filter((q) => !d.words[q.id]);
-  if (movers.length >= K.MAX_NEW) ok(fresh2.length === K.MAX_NEW && fresh2.every((q) => lib.byId[q.id].tier === 1), "Novakid bitince Movers gelir, Movers bitmeden Flyers gelmez");
+  if (movers.length >= K.MAX_NEW) ok(fresh2.length === K.MAX_NEW && fresh2.every((q) => lib.byId[q.id].tier === 2), "Novakid bitince Movers gelir, Movers bitmeden Flyers gelmez");
+}
+
+/* ---------- Nova'dan tekrar (dinamik grup) ---------- */
+{
+  ok(K.novaGroup([]) === null && K.novaGroup(null) === null, "kelime yoksa Nova grubu yok");
+  const kayit = Nv.oku(null);
+  Nv.oturumEkle(kayit, { ozet: "x", tekrarKelimeleri: [
+    { en: "swing", tr: "salıncak", ex: "I like the swing." }, { en: "went", tr: "gitti", ex: "We went to the sea." },
+    { en: "has", tr: "var (o)", ex: "She has a cat." }, { en: "dolphin", tr: "yunus", ex: "" },
+    { en: "ice cream", tr: "dondurma", ex: "I eat ice cream." }] }, { date: "2026-12-11", secs: 300 });
+  const ng = K.novaGroup(kayit.kelimeler.concat([{ id: "kotu id", en: "x", tr: "y" }, { id: "nova-eksik", en: "x" }]));
+  ok(ng && ng.source === "nova" && ng.id === K.NOVA_GROUP && ng.titleTr === "Nova'dan tekrar" && ng.words.length === 5, "Nova grubu: source nova, geçersizler ayıklanır");
+  for (const w of ng.words) {
+    ok(/^nova-[a-z0-9]+(-[a-z0-9]+)*$/.test(w.id) && /^[A-Za-z][A-Za-z ' -]*$/.test(w.en) && w.tr && !w.emoji && w.flux === false, "Nova kelimesi geçerli ve görselsiz: " + w.id);
+    if (w.ex) ok(new RegExp("\\b" + w.en.split(" ")[0], "i").test(w.ex), "Nova örnek cümlesi kelimeyi içerir: " + w.id);
+  }
+  const lib2 = K.flatten(bank, [ng]);
+  const tiers = lib2.groups.map((g) => K.tier(g));
+  ok(tiers.every((t, i) => i === 0 || tiers[i - 1] <= t), "sıra: Novakid, Nova'dan tekrar, Movers, Flyers");
+  ok(K.tier(ng) === 1 && lib2.words.length === wids.size + 5, "Nova kelimeleri kitaplıkta");
+  ok(lib2.groups.findIndex((g) => g.source === "nova") > lib2.groups.findLastIndex((g) => !g.source) && lib2.groups.findIndex((g) => g.source === "nova") < lib2.groups.findIndex((g) => /^yle-/.test(g.source || "")), "Nova grubu Novakid'den sonra, Cambridge'den önce");
+  // banka ile çakışan kimlik alınmaz
+  const cak = K.flatten(bank, [{ ...ng, words: [{ ...ng.words[0], id: bank.groups[0].words[0].id }] }]);
+  ok(cak.words.length === wids.size, "bankada olan kimlik dinamik gruptan alınmaz");
+  // günlük set: Novakid'in yeni kelimesi çok olsa da Nova'ya en çok NOVA_SLOT yer
+  const d = { words: {} };
+  const set = K.buildSet(lib2, d, "2026-12-12", images, rng(3));
+  const novaIn = set.filter((q) => lib2.byId[q.id].tier === 1);
+  const novakidIn = set.filter((q) => lib2.byId[q.id].tier === 0);
+  ok(novaIn.length === Math.min(K.NOVA_SLOT, 5), "ilk sette Nova'dan tekrar kelimeleri öncelikli: " + novaIn.length);
+  ok(novakidIn.length === K.MAX_NEW - novaIn.length, "Novakid kelimeleri yine önce ve çoğunlukta");
+  ok(!set.some((q) => lib2.byId[q.id].tier >= 2), "Cambridge, Novakid ve Nova'dan sonra");
+  for (const q of novaIn) ok(q.type === "listenTr" || q.type === "trWord", "görselsiz Nova kelimesi yazılı soruda: " + q.type);
+  // Novakid bitince Nova kelimelerinin hepsi Cambridge'den önce
+  lib2.words.filter((w) => w.tier === 0).forEach((w) => { d.words[w.id] = { box: 3, due: "2027-02-01", seen: 1, right: 1, wrong: 0, last: "" }; });
+  const set2 = K.buildSet(lib2, d, "2026-12-12", images, rng(4));
+  const fresh = set2.filter((q) => !d.words[q.id]);
+  ok(fresh.filter((q) => lib2.byId[q.id].tier === 1).length === 5 && fresh.filter((q) => lib2.byId[q.id].tier === 2).length === K.MAX_NEW - 5, "Novakid bitince önce tüm Nova kelimeleri, kalan yer Movers");
+  // yanlış şıklar Nova kelimesinde de çalışır
+  for (const w of lib2.words.filter((x) => x.tier === 1)) {
+    const ds = K.distractors(lib2, w, 3, false, images, rng(1));
+    ok(ds.length === 3 && !ds.some((x) => x.tr === w.tr || x.id === w.id), "Nova kelimesine yanlış şık: " + w.id);
+  }
+  // ezberlenen düşer
+  const durum = { "nova-swing": { box: 5 } };
+  const kh = readFileSync(join(root, "kelime", "index.html"), "utf8"), ka = readFileSync(join(root, "kelime", "app.js"), "utf8");
+  ok(kh.indexOf("../shared/nova.js") > 0 && kh.indexOf("../shared/nova.js") < kh.indexOf('src="app.js"'), "Kelime Kâşifi shared/nova.js yükler");
+  ok(/K\.flatten\(res\[0\], \[K\.novaGroup\(/.test(ka) && /kelimeleriBuda/.test(ka), "Kelime Kâşifi Nova grubunu kitaplığa katar");
+  ok(Nv.kelimeleriBuda(kayit, durum) && !K.novaGroup(kayit.kelimeler).words.some((w) => w.id === "nova-swing"), "yıldıza çıkan Nova kelimesi gruptan düşer");
 }
 
 // tarih

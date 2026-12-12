@@ -1,0 +1,221 @@
+// konusma-worker denetimi: saf mantık (gün anahtarı, sayaç üst sınırı, kalan süre, token ömrü, yetki, analiz şeması)
+// ve uçların akışı (sahte KV + sahte Gemini, yerel test kancasıyla). Ağ yok. Kullanım: node scripts/test-konusma-worker.mjs
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as M from "../konusma-worker/src/mantik.js";
+import { analizYap } from "../konusma-worker/src/analiz.js";
+import worker from "../konusma-worker/src/index.js";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+let fails = 0, checks = 0;
+const ok = (c, msg) => { checks++; if (!c) { fails++; console.error("HATA: " + msg); } };
+
+/* ---------------- kim ---------------- */
+ok(M.rolBul("gulce.evren@example.com") === "gulce" && M.rolBul("GULCE.VELI@example.com") === "veli", "rol e-postadan");
+ok(M.rolBul("baska@example.com") === null && M.rolBul("") === null && M.rolBul(undefined) === null, "başka hesap rol almaz");
+
+/* ---------------- gün (Europe/Istanbul, UTC+3) ---------------- */
+ok(M.gunAnahtari(Date.UTC(2026, 11, 12, 20, 59)) === "2026-12-12", "İstanbul 23:59 hâlâ aynı gün");
+ok(M.gunAnahtari(Date.UTC(2026, 11, 12, 21, 0)) === "2026-12-13", "İstanbul 00:00 yeni gün (UTC 21:00)");
+ok(M.gunAnahtari(Date.UTC(2026, 11, 31, 22, 30)) === "2027-01-01", "yıl geçişi İstanbul saatine göre");
+ok(/^\d{4}-\d{2}-\d{2}$/.test(M.gunAnahtari()), "bugünün anahtarı");
+
+/* ---------------- ayar ve kalan ---------------- */
+ok(M.ayarOku(null).gunlukDk === 30 && M.ayarOku("bozuk{").gunlukDk === 30 && M.ayarOku('{"gunlukDk":17}').gunlukDk === 30, "varsayılan 30 dk, geçersiz ayar yok sayılır");
+ok(M.ayarOku('{"gunlukDk":45}').gunlukDk === 45 && M.ayarOku({ gunlukDk: 90 }).gunlukDk === 90, "geçerli ayar");
+let k = M.kalanHesapla("gulce", null, 0, 0);
+ok(k.sinirSn === 1800 && k.kalanSn === 1800 && k.kullanilanSn === 0, "boş gün: 30 dk kalır");
+k = M.kalanHesapla("gulce", { gunlukDk: 30 }, 15, 1700);
+ok(k.sinirSn === 2700 && k.kalanSn === 1000, "ek süre Gülce'ye eklenir");
+k = M.kalanHesapla("veli", { gunlukDk: 30 }, 15, 1700);
+ok(k.sinirSn === 1800 && k.kalanSn === 100, "ek süre veliye eklenmez");
+ok(M.kalanHesapla("gulce", null, 0, 5000).kalanSn === 0, "aşım: kalan 0, eksiye düşmez");
+ok(M.kalanHesapla("gulce", null, 9999, 0).sinirSn === (30 + M.EK_UST_DK) * 60, "ek süre üst sınırı");
+
+/* ---------------- token ömrü ---------------- */
+ok(M.tokenSuresi(0) === null && M.tokenSuresi(-5) === null && M.tokenSuresi("x") === null, "kalan yoksa token yok");
+ok(M.tokenSuresi(300) === 360, "token ömrü kalan + 1 dk");
+ok(M.tokenSuresi(1800) === 1800 && M.tokenSuresi(5400) === 1800, "token en çok 30 dk");
+
+/* ---------------- sayaç ---------------- */
+const T0 = 1_800_000_000_000;
+ok(M.sayacArtisi(60, 0, T0) === 60, "ilk sayaç 60 sn");
+ok(M.sayacArtisi(500, 0, T0) === 70, "tek istekte en çok 70 sn");
+ok(M.sayacArtisi(-10, 0, T0) === 0 && M.sayacArtisi("abc", 0, T0) === 0 && M.sayacArtisi(null, 0, T0) === 0, "geçersiz sayı sayılmaz");
+ok(M.sayacArtisi(60, T0 - 2000, T0) === 12, "art arda yağdırılan istek son istekten bu yana geçeni (+10 sn) aşamaz");
+ok(M.sayacArtisi(60, T0 - 61000, T0) === 60, "dakikada bir normal sayılır");
+ok(M.sayacArtisi(25, T0 - 20000, T0) === 25, "oturum sonundaki artık süre sayılır");
+
+/* ---------------- /ayar yetkisi ---------------- */
+ok(M.ayarIstegi("gulce", { gunlukDk: 60 }, 0).durum === 403, "Gülce hesabı ayar değiştiremez (403)");
+ok(M.ayarIstegi(null, { gunlukDk: 60 }, 0).durum === 403, "rolsüz istek 403");
+ok(M.ayarIstegi("veli", { gunlukDk: 60 }, 0).gunlukDk === 60, "veli sınırı seçer");
+ok(M.ayarIstegi("veli", { gunlukDk: 61 }, 0).durum === 400 && M.ayarIstegi("veli", {}, 0).durum === 400 && M.ayarIstegi("veli", null, 0).durum === 400, "geçersiz ayar 400");
+ok(M.ayarIstegi("veli", { bugunEkDk: 15 }, 30).ekDk === 45, "bugün +15 dk eklenir");
+ok(M.ayarIstegi("veli", { bugunEkDk: 15 }, M.EK_UST_DK).ekDk === M.EK_UST_DK, "ek süre üst sınırı aşılmaz");
+ok(M.ayarIstegi("veli", { bugunEkDk: 500 }, 0).durum === 400 && M.ayarIstegi("veli", { bugunEkDk: 1.5 }, 0).durum === 400, "ek süre 5-60 tam sayı");
+
+/* ---------------- döküm ---------------- */
+const dk = (kim, metin) => ({ kim, metin });
+let d = M.dokumDogrula({ dokum: [dk("nova", " Hi  there "), dk("cocuk", "I goed to park"), dk("x", "yok"), dk("cocuk", "")], sureSn: 125.4, ad: "Gülce<script>" }, 200);
+ok(!d.hata && d.satirlar.length === 2 && d.satirlar[0].metin === "Hi there" && d.sureSn === 125 && d.ad === "Gülcescript", "döküm temizlenir");
+ok(M.dokumDogrula({ dokum: [dk("nova", "Hi")] }, 10).hata === "cocuk-yok", "çocuk konuşmadıysa analiz yok");
+ok(M.dokumDogrula({}, 10).durum === 400 && M.dokumDogrula(null, 10).durum === 400, "döküm yoksa 400");
+ok(M.dokumDogrula({ dokum: [dk("cocuk", "a".repeat(41 * 1024))] }, 41 * 1024 + 50).durum === 413, "40 KB üstü 413");
+ok(M.dokumDogrula({ dokum: Array.from({ length: 50 }, () => dk("cocuk", "ç".repeat(500))) }, 100).durum === 413, "bayt sayımı çok baytlı harfleri de sayar");
+
+/* ---------------- analiz isteği ve şeması ---------------- */
+const istek = M.analizIstegi(d);
+ok(istek.generationConfig.responseMimeType === "application/json" && istek.generationConfig.responseSchema === M.ANALIZ_SEMASI, "JSON çıktı + responseSchema");
+const talimat = istek.systemInstruction.parts[0].text;
+for (const p of ["8-9", "Turkish", "Never invent", "ASR", "personal information", "school name", "IN TURKISH", "A1 or A2"]) ok(talimat.includes(p), "analiz talimatında: " + p);
+ok(/CHILD: I goed to park/.test(istek.contents[0].parts[0].text) && /NOVA: Hi there/.test(istek.contents[0].parts[0].text), "döküm CHILD/NOVA satırlarıyla");
+const sema = M.ANALIZ_SEMASI;
+ok(["ozet", "zorlandigi", "hatalar", "iyiKullandigi", "tekrarKelimeleri", "sonrakiSohbet", "seviye"].every((f) => sema.required.includes(f) && sema.properties[f]), "şema alanları");
+ok(sema.properties.zorlandigi.maxItems === 8 && sema.properties.hatalar.maxItems === 6 && sema.properties.iyiKullandigi.maxItems === 8 && sema.properties.tekrarKelimeleri.maxItems === 8 && sema.properties.sonrakiSohbet.maxItems === 3, "şema üst sınırları");
+ok(JSON.stringify(sema.properties.seviye.enum) === '["A1","A2"]', "seviye A1/A2");
+ok(M.ANALIZ_MODEL === "gemini-3.5-flash-lite", "analiz modeli");
+
+const ham = {
+  ozet: "Parkta oynadığını anlattı. <b>Çok iyi</b>",
+  zorlandigi: ["swing", "past tense", ...Array.from({ length: 10 }, (_, i) => "x" + i)],
+  hatalar: [{ soyledigi: "I goed to park", dogrusu: "I went to the park", aciklama: "go düzensiz fiil" }, { soyledigi: "", dogrusu: "x" }, null],
+  iyiKullandigi: ["My favourite animal is", ""],
+  tekrarKelimeleri: [
+    { en: "swing", tr: "salıncak", ex: "I play on the swing." },
+    { en: "Swing", tr: "salıncak", ex: "Swing!" },
+    { en: "went", tr: "gitti", ex: "She is happy." },
+    { en: "çiçek", tr: "flower", ex: "x" },
+    { en: "has", tr: "var (o)", ex: "She has a cat." }
+  ],
+  sonrakiSohbet: ["Talked about the park.", "Practise went/saw.", "Ask about pets.", "fazla"],
+  seviye: "B2"
+};
+const t = M.analizTemizle(ham);
+ok(t && t.ozet === "Parkta oynadığını anlattı. bÇok iyi/b", "özet temizlenir (HTML yok)");
+ok(t.zorlandigi.length === 8 && t.hatalar.length === 1 && t.iyiKullandigi.length === 1 && t.sonrakiSohbet.length === 3, "üst sınırlar ve boşlar");
+ok(t.tekrarKelimeleri.map((w) => w.en).join() === "swing,went,has", "tekrar kelimeleri: tekrarsız, yalnız İngilizce harf");
+ok(t.tekrarKelimeleri[1].ex === "" && t.tekrarKelimeleri[2].ex === "She has a cat.", "kelimeyi içermeyen örnek cümle atılır");
+ok(t.seviye === "A1", "geçersiz seviye A1'e düşer");
+ok(M.analizTemizle(null) === null && M.analizTemizle({}) === null && M.analizTemizle("x") === null, "bozuk analiz null");
+ok(M.yanitMetni({ candidates: [{ content: { parts: [{ text: "düşünce", thought: true }, { text: '{"a":' }, { text: "1}" }] } }] }) === '{"a":1}', "yanıt metni (düşünce hariç)");
+
+/* analizYap: sahte fetch */
+{
+  let giden = null;
+  const sahte = async (u, o) => { giden = { u, o }; return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(ham) }] } }] }), { status: 200 }); };
+  const a = await analizYap("ANAHTAR", d, sahte);
+  ok(giden.u.endsWith("/models/gemini-3.5-flash-lite:generateContent") && giden.o.headers["x-goog-api-key"] === "ANAHTAR", "analiz generateContent'e gider");
+  ok(a.tekrarKelimeleri.length === 3, "analizYap temizlenmiş sonuç döner");
+  let hata = null;
+  try { await analizYap("A", d, async () => new Response('{"error":{"status":"RESOURCE_EXHAUSTED"}}', { status: 429 })); } catch (e) { hata = e.message; }
+  ok(/429/.test(hata || ""), "Gemini hatası fırlatılır");
+}
+
+/* ---------------- uçlar (sahte KV, sahte Gemini, yerel test kancası) ---------------- */
+class SahteKV {
+  constructor() { this.m = new Map(); this.ttl = new Map(); }
+  async get(k) { return this.m.has(k) ? this.m.get(k) : null; }
+  async put(k, v, o) { this.m.set(k, String(v)); if (o && o.expirationTtl) this.ttl.set(k, o.expirationTtl); }
+}
+const gercekFetch = globalThis.fetch;
+const geminiIstekleri = [];
+globalThis.fetch = async (u, o) => {
+  u = String(u);
+  geminiIstekleri.push({ u, govde: o && o.body ? JSON.parse(o.body) : null });
+  if (u.includes("/auth_tokens")) return new Response(JSON.stringify({ name: "auth_tokens/sahte" }), { status: 200 });
+  if (u.includes(":generateContent")) return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(ham) }] } }] }), { status: 200 });
+  return new Response("{}", { status: 404 });
+};
+const kv = new SahteKV();
+const env = { GULCE_KONUSMA: kv, GEMINI_API_KEY: "x", YEREL_TEST: "1" };
+async function cagir(yontem, yol, rol, govde, o = {}) {
+  const h = { Origin: "http://localhost:8000" };
+  if (rol) h["X-Test-Rol"] = rol;
+  if (govde !== undefined) h["Content-Type"] = "application/json";
+  const r = await worker.fetch(new Request((o.host || "http://localhost:8787") + yol, { method: yontem, headers: h, body: govde !== undefined ? (typeof govde === "string" ? govde : JSON.stringify(govde)) : undefined }), o.env || env);
+  return { s: r.status, j: await r.json().catch(() => null), h: r.headers };
+}
+const gun = M.gunAnahtari();
+{
+  let r = await cagir("GET", "/saglik");
+  ok(r.s === 200 && r.j.kv === true && r.j.anahtar === true, "/saglik");
+  r = await cagir("POST", "/token", null, {});
+  ok(r.s === 401, "kimliksiz /token 401");
+  r = await cagir("POST", "/token", "gulce", {}, { host: "https://gulce-konusma.erkayaemre.workers.dev" });
+  ok(r.s === 401, "test kancası workers.dev adresinde açılmaz (YEREL_TEST tanımlı olsa bile)");
+  r = await cagir("POST", "/token", "gulce", {}, { env: { ...env, YEREL_TEST: undefined } });
+  ok(r.s === 401, "test kancası YEREL_TEST olmadan açılmaz");
+  r = await cagir("GET", "/token", "gulce");
+  ok(r.s === 404, "GET /token yok");
+  r = await cagir("POST", "/token", "gulce", {}, { env: { GEMINI_API_KEY: "x", YEREL_TEST: "1" } });
+  ok(r.s === 503 && r.j.hata === "kv-yok", "KV bağlı değilse 503");
+
+  // token: 30 dk kalan, ömür 30 dk (kalan + 1 dk, en çok 30)
+  const once = Date.now();
+  r = await cagir("POST", "/token", "gulce", {});
+  const tokGovde = geminiIstekleri.filter((x) => x.u.includes("auth_tokens")).pop().govde;
+  const omur = (Date.parse(tokGovde.expireTime) - once) / 1000;
+  ok(r.s === 200 && r.j.token === "auth_tokens/sahte" && r.j.kalanSn === 1800, "token + kalanSn");
+  ok(omur > 1790 && omur <= 1801, "token ömrü en çok 30 dk: " + omur);
+  ok(tokGovde.fieldMask === "model" && tokGovde.uses === 1 && tokGovde.bidiGenerateContentSetup.model === "models/gemini-4-live" && tokGovde.newSessionExpireTime, "token gövdesi (fieldMask model)");
+
+  // sayaç: 60 sn
+  r = await cagir("POST", "/sayac", "gulce", { sn: 60 });
+  ok(r.s === 200 && r.j.sayilan === 60 && r.j.kalanSn === 1740, "sayaç 60 sn sayar");
+  ok(kv.ttl.get("kul:gulce:" + gun) > 0, "sayaç anahtarı süreli");
+  r = await cagir("POST", "/sayac", "gulce", { sn: 60 });
+  ok(r.j.sayilan <= 11, "hemen ardından gelen sayaç şişirilemez: " + r.j.sayilan);
+  // veli ayrı sayılır
+  r = await cagir("POST", "/sayac", "veli", { sn: 30 });
+  ok(r.j.sayilan === 30 && r.j.kalanSn === 1770, "veli denemesi ayrı sayılır");
+  r = await cagir("GET", "/durum", "gulce");
+  ok(r.s === 200 && r.j.ben === "gulce" && r.j.gulce.kullanilanSn >= 60 && r.j.veli.kullanilanSn === 30 && r.j.gunlukDk === 30, "/durum iki hesabı da gösterir");
+
+  // ayar: yalnız veli
+  r = await cagir("POST", "/ayar", "gulce", { gunlukDk: 90 });
+  ok(r.s === 403, "Gülce /ayar 403");
+  r = await cagir("POST", "/ayar", "veli", { gunlukDk: 15 });
+  ok(r.s === 200 && r.j.gunlukDk === 15 && kv.m.get("ayar") === '{"gunlukDk":15}', "veli sınırı 15 dk yaptı");
+  r = await cagir("POST", "/ayar", "veli", "bozuk{");
+  ok(r.s === 400, "bozuk gövde 400");
+
+  // sınır dolu: 429
+  kv.m.set("kul:gulce:" + gun, "900");
+  r = await cagir("POST", "/token", "gulce", {});
+  ok(r.s === 429 && r.j.hata === "sinir" && r.j.kalanSn === 0, "kalan yoksa 429 {hata:sinir, kalanSn:0}");
+  r = await cagir("POST", "/ayar", "veli", { bugunEkDk: 15 });
+  ok(r.s === 200 && r.j.ekDk === 15 && r.j.gulce.kalanSn === 900, "bugün +15 dk");
+  const once2 = Date.now();
+  r = await cagir("POST", "/token", "gulce", {});
+  const omur2 = (Date.parse(geminiIstekleri.filter((x) => x.u.includes("auth_tokens")).pop().govde.expireTime) - once2) / 1000;
+  ok(r.s === 200 && r.j.kalanSn === 900 && omur2 > 955 && omur2 <= 961, "token ömrü kalan + 1 dk: " + omur2);
+
+  // analiz
+  r = await cagir("POST", "/analiz", "gulce", { dokum: [dk("nova", "Hi"), dk("cocuk", "I goed to park")], sureSn: 90 });
+  ok(r.s === 200 && r.j.analiz && r.j.analiz.tekrarKelimeleri.length === 3 && r.j.model === "gemini-3.5-flash-lite", "/analiz");
+  ok(![...kv.m.keys()].some((k) => /dokum|analiz/.test(k)) && ![...kv.m.values()].some((v) => v.includes("goed")), "döküm KV'de saklanmaz");
+  r = await cagir("POST", "/analiz", "gulce", { dokum: [dk("cocuk", "a".repeat(42 * 1024))] });
+  ok(r.s === 413, "büyük döküm 413");
+  r = await cagir("POST", "/analiz", null, { dokum: [dk("cocuk", "hi")] });
+  ok(r.s === 401, "kimliksiz /analiz 401");
+  r = await cagir("POST", "/token", "gulce", {}, { host: "http://localhost:8787" });
+  ok(r.h.get("Cache-Control") === "no-store" && r.h.get("Access-Control-Allow-Origin") === "http://localhost:8000", "no-store + CORS");
+  const opt = await worker.fetch(new Request("http://localhost:8787/ayar", { method: "OPTIONS", headers: { Origin: "https://uniq-native.github.io" } }), env);
+  ok(opt.status === 204 && /GET/.test(opt.headers.get("Access-Control-Allow-Methods")), "CORS ön isteği GET/POST");
+  const kotu = await worker.fetch(new Request("http://localhost:8787/durum", { headers: { Origin: "https://kotu.example", "X-Test-Rol": "veli" } }), env);
+  ok(kotu.status === 403, "izinsiz kaynak 403");
+}
+globalThis.fetch = gercekFetch;
+
+/* ---------------- dosyalar ---------------- */
+const toml = readFileSync(join(root, "konusma-worker/wrangler.toml"), "utf8");
+ok(/binding = "GULCE_KONUSMA"/.test(toml) && /id = "[0-9a-f]{32}"/.test(toml), "wrangler.toml KV bağlı");
+ok(!/YEREL_TEST\s*=/.test(toml) && !/\[vars\]/.test(toml), "test kancası wrangler.toml'da açılmaz");
+const kaynak = ["src/index.js", "src/mantik.js", "src/analiz.js"].map((f) => readFileSync(join(root, "konusma-worker", f), "utf8")).join("\n");
+ok(!/AIza[0-9A-Za-z_-]{20,}/.test(kaynak), "kaynakta API anahtarı yok");
+ok(readFileSync(join(root, ".github/workflows/kontrol.yml"), "utf8").includes("node scripts/test-konusma-worker.mjs"), "CI'da test-konusma-worker");
+
+if (fails) { console.error(fails + " / " + checks + " kontrol başarısız"); process.exit(1); }
+console.log("konuşma Worker'ı: " + checks + " kontrol geçti");

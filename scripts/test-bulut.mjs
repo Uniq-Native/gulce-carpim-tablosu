@@ -15,10 +15,12 @@ const same = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), msg + " 
 // Hangi anahtarlar eşitlenir
 ok(B.syncable("gulce.stats") && B.syncable("gulce.kelime") && B.syncable("gulce.konusma"), "Gülce anahtarları eşitlenmeli");
 ok(!B.syncable("gulce.konusma.veli"), "konuşma deneme kaydı eşitlenmemeli");
+ok(B.syncable("gulce.nova") && !B.syncable("gulce.nova.veli"), "Nova sohbet analizleri (gulce.nova) eşitlenmeli, velinin denemesi eşitlenmemeli");
 ok(!B.syncable("gulce.stats.mira") && !B.syncable("gulce.stats.veli"), "isimli/veli kayıtları eşitlenmemeli");
 ok(!B.syncable("gulce.bulut.oturum") && !B.syncable("gulce.yedek.stats") && !B.syncable("baska"), "iç anahtarlar eşitlenmemeli");
 
 const R = (json, guncel) => ({ json, guncel });
+same(B.plan({ "gulce.nova": '{"oturumlar":[1]}' }, { "gulce.nova": 20 }, { "gulce.nova": R('{"oturumlar":[]}', 10) }), { adopt: [], push: ["gulce.nova"], backup: [] }, "yeni analiz buluta gider");
 // İlk cihaz: bulut boş, yerel kayıt var -> gönder
 same(B.plan({ "gulce.stats": '{"a":1}' }, {}, {}), { adopt: [], push: ["gulce.stats"], backup: [] }, "ilk taşıma");
 // Yeni cihaz: yerel boş -> al

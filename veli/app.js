@@ -1,10 +1,14 @@
 /* Veli ekranı: Gülce'nin ilerlemesi (bugün, son 7 gün, tekrar listesi, son çalışmalar).
    Veri buluttan okunur (shared/bulut.js). Bulut kapalıysa ya da internet yoksa
    bu cihazdaki Gülce kaydı gösterilir. Gülce kaydına hiçbir şey yazmaz; veli cihazında
-   "Uygulamayı dene" panoya götürür, "Deneme kayıtlarımı sil" yalnız gulce.*.veli anahtarlarını siler. */
+   "Uygulamayı dene" panoya götürür, "Deneme kayıtlarımı sil" yalnız gulce.*.veli anahtarlarını siler.
+   Konuşma Kapsülü: günlük süre sınırı ve "Bugün +15 dk" konusma-worker'da (GET /durum, POST /ayar; ayarı yalnız
+   veli hesabı değiştirebilir), sohbet raporları "gulce.nova" kaydından (shared/nova.js). */
 (function () {
   "use strict";
-  var G = window.Gulce, B = window.GulceBulut;
+  var G = window.Gulce, B = window.GulceBulut, N = window.GulceNova;
+  var WORKER = "https://gulce-konusma.erkayaemre.workers.dev";
+  var SINIRLAR = [15, 30, 45, 60, 90];
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
@@ -13,7 +17,7 @@
 
   function localData() {
     var out = {};
-    KEYS.forEach(function (k) { try { var v = localStorage.getItem(k); if (v) out[k] = JSON.parse(v); } catch (e) {} });
+    KEYS.concat(["gulce.nova"]).forEach(function (k) { try { var v = localStorage.getItem(k); if (v) out[k] = JSON.parse(v); } catch (e) {} });
     return out;
   }
   function sessionsOf(key, d) {
@@ -173,6 +177,7 @@
   function renderHard(data) {
     var box = $("hard"); box.textContent = "";
     Promise.all([loadLessons(), loadWords()]).then(function (r) {
+      N.oku(data["gulce.nova"]).kelimeler.forEach(function (w) { if (!r[1][w.id]) r[1][w.id] = w; });
       var groups = [
         ["gulce.stats", hardCarpim(data["gulce.stats"])],
         ["gulce.bolme", hardBolme(data["gulce.bolme"])],
@@ -224,8 +229,8 @@
     box.appendChild(tb);
   }
 
-  /* Konuşma Kapsülü: bugün / son 7 gün konuşulan dakika ve sohbet sayısı */
-  function renderKonusma(d) {
+  /* Konuşma Kapsülü: bugün / son 7 gün konuşulan dakika ve sohbet sayısı, süre ayarı, sohbet raporları */
+  function renderKonusma(d, nova) {
     var box = $("konusma"); box.textContent = "";
     var ses = ((d && d.sessions) || []).filter(function (s) { return s && s.date; });
     var days = dayList(), today = G.today();
@@ -237,11 +242,101 @@
     });
     box.appendChild(stats);
     if (!ses.length) box.appendChild(el("p", "empty", "Henüz konuşma yok."));
+    renderNova(nova);
+  }
+
+  /* Sohbet raporları: son 7 günün en sık zorlandıkları + her sohbetin özeti (en yeni önce) */
+  function renderNova(nova) {
+    var box = $("novaRapor"); box.textContent = "";
+    var kayit = N.oku(nova), list = kayit.oturumlar.slice().reverse();
+    if (!list.length) { box.appendChild(el("p", "empty", "Sohbet raporu yok. En az 1 dakikalık her sohbetten sonra burada bir özet çıkar.")); return; }
+    var sik = N.sikZorlanan(kayit, dayList(), 10);
+    if (sik.length) {
+      box.appendChild(el("h3", null, "Son 7 günde en çok zorlandıkları"));
+      var cp = el("div", "cipler");
+      sik.forEach(function (x) { cp.appendChild(el("span", "cip", x.metin + (x.sayi > 1 ? " ×" + x.sayi : ""))); });
+      box.appendChild(cp);
+    }
+    box.appendChild(el("h3", null, "Sohbetler"));
+    list.forEach(function (o, i) {
+      var det = el("details", "sohbet"); if (i === 0) det.open = true;
+      var sm = el("summary");
+      sm.appendChild(el("b", null, o.date.slice(8) + "." + o.date.slice(5, 7) + (o.time ? " " + o.time : "")));
+      sm.appendChild(el("span", null, mins(o.secs) + (o.seviye ? " · " + o.seviye : "")));
+      det.appendChild(sm);
+      if (o.ozet) det.appendChild(el("p", null, o.ozet));
+      var satir = function (baslik, items) {
+        if (!items || !items.length) return;
+        var p = el("p", "rsatir"); p.appendChild(el("b", null, baslik + ": ")); p.appendChild(document.createTextNode(items.join(", "))); det.appendChild(p);
+      };
+      satir("Zorlandıkları", o.zorlandigi);
+      if (o.hatalar && o.hatalar.length) {
+        det.appendChild(el("b", "rbas", "Hatalar"));
+        var ul = el("ul", "hatalar");
+        o.hatalar.forEach(function (h) {
+          var li = el("li");
+          li.appendChild(el("s", null, h.soyledigi)); li.appendChild(document.createTextNode(" → "));
+          li.appendChild(el("b", null, h.dogrusu));
+          if (h.aciklama) li.appendChild(el("small", null, " (" + h.aciklama + ")"));
+          ul.appendChild(li);
+        });
+        det.appendChild(ul);
+      }
+      satir("İyi kullandıkları", o.iyiKullandigi);
+      satir("Kelime Kâşifi'ne eklenenler", o.tekrar);
+      box.appendChild(det);
+    });
+  }
+
+  /* Günlük süre sınırı (Worker). Ayarı yalnız veli hesabı değiştirebilir; Gülce hesabında yalnız okunur. */
+  function istek(yol, govde) {
+    return B.idToken().then(function (id) {
+      var h = { Authorization: "Bearer " + id };
+      if (govde) h["Content-Type"] = "application/json";
+      return fetch(WORKER + yol, { method: govde ? "POST" : "GET", headers: h, body: govde ? JSON.stringify(govde) : undefined, cache: "no-store" });
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.hata || r.status); return j; }); });
+  }
+  function renderSure(j, mesaj) {
+    var box = $("konusmaAyar"); box.textContent = ""; box.hidden = false;
+    var veli = B.profile() === "veli";
+    var g = j.gulce || {};
+    var ust = el("p", "sure");
+    ust.appendChild(el("b", null, "Bugün: " + mins(g.kullanilanSn || 0) + " / " + mins(g.sinirSn || 0)));
+    ust.appendChild(document.createTextNode(" · kalan " + mins(g.kalanSn || 0) + (j.ekDk ? " (bugün +" + j.ekDk + " dk ek)" : "")));
+    box.appendChild(ust);
+    var sec = el("div", "secim"); sec.setAttribute("role", "group"); sec.setAttribute("aria-label", "Günlük sınır");
+    sec.appendChild(el("span", "muted", "Günlük sınır:"));
+    SINIRLAR.forEach(function (dk) {
+      var b = el("button", "sec", dk + " dk"); b.type = "button";
+      b.setAttribute("aria-pressed", String(j.gunlukDk === dk)); b.disabled = !veli;
+      b.addEventListener("click", function () { ayarYaz({ gunlukDk: dk }); });
+      sec.appendChild(b);
+    });
+    box.appendChild(sec);
+    if (veli) {
+      var ek = el("button", "ekle", "Bugün +15 dk"); ek.type = "button";
+      ek.addEventListener("click", function () { ayarYaz({ bugunEkDk: 15 }); });
+      box.appendChild(ek);
+      if (j.veli && j.veli.kullanilanSn) box.appendChild(el("p", "muted small", "Senin denemelerin bugün " + mins(j.veli.kullanilanSn) + " (Gülce'nin süresinden düşmez)."));
+    } else box.appendChild(el("p", "muted small", "Sınırı veli hesabı değiştirebilir."));
+    if (mesaj) box.appendChild(el("p", "muted small", mesaj));
+  }
+  function ayarYaz(govde) {
+    istek("/ayar", govde).then(function (j) { renderSure(j, "Kaydedildi."); }, function () {
+      var p = el("p", "err small", "Kaydedilemedi. İnternete bağlanıp tekrar dene."); $("konusmaAyar").appendChild(p);
+    });
+  }
+  function sureYukle() {
+    if (!(B && B.enabled && B.session())) return;
+    istek("/durum").then(function (j) { renderSure(j); }, function () {
+      var box = $("konusmaAyar"); box.hidden = false; box.textContent = "";
+      box.appendChild(el("p", "muted small", "Süre ayarına şu an ulaşılamadı."));
+    });
   }
 
   function render(data) {
     renderOkuma(data["gulce.okuma"]);
-    renderKonusma(data["gulce.konusma"]);
+    renderKonusma(data["gulce.konusma"], data["gulce.nova"]);
     var all = [];
     KEYS.forEach(function (k) { all = all.concat(sessionsOf(k, data[k])); });
     var days = dayList();
@@ -299,6 +394,7 @@
     $("deneme").hidden = false;
     ozet();
   }
+  sureYukle();
   /* Bu cihazdaki uygulama sürümü (servis çalışanının önbellek adı, ör. gulce-v24): tablette eski sürüm kaldı mı görmek için */
   try {
     if (window.caches && caches.keys) caches.keys().then(function (ks) {
