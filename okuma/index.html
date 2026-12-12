@@ -35,13 +35,13 @@
     <div class="hero-ic" aria-hidden="true">📖</div>
     <div>
       <div class="big" id="heroLine">Bugün hangi hikâyeyi okuyacaksın?</div>
-      <div class="muted" id="heroSub">İngilizce resimli hikâyeler. Her sayfayı dinleyebilirsin.</div>
+      <div class="muted" id="heroSub">İngilizce resimli hikâyeler. Sen sesli oku, Kaptan Nova dinlesin.</div>
     </div>
   </div>
   <div id="levels"></div>
   <details class="credits panel" id="creditsBox">
     <summary>Hikâyeler ve lisanslar</summary>
-    <p class="muted small">Hikâyeler <a href="https://global-asp.github.io/storybooks-english/" target="_blank" rel="noopener">Global Storybooks</a> sitesinden, aslen <a href="https://africanstorybook.org/" target="_blank" rel="noopener">African Storybook</a> hikâyeleri. Metin, resim ve sesler Creative Commons Atıf (CC BY) lisansıyla paylaşılıyor; resimler WebP biçimine çevrildi, metin ve sesler değiştirilmedi.</p>
+    <p class="muted small">Hikâyeler <a href="https://global-asp.github.io/storybooks-english/" target="_blank" rel="noopener">Global Storybooks</a> sitesinden, aslen <a href="https://africanstorybook.org/" target="_blank" rel="noopener">African Storybook</a> hikâyeleri. Metin ve resimler Creative Commons Atıf (CC BY) lisansıyla paylaşılıyor; resimler WebP biçimine çevrildi, metin değiştirilmedi. Türkçe metinler Global Storybooks'un <a href="https://global-asp.github.io/storybooks-english/stories/tr/" target="_blank" rel="noopener">Türkçe sürümünden</a> (CC BY), çevirmenleri künyede.</p>
     <ul id="creditList"></ul>
   </details>
 </section>
@@ -51,7 +51,7 @@
   <div class="rtop">
     <button class="key small" id="backBtn" type="button">‹ Raf</button>
     <div class="rtitle" id="rTitle"></div>
-    <button class="toggle" id="autoBtn" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span>Sesli oku</span></button>
+    <button class="toggle tr-btn" id="trBtn" type="button" aria-pressed="false" hidden><span class="sw" aria-hidden="true"></span><span>Türkçesi</span></button>
   </div>
   <div class="nova-bar" id="novaBar" data-durum="" role="status" aria-live="polite" hidden>
     <span class="nova-yuz" aria-hidden="true">🚀</span>
@@ -63,16 +63,15 @@
     <div class="page" id="page">
       <div class="pic"><img id="pImg" alt=""></div>
       <div class="ptext">
-        <p class="words" id="pText" lang="en"></p>
-        <p class="lejant small" id="lejant" hidden><span class="w-okundu">okundu</span> <span class="w-atlandi">atlandı / takıldı</span></p>
-        <div class="pbtns">
-          <button class="listen" id="listenBtn" type="button"><span class="ic" aria-hidden="true">🔊</span><span id="listenLabel">Dinle</span></button>
-          <button class="nova-btn" id="novaBtn" type="button"><span class="ic" aria-hidden="true">🎙️</span><span>Nova ile sesli oku</span></button>
+        <div class="metin" id="metin">
+          <p class="words" id="pText" lang="en"></p>
+          <p class="tr-satir" id="pTr" lang="tr" hidden></p>
+          <p class="lejant small" id="lejant" hidden><span class="w-okundu">okundu</span> <span class="w-atlandi">atlandı / takıldı</span></p>
+          <div class="credit-box" id="pageCredit" hidden></div>
         </div>
-        <p class="nova-not small" id="novaNot">Sen sesli okursun, Kaptan Nova dinler ve takıldığın kelimede yardım eder. Mikrofon izni ister.</p>
+        <p class="nova-not small" id="novaNot" role="status" aria-live="polite" hidden></p>
         <div class="finish" id="finish" hidden>
           <button class="key primary bitti" id="doneBtn" type="button">Bitti ✓</button>
-          <div class="credit-box" id="pageCredit"></div>
         </div>
       </div>
     </div>
@@ -83,7 +82,6 @@
     <span class="pcount" id="pCount"></span>
     <button class="navbtn next" id="nextBtn" type="button" aria-label="Sonraki sayfa">›</button>
   </nav>
-  <audio id="audio" preload="auto"></audio>
 </section>
 
 <!-- KUTLAMA -->

@@ -56,10 +56,24 @@ ok(/last chat/.test(T.basNotu("Gülce", true)) && !/last chat/.test(T.basNotu("G
 /* ---------------- sesli okuma talimatı (Okuma köşesi) ---------------- */
 {
   const ot = T.okumaTalimati({ ad: "Gülce", hikaye: "What are you doing?", sayfaNo: 2, sayfaSayisi: 9, metin: "I am singing." });
-  for (const p of ["Gülce", "8-9", "Turkey", "A1-A2", "reads a picture-book page aloud", "Listen", "skips a word", "misreads", "say JUST that word", "let her repeat", "praise her in one short sentence", "very short", "Do not chat", "What are you doing?", "page 2 of 9", "\"I am singing.\"", "SAFETY", "personal information", "Gemini", "goodbye", "Are you still there?"])
+  for (const p of ["Gülce", "8-9", "Turkey", "A1-A2", "reads a picture-book page aloud", "Listen", "skips a word", "misreads", "say JUST that word", "let her repeat", "Great! Next one.", "Well done, next page!", "sonraki_sayfa", "only once per page", "On the last page do not call", "very short", "Do not chat", "What are you doing?", "page 2 of 9", "\"I am singing.\"", "SAFETY", "personal information", "Gemini", "goodbye", "Are you still there?"])
     ok(ot.includes(p), "okuma talimatında geçmeli: " + p);
   ok(!/How was your day/.test(ot) && !/WORDS TO PRACTISE/.test(ot) && !/LAST TIME/.test(ot), "okuma talimatı sohbete dalmaz (gün sorusu, kelime listesi, hafıza yok)");
   ok(!/pronounc|Gül-jeh|telaffuz/i.test(ot), "isim telaffuzu tarifi yok");
+  ok(!/turn the page|press next|tap next|turn to the next page/i.test(ot), "okuma talimatında sayfa çevirme yönergesi (turn the page, press next) yok");
+  ok(!/turn the page|press next/i.test(T.sayfaNotu({ sayfaNo: 3, sayfaSayisi: 9, metin: "x" })) && !/turn the page|press next/i.test(T.okumaBasNotu("Gülce", 2)), "notlarda da sayfa çevirme yönergesi yok");
+  // Araç: sonraki_sayfa (Gemini Live function calling)
+  const ar = T.okumaAraclari();
+  ok(Array.isArray(ar) && ar.length === 1 && ar[0].name === T.SONRAKI_SAYFA && T.SONRAKI_SAYFA === "sonraki_sayfa", "okuma aracı: sonraki_sayfa");
+  ok(ar[0].description.length > 40 && ar[0].parameters && ar[0].parameters.type === "OBJECT" && ar[0].behavior === "NON_BLOCKING", "araç tanımı: açıklama, boş parametre, NON_BLOCKING");
+  const sa = C.setupMesaji({ talimat: "x", araclar: ar }).setup;
+  ok(sa.tools && sa.tools[0].functionDeclarations[0].name === "sonraki_sayfa", "setup: tools.functionDeclarations");
+  ok(!C.setupMesaji({ talimat: "x" }).setup.tools && !C.setupMesaji({ talimat: "x", araclar: [] }).setup.tools, "araç yoksa tools alanı yok (sohbet aynı)");
+  const tc = C.coz({ toolCall: { functionCalls: [{ id: "f1", name: "sonraki_sayfa", args: {} }] } });
+  ok(tc.arac && tc.arac.length === 1 && tc.arac[0].id === "f1" && tc.arac[0].ad === "sonraki_sayfa", "toolCall çözülür");
+  ok(C.coz({ toolCallCancellation: { ids: ["f1"] } }).aracIptal[0] === "f1" && !C.coz({ serverContent: {} }).arac, "toolCallCancellation");
+  const tr_ = C.aracYanitMesaji("f1", "sonraki_sayfa", { result: "ok", scheduling: "SILENT" });
+  ok(tr_.toolResponse.functionResponses[0].id === "f1" && tr_.toolResponse.functionResponses[0].name === "sonraki_sayfa" && tr_.toolResponse.functionResponses[0].response.scheduling === "SILENT", "toolResponse biçimi");
   ok(T.okumaTalimati({ ad: "Mira", metin: "x" }).includes("Mira"), "okuma talimatı çocuğun adını kullanır");
   ok(T.okumaTalimati({ metin: "a".repeat(5000) }).length < 6000, "uzun sayfa metni kısaltılır");
   const guv = (t) => t.slice(t.indexOf("SAFETY"), t.indexOf("SESSION"));

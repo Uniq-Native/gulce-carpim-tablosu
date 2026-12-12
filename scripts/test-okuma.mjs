@@ -22,7 +22,7 @@ if (!Array.isArray(bank.stories) || !bank.stories.length) err("hikayeler.json", 
 
 const ids = new Set();
 const fileOk = (p) => existsSync(p) && statSync(p).size > 500;
-let pages = 0;
+let pages = 0, trSayfa = 0, trMakine = 0;
 for (const s of bank.stories || []) {
   const w = "hikaye " + (s.id || "?");
   if (!/^\d{4}$/.test(s.id || "")) err(w, "id dört haneli olmalı");
@@ -35,25 +35,41 @@ for (const s of bank.stories || []) {
     pages++;
     if (!p.text || !p.text.trim()) err(pw, "metin boş");
     if (/[<>]|https?:/.test(p.text || "")) err(pw, "metinde HTML ya da bağlantı olmamalı");
-    for (const k of ["img", "audio"]) {
-      const ext = k === "img" ? ".webp" : ".mp3";
-      if (typeof p[k] !== "string" || !p[k].startsWith(s.id + "/") || !p[k].endsWith(ext)) err(pw, k + " '" + s.id + "/NN" + ext + "' biçiminde olmalı");
-      else if (!fileOk(join(dir, p[k]))) err(pw, k + " dosyası yok ya da boş: " + p[k]);
+    // Türkçesi: her sayfada "tr" (Global Storybooks Türkçe sürümü ya da trMakine: makine çevirisi)
+    if (typeof p.tr !== "string" || !p.tr.trim()) err(pw, "tr (Türkçesi) boş");
+    else {
+      if (/[<>]|https?:/.test(p.tr)) err(pw, "Türkçede HTML ya da bağlantı olmamalı");
+      if (p.tr.trim() === p.text.trim() && p.text.trim().split(/\s+/).length > 2) err(pw, "tr İngilizceyle aynı olmamalı");
+      if (p.tr.length > p.text.length * 3 + 80) err(pw, "tr sayfa metnine göre çok uzun (eşleşme kaymış olabilir)");
+      trSayfa++; if (p.trMakine) trMakine++;
     }
+    if (p.trMakine != null && p.trMakine !== true) err(pw, "trMakine yalnız true olabilir");
+    if (typeof p.img !== "string" || !p.img.startsWith(s.id + "/") || !p.img.endsWith(".webp")) err(pw, "img '" + s.id + "/NN.webp' biçiminde olmalı");
+    else if (!fileOk(join(dir, p.img))) err(pw, "img dosyası yok ya da boş: " + p.img);
+    if ("audio" in p) err(pw, "kayıtlı ses (audio) artık kullanılmıyor");
   });
+  // Türkçe sayfa sayısı İngilizceyle eşleşir; kapak Türkçesi başlığın çevirisidir
+  if (s.pages.filter((p) => p.tr).length !== s.pages.length) err(w, "her sayfanın Türkçesi olmalı (sayfa sayısı eşleşmesi)");
   const c = s.credit || {};
-  for (const k of ["author", "illustrator", "narrator", "source", "sourceTitle", "license"]) if (!c[k]) err(w, "credit." + k + " boş");
+  for (const k of ["author", "illustrator", "source", "sourceTitle", "license"]) if (!c[k]) err(w, "credit." + k + " boş");
   for (const k of ["sourceUrl", "storybooksUrl"]) if (!/^https:\/\//.test(c[k] || "")) err(w, "credit." + k + " https bağlantısı olmalı");
   const L = c.licenses || {};
-  for (const k of ["text", "images", "audio"]) {
+  if (s.pages.some((p) => p.tr && !p.trMakine)) {
+    if (!/^https:\/\/global-asp\.github\.io\/storybooks-english\/stories\/tr\/\d{4}\/$/.test(c.trUrl || "")) err(w, "credit.trUrl Global Storybooks Türkçe sayfası olmalı");
+    const t = L.textTr || {};
+    if (!/^CC BY \d\.\d$/.test(t.name || "") || !/^https:\/\/creativecommons\.org\/licenses\/by\/\d\.\d\/$/.test(t.url || "")) err(w, "Türkçe metin lisansı (licenses.textTr) CC BY olmalı");
+  }
+  if (L.audio || c.narrator) err(w, "kayıtlı ses kullanılmıyor: licenses.audio ve narrator olmamalı");
+  for (const k of ["text", "images"]) {
     const x = L[k] || {};
     if (!/^CC BY \d\.\d$/.test(x.name || "")) err(w, "lisans (" + k + ") CC BY olmalı: " + (x.name || "yok"));
     if (!/^https:\/\/creativecommons\.org\/licenses\/by\/\d\.\d\/$/.test(x.url || "")) err(w, "lisans bağlantısı (" + k + ") CC BY olmalı: " + (x.url || "yok"));
   }
 }
-// Klasörde listede olmayan hikâye kalmasın
+// Klasörde listede olmayan hikâye ve kayıtlı ses (mp3) kalmasın
 for (const d of readdirSync(dir, { withFileTypes: true })) {
   if (d.isDirectory() && !ids.has(d.name)) err("okuma/content/" + d.name, "hikayeler.json'da yok");
+  if (d.isDirectory()) for (const f of readdirSync(join(dir, d.name))) if (/\.mp3$/i.test(f)) err("okuma/content/" + d.name + "/" + f, "kayıtlı ses artık kullanılmıyor");
 }
 // Atlananlar listede nedeniyle durur, eklenenlerle çakışmaz
 for (const s of bank.skipped || []) {
@@ -98,15 +114,13 @@ const hz = (ad, kosul, ayr) => { if (!kosul) err("hizala", ad + (ayr ? ": " + JS
   hz("parcala ayraçları korur", parca.map((x) => x.yazi).join("") === "Line one.\nLine  two" && parca.filter((x) => !x.ayrac).length === 4, parca);
   hz("parca sayısı ile hizalama kelime sayısı aynı", H.hizala("Line one.\nLine  two", "").kelimeler.length === 4);
   hz("sayı yazısı", H.sayiYazi(0) === "zero" && H.sayiYazi(105) === "one hundred five" && H.sayiYazi(2026) === "two thousand twenty six");
-  hz("uygun sayfa", H.uygun({ text: "What are you doing?" }) && !H.uygun({ text: "" }) && !H.uygun({ text: "— !" }) && !H.uygun({ text: Array(200).fill("word").join(" ") }));
+  hz("kelime sayısı", H.kelimeSayisi("What are you doing?") === 4 && H.kelimeSayisi("") === 0 && H.kelimeSayisi("— !") === 0);
   // Gerçek hikâyelerin hepsi hizalanabilmeli ve kendisiyle tam eşleşmeli
-  let uygunSayfa = 0;
   for (const s of bank.stories || []) for (const p of s.pages || []) {
-    if (H.uygun(p)) uygunSayfa++;
+    if (!H.kelimeSayisi(p.text)) err("hizala " + s.id, "sayfada okunacak kelime yok: " + p.text.slice(0, 40));
     const rr = H.hizala(p.text, p.text);
     if (rr.toplam && rr.oran !== 1) err("hizala " + s.id, "sayfa kendisiyle tam eşleşmeli: " + p.text.slice(0, 40));
   }
-  if (!uygunSayfa) err("hizala", "sesli okumaya uygun sayfa yok");
   // Uzun sayfa + uzun okuma da çabuk biter
   const t0 = Date.now(); H.hizala(Array(150).fill("word").join(" "), Array(800).fill("word").join(" ")); if (Date.now() - t0 > 500) err("hizala", "çok yavaş");
 }
@@ -121,16 +135,23 @@ for (const f of ["okuma/index.html", "okuma/app.js", "okuma/hizala.js", "okuma/s
 const html = readFileSync(join(root, "okuma/index.html"), "utf8");
 const sira = ["../shared/gulce.js", "../shared/nova.js", "../konusma/canli.js", "../konusma/talimat.js", "../konusma/oturum.js", "hizala.js", 'src="app.js"'].map((x) => html.indexOf(x));
 if (sira.some((x) => x < 0) || sira.some((x, i) => i && x < sira[i - 1])) err("okuma/index.html", "betik sırası: gulce, nova, canli, talimat, oturum, hizala, app");
-for (const id of ["novaBtn", "novaNot", "novaBar", "novaBitir", "novaKalan", "lejant", "listenBtn", "partyNot"]) if (!html.includes('id="' + id + '"')) err("okuma/index.html", "#" + id + " yok");
-if (!/Mikrofon izni ister/.test(html)) err("okuma/index.html", "mikrofon izni açıklaması yok");
+for (const id of ["novaNot", "novaBar", "novaBitir", "novaKalan", "lejant", "partyNot"]) if (!html.includes('id="' + id + '"')) err("okuma/index.html", "#" + id + " yok");
+// Dinle düğmesi, kayıtlı ses ve "Nova ile sesli oku" düğmesi kaldırıldı: Nova hikâye açılınca kendiliğinden gelir
+for (const id of ["novaBtn", "listenBtn", "autoBtn", "audio"]) if (html.includes('id="' + id + '"')) err("okuma/index.html", "#" + id + " kaldırılmalı");
+if (/<audio|\.mp3/.test(html + app)) err("okuma", "kayıtlı ses oynatma kalmamalı");
+if (/mp3/.test(sw)) err("sw.js", "mp3 önbellek kuralı kalmamalı");
 if (!/GulceKapsul\.olustur\(/.test(app) || /new C\.Oturum|getUserMedia|\/sayac/.test(app)) err("okuma/app.js", "Konuşma Kapsülü oturum motoru (konusma/oturum.js) kullanılmalı, kopyalanmamalı");
 if (!/T\.okumaTalimati\(/.test(app) || !/T\.sayfaNotu\(/.test(app) || !/K\.bilgi\(/.test(app)) err("okuma/app.js", "okuma talimatı ve sayfa notu (clientContent) gitmeli");
 if (!/notlar: \{ veda: T\.NOT\.okumaVeda, sessiz: T\.NOT\.sessiz \}/.test(app)) err("okuma/app.js", "veda ve sessizlik notları");
 if (!/worklet: "\.\.\/konusma\/ses-worklet\.js"/.test(app)) err("okuma/app.js", "ses işçisi konusma/ses-worklet.js");
 if (!/tur: "okuma"/.test(app) || !/secs >= 60/.test(app) || !/K\.analizGonder\(/.test(app)) err("okuma/app.js", "1 dk'dan uzun sesli okuma tur:okuma ile analize gitmeli");
-if (!/girisVar\(\)/.test(app) || !/giriş gerekli/.test(app) || !/btn\.disabled = true/.test(app)) err("okuma/app.js", "girişsiz düğme pasif ve açıklamalı olmalı");
-if (!/H\.uygun\(/.test(app)) err("okuma/app.js", "düğme yalnız sesli okumaya uygun sayfada");
-if (!/if \(!story \|\| novaAktif\(\)\) return;/.test(app)) err("okuma/app.js", "Nova oturumunda kayıtlı ses çalmamalı");
+// Nova kart dokunuşunun içinde başlar (ses/mikrofon kullanıcı hareketinde açılsın)
+if (!/openStory\(s, resume \? st\.page : 0\); novaBaslat\(\);/.test(app)) err("okuma/app.js", "hikâye kartına dokununca Nova aynı dokunuşta başlamalı");
+// Nova gelemezse sayfa yine okunur: girişsiz, süre dolmuş, mikrofon izni yok, internet yok için kısa not; alert/confirm yok
+if (!/K\.girisVar\(\)/.test(app) || !/K\.kalan\(\) === 0/.test(app) || !/navigator\.onLine === false/.test(app) || !/izinKapali\) return/.test(app)) err("okuma/app.js", "Nova gelemediğinde dört neden (giriş, süre, internet, mikrofon izni) açıklanmalı");
+if (/\b(alert|confirm|prompt)\(/.test(app)) err("okuma/app.js", "uyarı/onay penceresi kullanılmamalı");
+if (!/Nova geliyor…/.test(app)) err("okuma/app.js", "bağlanırken \"Nova geliyor…\" göstergesi olmalı");
+if (!/if \(novaAktif\(\)\) K\.bitir\("dugme"\);/.test(app)) err("okuma/app.js", "hikâyeden çıkınca Nova oturumu kapanmalı");
 if (/"okuma\/content\/\d{4}\//.test(sw)) err("sw.js", "hikâye resim/sesleri SHELL'e eklenmemeli");
 // sw.js tarayıcıda çalışabilmeli (yorum içindeki "*/" gibi hatalar betiği sessizce bozar)
 try { vm.runInNewContext(sw, { self: { addEventListener() {} }, caches: {}, location: { origin: "x" }, fetch() {}, URL, Response, Request }); }
@@ -139,4 +160,4 @@ catch (e) { err("sw.js", "betik çalışmıyor: " + e.message); }
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 const byLevel = {};
 for (const s of bank.stories) byLevel[s.level] = (byLevel[s.level] || 0) + 1;
-console.log("Okuma köşesi geçerli (hizalama dahil): " + bank.stories.length + " hikâye (" + Object.keys(byLevel).map((l) => "seviye " + l + ": " + byLevel[l]).join(", ") + "), " + pages + " sayfa, " + (bank.skipped || []).length + " atlandı");
+console.log("Okuma köşesi geçerli (hizalama dahil): " + bank.stories.length + " hikâye (" + Object.keys(byLevel).map((l) => "seviye " + l + ": " + byLevel[l]).join(", ") + "), " + pages + " sayfa (Türkçesi " + trSayfa + ", makine çevirisi " + trMakine + "), " + (bank.skipped || []).length + " atlandı");

@@ -1,13 +1,19 @@
-/* Okuma köşesi: Global Storybooks English hikâyeleri (resim, İngilizce metin, sayfa sayfa sesli okuma).
-   İçerik: content/hikayeler.json (scripts/okuma-indir.py üretir), varlıklar content/<id>/NN.webp|mp3.
+/* Okuma köşesi: Global Storybooks English hikâyeleri (resim, İngilizce metin; Gülce sesli okur, Kaptan Nova dinler).
+   İçerik: content/hikayeler.json (scripts/okuma-indir.py üretir), resimler content/<id>/NN.webp. Kayıtlı ses yok.
    İlerleme: Gulce.store "gulce.okuma" → { sessions: [{date, time, story, title, level, pages, secs}],
-   stories: { <id>: { reads, last, page } }, auto }. Bir hikâyeyi "Bitti" ile bitirmek bir oturumdur.
-   Nova ile sesli oku: Gülce sayfayı kendi sesiyle okur, Kaptan Nova (Gemini Live; Konuşma Kapsülü'nün oturum motoru
+   stories: { <id>: { reads, last, page } }, trAcik, trNova }. Bir hikâyeyi "Bitti" ile bitirmek bir oturumdur.
+   Nova ile sesli okuma hikâye kartına dokununca kendiliğinden başlar (ses ve mikrofon bu dokunuşun içinde açılır;
+   düğme yok). Hikâyeden çıkınca, rafa dönünce ya da sekme gizlenince oturum kapanır, süre sayımı durur. Nova gelemezse
+   (girişsiz, günlük süre dolmuş, mikrofon izni yok, internet yok) sayfalar yine okunur; kısa bir not nedenini söyler.
+   Gülce sayfayı kendi sesiyle okur, Kaptan Nova (Gemini Live; Konuşma Kapsülü'nün oturum motoru
    konusma/oturum.js) dinler, takıldığı kelimeyi söyler, sayfa sonunda kısa över. Talimat konusma/talimat.js okumaTalimati;
-   sayfa değişince yeni metin modele bağlam notu olarak gider (clientContent). Gülce'nin transkripsiyonu sayfa metniyle
+   sayfa değişince yeni metin modele bağlam notu olarak gider (clientContent). Sayfa doğru okununca Nova kısa över ve
+   sonraki_sayfa aracını çağırır (Gemini Live function calling); sözü bitince sayfa kendiliğinden geçer (aracCagrisi).
+   Türkçesi (hikayeler.json "tr") İngilizcenin altında küçük ve soluk: sesli okumada varsayılan açık (trNova), normal okumada
+   "Türkçesi" anahtarıyla (trAcik). Türkçe metin Nova'ya gitmez. Gülce'nin transkripsiyonu sayfa metniyle
    hizalanır (hizala.js): okunan yeşil, atlanan/takılınan turuncu. Aynı günlük Nova süresinden düşer. En az 1 dk süren
    oturumun dökümü, sayfa metinleri ve hizalama POST /analiz'e tur:"okuma" ile gider; sonuç gulce.nova'ya (veli raporu
-   "Sesli okuma", Kelime Kâşifi "Nova'dan tekrar"). Döküm saklanmaz. Giriş gerekir; girişsiz düğme pasif ve açıklamalı. */
+   "Sesli okuma", Kelime Kâşifi "Nova'dan tekrar"). Döküm saklanmaz. */
 (function () {
   "use strict";
   var G = window.Gulce, B = window.GulceBulut, H = window.GulceHizala, T = window.GulceTalimat, C = window.GulceCanli;
@@ -19,7 +25,9 @@
   var data = G.store.get(KEY, null) || {};
   if (!Array.isArray(data.sessions)) data.sessions = [];
   if (!data.stories || typeof data.stories !== "object") data.stories = {};
-  if (typeof data.auto !== "boolean") data.auto = true;
+  /* Türkçe satır: normal okumada istenirse açılır (trAcik), Nova ile sesli okumada varsayılan açık (trNova) */
+  if (typeof data.trAcik !== "boolean") data.trAcik = false;
+  if (typeof data.trNova !== "boolean") data.trNova = true;
   function save() { G.store.set(KEY, data); }
 
   if (G.KID !== G.DEFAULT_KID) {
@@ -37,7 +45,6 @@
   };
 
   var bank = null, story = null, idx = 0, startedAt = 0;
-  var audio = $("audio");
 
   function readsOf(id) { var s = data.stories[id]; return (s && s.reads) || 0; }
   function badge() {
@@ -51,12 +58,12 @@
   function credits(c) {
     var parts = [["Yazan", c.author], ["Çizen", c.illustrator]];
     if (c.translator) parts.push(["Çeviren", c.translator]);
-    parts.push(["Seslendiren", c.narrator]);
+    if (c.trTranslator) parts.push(["Türkçesi", c.trTranslator]);
     return parts;
   }
   function licenseLinks(box, c) {
     var L = c.licenses || {}, seen = {}, n = 0;
-    ["text", "images", "audio"].forEach(function (k) {
+    ["text", "images"].forEach(function (k) {
       var x = L[k]; if (!x || !x.url || seen[x.url]) return; seen[x.url] = 1;
       if (n++) box.appendChild(document.createTextNode(", "));
       var a = el("a", null, x.name); a.href = x.url; a.target = "_blank"; a.rel = "noopener license"; box.appendChild(a);
@@ -101,7 +108,8 @@
         card.appendChild(el("b", null, s.title));
         var resume = st.page > 0 && st.page < s.pages.length - 1;
         card.appendChild(el("small", null, resume ? "Kaldığın yer: " + (st.page + 1) + ". sayfa" : (s.pages.length - 1) + " sayfa"));
-        card.addEventListener("click", function () { openStory(s, resume ? st.page : 0); });
+        /* dokunuş: hikâye açılır ve Nova aynı kullanıcı hareketi içinde başlar (tarayıcı sesi ve mikrofonu engellemesin) */
+        card.addEventListener("click", function () { openStory(s, resume ? st.page : 0); novaBaslat(); });
         grid.appendChild(card);
       });
       box.appendChild(grid);
@@ -110,8 +118,8 @@
     bank.stories.forEach(function (s) { var li = el("li"); li.appendChild(creditBlock(s, true)); cl.appendChild(li); });
     var total = bank.stories.length, readAll = bank.stories.filter(function (s) { return readsOf(s.id) > 0; }).length;
     $("heroSub").textContent = readAll
-      ? total + " hikâyeden " + readAll + " tanesini okudun. Her sayfayı dinleyebilirsin."
-      : "İngilizce resimli hikâyeler. Her sayfayı dinleyebilirsin.";
+      ? total + " hikâyeden " + readAll + " tanesini okudun. Sen sesli oku, Kaptan Nova dinlesin."
+      : "İngilizce resimli hikâyeler. Sen sesli oku, Kaptan Nova dinlesin.";
     $("heroLine").textContent = G.KID + ", bugün hangi hikâyeyi okuyacaksın?";
     badge();
   }
@@ -136,24 +144,10 @@
     go(page || 0, 0);
   }
 
-  function stopAudio() { try { audio.pause(); } catch (e) {} setListen(false); }
-  function setListen(on) { $("listenBtn").classList.toggle("on", on); $("listenLabel").textContent = on ? "Durdur" : "Dinle"; }
-  function play() {
-    if (!story || novaAktif()) return;
-    audio.src = "content/" + story.pages[idx].audio;
-    audio.currentTime = 0;
-    var p = audio.play();
-    setListen(true);
-    if (p && p.catch) p.catch(function () { setListen(false); });
-  }
-  audio.addEventListener("ended", function () { setListen(false); });
-  audio.addEventListener("error", function () { setListen(false); });
-
   function go(n, dir) {
     if (!story) return;
     n = Math.max(0, Math.min(story.pages.length - 1, n));
     idx = n;
-    stopAudio();
     var p = story.pages[n], last = n === story.pages.length - 1;
     var page = $("page");
     page.classList.remove("in-l", "in-r", "cover-page");
@@ -164,8 +158,9 @@
     $("pImg").alt = n === 0 ? story.title : "";
     if (novaAktif() && nv && nv.story === story && n !== nv.idx) sayfaDegisti(n);
     cizMetin();
-    novaDugme();
     $("finish").hidden = !last;
+    $("pageCredit").hidden = !last;
+    $("metin").scrollTop = 0;
     $("prevBtn").disabled = n === 0;
     $("nextBtn").disabled = last;
     $("pCount").textContent = (n + 1) + " / " + story.pages.length;
@@ -173,23 +168,10 @@
     if (story.pages[n + 1]) { var pre = new Image(); pre.src = "content/" + story.pages[n + 1].img; }
     var st = data.stories[story.id] || (data.stories[story.id] = { reads: 0 });
     if (st.page !== n) { st.page = n; save(); }
-    if (data.auto && !novaAktif()) setTimeout(function () { if (story && idx === n) play(); }, dir ? 350 : 150);
   }
 
-  $("listenBtn").addEventListener("click", function () {
-    if (!audio.paused && !audio.ended) stopAudio(); else play();
-  });
   $("prevBtn").addEventListener("click", function () { go(idx - 1, -1); });
   $("nextBtn").addEventListener("click", function () { go(idx + 1, 1); });
-  function setAuto() {
-    var b = $("autoBtn"); b.setAttribute("aria-pressed", data.auto ? "true" : "false");
-    b.title = data.auto ? "Sayfalar kendiliğinden okunuyor" : "Sayfalar okunmuyor, Dinle'ye dokun";
-  }
-  $("autoBtn").addEventListener("click", function () {
-    data.auto = !data.auto; save(); setAuto();
-    if (data.auto) play(); else stopAudio();
-  });
-  setAuto();
 
   /* kaydırarak sayfa çevirme */
   (function () {
@@ -216,7 +198,7 @@
 
   function closeStory() {
     if (novaAktif()) K.bitir("dugme");
-    stopAudio(); story = null; nv = null; renderShelf(); show("shelf");
+    story = null; nv = null; renderShelf(); show("shelf");
   }
   $("backBtn").addEventListener("click", function () { if (history.state === "okuyucu") history.back(); else closeStory(); });
   addEventListener("popstate", function () { $("party").hidden = true; if (story) closeStory(); });
@@ -233,17 +215,16 @@
     kur: function () {
       var p = story.pages[idx];
       return { talimat: T.okumaTalimati({ ad: G.KID, hikaye: story.title, sayfaNo: idx + 1, sayfaSayisi: story.pages.length, metin: p.text }),
-        acilis: T.okumaBasNotu(G.KID, idx + 1) };
+        acilis: T.okumaBasNotu(G.KID, idx + 1), araclar: T.okumaAraclari() };
     },
     ui: {
       basliyor: function () {
-        stopAudio();
-        nv = { story: story, idx: idx, sayfalar: {}, novaTur: "" };
+        nv = { story: story, idx: idx, sayfalar: {}, novaTur: "", gecis: -1 };
         sayfaKaydi(idx);
         $("novaSoz").textContent = "";
         $("novaBar").hidden = false; $("novaKalan").textContent = "";
         novaNot("");
-        novaDugme(); cizMetin();
+        cizMetin();
       },
       durum: function (d) {
         var y = NOVA_YAZI[d]; $("novaBar").setAttribute("data-durum", d);
@@ -255,7 +236,9 @@
         if (kim === "ben") { sayfaKaydi(idx).okunan += parca; cizSonra(); }
         else { nv.novaTur += parca; $("novaSoz").textContent = nv.novaTur.replace(/\s+/g, " ").trim(); }
       },
+      arac: aracCagrisi,
       turKapat: function () {
+        if (nv && nv.gecis === idx) nv.gecisHazir = true; /* "Great! Next one." turu bitti: ses susunca sayfa geçer */
         if (!nv || !nv.novaTur.trim()) return;
         var k = sayfaKaydi(idx);
         /* Gülce bu sayfayı okumaya başladıktan sonraki kısa Nova turları yardım sayılır (açılış cümlesi sayılmaz) */
@@ -265,38 +248,65 @@
       duzey: function (x) { $("novaBar").style.setProperty("--duzey", x.toFixed(2)); },
       kalan: function (sn, az) { var e = $("novaKalan"); e.textContent = C.sureYazi(sn); e.classList.toggle("az", az); },
       basladi: function () { izinKapali = false; },
-      kalanDegisti: function () { novaDugme(); },
+      kalanDegisti: function (sn) { if (sn === 0 && story && !novaAktif() && $("novaNot").hidden) novaNot(SURE_DOLDU); },
       bitti: novaBitti,
-      hata: function (m) { $("novaBar").hidden = true; novaDugme(); cizMetin(); novaNot(m, "err"); }
+      hata: function (m) { $("novaBar").hidden = true; cizMetin(); novaNot(m ? m + " " + KENDIN : "", "err"); }
     }
   }) : null;
-  var NOVA_YAZI = { izin: "Mikrofon açılıyor… Tarayıcı sorarsa Allow (İzin ver) de.", baglaniyor: "Kaptan Nova'ya bağlanıyor…",
+  var NOVA_YAZI = { izin: "Nova geliyor… Tarayıcı mikrofonu sorarsa Allow (İzin ver) de.", baglaniyor: "Nova geliyor…",
     dinliyorum: "Oku, Kaptan Nova dinliyor", konusuyor: "Kaptan Nova konuşuyor", yeniden: "Bağlantı tazeleniyor…" };
+
+  /* Nova sayfanın doğru okunduğuna karar verip sonraki_sayfa'yı çağırdı: kısa övgüsü bitince sayfa kendiliğinden geçer.
+     Çift tetikleme koruması: sayfa başına tek bekleyen geçiş; Gülce bu arada elle geçerse (sayfaDegisti) bekleyen silinir.
+     Son sayfada geçiş yok (kapanış övgüsü kalır). Yanıt SILENT: model yanıta konuşmaz. */
+  var gecisSaat = 0;
+  function aracCagrisi(a) {
+    var sessiz = { result: "ok", scheduling: "SILENT" };
+    if (!nv || !story || nv.story !== story || a.ad !== T.SONRAKI_SAYFA) return sessiz;
+    if (idx >= story.pages.length - 1) return { result: "This is the last page. Praise the whole story instead.", scheduling: "SILENT" };
+    if (nv.gecis === idx || sayfaKaydi(idx).otoGecti) return sessiz;
+    nv.gecis = idx; nv.gecisHazir = false; nv.gecisZaman = Date.now();
+    clearInterval(gecisSaat);
+    gecisSaat = setInterval(gecisDenetle, 150);
+    return sessiz;
+  }
+  function gecisDenetle() {
+    if (!nv || nv.gecis !== idx || !novaAktif()) { clearInterval(gecisSaat); if (nv) nv.gecis = -1; return; }
+    var gecen = Date.now() - nv.gecisZaman;
+    /* tur bitti ve ses sustu; tur sonu hiç gelmezse 8 sn sonra yine geçer */
+    if ((nv.gecisHazir && !K.caliyor() && gecen > 400) || gecen > 8000) {
+      clearInterval(gecisSaat);
+      var n = nv.gecis; nv.gecis = -1;
+      sayfaKaydi(n).otoGecti = true;
+      if (story && idx === n && n < story.pages.length - 1) go(n + 1, 1);
+    }
+  }
 
   function novaAktif() { return !!(K && K.aktif()); }
   function sayfaKaydi(i) { return nv.sayfalar[i] || (nv.sayfalar[i] = { okunan: "", novaTurlar: [], yardim: [], gecildi: false }); }
   function novaNot(t, tur) { var e = $("novaNot"); e.textContent = t || ""; e.className = "nova-not small" + (tur ? " " + tur : ""); e.hidden = !t; }
 
-  /* Düğme: sesli okumaya uygun sayfada görünür; girişsiz ya da süre dolmuşsa pasif ve açıklamalı */
-  var izinKapali = false, IZIN_KAPALI = "Mikrofon izni kapalı. Adres çubuğundaki simgeye dokun → Site settings → Microphone → Allow.";
-  var NOVA_ACIKLAMA = "Sen sesli okursun, Kaptan Nova dinler ve takıldığın kelimede yardım eder. Mikrofon izni ister.";
-  function novaDugme() {
+  /* Nova'yı çağırır (hikâye kartına ya da "Baştan oku"ya dokunuşun içinde). Gelemiyorsa sayfalar yine okunur;
+     kısa, sıcak bir not nedenini söyler (uyarı penceresi yok). */
+  var izinKapali = false, KENDIN = "Hikâyeyi şimdilik kendin okuyabilirsin.";
+  var SURE_DOLDU = "Bugünlük Nova süren doldu. Hikâyeyi kendin oku, yarın yine birlikte okuruz!";
+  function novaEngeli() {
+    if (!K) return "Bu tarayıcıda Kaptan Nova gelemiyor. " + KENDIN;
+    if (!K.girisVar()) return B && B.enabled ? "Kaptan Nova'nın gelmesi için ana sayfada şifreyle giriş yapılmalı. " + KENDIN
+      : "Kaptan Nova bu cihazda kapalı (Gülce Hub girişi gerekir). " + KENDIN;
+    if (K.kalan() === 0) return SURE_DOLDU;
+    if (navigator.onLine === false) return "İnternet yok, Kaptan Nova bu sefer gelemedi. " + KENDIN;
+    if (izinKapali) return "Mikrofon izni kapalı, Kaptan Nova seni duyamıyor. " + KENDIN +
+      " (İzin için: adres çubuğundaki simge → Site settings → Microphone → Allow)";
+    return "";
+  }
+  function novaBaslat() {
     if (!story) return;
-    var aktif = novaAktif(), uygun = H.uygun(story.pages[idx]), btn = $("novaBtn");
-    btn.hidden = aktif || !uygun;
-    $("listenBtn").disabled = aktif;
-    $("listenBtn").title = aktif ? "Nova ile okurken kayıtlı ses kapalı" : "";
-    if (aktif || !uygun) { if (aktif || !$("novaNot").classList.contains("ok")) novaNot(""); return; }
-    if (!K || !K.girisVar()) {
-      btn.disabled = true;
-      novaNot(B && B.enabled ? "Nova ile sesli okumak için giriş gerekli: ana sayfada şifreyle giriş yap. İnternet ve mikrofon izni de gerekir."
-        : "Nova ile sesli okuma bu cihazda kapalı: Gülce Hub girişi gerekir.");
-      return;
-    }
-    if (K.kalan() === 0) { btn.disabled = true; novaNot("Bugünlük Nova süren doldu, yarın yine birlikte okuruz!"); return; }
-    btn.disabled = false;
-    var e = $("novaNot");
-    if (e.hidden || !(e.classList.contains("ok") || e.classList.contains("err"))) novaNot(izinKapali ? IZIN_KAPALI : NOVA_ACIKLAMA, izinKapali ? "err" : "");
+    $("partyNot").hidden = true;
+    var engel = novaEngeli();
+    if (engel) { novaNot(engel); return; }
+    novaNot("");
+    K.baslat();
   }
 
   /* Sayfa metni: oturumda (ya da oturumdan sonra bu hikâyede) okunanlara göre renkli */
@@ -304,6 +314,7 @@
     if (!story) return;
     var p = story.pages[idx], k = nv && nv.story === story ? nv.sayfalar[idx] : null, box = $("pText");
     $("lejant").hidden = !k;
+    cizTr();
     if (!k) { box.textContent = p.text; return; }
     var r = H.hizala(p.text, k.okunan, { yardim: k.yardim, bitti: k.gecildi }), i = 0;
     box.textContent = "";
@@ -313,6 +324,21 @@
       box.appendChild(el("span", "w-" + w.durum, x.yazi));
     });
   }
+  /* Türkçe satır: İngilizcenin altında küçük ve soluk. Nova'ya gitmez (talimatta ve sayfa notunda yalnız İngilizce). */
+  function trGorunur() { return novaAktif() ? data.trNova : data.trAcik; }
+  function cizTr() {
+    var p = story.pages[idx], t = $("pTr"), b = $("trBtn"), var_ = !!p.tr;
+    var acik = var_ && trGorunur();
+    t.textContent = acik ? p.tr : "";
+    t.hidden = !acik;
+    b.hidden = !story.pages.some(function (x) { return x.tr; });
+    b.setAttribute("aria-pressed", trGorunur() ? "true" : "false");
+    b.title = trGorunur() ? "Türkçesini gizle" : "Türkçesini göster";
+  }
+  $("trBtn").addEventListener("click", function () {
+    if (novaAktif()) data.trNova = !data.trNova; else data.trAcik = !data.trAcik;
+    save(); if (story) cizTr();
+  });
   var cizBekliyor = false;
   function cizSonra() {
     if (cizBekliyor) return; cizBekliyor = true;
@@ -323,7 +349,7 @@
   function sayfaDegisti(n) {
     var onceki = nv.sayfalar[nv.idx];
     if (onceki && onceki.okunan.trim()) onceki.gecildi = true;
-    nv.idx = n; nv.novaTur = "";
+    nv.idx = n; nv.novaTur = ""; nv.gecis = -1; nv.gecisHazir = false;
     sayfaKaydi(n);
     $("novaSoz").textContent = "";
     var not_ = T.sayfaNotu({ ad: G.KID, sayfaNo: n + 1, sayfaSayisi: story.pages.length, metin: story.pages[n].text });
@@ -348,7 +374,7 @@
     $("novaBar").hidden = true;
     var simdiki = nv;
     if (simdiki) Object.keys(simdiki.sayfalar).forEach(function (i) { if (simdiki.sayfalar[i].okunan.trim()) simdiki.sayfalar[i].gecildi = true; });
-    novaDugme(); cizMetin();
+    cizMetin();
     var secs = meta.secs, okunan = 0, toplam = 0, takildi = [], gor = {};
     var sayfalar = simdiki ? sayfaOzetleri() : [];
     sayfalar.forEach(function (p) {
@@ -357,9 +383,9 @@
       delete p._r;
     });
     var oran = toplam ? Math.round((okunan / toplam) * 100) / 100 : null;
-    var mesaj = secs < 5 ? "" : neden === "sure" ? "Bugünlük Nova süren doldu, yarın yine birlikte okuruz!"
-      : neden === "sessiz" ? "Kaptan Nova sesini duyamayınca okumayı kapattı. İstediğinde yeniden başlayabilirsin."
-      : neden === "koptu" ? "Bağlantı koptu. İstersen yeniden başlayabilirsin."
+    var mesaj = secs < 5 ? "" : neden === "sure" ? SURE_DOLDU
+      : neden === "sessiz" ? "Kaptan Nova sesini duyamayınca ayrıldı. Rafa dönüp hikâyeyi yeniden açınca yine gelir."
+      : neden === "koptu" ? "Bağlantı koptu. " + KENDIN + " Rafa dönüp hikâyeyi yeniden açınca Nova yine gelir."
       : "Harika okudun, " + G.KID + "!" + (toplam ? " " + okunan + " kelimeyi okudun." : "");
     if (mesaj) novaNot(mesaj, neden === "koptu" ? "err" : "ok");
     if (secs >= 60 && simdiki) {
@@ -374,14 +400,10 @@
     }
   }
 
-  $("novaBtn").addEventListener("click", function () { if (K && story) { $("partyNot").hidden = true; K.baslat(); } });
   $("novaBitir").addEventListener("click", function () { if (K) K.bitir("dugme"); });
   if (K) {
     K.durumYukle();
-    K.izinDurumu(function (st) {
-      izinKapali = st === "denied";
-      novaDugme();
-    });
+    K.izinDurumu(function (st) { izinKapali = st === "denied"; });
   }
 
   /* ---------------- bitiş ---------------- */
@@ -390,7 +412,6 @@
     if (!story) return;
     $("partyNot").hidden = true;
     if (novaAktif()) K.bitir("bitti");
-    stopAudio();
     var now = new Date(), st = data.stories[story.id] || (data.stories[story.id] = { reads: 0 });
     st.reads = (st.reads || 0) + 1; st.last = G.today(); st.page = 0;
     data.sessions.push({ date: G.today(), time: pad2(now.getHours()) + ":" + pad2(now.getMinutes()),
@@ -407,7 +428,7 @@
     $("party").hidden = false;
     badge();
   });
-  $("againBtn").addEventListener("click", function () { $("party").hidden = true; startedAt = Date.now(); nv = null; go(0, -1); });
+  $("againBtn").addEventListener("click", function () { $("party").hidden = true; startedAt = Date.now(); nv = null; go(0, -1); novaBaslat(); });
   $("shelfBtn").addEventListener("click", function () { $("party").hidden = true; if (history.state === "okuyucu") history.back(); else closeStory(); });
 
   function burst() {
