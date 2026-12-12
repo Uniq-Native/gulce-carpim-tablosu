@@ -10,6 +10,8 @@
   --r: 18px;
 }
 * { box-sizing: border-box; }
+/* hidden her zaman gizler (modül CSS'indeki display: flex/grid onu ezmesin; ör. soru ekranındaki geri bildirim) */
+[hidden] { display: none !important; }
 html, body { margin: 0; background: var(--ink); }
 body {
   min-height: 100vh; color: var(--text); font-family: var(--ui); font-size: 17px;
@@ -60,3 +62,35 @@ button { font: inherit; color: inherit; }
 .mic.listening::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 3px solid rgba(255,107,74,.55); animation: micRing 1.2s ease-out infinite; }
 @keyframes micPulse { 50% { transform: scale(1.06); } }
 @keyframes micRing { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+
+/* Ekrana sığma (liste olmayan ekranlar): ".screen.fit" açıkken sayfa pencere yüksekliğindedir (100dvh, yedek 100vh),
+   üst şerit ve düğme satırları sabit kalır, yalnız ".kay" içerik alanı esner ve gerekirse kendi içinde kayar.
+   Düğmeye basmak için sayfayı kaydırmak gerekmez. Güvenli alanlar (çentik, gezinme çubuğu) body dolgusunda. */
+body:has(.screen.fit.on) {
+  height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; display: flex; flex-direction: column;
+  padding-top: calc(env(safe-area-inset-top) + clamp(8px, 1.6vh, 14px));
+  padding-bottom: calc(env(safe-area-inset-bottom) + clamp(8px, 1.6vh, 16px));
+}
+body:has(.screen.fit.on) > * { flex: none; }
+body:has(.screen.fit.on) > .bar { margin-bottom: clamp(6px, 1.4vh, 18px); }
+body:has(.screen.fit.on) > .screen.fit.on { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; }
+.screen.fit.on > * { flex: none; }
+.screen.fit.on .esnek { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.screen.fit.on .esnek > * { flex: none; }
+.screen.fit.on .kay { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.screen.fit.on .esnek > .kay { flex: 0 1 auto; }
+/* Soru ve bitiş ekranlarının ortak parçaları yüksekliğe göre sıkışır */
+.screen.fit.on .progress { height: clamp(6px, 1.2vh, 10px); margin-bottom: clamp(6px, 1.4vh, 14px); }
+.screen.fit.on .qhead { margin-bottom: clamp(6px, 1.2vh, 10px); }
+.screen.fit.on .qcard { padding-top: clamp(10px, 2.6vh, 30px); padding-bottom: clamp(10px, 2.6vh, 30px); gap: clamp(8px, 1.8vh, 18px); }
+.screen.fit.on .feedback { margin-top: clamp(6px, 1.4vh, 14px); padding-top: clamp(8px, 1.6vh, 16px); padding-bottom: clamp(8px, 1.6vh, 16px); }
+.screen.fit.on .donecard { padding: clamp(14px, 3vh, 30px); gap: clamp(8px, 1.6vh, 14px); }
+.screen.fit.on .huge { font-size: clamp(36px, 8vh, 64px); }
+/* Alçak yatay ekran (telefon yatay): üst şerit ve kart dolguları daha da incelir */
+@media (orientation: landscape) and (max-height: 500px) {
+  body:has(.screen.fit.on) { padding-top: calc(env(safe-area-inset-top) + 6px); padding-bottom: calc(env(safe-area-inset-bottom) + 6px); }
+  body:has(.screen.fit.on) > .bar { margin-bottom: 4px; }
+  body:has(.screen.fit.on) .home { height: 38px; }
+  .screen.fit.on .qcard { padding: 8px 14px; gap: 6px; }
+  .screen.fit.on .progress { margin-bottom: 4px; }
+}

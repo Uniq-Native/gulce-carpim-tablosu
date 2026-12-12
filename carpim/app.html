@@ -69,10 +69,13 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 button:focus-visible,
 [tabindex]:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
 
+/* Ekrana sığma: uygulama tam pencere yüksekliğinde (100dvh, yedek 100vh); içerik alanları (tablo, kurulum, kutlama)
+   kendi içinde kayar, tuş takımı ve Devam/Bitir düğmeleri kaydırmadan görünür. */
 .app {
   position: relative;
   z-index: 1;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   padding:
