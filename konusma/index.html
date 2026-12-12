@@ -16,6 +16,7 @@
 <script src="../shared/bulut-ayar.js"></script>
 <script src="../shared/bulut.js"></script>
 <script src="../shared/gulce.js"></script>
+<script src="../shared/nova.js"></script>
 <script src="canli.js"></script>
 <script src="talimat.js"></script>
 </head>
@@ -35,13 +36,13 @@
 
   <div class="durum" role="status" aria-live="polite">
     <div class="big" id="durumYazi">Kaptan Nova seni bekliyor</div>
-    <div class="muted" id="durumAlt">İngilizce sohbet: sen konuş, o dinlesin. En çok 15 dakika.</div>
+    <div class="muted" id="durumAlt">İngilizce sohbet: sen konuş, o dinlesin.</div>
   </div>
 
   <div class="dugmeler">
     <button class="key primary basla" id="baslaBtn" type="button">🎙️ Konuşmaya başla</button>
     <button class="key bitir" id="bitirBtn" type="button" hidden>Bitir</button>
-    <span class="kalan" id="kalan" hidden>15:00</span>
+    <span class="kalan" id="kalan" hidden title="Bugün kalan süre">30:00</span>
   </div>
 
   <p class="ipucu muted small" id="ipucu">İlk seferde tarayıcı mikrofon izni ister: <b>Allow</b> (İzin ver) düğmesine dokun.</p>
@@ -59,6 +60,12 @@
     <div class="cipler" id="konular"></div>
   </section>
 
+  <section class="panel sinir" id="sinirKutu" hidden>
+    <div class="huge" aria-hidden="true">🌙</div>
+    <div class="big">Bugünlük Nova ile konuşma süren doldu, yarın görüşürüz!</div>
+    <p class="muted">Kaptan Nova uzay istasyonunda dinleniyor. Bugün çok güzel konuştun; yarın yeni bir sohbet seni bekliyor.</p>
+  </section>
+
   <section class="panel giris" id="girisKutu" hidden>
     <div class="big">Konuşmak için önce giriş yapılmalı</div>
     <p class="muted" id="girisAlt">Konuşma Kapsülü internete ve Gülce Hub girişine ihtiyaç duyar. Ana sayfada şifreyle giriş yapıp tekrar gel.</p>
@@ -70,6 +77,7 @@
     <div class="huge" aria-hidden="true">🌟</div>
     <div class="big" id="partyTitle">Harika!</div>
     <div class="muted" id="partySub"></div>
+    <div class="partynot" id="partyNot" hidden></div>
     <div class="partybtns">
       <button class="key" id="tekrarBtn" type="button">Yeniden konuş</button>
       <a class="key primary" id="evBtn" href="../">Ana sayfa</a>

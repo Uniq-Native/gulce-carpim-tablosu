@@ -3,4 +3,10 @@ main = "src/index.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
 
+# Günlük konuşma süresi: sayaçlar (kul:<rol>:<gün>), veli ayarı (ayar), ek süre (ek:<gün>). Namespace "GULCE_KONUSMA".
+[[kv_namespaces]]
+binding = "GULCE_KONUSMA"
+id = "a7ad49c0bdcf4a35a51ee9c728e2f47a"
+
 # Gizli değişken (repoda YOK): GEMINI_API_KEY — `wrangler secret put GEMINI_API_KEY`
+# Yerel test kancası YEREL_TEST burada TANIMLANMAZ; yalnız `wrangler dev --var YEREL_TEST:1` (README).

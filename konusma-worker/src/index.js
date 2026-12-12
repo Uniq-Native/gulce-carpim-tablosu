@@ -1,22 +1,33 @@
-/* Gülce Hub konuşma antrenmanı: Gemini Live için kısa ömürlü token (ephemeral token) veren Cloudflare Worker.
+/* Gülce Hub Konuşma Kapsülü Worker'ı (Cloudflare).
    - API anahtarı yalnız Worker'ın gizli değişkeninde (GEMINI_API_KEY); sayfaya hiç gitmez.
-   - Token yalnız Gülce Hub'a giriş yapmış iki hesaba verilir: istek Firebase ID token'ı taşır
-     (Authorization: Bearer <idToken>), imza Google'ın securetoken anahtarlarıyla doğrulanır.
-   - Token tek kullanımlık; oturum 1 dakika içinde başlamalı, en çok 30 dakika sürer. Yalnız model kilitli
-     (fieldMask "model"); sistem talimatı ve diğer ayarlar sayfanın setup mesajından gelir.
-   Yayın: konusma-worker/ içinde `wrangler deploy` (README'de). */
+   - Her istek Firebase ID token'ı taşır (Authorization: Bearer <idToken>); imza Google'ın securetoken
+     anahtarlarıyla doğrulanır, yalnız Gülce ve veli hesabı geçer (mantik.js IZINLI).
+   - Günlük süre sınırı KV'de (GULCE_KONUSMA): sayaçlar role göre ayrı, gün Europe/Istanbul.
+   Uçlar:
+     POST /token   Gemini Live kısa ömürlü token. Kalan süre yoksa 429 {hata:"sinir", kalanSn:0}. Token ömrü kalan + 1 dk
+                   (en çok 30 dk), böylece istemci kapatmasa da Gemini keser. Yalnız model kilitli (fieldMask "model").
+     POST /sayac   {sn}: bağlıyken dakikada bir; o günün kullanılan saniyesine eklenir (tek istekte en çok 70 sn).
+     GET  /durum   her iki hesap: bugünkü kullanım, sınır, ek süre (Gülce ve veli ayrı).
+     POST /ayar    yalnız veli: {gunlukDk} (15/30/45/60/90) ya da {bugunEkDk}.
+     POST /analiz  sohbet dökümü (en çok 40 KB) → Gemini metin modeli (ANALIZ_MODEL) → denetlenmiş JSON. Döküm saklanmaz.
+     GET  /saglik
+   Yerel test kancası: YALNIZ `wrangler dev --var YEREL_TEST:1` ile ve istek adresi localhost/127.0.0.1 iken
+   "X-Test-Rol: gulce|veli" başlığı Firebase doğrulamasının yerine geçer. Canlıda adres workers.dev olduğu için
+   değişken tanımlansa bile açılmaz. Yayın: konusma-worker/ içinde `wrangler deploy` (README'de). */
+import { rolBul, gunAnahtari, ayarOku, kalanHesapla, tokenSuresi, sayacArtisi, ayarIstegi, dokumDogrula, ANALIZ_MODEL } from "./mantik.js";
+import { analizYap } from "./analiz.js";
 
 const PROJE = "project-9d70f88b-8cf8-4430-aa4";
-const IZINLI = ["gulce.evren@example.com", "gulce.veli@example.com"];
 const MODEL = "models/gemini-4-live";
 const ORIGINS = ["https://uniq-native.github.io"];
 const JWK_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
+const GUN_TTL = 3 * 86400;
 
 function izinliOrigin(o) {
   return !!o && (ORIGINS.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o));
 }
 function cors(origin) {
-  const h = { "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "600", Vary: "Origin" };
+  const h = { "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Max-Age": "600", Vary: "Origin" };
   if (izinliOrigin(origin)) h["Access-Control-Allow-Origin"] = origin;
   return h;
 }
@@ -54,18 +65,42 @@ async function firebaseKullanici(idToken) {
   const now = Math.floor(Date.now() / 1000);
   if (p.aud !== PROJE || p.iss !== "https://securetoken.google.com/" + PROJE) return null;
   if (!(p.exp > now) || !(p.iat <= now + 60) || !(p.auth_time <= now + 60) || !p.sub) return null;
-  if (!IZINLI.includes(String(p.email || "").toLowerCase())) return null;
-  return { uid: p.sub, email: p.email };
+  const rol = rolBul(p.email);
+  if (!rol) return null;
+  return { uid: p.sub, email: p.email, rol };
 }
 
-async function geminiToken(env) {
+async function kimlik(req, env, url) {
+  if (env.YEREL_TEST === "1" && (url.hostname === "localhost" || url.hostname === "127.0.0.1")) {
+    const r = req.headers.get("X-Test-Rol");
+    if (r === "gulce" || r === "veli") return { uid: "test-" + r, email: "", rol: r };
+  }
+  const m = /^Bearer\s+(.+)$/.exec(req.headers.get("Authorization") || "");
+  try { return m ? await firebaseKullanici(m[1]) : null; } catch (e) { return null; }
+}
+
+/* ---------------- KV ---------------- */
+async function sayiOku(kv, k) { const v = Number(await kv.get(k)); return Number.isFinite(v) ? v : 0; }
+async function durumOku(kv, rol, gun) {
+  const [ayarRaw, ekDk, kul] = await Promise.all([kv.get("ayar"), sayiOku(kv, "ek:" + gun), sayiOku(kv, "kul:" + rol + ":" + gun)]);
+  const ayar = ayarOku(ayarRaw);
+  return { ayar, ekDk, ...kalanHesapla(rol, ayar, ekDk, kul) };
+}
+async function tumDurum(kv, gun, ben) {
+  const [g, v] = await Promise.all([durumOku(kv, "gulce", gun), durumOku(kv, "veli", gun)]);
+  const yaz = (d) => ({ kullanilanSn: d.kullanilanSn, sinirSn: d.sinirSn, kalanSn: d.kalanSn });
+  return { gun, ben, gunlukDk: g.ayar.gunlukDk, ekDk: g.ekDk, gulce: yaz(g), veli: yaz(v) };
+}
+
+/* ---------------- Gemini ---------------- */
+async function geminiToken(env, omurSn) {
   const now = Date.now();
   const r = await fetch("https://generativelanguage.googleapis.com/v1beta/auth_tokens", {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
     body: JSON.stringify({
       uses: 1,
-      expireTime: new Date(now + 30 * 60e3).toISOString(),
+      expireTime: new Date(now + omurSn * 1000).toISOString(),
       newSessionExpireTime: new Date(now + 60e3).toISOString(),
       bidiGenerateContentSetup: { model: MODEL },
       /* Yalnız model kilitli. fieldMask boşken Google sayfanın setup'ını (sistem talimatı,
@@ -78,26 +113,75 @@ async function geminiToken(env) {
   return { token: j.name, model: MODEL, expireTime: j.expireTime || null };
 }
 
+async function govdeOku(req) {
+  const ham = await req.text();
+  let g = null;
+  try { g = ham ? JSON.parse(ham) : {}; } catch (e) { g = null; }
+  return { g, bayt: new TextEncoder().encode(ham).length };
+}
+
+const UCLAR = { "POST /token": 1, "POST /sayac": 1, "GET /durum": 1, "POST /ayar": 1, "POST /analiz": 1 };
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
-    if (url.pathname === "/saglik") return json({ ok: true, anahtar: !!env.GEMINI_API_KEY }, 200, origin);
-    if (url.pathname !== "/token" || req.method !== "POST") return json({ hata: "yok" }, 404, origin);
+    if (url.pathname === "/saglik") return json({ ok: true, anahtar: !!env.GEMINI_API_KEY, kv: !!env.GULCE_KONUSMA }, 200, origin);
+    const uc = req.method + " " + url.pathname;
+    if (!UCLAR[uc]) return json({ hata: "yok" }, 404, origin);
     if (origin && !izinliOrigin(origin)) return json({ hata: "origin" }, 403, origin);
+    const kv = env.GULCE_KONUSMA;
+    if (!kv) return json({ hata: "kv-yok" }, 503, origin);
+
+    const kim = await kimlik(req, env, url);
+    if (!kim) return json({ hata: "giris" }, 401, origin);
+    const simdi = Date.now(), gun = gunAnahtari(simdi);
+
+    if (uc === "GET /durum") return json(await tumDurum(kv, gun, kim.rol), 200, origin);
+
+    if (uc === "POST /ayar") {
+      const { g } = await govdeOku(req);
+      const sonuc = ayarIstegi(kim.rol, g, kim.rol === "veli" ? await sayiOku(kv, "ek:" + gun) : 0);
+      if (sonuc.durum) return json({ hata: sonuc.hata }, sonuc.durum, origin);
+      if (sonuc.gunlukDk) await kv.put("ayar", JSON.stringify({ gunlukDk: sonuc.gunlukDk }));
+      if (sonuc.ekDk != null) await kv.put("ek:" + gun, String(sonuc.ekDk), { expirationTtl: GUN_TTL });
+      return json(await tumDurum(kv, gun, kim.rol), 200, origin);
+    }
+
+    if (uc === "POST /sayac") {
+      const { g } = await govdeOku(req);
+      const kulK = "kul:" + kim.rol + ":" + gun, sonK = "son:" + kim.rol;
+      const [kul, son] = await Promise.all([sayiOku(kv, kulK), sayiOku(kv, sonK)]);
+      const art = sayacArtisi(g && g.sn, son, simdi);
+      if (art > 0) await Promise.all([kv.put(kulK, String(kul + art), { expirationTtl: GUN_TTL }), kv.put(sonK, String(simdi), { expirationTtl: 86400 })]);
+      const d = await durumOku(kv, kim.rol, gun);
+      return json({ sayilan: art, kullanilanSn: Math.max(d.kullanilanSn, kul + art), kalanSn: Math.max(0, d.sinirSn - (kul + art)) }, 200, origin);
+    }
+
     if (!env.GEMINI_API_KEY) return json({ hata: "anahtar-yok" }, 503, origin);
 
-    const m = /^Bearer\s+(.+)$/.exec(req.headers.get("Authorization") || "");
-    let kim = null;
-    try { kim = m ? await firebaseKullanici(m[1]) : null; } catch (e) { kim = null; }
-    if (!kim) return json({ hata: "giris" }, 401, origin);
+    if (uc === "POST /token") {
+      const d = await durumOku(kv, kim.rol, gun);
+      const omur = tokenSuresi(d.kalanSn);
+      if (!omur) return json({ hata: "sinir", kalanSn: 0 }, 429, origin);
+      try {
+        return json({ ...(await geminiToken(env, omur)), kalanSn: d.kalanSn }, 200, origin);
+      } catch (e) {
+        console.log("token hatası", String(e && e.message));
+        return json({ hata: "gemini" }, 502, origin);
+      }
+    }
 
+    /* POST /analiz */
+    const { g, bayt } = await govdeOku(req);
+    const d = dokumDogrula(g, bayt);
+    if (d.hata) return json({ hata: d.hata }, d.durum, origin);
     try {
-      return json(await geminiToken(env), 200, origin);
+      return json({ analiz: await analizYap(env.GEMINI_API_KEY, d), model: ANALIZ_MODEL }, 200, origin);
     } catch (e) {
-      console.log("token hatası", String(e && e.message));
-      return json({ hata: "gemini" }, 502, origin);
+      console.log("analiz hatası", String(e && e.message));
+      return json({ hata: "analiz" }, 502, origin);
     }
   },
 };

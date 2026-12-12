@@ -10,6 +10,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const req = createRequire(import.meta.url);
 const C = req(join(root, "konusma/canli.js"));
 const T = req(join(root, "konusma/talimat.js"));
+const N = req(join(root, "shared/nova.js"));
 const read = (f) => readFileSync(join(root, f), "utf8");
 let fails = 0, checks = 0;
 const ok = (c, msg) => { checks++; if (!c) { fails++; console.error("HATA: " + msg); } };
@@ -43,19 +44,80 @@ const ms = T.gruplariSec(mini, () => 0);
 ok(ms.map((x) => x.id).join() === "yeni,orta,eski,cam1", "sıralama: " + ms.map((x) => x.id));
 ok(ms[0].words.join() === "rocket" && ms[3].words.join() === "kitchen", "hassas kelimeler (address, phone) süzülmeli");
 const metin = T.talimat({ ad: "Gülce", gruplar: ms });
-for (const parca of ["Gülce", "8-9", "Novakid", "Turkey", "A1-A2", "ONE question", "Turkish", "rocket", "kitchen", "personal information", "address", "Gemini", "15 minutes", "goodbye", "How was your day", "school and friends", "not only about space"])
+for (const parca of ["Gülce", "8-9", "Novakid", "Turkey", "A1-A2", "ONE question", "Turkish", "rocket", "kitchen", "personal information", "address", "Gemini", "daily time limit", "goodbye", "Are you still there?", "How was your day", "school and friends", "not only about space"])
   ok(metin.includes(parca), "talimatta geçmeli: " + parca);
 ok(!/\brocket, address\b/.test(metin), "hassas kelime konu listesinde olmamalı");
 ok(T.talimat({ ad: "Mira", gruplar: [] }).includes("Mira"), "talimat çocuğun adını kullanmalı");
-ok(T.basNotu("Gülce").includes("Gülce") && /time|minutes/.test(T.NOT.veda), "açılış ve veda notları");
+ok(!/15 minutes/.test(metin), "talimatta eski 15 dk oturum sınırı kalmamalı");
+ok(!metin.includes("LAST TIME"), "hafıza yoksa LAST TIME bölümü yok");
+ok(T.basNotu("Gülce").includes("Gülce") && /two minutes/.test(T.NOT.veda) && /still there/.test(T.NOT.sessiz), "açılış, veda ve sessizlik notları");
+ok(/last chat/.test(T.basNotu("Gülce", true)) && !/last chat/.test(T.basNotu("Gülce", false)), "hafıza varsa açılış notu geçen sohbete değinir");
 
-/* ---------------- süre ---------------- */
-ok(C.SURE.toplam === 900 && C.SURE.veda === 780, "süre: 15 dk toplam, 13 dk veda");
-const d0 = C.sureDurumu(0), d9 = C.sureDurumu(779.9), d10 = C.sureDurumu(780), d12 = C.sureDurumu(900), d13 = C.sureDurumu(980);
-ok(d0.kalan === 900 && !d0.veda && !d0.bitti, "başta 15 dk kalır");
-ok(!d9.veda && d10.veda && !d10.bitti, "veda 13. dakikada");
-ok(d12.bitti && d12.kalan === 0 && d13.kalan === 0, "15. dakikada biter");
-ok(C.sureYazi(900) === "15:00" && C.sureYazi(61) === "1:01" && C.sureYazi(0.2) === "0:01", "süre yazısı");
+/* ---------------- hafıza (shared/nova.js + talimat) ---------------- */
+{
+  const analiz = (i, extra = {}) => ({ ozet: "Özet " + i, zorlandigi: ["swing", "went " + i], hatalar: [], iyiKullandigi: [], tekrarKelimeleri: [{ en: "swing", tr: "salıncak", ex: "I like the swing." }], sonrakiSohbet: ["Note " + i + " about the park."], seviye: "A1", ...extra });
+  const kayit = N.oku(null);
+  for (let i = 1; i <= 5; i++) N.oturumEkle(kayit, analiz(i), { date: "2026-12-0" + i, time: "17:00", secs: 300 });
+  const h = N.hafiza(kayit);
+  ok(h.notlar.join("|") === "Note 3 about the park.|Note 4 about the park.|Note 5 about the park.", "hafıza son 3 analizin notları: " + h.notlar);
+  ok(h.zorlandigi.filter((x) => x === "swing").length === 1 && h.zorlandigi.includes("went 5") && !h.zorlandigi.includes("went 2"), "hafıza zorlandıkları tekrarsız, son 3 oturum");
+  const mh = T.talimat({ ad: "Gülce", gruplar: ms, hafiza: h });
+  for (const p of ["LAST TIME", "Last time you talked about", "Note 5 about the park.", "swing", "do not test", "do not list", "gently practise"]) ok(mh.toLowerCase().includes(p.toLowerCase()), "hafızalı talimatta: " + p);
+  ok(mh.indexOf("LAST TIME") > mh.indexOf("WORDS TO PRACTISE") && mh.indexOf("LAST TIME") < mh.indexOf("SAFETY"), "hafıza bölümü kelimelerden sonra, güvenlikten önce");
+  ok(T.hafizaMetni({ notlar: ["x".repeat(500)] }).length < 500, "hafıza notları kısaltılır");
+  ok(T.hafizaMetni(null) === "" && T.hafizaMetni({ notlar: [], zorlandigi: [] }) === "", "boş hafıza");
+}
+
+/* ---------------- gulce.nova kaydı ---------------- */
+{
+  const kayit = N.oku({ oturumlar: [{ date: "2026-12-01" }, null, {}], kelimeler: [{ id: "nova-a", en: "a" }, { en: "kimliksiz" }] });
+  ok(kayit.oturumlar.length === 1 && kayit.kelimeler.length === 1, "bozuk girdiler ayıklanır");
+  const k2 = N.oku(null);
+  for (let i = 0; i < 35; i++) N.oturumEkle(k2, { ozet: "o" + i, tekrarKelimeleri: [] }, { date: "2026-11-" + String(1 + (i % 28)).padStart(2, "0"), secs: 60 });
+  ok(k2.oturumlar.length === N.OTURUM_UST && k2.oturumlar[29].ozet === "o34" && k2.oturumlar[0].ozet === "o5", "son 30 oturum kalır");
+  const k3 = N.oku(null);
+  N.oturumEkle(k3, { ozet: "x", tekrarKelimeleri: [{ en: "swing", tr: "salıncak", ex: "" }, { en: "has", tr: "var", ex: "She has a cat." }, { en: "Türkçe", tr: "x" }] }, { date: "2026-12-10", secs: 90 });
+  N.oturumEkle(k3, { ozet: "y", tekrarKelimeleri: [{ en: "Swing", tr: "salıncak", ex: "The swing is fun." }] }, { date: "2026-12-11", secs: 90 });
+  const sw_ = k3.kelimeler.find((w) => w.id === "nova-swing");
+  ok(k3.kelimeler.length === 2 && sw_.sayi === 2 && sw_.son === "2026-12-11" && sw_.ex === "The swing is fun.", "aynı kelime birleşir, örnek cümle tamamlanır");
+  ok(N.kelimeId("ice cream") === "nova-ice-cream" && N.kelimeId("Don't") === "nova-don-t", "kelime kimliği");
+  ok(k3.oturumlar[0].tekrar.join() === "swing,has,Türkçe" || k3.oturumlar[0].tekrar.length === 3, "oturumda tekrar kelimeleri listesi");
+  // ezberlenen düşer, 40 üst sınırı
+  const k4 = N.oku(null);
+  N.kelimeleriBirlestir(k4, Array.from({ length: 45 }, (_, i) => ({ en: "word" + String.fromCharCode(97 + (i % 26)) + String.fromCharCode(97 + Math.floor(i / 26)), tr: "k" + i })), "2026-12-01");
+  const durum = { "nova-wordaa": { box: 5 }, "nova-wordba": { box: 4 } };
+  ok(N.kelimeleriBuda(k4, durum) && k4.kelimeler.length === N.KELIME_UST, "40 kelime kalır");
+  ok(!k4.kelimeler.some((w) => w.id === "nova-wordaa"), "yıldıza çıkan (5. yörünge) kelime düşer");
+  ok(!k4.kelimeler.some((w) => w.id === "nova-wordba"), "fazlalıkta önce yüksek yörüngedeki düşer");
+  ok(!N.kelimeleriBuda(k4, durum), "değişiklik yoksa false");
+  // veli: son 7 gün en sık zorlanılanlar
+  const k5 = N.oku({ oturumlar: [
+    { date: "2026-12-10", zorlandigi: ["swing", "past tense"], tekrar: ["swing"] },
+    { date: "2026-12-11", zorlandigi: ["Swing", "has"], tekrar: [] },
+    { date: "2026-11-01", zorlandigi: ["eski"], tekrar: [] }] });
+  const sik = N.sikZorlanan(k5, ["2026-12-10", "2026-12-11"]);
+  ok(sik[0].metin === "swing" && sik[0].sayi === 2 && sik.length === 3 && !sik.some((x) => x.metin === "eski"), "son 7 günün en sık zorlanılanları: " + JSON.stringify(sik));
+}
+
+/* ---------------- süre (günlük sınır) ---------------- */
+ok(C.SURE.veda === 120 && C.SURE.sessizSor === 120 && C.SURE.sessizKapat === 60 && C.SURE.sayac === 60 && C.SURE.toplam === undefined, "süre sabitleri: 2 dk veda, 2+1 dk sessizlik, dakikada bir sayaç, oturum sınırı yok");
+{
+  const a = C.sureDurumu(1800, 0), b = C.sureDurumu(1800, 1679), c = C.sureDurumu(1800, 1680), e = C.sureDurumu(1800, 1800), f = C.sureDurumu(1800, 1900);
+  ok(a.kalan === 1800 && !a.veda && !a.bitti, "30 dk kalanla başlar");
+  ok(!b.veda && c.veda && !c.bitti, "veda kalan 2 dk'da");
+  ok(e.bitti && e.kalan === 0 && f.kalan === 0, "kalan bitince biter, eksiye düşmez");
+  const g = C.sureDurumu(90, 5), h = C.sureDurumu(90, 15);
+  ok(!g.veda && h.veda, "2 dk'dan az kalanla başlarsa veda selamlaşmadan sonra (15. sn)");
+  ok(C.sureDurumu(0, 0).bitti && C.sureDurumu(undefined, 0).bitti, "kalan yoksa hemen biter");
+}
+ok(C.sureYazi(1800) === "30:00" && C.sureYazi(61) === "1:01" && C.sureYazi(0.2) === "0:01", "süre yazısı");
+// sessizlik zamanlayıcısı (saniye)
+ok(C.sessizlik(0, 119, 0) === null && C.sessizlik(0, 120, 0) === "sor", "2 dk sessizlikte sorar");
+ok(C.sessizlik(0, 150, 120) === null && C.sessizlik(0, 179, 120) === null && C.sessizlik(0, 180, 120) === "kapat", "sorduktan 1 dk sonra hâlâ sessizse kapatır");
+ok(C.sessizlik(170, 180, 120) === null, "sorduktan sonra konuştuysa kapanmaz");
+ok(C.sessizlik(100, 200, 0) === null && C.sessizlik(100, 220, 0) === "sor", "konuşunca sayaç baştan");
+ok(C.kapanisNedeni(10) === "sure" && C.kapanisNedeni(600) === "koptu", "Gemini süre dolunca kestiyse 'süre doldu'");
+ok(C.vedaMi("Great job! Goodbye, Gülce!") && C.vedaMi("bye bye") && C.vedaMi("See you tomorrow") && !C.vedaMi("What is your favourite toy?") && !C.vedaMi("maybe"), "veda turu tanıma");
 
 /* ---------------- protokol mesajları ---------------- */
 const url = C.wsUrl("auth_tokens/abc", "v1beta");
@@ -161,24 +223,37 @@ const tick = () => new Promise((r) => setTimeout(r, 5));
 const app = read("konusma/app.js");
 ok(!/localStorage/.test(app), "konusma/app.js localStorage'a doğrudan dokunmamalı (Gulce.store)");
 ok(app.includes('"gulce.konusma"') && /G\.store\.set\(KEY/.test(app), "kayıt Gulce.store ile gulce.konusma'ya");
-ok(/sessions\.push\(\{ date: G\.today\(\), time: [^}]*secs: secs/.test(app), "oturum kaydı {date, time, secs, ...}");
+ok(/date: G\.today\(\), time: /.test(app) && /sessions\.push\(\{ date: meta\.date, time: meta\.time,\s*secs: secs/.test(app), "oturum kaydı {date, time, secs, ...}");
 ok(/echoCancellation: true/.test(app) && /noiseSuppression: true/.test(app) && /autoGainControl: true/.test(app), "mikrofon: yankı/gürültü/kazanç açık");
-ok(app.includes("https://gulce-konusma.erkayaemre.workers.dev/token") && !/AIza[0-9A-Za-z_-]{20,}/.test(app + read("konusma/canli.js")), "Worker adresi var, API anahtarı yok");
+ok(app.includes('"https://gulce-konusma.erkayaemre.workers.dev"') && /istek\("\/token"/.test(app) && /istek\("\/sayac"/.test(app) && /istek\("\/analiz"/.test(app) && /istek\("\/durum"\)/.test(app) && !/AIza[0-9A-Za-z_-]{20,}/.test(app + read("konusma/canli.js")), "Worker uçları var, API anahtarı yok");
+ok(/C\.sessizlik\(/.test(app) && /T\.NOT\.sessiz/.test(app) && /bitir\("sessiz"\)/.test(app), "sessizlikte sorar ve kapatır");
+ok(/status === 429/.test(app) && /sinirGoster/.test(app), "sınır dolunca (429) sıcak mesaj");
+ok(/secs >= 60\) analizGonder/.test(app) && /N\.oturumEkle\(/.test(app) && /G\.store\.set\(N\.KEY/.test(app), "1 dk'dan uzun sohbet analize gider, sonuç gulce.nova'ya");
+ok(/hafiza: s\.hafiza/.test(app) && /N\.hafiza\(/.test(app), "talimata hafıza eklenir");
+ok(/kapanisNedeni/.test(app), "Gemini'nin kesmesi süre doldu olarak ele alınır");
+ok(/keepalive/.test(app), "son sayaç sayfa kapanırken de gider (keepalive)");
 const reg = JSON.parse(read("modules.json"));
 const mod = reg.subjects.flatMap((s) => s.modules.map((m) => ({ ...m, subject: s.id }))).find((m) => m.id === "konusma");
 ok(mod && mod.subject === "ingilizce" && mod.progressKey === "gulce.konusma" && mod.daily === false && mod.href === "konusma/", "modules.json kaydı (İngilizce, daily: false)");
 const html = read("konusma/index.html");
 const a = html.indexOf("bulut-ayar.js"), b = html.indexOf("shared/bulut.js"), g = html.indexOf("shared/gulce.js");
 ok(a >= 0 && b > a && g > b, "betik sırası bulut-ayar, bulut, gulce");
-for (const id of ["homeLink", "baslaBtn", "bitirBtn", "kalan", "satirlar", "girisKutu", "durumYazi"]) ok(html.includes('id="' + id + '"'), "sayfada #" + id);
+ok(/Bugünlük Nova ile konuşma süren doldu, yarın görüşürüz!/.test(html) && html.includes('id="sinirKutu"'), "sınır mesajı");
+ok(!/15 dakika/.test(html), "sayfada eski 15 dakika yazısı kalmamalı");
+ok(html.indexOf("shared/nova.js") > g && html.indexOf("shared/nova.js") < html.indexOf("app.js"), "sayfa shared/nova.js yükler");
+for (const id of ["homeLink", "baslaBtn", "bitirBtn", "kalan", "satirlar", "girisKutu", "durumYazi", "partyNot"]) ok(html.includes('id="' + id + '"'), "sayfada #" + id);
 ok(/Konuşmak için önce giriş yapılmalı/.test(html), "girişsiz durum metni");
 for (const f of ["canli.js", "talimat.js", "app.js", "style.css"]) ok(html.includes(f), "sayfa " + f + " yüklemeli");
 ok(/addModule\("ses-worklet\.js"\)/.test(app) && /registerProcessor\("mikrofon"/.test(read("konusma/ses-worklet.js")) && /registerProcessor\("oynatici"/.test(read("konusma/ses-worklet.js")), "AudioWorklet işçileri");
 const veli = read("veli/app.js");
 ok(veli.includes('"gulce.konusma"') && veli.includes("renderKonusma") && read("veli/index.html").includes('id="konusma"'), "veli ekranında konuşma bölümü");
+const veliHtml = read("veli/index.html");
+ok(veliHtml.includes('id="konusmaAyar"') && veliHtml.includes('id="novaRapor"') && veliHtml.includes("shared/nova.js"), "veli ekranında süre ayarı ve sohbet raporları");
+ok(/\[15, 30, 45, 60, 90\]/.test(veli) && /bugunEkDk: 15/.test(veli) && /istek\("\/ayar"/.test(veli) && /istek\("\/durum"\)/.test(veli), "veli: sınır seçimi, Bugün +15 dk, Worker uçları");
+ok(/data\["gulce\.nova"\]/.test(veli) && /N\.sikZorlanan\(/.test(veli) && /soyledigi/.test(veli) && /dogrusu/.test(veli), "veli raporu: özet, hatalar, 7 günün zorlandıkları");
 const sw = read("sw.js");
-ok(Number((/var VERSION = "gulce-v(\d+)";/.exec(sw) || [])[1]) >= 22, "sw.js VERSION konuşma modülüyle (gulce-v22) ya da sonrası");
-for (const f of ["konusma/index.html", "konusma/app.js", "konusma/canli.js", "konusma/talimat.js", "konusma/ses-worklet.js", "konusma/style.css"]) {
+ok(Number((/var VERSION = "gulce-v(\d+)";/.exec(sw) || [])[1]) >= 25, "sw.js VERSION Nova büyümesiyle (gulce-v25) ya da sonrası");
+for (const f of ["shared/nova.js", "konusma/index.html", "konusma/app.js", "konusma/canli.js", "konusma/talimat.js", "konusma/ses-worklet.js", "konusma/style.css"]) {
   ok(sw.includes('"' + f + '"'), "sw.js SHELL'de olmalı: " + f);
   ok(existsSync(join(root, f)), "dosya yok: " + f);
 }

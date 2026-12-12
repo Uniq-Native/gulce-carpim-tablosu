@@ -1,6 +1,8 @@
 /* Kelime Kâşifi: Novakid derslerindeki (ve Cambridge Movers/Flyers listelerindeki) kelimelerle resimli kelime testi.
    Kelimeler: content/kelimeler.json. Görseller: ../img/kelime/index.json (Flux; yoksa emoji).
-   İlerleme: localStorage "gulce.kelime" (+ isim soneki), cihazdan dışarı çıkmaz. */
+   "Nova'dan tekrar": Kaptan Nova sohbet analizlerinin tekrar kelimeleri (Gulce.store "gulce.nova", shared/nova.js)
+   dinamik grup olarak kitaplığa katılır (görselsiz; yazılı sorular). Yıldıza çıkanlar listeden düşer.
+   İlerleme: Gulce.store "gulce.kelime" (+ isim soneki). */
 (function () {
   "use strict";
   var G = window.Gulce, K = window.KelimeLogic;
@@ -75,9 +77,18 @@
     var bank = fetch("content/kelimeler.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("bank"); return r.json(); });
     var pics = fetch("../img/kelime/index.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
     return Promise.all([bank, pics]).then(function (res) {
-      lib = K.flatten(res[0]);
+      lib = K.flatten(res[0], [K.novaGroup(novaKelimeleri())]);
       images = res[1] && typeof res[1] === "object" ? res[1] : {};
     });
+  }
+
+  /* Nova'dan tekrar kelimeleri; ezberlenenler (5. yörünge) düşer, değiştiyse kayıt güncellenir */
+  function novaKelimeleri() {
+    var Nv = window.GulceNova;
+    if (!Nv) return [];
+    var kayit = Nv.oku(G.store.get(Nv.KEY, null));
+    if (Nv.kelimeleriBuda(kayit, data.words)) G.store.set(Nv.KEY, kayit);
+    return kayit.kelimeler;
   }
 
   /* Resim kutusu: Flux görseli varsa o, yoksa emoji, o da yoksa kelimenin baş harfi */
@@ -152,6 +163,7 @@
   var YLE = { "yle-movers": "Cambridge A1 Movers", "yle-flyers": "Cambridge A2 Flyers" };
   function lessonText(g) {
     if (YLE[g.source]) return YLE[g.source];
+    if (g.source === "nova") return "Kaptan Nova ile sohbetlerden";
     if (g.lesson) { var p = g.lesson.split("-"); return +p[2] + " " + AY[+p[1] - 1] + " dersi"; }
     if (g.period) { var q = g.period.split("-"); return AY[+q[1] - 1] + " dersleri"; }
     return "";

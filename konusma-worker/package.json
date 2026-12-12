@@ -1,0 +1,6 @@
+{
+  "name": "gulce-konusma",
+  "private": true,
+  "type": "module",
+  "description": "Gülce Hub Konuşma Kapsülü Worker'ı. Bağımlılık yok; yayın: wrangler deploy (README)."
+}

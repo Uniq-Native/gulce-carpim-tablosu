@@ -1,4 +1,6 @@
 /* Konuşma Kapsülü: modele verilen sistem talimatı. Düzenlemek için bu dosya yeter.
+   Hafıza: son 2-3 sohbet analizinin (shared/nova.js hafiza) Nova'ya notları ve zorlandığı kelimeler talimata eklenir;
+   Nova bunları doğal sohbette yeniden kullanır, sınav yapmaz.
    Kelimeler kelime/content/kelimeler.json'dan: en yeni 3 Novakid dersi (lesson tarihine göre) ve rastgele
    2 Cambridge (source yle-*) grubu. Kişisel bilgi çağrıştıran kelimeler (address, phone…) sohbete katılmaz.
    Tarayıcıda window.GulceTalimat, Node'da module.exports (scripts/test-konusma.mjs). */
@@ -31,10 +33,26 @@
     }).filter(function (g) { return g.words.length; });
   }
 
+  /* hafiza: {notlar: [metin], zorlandigi: [metin]} → talimat bölümü (boşsa "") */
+  function hafizaMetni(h) {
+    var notlar = (h && h.notlar || []).filter(Boolean).slice(0, 9);
+    var zor = (h && h.zorlandigi || []).filter(Boolean).slice(0, 12);
+    if (!notlar.length && !zor.length) return "";
+    var out = ["", "LAST TIME"];
+    if (notlar.length) {
+      out.push("Last time you talked about these things (notes from your earlier chats):");
+      notlar.forEach(function (n) { out.push("- " + String(n).replace(/\s+/g, " ").slice(0, 200)); });
+    }
+    if (zor.length) out.push("Words and structures she found hard: " + zor.map(function (z) { return String(z).slice(0, 60); }).join(", ") + ".");
+    out.push("Gently practise these in natural conversation; do not test her and do not list them. In your greeting you may briefly mention your last chat (one short sentence), then ask about her day.");
+    return out.join("\n");
+  }
+
   function talimat(o) {
     o = o || {};
     var ad = o.ad || "Gülce";
     var gruplar = o.gruplar || [];
+    var hafiza = hafizaMetni(o.hafiza);
     var konular = gruplar.map(function (g) {
       return "- " + g.title + (g.cambridge ? " (Cambridge word list)" : " (recent Novakid lesson)") + ": " + g.words.join(", ");
     }).join("\n");
@@ -61,6 +79,7 @@
       "WORDS TO PRACTISE",
       "While you chat, bring these words in naturally, a few at a time, when they fit the topic. Use them in your questions and little stories. Do not read the list aloud and do not quiz her like a test.",
       konular || "- Everyday topics: animals, food, school, games, the weather, space.",
+      hafiza,
       "",
       "SAFETY (always)",
       "- Talk only about topics that are suitable for a young child.",
@@ -71,16 +90,19 @@
       "",
       "SESSION",
       "- Start by greeting " + ad + " warmly by name and asking how her day was.",
-      "- The session lasts about 15 minutes. When you get a note that time is almost up, ask her one last short question, listen to her answer, then praise her, say one thing she did well, and say a warm goodbye."
+      "- She has a daily time limit. When you get a note that time is almost up, ask her one last short question, listen to her answer, then praise her, say one thing she did well, and say a warm goodbye (say \"goodbye\").",
+      "- If you get a note that she has been quiet for a long time, kindly ask \"Are you still there?\" once, and wait."
     ].join("\n");
   }
 
   /* Uygulamanın modele yazdığı kısa notlar (realtimeInput.text) */
   var NOT = {
     basla: "(Note from the app: {ad} has just joined. Greet her by name and ask how her day was.)",
-    veda: "(Note from the app: about two minutes are left. Ask her one last short question, listen to her answer, then praise her, say one thing she did well, and say a warm goodbye.)"
+    baslaHafiza: "(Note from the app: {ad} has just joined. Greet her by name, mention your last chat in one short sentence, then ask how her day was.)",
+    veda: "(Note from the app: about two minutes are left for today. Ask her one last short question, listen to her answer, then praise her, say one thing she did well, and say a warm goodbye.)",
+    sessiz: "(Note from the app: she has not said anything for two minutes. Kindly ask: \"Are you still there?\")"
   };
-  function basNotu(ad) { return NOT.basla.replace("{ad}", ad || "Gülce"); }
+  function basNotu(ad, hafizaVar) { return (hafizaVar ? NOT.baslaHafiza : NOT.basla).replace("{ad}", ad || "Gülce"); }
 
-  return { NOVAKID: NOVAKID, CAMBRIDGE: CAMBRIDGE, HASSAS: HASSAS, gruplariSec: gruplariSec, talimat: talimat, NOT: NOT, basNotu: basNotu };
+  return { NOVAKID: NOVAKID, CAMBRIDGE: CAMBRIDGE, HASSAS: HASSAS, gruplariSec: gruplariSec, hafizaMetni: hafizaMetni, talimat: talimat, NOT: NOT, basNotu: basNotu };
 });
