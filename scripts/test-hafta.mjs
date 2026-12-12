@@ -89,6 +89,20 @@ eq(kiyas["Çalıştığı gün"], [5, 1], "kıyas: gün");
 eq(kiyas["Çözdüğü soru"], [57, 12], "kıyas: soru");
 eq(kiyas["Toplam süre"], [Math.round((620 + 400 + 1140 + 240) / 60), 3], "kıyas: dakika");
 eq(kiyas["Yeni kelime"], [2, 1], "kıyas: yeni kelime");
+eq(kiyas["Nova ile dakika"], [Math.round(1140 / 60), 0], "kıyas: Nova dakikası (konuşma + ders)");
+eq(o.novaSn, 1140, "Nova saniyesi");
+ok(o.oncekiVeriVar, "geçen haftada veri var");
+/* yığılmış çubuk için gün gün modül saniyeleri */
+eq(o.gunluk.map((g) => g.gun), o.gunler, "gunluk: haftanın 7 günü");
+eq(o.gunluk[0], { gun: "2026-12-14", sn: 420, parcalar: [{ key: "gulce.stats", ad: "Çarpım Makinesi", sn: 420 }] }, "gunluk: pazartesi iki çarpım seti toplanır");
+eq(o.gunluk[3].parcalar.map((p) => [p.key, p.sn]), [["gulce.okuma", 240], ["gulce.konusma", 540]], "gunluk: perşembe okuma + konuşma (MODULLER sırası)");
+eq(o.gunluk.reduce((a, g) => a + g.sn, 0), o.sn, "gunluk toplamı haftalık süreye eşit");
+eq(o.gunluk[5], { gun: "2026-12-19", sn: 0, parcalar: [] }, "gunluk: boş gün");
+{
+  const yalniz = H.ozet({ "gulce.stats": { sessions: [{ date: "2026-12-15", asked: 5, correct: 5, secs: 60 }] } }, Date.parse("2026-12-16T10:00:00Z"));
+  ok(!yalniz.oncekiVeriVar && !yalniz.bos, "geçen hafta boşsa oncekiVeriVar false");
+  ok(H.ozet({}, Date.parse("2026-12-16T10:00:00Z")).gunluk.every((g) => g.sn === 0 && g.parcalar.length === 0), "boş veride gunluk sıfır");
+}
 
 /* ---------- Nova ile Dersler ---------- */
 {

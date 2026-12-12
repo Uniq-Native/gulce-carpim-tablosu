@@ -13,109 +13,172 @@
 <title>Veli ekranı · Gülce Hub</title>
 <link rel="stylesheet" href="../shared/ui.css">
 <style>
-main { display: grid; gap: 16px; max-width: 1100px; margin: 0 auto; }
-.panel { padding: 16px 18px; }
-h2 { margin: 0 0 12px; font-size: 18px; }
-.cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { color: var(--muted); font-weight: 700; font-size: 13px; }
-td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-th.n { text-align: right; }
-tr:last-child td { border-bottom: 0; }
-.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
-.day { text-align: center; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
-.day b { display: block; font-size: 13px; color: var(--muted); }
-.day span { display: block; margin-top: 6px; font-size: 20px; font-weight: 800; color: var(--faint); }
-.day.on { border-color: var(--aurora); background: rgba(94,230,200,.12); }
-.day.on span { color: var(--aurora); }
-.day.now { outline: 2px solid var(--star); outline-offset: 1px; }
-.hard h3 { margin: 14px 0 6px; font-size: 15px; color: var(--sky); }
-.hard h3:first-child { margin-top: 0; }
-.hard ul { margin: 0; padding-left: 18px; }
-.hard li { margin: 4px 0; }
-.hard li small { color: var(--muted); }
-.empty { color: var(--muted); }
-.note { color: var(--muted); font-size: 14px; }
-.deneme { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.deneme[hidden] { display: none; }
-.deneme p { margin: 0; flex: 1 1 260px; color: var(--muted); font-size: 14px; }
-.deneme p b { color: var(--text, inherit); }
-.deneme .go { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--sky); color: var(--ink); font-weight: 800; text-decoration: none; }
-.deneme .sil { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
-.deneme .sil.onay { border-color: var(--coral); color: var(--coral); }
+/* Veli ekranı: ortalanmış, en çok 1040 px; geniş ekranda iki sütun, dar ekranda tek sütun. Grafikler veli/grafik.js'te. */
+body { overflow-x: hidden; }
+.sayfa { max-width: 1040px; margin: 0 auto; min-width: 0; }
+.ust { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 6px; }
+.ust h1 { margin: 0; font-size: clamp(22px, 3vw, 28px); letter-spacing: -.01em; }
+.don { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; background: var(--star); color: #2A1E00;
+  font-weight: 800; font-size: 15px; text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px 0 #FFF1C2, 0 3px 0 var(--star-deep); }
+.don:active { transform: translateY(2px); box-shadow: inset 0 1px 0 #FFF1C2, 0 1px 0 var(--star-deep); }
+.don b { font-size: 20px; line-height: 1; margin-top: -2px; }
+.ust .badge { margin-left: auto; }
+.altbaslik { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
 #note.err { color: var(--coral); }
-.okustat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-.okustat div { text-align: center; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
-.okustat b { display: block; font-size: 24px; color: var(--star); overflow-wrap: anywhere; }
-.okustat span { font-size: 13px; color: var(--muted); }
-.ayar { display: grid; gap: 10px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+main { display: grid; gap: 16px; min-width: 0; }
+.panel { padding: 18px 20px; min-width: 0; }
+.kart-bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 14px; }
+h2 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+h2 small { color: var(--muted); font-weight: 600; font-size: 14px; }
+h2 .ikon { width: 30px; height: 30px; border-radius: 9px; flex: none; object-fit: cover; }
+h3 { margin: 16px 0 8px; font-size: 13px; color: var(--muted); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.empty { color: var(--muted); margin: 6px 0; }
+.small { font-size: 14px; } .muted { color: var(--muted); } .err { color: var(--coral); }
+.not { color: var(--faint); font-size: 13px; margin: 10px 0 0; }
+svg { display: block; max-width: 100%; }
+.iki { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.sutun { display: grid; gap: 16px; min-width: 0; }
+@media (min-width: 900px) { .iki { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* Bu hafta */
+.hsec { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(0,0,0,.25); border: 1px solid var(--line); }
+.hsec button { font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.hsec button[aria-pressed="true"] { background: var(--sky); color: var(--ink); }
+.hust { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 900px) { .hust { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.yigin svg { width: 100%; height: auto; }
+.oneler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 600px) and (max-width: 899px) { .oneler { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.one { padding: 12px 14px; border-radius: 14px; background: rgba(0,0,0,.22); border: 1px solid var(--line); min-width: 0; }
+.one b { display: block; font-family: var(--num); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.1; color: var(--text); overflow-wrap: anywhere; }
+.one span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.one small { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; }
+.up { color: var(--aurora); } .down { color: var(--coral); } .same { color: var(--faint); }
+.halt { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (min-width: 900px) { .halt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.pay { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pay svg { width: 150px; height: 150px; flex: none; }
+.lejant { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; flex: 1 1 160px; min-width: 0; font-size: 14px; }
+.lejant li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.lejant i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.lejant span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lejant em { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kiyas { display: grid; gap: 10px; }
+.krow { display: grid; grid-template-columns: minmax(96px, 7.5em) minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; }
+.krow > span { color: var(--muted); }
+.krow svg { width: 100%; height: 22px; }
+.krow em { font-style: normal; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; min-width: 5.2em; }
+.krow em small { color: var(--faint); }
+.klejant { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.klejant i { display: inline-block; width: 14px; height: 6px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+.cipler { display: flex; flex-wrap: wrap; gap: 6px; }
+.cip { font-size: 14px; font-weight: 700; padding: 4px 11px; border-radius: 99px; background: rgba(255,138,107,.12); color: var(--coral); border: 1px solid rgba(255,138,107,.35); overflow-wrap: anywhere; }
+.cip.b2 { font-size: 16px; } .cip.b3 { font-size: 18px; }
+.cip.ok { background: rgba(94,230,200,.1); color: var(--aurora); border-color: rgba(94,230,200,.35); }
+.cip.mavi { background: rgba(111,200,255,.1); color: var(--sky); border-color: rgba(111,200,255,.35); }
+.duz { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.duz b { color: var(--text); }
+
+/* Halkalar */
+.halkalar { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: space-around; }
+.halkalar figure { margin: 0; text-align: center; min-width: 0; flex: 0 1 110px; }
+.halkalar svg { width: 100%; max-width: 110px; height: auto; margin: 0 auto; }
+.halkalar figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.halkalar figcaption b { display: block; color: var(--text); font-size: 14px; }
+
+/* Nova kartı */
+.nova-ust { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+#novaHalka { width: 120px; flex: none; }
+#novaHalka svg { width: 120px; height: 120px; }
+.ayar { flex: 1 1 220px; min-width: 0; display: grid; gap: 10px; }
 .ayar p { margin: 0; }
-.ayar .secim { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.ayar .sec, .ayar .ekle { font: inherit; font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+.ayar .secim { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ayar .sec, .ayar .ekle { font-size: 14px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
 .ayar .sec[aria-pressed="true"] { background: var(--aurora); border-color: var(--aurora); color: var(--ink); }
 .ayar .sec:disabled { cursor: default; opacity: .75; }
 .ayar .ekle { justify-self: start; background: var(--sky); border-color: var(--sky); color: var(--ink); }
-.small { font-size: 14px; }
-.muted { color: var(--muted); }
-.err { color: var(--coral); }
-.cipler { display: flex; flex-wrap: wrap; gap: 6px; }
-.cip { font-size: 14px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: rgba(255,138,107,.12); color: var(--coral); border: 1px solid rgba(255,138,107,.35); }
-.sohbet { border-top: 1px solid var(--line); padding: 8px 0; }
-.sohbet summary { cursor: pointer; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.sohbet summary span { color: var(--muted); font-size: 14px; }
-.sohbet summary .tur-etiket { color: #04241D; background: var(--aurora); border-radius: 999px; padding: 1px 10px; font-weight: 700; font-size: 13px; }
-.sohbet p { margin: 8px 0 0; overflow-wrap: anywhere; }
-.sohbet .rsatir b, .sohbet .rbas { color: var(--sky); font-size: 14px; }
-.sohbet .rbas { display: block; margin-top: 8px; }
-.sohbet ul.hatalar { margin: 4px 0 0; padding-left: 18px; overflow-wrap: anywhere; }
-.sohbet ul.hatalar s { color: var(--coral); }
-.hbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
-.hbar h2 { margin: 0; }
-.hbar h2 small { color: var(--muted); font-weight: 600; font-size: 14px; }
-.hsec { display: flex; gap: 6px; }
-.hsec button { font: inherit; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
-.hsec button[aria-pressed="true"] { background: var(--sky); border-color: var(--sky); color: var(--ink); }
-.htiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 8px; margin-bottom: 12px; }
-.htiles div { text-align: center; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); min-width: 0; }
-.htiles b { display: block; font-size: 22px; color: var(--star); }
-.htiles span { font-size: 13px; color: var(--muted); }
-.hmod { margin-bottom: 8px; }
-.hsatir { margin: 10px 0 0; overflow-wrap: anywhere; }
-.hsatir b, .hbas { color: var(--sky); font-size: 14px; }
-.hbas { margin: 14px 0 6px; }
-.hkiyas { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.hkiyas li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
-.hkiyas li span { flex: 1 1 140px; color: var(--muted); font-size: 14px; }
-.hkiyas small { font-size: 13px; font-weight: 700; }
-.hkiyas .up { color: var(--aurora); } .hkiyas .down { color: var(--coral); } .hkiyas .same { color: var(--muted); }
-.seviye { display: grid; gap: 10px; margin-bottom: 10px; }
-.lvl { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; }
-.lvl b { color: var(--sky); }
-.lvl.konu { grid-template-columns: minmax(120px, auto) 1fr auto; }
-.lvl span { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); }
-.lbar { height: 12px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
-.lbar i { display: block; height: 100%; background: var(--aurora); border-radius: 99px; min-width: 0; }
-.acc { font-weight: 800; }
+.ministat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.ministat div { padding: 8px 6px; border-radius: 12px; background: rgba(0,0,0,.2); border: 1px solid var(--line); text-align: center; min-width: 0; }
+.ministat b { display: block; font-family: var(--num); font-size: 20px; color: var(--text); overflow-wrap: anywhere; }
+.ministat span { font-size: 12px; color: var(--muted); }
+.rapor { border: 1px solid var(--line); border-radius: 14px; background: rgba(0,0,0,.18); margin-top: 8px; }
+.rapor > summary { list-style: none; cursor: pointer; padding: 10px 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; }
+.rapor > summary::-webkit-details-marker { display: none; }
+.rapor > summary .tarih { font-weight: 800; font-size: 14px; white-space: nowrap; }
+.rapor > summary .sure { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.rapor > summary .tek { grid-column: 1 / -1; color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rapor[open] > summary .tek { display: none; }
+.tur { justify-self: start; border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 12px; color: #0A0F24; background: var(--nova); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.tur.okuma { background: #FFB36B; } .tur.ders { background: #D7A8FF; }
+.rapor .ic { padding: 0 12px 12px; display: grid; gap: 8px; }
+.rapor .ic p { margin: 0; overflow-wrap: anywhere; font-size: 15px; }
+.rapor .ic .et { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.hata { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-size: 14px; overflow-wrap: anywhere; }
+.hata s { color: var(--coral); } .hata b { color: var(--aurora); } .hata small { color: var(--faint); flex-basis: 100%; }
+.eski > summary { cursor: pointer; color: var(--sky); font-weight: 700; font-size: 14px; margin-top: 10px; }
+
+/* Okuma ve listeler */
+.liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.liste li { display: flex; align-items: center; gap: 10px; font-size: 15px; min-width: 0; }
+.liste li > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.liste em { font-style: normal; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.pil { font-size: 12px; font-weight: 800; padding: 1px 8px; border-radius: 99px; background: rgba(255,179,107,.15); color: #FFB36B; white-space: nowrap; }
+details.ac > summary { cursor: pointer; color: var(--sky); font-weight: 700; font-size: 14px; margin-top: 12px; }
+details.ac[open] > summary { margin-bottom: 8px; }
+
+/* Modül kartları */
+.moduller { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
+.mkart { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: rgba(0,0,0,.18); display: grid; gap: 10px; min-width: 0; border-top: 3px solid var(--c, var(--sky)); }
+.mkart .mbas { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mkart .mbas img, .mkart .glif { width: 42px; height: 42px; border-radius: 12px; flex: none; object-fit: cover; background: rgba(255,255,255,.06); }
+.mkart .mbas .glif { display: grid; place-items: center; font-weight: 800; font-size: 20px; color: var(--c); }
+.mkart .mbas b { display: block; font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
+.mkart .mbas span { display: block; font-size: 12px; color: var(--muted); }
+.mkart .mort { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.mkart .mort b { font-family: var(--num); font-size: 24px; line-height: 1; }
+.mkart .mort b small { font-family: var(--ui); font-size: 12px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+.mkart .mort svg { width: 110px; height: 32px; flex: none; }
+.mkart .malt { font-size: 13px; color: var(--muted); }
 .acc.ok { color: var(--aurora); } .acc.mid { color: var(--star); } .acc.low { color: var(--coral); }
+.mkart details > summary { cursor: pointer; font-size: 13px; color: var(--sky); font-weight: 700; }
+.mkart details ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+.mkart details li { margin: 3px 0; overflow-wrap: anywhere; }
+.mkart details li small { color: var(--muted); }
+.acilmadi { margin: 12px 0 0; font-size: 13px; color: var(--faint); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+
+/* Veli deneme alanı */
+.deneme { display: grid; gap: 12px; }
+.deneme p { margin: 0; color: var(--muted); font-size: 15px; }
+.deneme .satir { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.deneme .go { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: var(--sky); color: var(--ink); font-weight: 800; text-decoration: none; box-shadow: 0 3px 0 #3E8EC0; }
+.deneme .sil { padding: 4px 2px; border: 0; background: transparent; color: var(--faint); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.deneme .sil.onay { color: var(--coral); }
+#surum { color: var(--faint); font-size: 13px; text-align: center; margin: 4px 0 0; }
 </style>
 <script src="../shared/bulut-ayar.js"></script>
 <script src="../shared/bulut.js"></script>
 <script src="../shared/gulce.js"></script>
 <script src="../shared/nova.js"></script>
 <script src="hafta.js"></script>
+<script src="grafik.js"></script>
 <script src="../dersler/logic.js"></script>
 <script src="../ses/logic.js"></script>
 </head>
 <body>
-<header class="bar">
-  <a class="home" href="../" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.2V20h4.9v-5.6h3V20h4.9v-9.8L12 5.2z" fill="currentColor"/></svg><span>Ana sayfa</span></a>
+<div class="sayfa">
+<header class="ust">
   <h1>Veli ekranı</h1>
+  <a class="don" href="../"><b aria-hidden="true">‹</b> Uygulamaya dön</a>
   <span class="badge" id="src">Yükleniyor</span>
 </header>
+<p class="altbaslik"><b>Gülce'nin ilerlemesi.</b> <span id="note"></span></p>
 <main>
   <section class="panel hafta" id="haftaKart" hidden>
-    <div class="hbar">
+    <div class="kart-bas">
       <h2><span id="haftaBaslik">Bu hafta</span> <small id="haftaAralik"></small></h2>
       <div class="hsec" role="group" aria-label="Hafta seçimi">
         <button type="button" id="haftaGecen" aria-pressed="false">Geçen hafta</button>
@@ -124,28 +187,46 @@ tr:last-child td { border-bottom: 0; }
     </div>
     <div id="hafta"></div>
   </section>
-  <section class="panel deneme" id="deneme" hidden>
-    <p><b>Uygulamayı sen de dene.</b> Burada çözdüklerin yalnız bu cihazda, ayrı bir kayıtta tutulur; Gülce'nin ilerlemesine ve bu ekrana karışmaz. <span id="denemeOzet"></span></p>
-    <a class="go" href="../">Uygulamayı dene</a>
-    <button class="sil" id="denemeSil" type="button" hidden>Deneme kayıtlarımı sil</button>
+
+  <div class="iki">
+    <div class="sutun">
+      <section class="panel konusma" id="novaKart">
+        <div class="kart-bas"><h2>Captain Nova Konuşma Atölyesi</h2></div>
+        <div class="nova-ust"><div id="novaHalka"></div><div id="konusmaAyar" class="ayar"></div></div>
+        <div id="konusma"></div>
+        <div id="novaRapor"></div>
+      </section>
+      <section class="panel"><div class="kart-bas"><h2><img class="ikon" src="../img/moduller/okuma.webp" alt="">Okuma köşesi</h2></div><div id="okuma"></div></section>
+    </div>
+    <div class="sutun">
+      <section class="panel" id="seviyeKart" hidden>
+        <div class="kart-bas"><h2>Kelime Kâşifi <small>seviyeler</small></h2></div>
+        <div id="seviye"></div>
+        <p class="not">Seviyeler CEFR-J Wordlist'ten (A1, A2, B1). Öğrenildi: 4. yörünge (Jüpiter) ve üstü. Listede olmayan kelimeler sayılmaz.</p>
+      </section>
+      <section class="panel dersler"><div class="kart-bas"><h2><img class="ikon" src="../img/moduller/dersler.svg" alt="">Nova ile Dersler</h2></div><div id="dersler"></div></section>
+      <section class="panel"><div class="kart-bas"><h2><img class="ikon" src="../img/moduller/ses.svg" alt="">Ses ve kelime oyunları</h2></div><div id="ses"></div></section>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="kart-bas"><h2>Modüller <small>son 7 gün</small></h2></div>
+    <div id="moduller" class="moduller"></div>
+    <p id="acilmadi" class="acilmadi" hidden></p>
+    <details class="ac"><summary>Son çalışmalar</summary><div id="recent"></div></details>
   </section>
-  <p class="note"><b>Gülce'nin ilerlemesi.</b> <span id="note"></span></p>
-  <section class="panel"><h2>Son 7 gün</h2><div class="days" id="days"></div></section>
-  <div class="cols">
-    <section class="panel"><h2>Bugün</h2><div id="today"></div></section>
-    <section class="panel"><h2>Son 7 gün özeti</h2><div id="week"></div></section>
-  </div>
-  <div class="cols">
-    <section class="panel hard"><h2>Tekrar listesi</h2><div id="hard"></div></section>
-    <section class="panel"><h2>Son çalışmalar</h2><div id="recent"></div></section>
-  </div>
-  <section class="panel" id="seviyeKart" hidden><h2>Kelime Kâşifi: seviyeler</h2><div id="seviye" class="seviye"></div><p class="muted small">Seviyeler CEFR-J Wordlist'ten (A1, A2, B1). Öğrenildi: 4. yörünge (Jüpiter) ve üstü. Listede olmayan kelimeler sayılmaz.</p></section>
-  <section class="panel"><h2>Okuma köşesi</h2><div id="okuma"></div></section>
-  <section class="panel"><h2>Ses ve kelime oyunları</h2><div id="ses"></div></section>
-  <section class="panel dersler hard"><h2>Nova ile Dersler</h2><div id="dersler"></div></section>
-  <section class="panel konusma"><h2>Captain Nova Konuşma Atölyesi</h2><div id="konusmaAyar" class="ayar" hidden></div><div id="konusma"></div><div id="novaRapor" class="hard"></div></section>
-  <p class="note" id="surum"></p>
+
+  <section class="panel deneme" id="deneme" hidden>
+    <h2>Veli deneme alanı</h2>
+    <p>Burada oynadıkların Gülce'nin ilerlemesine karışmaz. <span id="denemeOzet"></span></p>
+    <div class="satir">
+      <a class="go" href="../">Veli olarak oyna</a>
+      <button class="sil" id="denemeSil" type="button" hidden>Deneme kayıtlarımı sil</button>
+    </div>
+  </section>
+  <p id="surum"></p>
 </main>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
