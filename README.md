@@ -18,6 +18,7 @@ Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** 
 | `konusma/` | İngilizce → Captain Nova Konuşma Atölyesi: Gemini Live ile gerçek zamanlı sesli İngilizce sohbet (internet ve giriş gerekir). |
 | `okuma/` | Türkçe ve okuma → Okuma köşesi: Global Storybooks İngilizce resimli hikâyeleri, sayfa sayfa sesli okuma. |
 | `bilsem/` | BİLSEM hazırlık → Deneme Uçuşu: tablet sınavına benzer süreli deneme (40 ya da 18 soru) ve 9 soru türünde çalışma. Sorular her açılışta `bilsem/logic.js` tarafından yeniden üretilir. MEB soru sayısını, süresini ve içeriğini yayımlamadığı için sayı ve süreler tahmindir. |
+| `yolculuk/` | Uzay Yolculuğu: bütün modüllerin ortak ilerleme ve ödül döngüsü (kutucuk değil; ana sayfada selamın altındaki gemi şeridinden açılır). |
 | `shared/` | Ortak parçalar: `gulce.js` (isim, kayıt, gün serisi), `mic.js` (sesli giriş), `ui.css` (renkler, düğmeler). |
 
 ## Başka bir çocuğa vermek
@@ -315,6 +316,19 @@ MEB 3. sınıf bölme kazanımları (MAT.3.2.3, MAT.3.2.4): bölünen en çok 10
 - Kayıt `gulce.bolme` anahtarında: `items` (soru başına doğru/yanlış/seri), `sessions` (yalnız günlük setler), `run` (yarım kalan set).
 - Soru üretimi ve sesli sayı çözümü `bolme/logic.js`'te; `node scripts/test-bolme.mjs` binlerce rastgele soruyu sınırlara ve cevaplara karşı denetler.
 
+## Uzay Yolculuğu (`yolculuk/`)
+
+Bütün modülleri bağlayan uzun hedef: günün işi gemiye yakıt olur, gemi Ay'dan Andromeda'ya 22 durak gider.
+
+- **Yakıt kuralı**: `modules.json`'da `progressKey`'i olan her modül, o gün en az bir oturum bitince 1 yakıt verir (modül başına günde en çok 1; Nova ile Derslerde yalnız biten ders `tamam`, Konuşma Atölyesinde en az 60 sn'lik sohbet). Yeni veri toplanmaz, modüllerin `sessions` kayıtları okunur. İlk durak 4, ikincisi 6, sonrakiler 8 yakıt: günde 3-4 modülle 2-3 günde bir durak, rotanın tamamı 170 yakıt.
+- **Rota** (`yolculuk/logic.js` `DURAKLAR`): Ay, Venüs, Merkür, Güneş, Mars, Jüpiter, Io, Europa, Ganymede, Kallisto, Satürn, Titan, Enceladus, Uranüs, Neptün, Triton, Plüton, Yıldızlararası uzay (Voyager 1), Ülker, Orion Bulutsusu, Samanyolu'nun merkezi, Andromeda.
+- **Durak kartı** (`yolculuk/content/duraklar.json`): görsel, 3-4 kısa Türkçe bilgi ve aynı bilginin basit İngilizcesi (dokununca cihazın sesiyle okunur, "Hepsini dinle"). Bilgiler her durağın `kaynaklar` alanındaki NASA Science sayfalarından doğrulandı; metinlerde "NASA'ya göre" gibi atıf yazılmaz (NASA'nın yapay zekâ kuralı, test denetler).
+- **Görseller** (`img/yolculuk/*.webp`, 640 px'e küçültülmüş): yalnız images.nasa.gov'daki NASA görevleri görüntüleri (ABD'de kamu malı, logosuz). Künye (NASA kimliği, başlık, kredi satırı, sayfa) her durağın `kunye` alanında ve kartın altında yazar. Yapay zekâ üretimi ya da telifli görsel yok.
+- **Rozetler**: her durak bir rozet; ayrıca 3/7/14/30 gün üst üste, bir günde 4 yakıt, her uygulamadan yakıt.
+- **Kayıt** `gulce.yolculuk` (`Gulce.store`, bulut eşitlemesi öbür `gulce.*` anahtarları gibi): `gunler` (gün → yakıt veren modüller; modüllerin eski oturumları silinse de yakıt kaybolmasın diye saklanır), `rozetler` (kazanma günü, bir kez kazanılan kalır), `gorulen` (kartı açılmış duraklar; yeni durağın kartı yolculuk sayfası açılınca kendiliğinden çıkar). Kayıt yalnız değişince yazılır.
+- **Ana sayfa şeridi**: "Merhaba Gülce"nin altında ince gemi + yakıt hücreleri + "Mars'a 2 yakıt kaldı"; yeni durak açılınca "Yeni durak: Mars!". Veli ekranında "Uzay yolculuğu" kartı (şu anki durak, ilerleme, rozetler).
+- Test: `node scripts/test-yolculuk.mjs` (yakıt kuralı, durak eşikleri, seriler, rozetler, kaydın korunması, içerik ve görseller, `sw.js` kabuğu).
+
 ## Bulut kaydı ve veli ekranı
 
 Gülce'nin ilerlemesi Firebase'de (ayrı bir proje, Uniq ve Bilbil'den bağımsız) yedeklenir; tablet bozulsa da yeni cihazda şifreyle girince geri gelir.
@@ -344,7 +358,7 @@ Gülce'nin ilerlemesi Firebase'de (ayrı bir proje, Uniq ve Bilbil'den bağıms�
 Derleme adımı yoktur; dosyalar olduğu gibi yayınlanır. Değişiklikten önce:
 
 ```
-node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs && node scripts/test-bolme.mjs && node scripts/test-kelime.mjs && node scripts/test-hafta.mjs && node scripts/test-bulut.mjs && node scripts/test-bilsem.mjs && node scripts/test-bilgi.mjs && node scripts/test-okuma.mjs && node scripts/test-konusma.mjs && node scripts/test-konusma-worker.mjs
+node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs && node scripts/test-bolme.mjs && node scripts/test-kelime.mjs && node scripts/test-hafta.mjs && node scripts/test-bulut.mjs && node scripts/test-bilsem.mjs && node scripts/test-bilgi.mjs && node scripts/test-okuma.mjs && node scripts/test-konusma.mjs && node scripts/test-konusma-worker.mjs && node scripts/test-yolculuk.mjs
 ```
 
 ## Yayınlama
