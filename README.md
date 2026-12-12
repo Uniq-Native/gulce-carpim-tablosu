@@ -113,7 +113,7 @@ Novakid derslerindeki kelimelerle resimli kelime testi; Novakid kelimeleri bitin
 
 ### Kelime ekleme
 
-`kelime/content/kelimeler.json` içinde ders başına bir grup. Yeni ders gelince yeni grup (en az 4 kelime) ya da var olan gruba kelime eklenir; kod değişmez.
+`kelime/content/kelimeler.json` içinde ders başına bir grup. Yeni ders gelince yeni grup (en az 4 kelime) ya da var olan gruba kelime eklenir; kod değişmez. Hangi öğretmen notundan hangi grubun çıktığı `novakid/islenen-mailler.md`'de tutulur (tarih, öğretmenin ilk adı, konu, grup; mail kimliği ve bağlantı yazılmaz); yeni not işlenince oraya da bir satır eklenir.
 
 ```json
 { "id": "lunapark", "title": "Theme park", "titleTr": "Lunapark", "lesson": "2026-12-08",

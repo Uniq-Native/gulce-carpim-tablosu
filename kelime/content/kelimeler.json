@@ -114,6 +114,28 @@
       ]
     },
     {
+      "id": "festivals-world", "title": "Festivals around the world", "titleTr": "Dünyadan festivaller", "lesson": "2026-11-09",
+      "words": [
+        { "id": "carnival", "en": "carnival", "tr": "karnaval", "ex": "People wear masks at the carnival in Venice." },
+        { "id": "parade", "en": "parade", "tr": "geçit töreni", "ex": "The parade goes down the main street." },
+        { "id": "gondola", "en": "gondola", "tr": "gondol (Venedik kayığı)", "ex": "We rode in a gondola in Venice." },
+        { "id": "chocolate", "en": "chocolate", "tr": "çikolata", "ex": "There is a chocolate festival in Italy.", "cefr": "A1" },
+        { "id": "messy", "en": "messy", "tr": "dağınık, kirli", "ex": "My hands are messy after the paint festival.", "cefr": "B1" },
+        { "id": "capital", "en": "capital", "tr": "başkent", "ex": "Rome is the capital of Italy.", "cefr": "A2" }
+      ]
+    },
+    {
+      "id": "holiday-types", "title": "Holiday types", "titleTr": "Tatil türleri", "lesson": "2026-10-31",
+      "words": [
+        { "id": "fjord", "en": "fjord", "tr": "fiyort", "ex": "We saw a beautiful fjord in Norway." },
+        { "id": "cruise", "en": "cruise", "tr": "gemi turu", "ex": "We went on a cruise to three islands.", "cefr": "A2" },
+        { "id": "sightseeing", "en": "sightseeing", "tr": "gezip görme", "ex": "We went sightseeing in Rome.", "cefr": "A2" },
+        { "id": "hiking", "en": "hiking", "tr": "doğa yürüyüşü", "ex": "Hiking in the mountains is fun.", "cefr": "A2" },
+        { "id": "souvenir", "en": "souvenir", "tr": "hatıra eşya", "ex": "I bought a souvenir for my friend.", "cefr": "B1" },
+        { "id": "campsite", "en": "campsite", "tr": "kamp alanı", "ex": "Our campsite was next to a lake.", "cefr": "B1" }
+      ]
+    },
+    {
       "id": "mystery", "title": "Myths and legends", "titleTr": "Efsaneler ve gizemler", "lesson": "2026-10-27",
       "words": [
         { "id": "monster", "en": "monster", "tr": "canavar", "ex": "People say a monster lives in the lake.", "cefr": "B1" },
@@ -140,7 +162,18 @@
       ]
     },
     {
-      "id": "camping", "title": "Camping", "titleTr": "Kamp", "period": "2026-10",
+      "id": "someone-something", "title": "Someone, something, somewhere", "titleTr": "Biri, bir şey, bir yer", "lesson": "2026-10-03",
+      "words": [
+        { "id": "someone", "en": "someone", "tr": "biri", "ex": "Someone is knocking on the door.", "cefr": "A1" },
+        { "id": "something", "en": "something", "tr": "bir şey", "ex": "I can hear something in the tent.", "cefr": "A1" },
+        { "id": "somewhere", "en": "somewhere", "tr": "bir yerde, bir yere", "ex": "Let's camp somewhere near the river.", "cefr": "A2" },
+        { "id": "no-one", "en": "no one", "tr": "hiç kimse", "ex": "No one was at the campsite.", "cefr": "A2" },
+        { "id": "nothing", "en": "nothing", "tr": "hiçbir şey", "ex": "There is nothing in my bag.", "cefr": "A1" },
+        { "id": "nowhere", "en": "nowhere", "tr": "hiçbir yer", "ex": "The cat is nowhere. Where is it?", "cefr": "B1" }
+      ]
+    },
+    {
+      "id": "camping", "title": "Camping", "titleTr": "Kamp", "lesson": "2026-10-03",
       "words": [
         { "id": "tent", "en": "tent", "tr": "çadır", "ex": "We slept in a tent in the forest.", "cefr": "B1" },
         { "id": "sleeping-bag", "en": "sleeping bag", "tr": "uyku tulumu", "ex": "My sleeping bag is warm." },
@@ -164,13 +197,51 @@
       ]
     },
     {
-      "id": "feelings", "title": "Feelings: -ed words", "titleTr": "Duygular", "period": "2026-10",
+      "id": "feelings", "title": "Feelings: -ed words", "titleTr": "Duygular", "lesson": "2026-11-17",
       "words": [
         { "id": "excited", "en": "excited", "tr": "heyecanlı", "ex": "I'm so excited about my birthday party!", "cefr": "A1" },
         { "id": "bored", "en": "bored", "tr": "sıkılmış", "ex": "I was bored, so I fell asleep.", "cefr": "A2" },
         { "id": "tired", "en": "tired", "tr": "yorgun", "ex": "After the long walk, I was very tired.", "cefr": "A1" },
         { "id": "frightened", "en": "frightened", "tr": "korkmuş", "ex": "I was frightened in the dark forest.", "cefr": "A2" },
         { "id": "surprised", "en": "surprised", "tr": "şaşırmış", "ex": "I was surprised by the big cake.", "cefr": "A2" }
+      ]
+    },
+    {
+      "id": "birthday-plans", "title": "Birthday plans", "titleTr": "Doğum günü planları", "lesson": "2026-10-01",
+      "words": [
+        { "id": "birthday", "en": "birthday", "tr": "doğum günü", "ex": "My birthday is in October.", "cefr": "A1" },
+        { "id": "cake", "en": "cake", "tr": "pasta, kek", "ex": "We are going to have a big chocolate cake.", "cefr": "A1" },
+        { "id": "candle", "en": "candle", "tr": "mum", "ex": "There are nine candles on my cake.", "cefr": "B1" },
+        { "id": "balloon", "en": "balloon", "tr": "balon", "ex": "We are going to put balloons on the wall.", "cefr": "A2" },
+        { "id": "guest", "en": "guest", "tr": "misafir", "ex": "Ten guests are going to come to my party.", "cefr": "A1" },
+        { "id": "invite", "en": "invite", "tr": "davet etmek", "ex": "I am going to invite all my friends.", "cefr": "A2" }
+      ]
+    },
+    {
+      "id": "film-types", "title": "Film types", "titleTr": "Film türleri", "lesson": "2026-09-07",
+      "words": [
+        { "id": "sci-fi", "en": "sci-fi", "tr": "bilimkurgu", "ex": "I like sci-fi films about robots." },
+        { "id": "horror", "en": "horror", "tr": "korku (filmi)", "ex": "Horror films are too scary for me.", "cefr": "A2" },
+        { "id": "adventure", "en": "adventure", "tr": "macera", "ex": "It was an adventure film about pirates.", "cefr": "A2" },
+        { "id": "disaster", "en": "disaster", "tr": "felaket (filmi)", "ex": "In the disaster film, a big wave hits the city.", "cefr": "B1" },
+        { "id": "amazing", "en": "amazing", "tr": "harika, muhteşem", "ex": "It is an amazing film!", "cefr": "B1" },
+        { "id": "horrible", "en": "horrible", "tr": "berbat, korkunç", "ex": "The weather was horrible.", "cefr": "B1" },
+        { "id": "exciting", "en": "exciting", "tr": "heyecan verici", "ex": "I had an exciting day at the park.", "cefr": "A1" },
+        { "id": "frightening", "en": "frightening", "tr": "korkutucu", "ex": "The monster in the film was frightening.", "cefr": "A2" }
+      ]
+    },
+    {
+      "id": "likes", "title": "Likes and hobbies", "titleTr": "Sevdiklerimiz ve hobiler", "lesson": "2026-08-24",
+      "words": [
+        { "id": "keen-on", "en": "keen on", "tr": "çok hevesli, meraklı", "ex": "I am keen on swimming." },
+        { "id": "good-at", "en": "good at", "tr": "iyi (bir işte)", "ex": "She is good at drawing." },
+        { "id": "bad-at", "en": "bad at", "tr": "kötü (bir işte)", "ex": "I am bad at singing." },
+        { "id": "crazy-about", "en": "crazy about", "tr": "bayılan, deli olan", "ex": "He is crazy about football." },
+        { "id": "fond-of", "en": "fond of", "tr": "düşkün, seven", "ex": "My grandma is fond of cats." },
+        { "id": "interested-in", "en": "interested in", "tr": "ilgili, meraklı", "ex": "I am interested in space." },
+        { "id": "bored-with", "en": "bored with", "tr": "bıkmış, sıkılmış", "ex": "I am bored with this game." },
+        { "id": "jogging", "en": "jogging", "tr": "koşu (hafif tempolu)", "ex": "My dad goes jogging every morning.", "cefr": "B1" },
+        { "id": "hate", "en": "hate", "tr": "nefret etmek, hiç sevmemek", "ex": "I hate getting up early.", "cefr": "A2" }
       ]
     },
     {
