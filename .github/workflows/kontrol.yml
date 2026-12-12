@@ -26,3 +26,5 @@ jobs:
       - run: node scripts/test-okuma.mjs
       - run: node scripts/test-konusma.mjs
       - run: node scripts/test-konusma-worker.mjs
+      - run: node scripts/dersler-kelime.mjs --check
+      - run: node scripts/test-dersler.mjs

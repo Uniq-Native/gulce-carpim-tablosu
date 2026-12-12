@@ -80,7 +80,12 @@ ok(/last chat/.test(T.basNotu("Gülce", true)) && !/last chat/.test(T.basNotu("G
   ok(guv(ot).replace(/\s+/g, " ") === guv(T.talimat({ ad: "Gülce", gruplar: [] })).replace(" The words in the list are only for practice, never to ask about her real details.", "").replace(/\s+/g, " "), "güvenlik bölümü sohbetle aynı (ortak)");
   const sn = T.sayfaNotu({ ad: "Gülce", sayfaNo: 3, sayfaSayisi: 9, metin: "She is waving." });
   ok(/page 3 of 9/.test(sn) && sn.includes("\"She is waving.\"") && /Listen quietly/.test(sn) && !/last page/.test(sn), "sayfa notu: numara ve metin");
-  ok(/last page/.test(T.sayfaNotu({ sayfaNo: 9, sayfaSayisi: 9, metin: "x" })), "son sayfa notu");
+  const son = T.sayfaNotu({ sayfaNo: 9, sayfaSayisi: 9, metin: "x" });
+  ok(/last page/.test(son) && /no next page/.test(son) && /Do NOT call sonraki_sayfa/.test(son) && /do not say "next page"/.test(son) && /praise the whole story/.test(son), "son sayfa notu: son sayfa, araç çağrılmaz, \"next page\" denmez");
+  ok(!/Do NOT call/.test(T.sayfaNotu({ sayfaNo: 8, sayfaSayisi: 9, metin: "x" })), "son olmayan sayfada yasak yok");
+  ok(T.okumaTalimati({ sayfaNo: 9, sayfaSayisi: 9, metin: "x" }).includes(T.SON_SAYFA_NOTU) && !T.okumaTalimati({ sayfaNo: 2, sayfaSayisi: 9, metin: "x" }).includes(T.SON_SAYFA_NOTU), "son sayfadan başlayan okumada talimat da bunu söyler");
+  ok(T.okumaAraclari().length === 1, "son sayfada araç tanımdan çıkarılmaz (nota güvenilir)");
+  ok(/sayfaNotu\(\{ ad: G\.KID, sayfaNo: n \+ 1, sayfaSayisi: story\.pages\.length/.test(read("okuma/app.js")), "okuma köşesi sayfa notuna sayfa sayısını verir (son sayfa anlaşılır)");
   ok(/listening, Gülce/.test(T.okumaBasNotu("Gülce", 2)) && /page 2/.test(T.okumaBasNotu("Gülce", 2)), "okuma açılış notu");
   ok(/two minutes/.test(T.NOT.okumaVeda) && /goodbye/.test(T.NOT.okumaVeda) && /finish the sentence/.test(T.NOT.okumaVeda), "okuma veda notu");
   const bm = C.bilgiMesaji("not");
@@ -131,6 +136,41 @@ ok(/last chat/.test(T.basNotu("Gülce", true)) && !/last chat/.test(T.basNotu("G
     { date: "2026-11-01", zorlandigi: ["eski"], tekrar: [] }] });
   const sik = N.sikZorlanan(k5, ["2026-12-10", "2026-12-11"]);
   ok(sik[0].metin === "swing" && sik[0].sayi === 2 && sik.length === 3 && !sik.some((x) => x.metin === "eski"), "son 7 günün en sık zorlanılanları: " + JSON.stringify(sik));
+}
+
+/* ---------------- Nova ile Dersler talimatı ---------------- */
+{
+  const lessons = JSON.parse(read("dersler/content/dersler.json")).lessons;
+  const d = lessons.find((x) => x.id === "multiplication");
+  const t = T.dersTalimati(d, "Gülce", { notlar: ["She knows equal groups."], zorlandigi: ["product"] });
+  for (const p of ["Captain Nova", "Gülce", "8-9", "Turkey", "3rd grade", "A1-A2", "Multiplication", "grade 3", "times", "factor", "product", "Goals (numbered)", "1. Say times",
+    "very simple English", "Never just lecture", "every other turn", "apples, toys, pizza slices", "ask her to say the word", "What is 3 times 4?", "Is ice a solid or a liquid?",
+    "small hint", "stuck twice", "ONE short Turkish hint", "back to English", "3 to 5 questions", "6 to 8 minutes", "recap", "goodbye",
+    "terimi_goster", "hedef_tamam", "ders_bitti", "SAFETY", "personal information", "Gemini", "Are you still there?", "She knows equal groups.", "Q: 3 bags with 4 apples"])
+    ok(t.includes(p), "ders talimatında geçmeli: " + p);
+  ok(t.indexOf(T.dersTalimati(d, "Gülce").match(/SAFETY \(always\)[\s\S]*?trusts\./)[0]) > 0 && T.okumaTalimati({ metin: "x" }).includes("SAFETY (always)"), "güvenlik bölümü ortak");
+  ok(!/How was your day/.test(t) && !/WORDS TO PRACTISE/.test(t), "ders talimatı sohbet talimatına dönmez");
+  ok(!/ask about her day/.test(t), "hafıza cümlesi derse uyarlanır");
+  ok(T.dersTalimati(lessons.find((x) => x.konu === "science"), "Mira").includes("science lesson") && T.dersTalimati(d, "Mira").includes("Mira"), "konu ve çocuğun adı");
+  for (const x of lessons) ok(T.dersTalimati(x, "Gülce").length < 9000, "ders talimatı makul uzunlukta: " + x.id);
+  const ar = T.dersAraclari();
+  ok(ar.map((a) => a.name).join() === "terimi_goster,hedef_tamam,ders_bitti" && ar.every((a) => a.behavior === "NON_BLOCKING"), "ders araçları NON_BLOCKING");
+  ok(ar[0].parameters.required.join() === "en" && ar[1].parameters.properties.index.type === "INTEGER" && Object.keys(ar[2].parameters.properties).length === 0, "araç parametreleri");
+  ok(C.setupMesaji({ talimat: t, araclar: ar }).setup.tools[0].functionDeclarations.length === 3, "araçlar setup'a girer");
+  ok(/Multiplication/.test(T.dersBasNotu("Gülce", d)) && /Gülce/.test(T.dersBasNotu("Gülce", d)), "ders açılış notu");
+  ok(/two minutes/.test(T.NOT.dersVeda) && /goodbye/.test(T.NOT.dersVeda) && /8 minutes/.test(T.NOT.dersSure) && /ders_bitti/.test(T.NOT.dersSure), "ders veda ve süre notları");
+  // gulce.nova: ders oturumu, tekrar kelimeleri Nova'dan tekrar'a ikinci kez girmez
+  const k = N.oku(null);
+  N.oturumEkle(k, { ozet: "Ders", zorlandigi: ["product"], tekrarKelimeleri: [{ en: "product", tr: "çarpım", ex: "The product is 12." }],
+    ders: { anladigi: ["times"], zorlandigi: ["product"], dogruCevap: 9, soruSayisi: 4, veliOzeti: "Çarpmayı öğrendi." } },
+    { date: "2026-12-12", time: "17:00", secs: 400, tur: "ders", ders: { id: "multiplication", baslik: "Multiplication", konu: "math" } });
+  const o = k.oturumlar[0];
+  ok(N.dersMi(o) && o.dersId === "multiplication" && o.dersBaslik === "Multiplication" && o.ders.dogruCevap === 4 && o.ders.soruSayisi === 4 && o.ders.veliOzeti === "Çarpmayı öğrendi." && o.tekrar.join() === "product", "ders oturumu kaydı: " + JSON.stringify(o));
+  ok(k.kelimeler.length === 0, "ders terimleri Nova'dan tekrar'a girmez (ders grubunda zaten var)");
+  N.oturumEkle(k, { ozet: "Eski Worker" }, { date: "2026-12-12", secs: 90, tur: "ders", ders: { id: "plants" } });
+  ok(k.oturumlar[1].ders.soruSayisi === 0 && k.oturumlar[1].ders.veliOzeti === "", "eski Worker'la (ders alanı yok) da ders kaydı");
+  N.oturumEkle(k, { ozet: "Sohbet", sonrakiSohbet: ["chat note"], tekrarKelimeleri: [] }, { date: "2026-12-12", secs: 90 });
+  ok(N.dersHafizasi(k).notlar.indexOf("chat note") < 0 && N.hafiza(k).notlar.indexOf("chat note") >= 0, "ders hafızası yalnız ders oturumlarından");
 }
 
 /* ---------------- sesli okuma kaydı (gulce.nova) ---------------- */

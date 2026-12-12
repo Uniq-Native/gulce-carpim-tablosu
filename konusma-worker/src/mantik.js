@@ -4,7 +4,9 @@
    - Gün: Europe/Istanbul saatine göre YYYY-MM-DD.
    - Süre: günlük sınır (veli seçer, varsayılan 30 dk) + o güne veli ek süresi (yalnız Gülce) − kullanılan.
    - Analiz: sohbet dökümünden Gemini metin modeline gidecek istek ve gelen JSON'un denetimi. Sesli okumada (tur "okuma")
-     sayfa metinleri ve istemcinin hizalaması da gider; çıktıya okuma {akicilik, takildigi, veliOzeti} eklenir. */
+     sayfa metinleri ve istemcinin hizalaması da gider; çıktıya okuma {akicilik, takildigi, veliOzeti} eklenir. Nova ile Derslerde
+     (tur "ders") dersin başlığı, terimleri ve hedefleri gider; çıktıya ders {anladigi, zorlandigi, dogruCevap, soruSayisi,
+     veliOzeti} eklenir, tekrarKelimeleri dersin terimleriyle sınırlanır. Bilinmeyen tur sohbet sayılır (eski sürümler uyumlu). */
 
 export const IZINLI = { "gulce.evren@example.com": "gulce", "gulce.veli@example.com": "veli" };
 export const SINIR_SECENEK = [15, 30, 45, 60, 90];
@@ -81,9 +83,11 @@ export function ayarIstegi(rol, govde, mevcutEkDk) {
 /* ---------------- analiz ---------------- */
 
 /* Gövde: {dokum: [{kim: "cocuk"|"nova", metin}], sureSn, ad} ve sesli okumada ek olarak {tur: "okuma", hikaye,
-   sayfalar: [{no, metin, oran, atlanan: [kelime], yardim: [kelime]}]} (istemcinin hizalaması).
+   sayfalar: [{no, metin, oran, atlanan: [kelime], yardim: [kelime]}]} (istemcinin hizalaması); Nova ile Derslerde
+   {tur: "ders", ders: {baslik, konu, terimler: [en], hedefler: [metin]}}.
    Dönüş {hata} ya da {satirlar, sureSn, ad, tur, hikaye, sayfalar}. tur verilmezse ya da bilinmiyorsa "sohbet". */
 export const SAYFA_UST = 40;
+export const TURLER = ["sohbet", "okuma", "ders"];
 export function dokumDogrula(govde, hamBayt) {
   if (hamBayt > DOKUM_UST_BAYT + 2048) return { hata: "buyuk", durum: 413 };
   const g = govde && typeof govde === "object" ? govde : null;
@@ -100,7 +104,12 @@ export function dokumDogrula(govde, hamBayt) {
   }
   if (!satirlar.some((s) => s.kim === "cocuk")) return { hata: "cocuk-yok", durum: 400 };
   const ad = String(g.ad || "Gülce").replace(/[^A-Za-zÇĞİÖŞÜçğıöşü \-]/g, "").slice(0, 16) || "Gülce";
-  const d = { satirlar, sureSn: Math.round(sayi(g.sureSn)), ad, tur: g.tur === "okuma" ? "okuma" : "sohbet" };
+  const d = { satirlar, sureSn: Math.round(sayi(g.sureSn)), ad, tur: TURLER.includes(g.tur) ? g.tur : "sohbet" };
+  if (d.tur === "ders") {
+    const x = g.ders && typeof g.ders === "object" ? g.ders : {};
+    const metinler = (v, n, m) => (Array.isArray(v) ? v : []).map((y) => kisa(y, m)).filter(Boolean).slice(0, n);
+    d.ders = { baslik: kisa(x.baslik, 80), konu: x.konu === "science" ? "science" : "math", terimler: metinler(x.terimler, 12, 40), hedefler: metinler(x.hedefler, 4, 120) };
+  }
   if (d.tur === "okuma") {
     const kelimeler = (v) => (Array.isArray(v) ? v : []).map((x) => kisa(x, 40)).filter(Boolean).slice(0, 30);
     d.hikaye = kisa(g.hikaye, 120);
@@ -141,7 +150,43 @@ export const OKUMA_SEMASI = {
   required: [...ANALIZ_SEMASI.required, "okuma"]
 };
 
+/* Nova ile Dersler: ortak alanlar aynen, ek olarak ders {anladigi, zorlandigi, dogruCevap, soruSayisi, veliOzeti} */
+export const DERS_SEMASI = {
+  type: "OBJECT",
+  properties: {
+    ...ANALIZ_SEMASI.properties,
+    ders: { type: "OBJECT", properties: { anladigi: LISTE(METIN, 8), zorlandigi: LISTE(METIN, 8), dogruCevap: { type: "INTEGER" }, soruSayisi: { type: "INTEGER" }, veliOzeti: METIN },
+      required: ["anladigi", "zorlandigi", "dogruCevap", "soruSayisi", "veliOzeti"] }
+  },
+  required: [...ANALIZ_SEMASI.required, "ders"]
+};
+
+function dersAnalizTalimati(ad) {
+  return [
+    "You analyse a short English lesson. Captain Nova (an AI teacher) taught " + ad + ", an 8-9 year old girl from Turkey, a US grade 2-3 math or science topic in English. Her first language is Turkish; she learns English in Novakid lessons (level A1-A2). The aim is that she learns the English terms of the topic.",
+    "You get the lesson title, its terms and goals, and the transcript. The transcript comes from automatic speech recognition (ASR): lines marked CHILD are " + ad + ", lines marked NOVA are the AI.",
+    "",
+    "RULES",
+    "- Judge only what really happened in the transcript. Never invent answers or mistakes. If you are not sure, leave it out.",
+    "- The ASR may have misheard words. Do not count odd or similar-sounding words, punctuation or spelling as mistakes.",
+    "- Never write personal information (home address, school name, phone number, e-mail, passwords, where she is, full names of other people) anywhere in the output.",
+    "",
+    "FIELDS",
+    "- ozet: 1-2 short sentences IN TURKISH for her parent: which lesson and how it went.",
+    "- zorlandigi, hatalar, iyiKullandigi, seviye: as in a normal speaking practice (English words or structures; aciklama in Turkish, at most 10 words).",
+    "- tekrarKelimeleri: ONLY terms from the lesson term list that she struggled with (could not say, used Turkish, answered wrong with them). en = the term exactly as in the list, tr = Turkish meaning, ex = a short child-friendly example sentence with the term (at most 10 words). At most 8. Empty if she had no trouble.",
+    "- sonrakiSohbet: 1-3 short notes IN ENGLISH for Captain Nova's next lesson with her (what she understood, what to practise). No personal information.",
+    "- ders.anladigi: lesson terms or ideas she clearly understood (short, English). At most 8.",
+    "- ders.zorlandigi: lesson terms or ideas she found hard (short, English). At most 8.",
+    "- ders.soruSayisi: how many lesson questions Nova asked her that she tried to answer (count questions about the topic, not greetings or \"say the word\" requests).",
+    "- ders.dogruCevap: how many of those she answered correctly (first or second try). A correct answer must contain the right answer in her own words; \"yes\", \"okay\", silence, or Nova giving the answer does not count. Never more than soruSayisi.",
+    "- ders.veliOzeti: 1-2 short sentences IN TURKISH for her parent about the lesson: what she learned, what to practise.",
+    "- If she said almost nothing, return empty lists, 0 questions, and say so in ozet and veliOzeti."
+  ].join("\n");
+}
+
 export function analizTalimati(ad, tur) {
+  if (tur === "ders") return dersAnalizTalimati(ad);
   if (tur === "okuma") return okumaAnalizTalimati(ad);
   return [
     "You analyse the transcript of an English speaking practice between Captain Nova (an AI conversation buddy) and " + ad + ", an 8-9 year old girl from Turkey. Her first language is Turkish; she learns English in Novakid lessons (level A1-A2).",
@@ -202,10 +247,17 @@ export function analizIstegi(d) {
     giris = "Story: " + (d.hikaye || "(unknown)") + "\n\nPAGES SHE READ\n" + (sayfalar || "(no page data)") +
       "\n\nTRANSCRIPT (" + Math.round(d.sureSn / 60) + " min):\n\n" + metin;
   }
+  if (d.tur === "ders") {
+    const x = d.ders || {};
+    giris = "LESSON: " + (x.baslik || "(unknown)") + " (" + (x.konu || "math") + ")\nTerms: " + ((x.terimler || []).join(", ") || "(none)") +
+      "\nGoals:\n" + ((x.hedefler || []).map((h, i) => (i + 1) + ". " + h).join("\n") || "(none)") +
+      "\n\nTRANSCRIPT (" + Math.round(d.sureSn / 60) + " min):\n\n" + metin;
+  }
+  const sema = okuma ? OKUMA_SEMASI : d.tur === "ders" ? DERS_SEMASI : ANALIZ_SEMASI;
   return {
     systemInstruction: { parts: [{ text: analizTalimati(d.ad, d.tur) }] },
     contents: [{ role: "user", parts: [{ text: giris }] }],
-    generationConfig: { responseMimeType: "application/json", responseSchema: okuma ? OKUMA_SEMASI : ANALIZ_SEMASI, temperature: 0.2, maxOutputTokens: 4096 }
+    generationConfig: { responseMimeType: "application/json", responseSchema: sema, temperature: 0.2, maxOutputTokens: 4096 }
   };
 }
 
@@ -224,7 +276,7 @@ const EN_RE = /^[A-Za-z][A-Za-z ' -]{0,39}$/;
 
 /* Modelin JSON'unu denetler, kısaltır; olmazsa null. İstemci (shared/nova.js) aynı biçime güvenir.
    tur "okuma" ise okuma alanı da denetlenir (yoksa ya da bozuksa düşer; ortak alanlar yine döner). */
-export function analizTemizle(o, tur) {
+export function analizTemizle(o, tur, d) {
   if (!o || typeof o !== "object" || typeof o.ozet !== "string") return null;
   const gorulen = new Set();
   const temiz = {
@@ -253,6 +305,22 @@ export function analizTemizle(o, tur) {
       takildigi: liste(ok.takildigi, 10, (x) => kisa(x, 40) || null),
       veliOzeti: kisa(ok.veliOzeti, 400)
     };
+  }
+  const od = o.ders;
+  if (tur === "ders") {
+    /* tekrarKelimeleri yalnız dersin terimlerinden (terim listesi verildiyse) */
+    const terim = new Set(((d && d.ders && d.ders.terimler) || []).map((x) => String(x).toLowerCase()));
+    if (terim.size) temiz.tekrarKelimeleri = temiz.tekrarKelimeleri.filter((w) => terim.has(w.en.toLowerCase()));
+    if (od && typeof od === "object" && typeof od.veliOzeti === "string") {
+      const tam = (v) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.max(0, Math.min(50, n)) : 0; };
+      const soru = tam(od.soruSayisi);
+      temiz.ders = {
+        anladigi: liste(od.anladigi, 8, (x) => kisa(x, 60) || null),
+        zorlandigi: liste(od.zorlandigi, 8, (x) => kisa(x, 60) || null),
+        soruSayisi: soru, dogruCevap: Math.min(soru, tam(od.dogruCevap)),
+        veliOzeti: kisa(od.veliOzeti, 400)
+      };
+    }
   }
   return temiz;
 }

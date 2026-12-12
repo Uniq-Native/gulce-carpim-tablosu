@@ -14,6 +14,9 @@ const imgIndex = join(root, "img", "kelime", "index.json");
 const images = existsSync(imgIndex) ? JSON.parse(readFileSync(imgIndex, "utf8")) : {};
 
 /* ---------- kelime bankası ---------- */
+const dersler = JSON.parse(readFileSync(join(root, "dersler", "content", "dersler.json"), "utf8"));
+const dersIds = new Set(dersler.lessons.map((d) => d.id));
+const D = require(join(root, "dersler", "logic.js"));
 const errors = [];
 const err = (w, m) => errors.push(w + ": " + m);
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -24,9 +27,14 @@ for (const g of bank.groups || []) {
   if (!ID.test(g.id || "")) err(gw, "id küçük harf/rakam/tire olmalı");
   if (gids.has(g.id)) err(gw, "id tekrar ediyor"); gids.add(g.id);
   if (!g.title || !g.titleTr) err(gw, "title ve titleTr gerekli");
-  if (g.source != null && !["yle-movers", "yle-flyers"].includes(g.source)) err(gw, "source yalnız yle-movers ya da yle-flyers olabilir (Novakid gruplarında yok; \"nova\" yalnız dinamik grupta)");
+  if (g.source != null && !["yle-movers", "yle-flyers", "nova-ders"].includes(g.source)) err(gw, "source yalnız yle-movers, yle-flyers ya da nova-ders olabilir (Novakid gruplarında yok; \"nova\" yalnız dinamik grupta)");
+  if (g.source === "nova-ders") {
+    if (!dersIds.has(g.ders) || g.id !== "ders-" + g.ders) err(gw, "nova-ders grubu dersler.json'daki bir derse bağlı olmalı (ders alanı, id ders-<ders>)");
+    // Görsel kuralı (kurucu): Flux yok; emoji yalnız terim birebir aynı şeyi gösteriyorsa, soyut terim görselsiz kalır
+    for (const w of g.words || []) if (w.flux !== false) err(gw + "/" + w.id, "ders kelimesinde flux: false olmalı (Flux görseli kullanılmaz)");
+  } else if (g.ders != null) err(gw, "ders alanı yalnız nova-ders grubunda olur");
   if (/^nova-/.test(g.id || "") || g.id === K.NOVA_GROUP) err(gw, "nova- kimlikleri dinamik Nova grubuna ayrılmıştır");
-  if (g.source) { if (g.lesson || g.period) err(gw, "Cambridge grubunda lesson/period olmaz"); }
+  if (g.source) { if (g.lesson || g.period) err(gw, "Cambridge ve ders gruplarında lesson/period olmaz"); }
   else if (!(/^\d{4}-\d{2}-\d{2}$/.test(g.lesson || "") || /^\d{4}-\d{2}$/.test(g.period || ""))) err(gw, "lesson (YYYY-MM-DD) ya da period (YYYY-MM) gerekli");
   if (!Array.isArray(g.words) || g.words.length < 4) { err(gw, "en az 4 kelime gerekli (yanlış şıklar için)"); continue; }
   for (const w of g.words) {
@@ -117,8 +125,29 @@ ok(lib.groups[0].lesson >= (lib.groups[1].lesson || lib.groups[1].period), "en y
   const durum = { "nova-swing": { box: 5 } };
   const kh = readFileSync(join(root, "kelime", "index.html"), "utf8"), ka = readFileSync(join(root, "kelime", "app.js"), "utf8");
   ok(kh.indexOf("../shared/nova.js") > 0 && kh.indexOf("../shared/nova.js") < kh.indexOf('src="app.js"'), "Kelime Kâşifi shared/nova.js yükler");
-  ok(/K\.flatten\(res\[0\], \[K\.novaGroup\(/.test(ka) && /kelimeleriBuda/.test(ka), "Kelime Kâşifi Nova grubunu kitaplığa katar");
+  ok(/K\.flatten\(dersKilidi\(res\[0\]\), \[K\.novaGroup\(/.test(ka) && /kelimeleriBuda/.test(ka), "Kelime Kâşifi Nova grubunu kitaplığa katar");
   ok(Nv.kelimeleriBuda(kayit, durum) && !K.novaGroup(kayit.kelimeler).words.some((w) => w.id === "nova-swing"), "yıldıza çıkan Nova kelimesi gruptan düşer");
+}
+
+/* ---------- Nova ile Dersler: ders kelimeleri ders bitince açılır ---------- */
+{
+  const dersG = bank.groups.filter((g) => g.source === "nova-ders");
+  ok(dersG.length === dersler.lessons.length, "her dersin Kelime Kâşifi grubu var");
+  ok(dersG.every((g) => /^(Math|Science) words: /.test(g.title)), "ders grubu başlığı Math words: / Science words:");
+  const kapali = D.kelimeKilidi(bank, null);
+  ok(!kapali.groups.some((g) => g.source === "nova-ders") && kapali.groups.length === bank.groups.length - dersG.length, "hiç ders bitmeden ders kelimesi yok");
+  ok(bank.groups.some((g) => g.source === "nova-ders"), "kilit bankanın kendisini değiştirmez");
+  const bir = D.kelimeKilidi(bank, { dersler: { multiplication: { tamam: true, tarih: "2026-12-12" }, plants: { tamam: false } } });
+  const acik = bir.groups.filter((g) => g.source === "nova-ders").map((g) => g.ders);
+  ok(acik.join() === "multiplication", "yalnız biten dersin grubu açılır: " + acik);
+  const libA = K.flatten(bir);
+  ok(libA.byId.product && libA.byId.factor && !libA.byId.root, "biten dersin terimleri kitaplıkta, ötekiler yok");
+  ok(K.tier(dersG[0]) === 0 && libA.groups.findIndex((g) => g.source === "nova-ders") > libA.groups.findLastIndex((g) => g.lesson), "ders grubu Novakid derslerinden sonra, Cambridge'den önce");
+  ok(!libA.byId.product.emoji && !K.hasPic(libA.byId.product, images), "soyut terim (product) görselsiz: yazılı/sesli soruda");
+  for (let i = 0; i < 20; i++) ok(["listenTr", "trWord"].includes(K.pickType(libA.byId.product, null, images, rng(i + 1))), "görselsiz terim yazılı soruda");
+  const ka2 = readFileSync(join(root, "kelime", "app.js"), "utf8"), kh2 = readFileSync(join(root, "kelime", "index.html"), "utf8");
+  ok(/kelimeKilidi\(/.test(ka2) && /gulce\.dersler/.test(ka2) && kh2.indexOf("../dersler/logic.js") > 0 && kh2.indexOf("../dersler/logic.js") < kh2.indexOf('src="app.js"'), "Kelime Kâşifi ders kilidini uygular (gulce.dersler)");
+  ok(/"nova-ders"/.test(ka2), "kilit betiği yüklenemezse de ders grupları gizli kalır");
 }
 
 // tarih

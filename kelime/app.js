@@ -2,6 +2,7 @@
    Kelimeler: content/kelimeler.json. Görseller: ../img/kelime/index.json (Flux; yoksa emoji).
    "Nova'dan tekrar": Kaptan Nova sohbet analizlerinin tekrar kelimeleri (Gulce.store "gulce.nova", shared/nova.js)
    dinamik grup olarak kitaplığa katılır (görselsiz; yazılı sorular). Yıldıza çıkanlar listeden düşer.
+   "Nova ile Dersler": ders terimleri (source "nova-ders") yalnız ders bitince açılır (gulce.dersler, dersKilidi).
    İlerleme: Gulce.store "gulce.kelime" (+ isim soneki). */
 (function () {
   "use strict";
@@ -77,9 +78,19 @@
     var bank = fetch("content/kelimeler.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("bank"); return r.json(); });
     var pics = fetch("../img/kelime/index.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
     return Promise.all([bank, pics]).then(function (res) {
-      lib = K.flatten(res[0], [K.novaGroup(novaKelimeleri())]);
+      lib = K.flatten(dersKilidi(res[0]), [K.novaGroup(novaKelimeleri())]);
       images = res[1] && typeof res[1] === "object" ? res[1] : {};
     });
+  }
+
+  /* Nova ile Dersler: "nova-ders" grupları yalnız dersi bitince açılır (gulce.dersler, dersler/logic.js).
+     Betik yüklenemezse ders grupları gizli kalır. */
+  function dersKilidi(bank) {
+    var D = window.GulceDersler;
+    if (D) return D.kelimeKilidi(bank, G.store.get("gulce.dersler", null));
+    var out = {}; for (var k in bank) out[k] = bank[k];
+    out.groups = (bank.groups || []).filter(function (g) { return g.source !== "nova-ders"; });
+    return out;
   }
 
   /* Nova'dan tekrar kelimeleri; ezberlenenler (5. yörünge) düşer, değiştiyse kayıt güncellenir */
@@ -164,6 +175,7 @@
   function lessonText(g) {
     if (YLE[g.source]) return YLE[g.source];
     if (g.source === "nova") return "Kaptan Nova ile sohbetlerden";
+    if (g.source === "nova-ders") return "Nova ile Dersler";
     if (g.lesson) { var p = g.lesson.split("-"); return +p[2] + " " + AY[+p[1] - 1] + " dersi"; }
     if (g.period) { var q = g.period.split("-"); return AY[+q[1] - 1] + " dersleri"; }
     return "";

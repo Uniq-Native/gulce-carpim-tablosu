@@ -92,6 +92,7 @@ tr:last-child td { border-bottom: 0; }
 .seviye { display: grid; gap: 10px; margin-bottom: 10px; }
 .lvl { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; }
 .lvl b { color: var(--sky); }
+.lvl.konu { grid-template-columns: minmax(120px, auto) 1fr auto; }
 .lvl span { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); }
 .lbar { height: 12px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
 .lbar i { display: block; height: 100%; background: var(--aurora); border-radius: 99px; min-width: 0; }
@@ -103,6 +104,7 @@ tr:last-child td { border-bottom: 0; }
 <script src="../shared/gulce.js"></script>
 <script src="../shared/nova.js"></script>
 <script src="hafta.js"></script>
+<script src="../dersler/logic.js"></script>
 <script src="../ses/logic.js"></script>
 </head>
 <body>
@@ -140,6 +142,7 @@ tr:last-child td { border-bottom: 0; }
   <section class="panel" id="seviyeKart" hidden><h2>Kelime Kâşifi: seviyeler</h2><div id="seviye" class="seviye"></div><p class="muted small">Seviyeler CEFR-J Wordlist'ten (A1, A2, B1). Öğrenildi: 4. yörünge (Jüpiter) ve üstü. Listede olmayan kelimeler sayılmaz.</p></section>
   <section class="panel"><h2>Okuma köşesi</h2><div id="okuma"></div></section>
   <section class="panel"><h2>Ses ve kelime oyunları</h2><div id="ses"></div></section>
+  <section class="panel dersler hard"><h2>Nova ile Dersler</h2><div id="dersler"></div></section>
   <section class="panel konusma"><h2>Captain Nova Konuşma Atölyesi</h2><div id="konusmaAyar" class="ayar" hidden></div><div id="konusma"></div><div id="novaRapor" class="hard"></div></section>
   <p class="note" id="surum"></p>
 </main>

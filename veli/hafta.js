@@ -1,7 +1,7 @@
 /* Veli ekranı "Bu hafta" kartı ve Kelime Kâşifi seviye ilerlemesi: saf hesaplama, sunucu yok.
    Hafta pazartesi başlar; "bugün" Europe/Istanbul saatine göre bulunur (cihazın saat dilimi ne olursa olsun).
    Modüllerin kayıtlarındaki tarihler zaten "YYYY-MM-DD" metnidir (Gülce'nin cihazının yerel günü), dönüştürülmez.
-   Girdi: veli ekranının okuduğu kayıtlar { "gulce.stats": {...}, "gulce.kelime": {...}, "gulce.nova": {...}, ... }.
+   Girdi: veli ekranının okuduğu kayıtlar { "gulce.stats": {...}, "gulce.kelime": {...}, "gulce.nova": {...}, "gulce.dersler": {...}, ... }.
    Eksik ya da bozuk kayıt hata vermez, yalnız o alan boş kalır.
    Tarayıcıda window.GulceHafta, Node'da module.exports (scripts/test-hafta.mjs). */
 (function (root, factory) {
@@ -20,7 +20,8 @@
     { key: "gulce.ses", ad: "Ses ve kelime oyunları", birim: "soru" },
     { key: "gulce.bilsem", ad: "BİLSEM denemesi", birim: "soru" },
     { key: "gulce.okuma", ad: "Okuma köşesi", birim: "hikâye" },
-    { key: "gulce.konusma", ad: "Captain Nova Konuşma Atölyesi", birim: "sohbet" }
+    { key: "gulce.konusma", ad: "Captain Nova Konuşma Atölyesi", birim: "sohbet" },
+    { key: "gulce.dersler", ad: "Nova ile Dersler", birim: "ders" }
   ];
   var SEVIYELER = ["A1", "A2", "B1"];
   var OGRENILDI_KUTU = 4;   // kelime/logic.js LEARNED_BOX ile aynı
@@ -105,6 +106,8 @@
       soru: soru, sn: sn,
       kelime: { yeni: yeni, ogrenilen: ogrenilen, ogrKaydiVar: ogrVar, novaEklenen: novaEklenen },
       konusma: dk("gulce.konusma"), okuma: dk("gulce.okuma"),
+      /* Nova ile Dersler: süre ve oturum sayısı, bu hafta biten (tamam) ders sayısı */
+      dersler: (function () { var x = dk("gulce.dersler"); x.tamam = oturumlar(data["gulce.dersler"]).filter(function (s) { return s.tamam && icinde(s.date); }).length; return x; })(),
       zorlanan: zorlananlar(nova, gunler, 8)
     };
   }

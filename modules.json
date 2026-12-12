@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "homeOrder": ["konusma", "kelime", "okuma", "bilsem", "ses", "ingilizce", "carpim", "bolme", "hikaye", "fen"],
+  "homeOrder": ["konusma", "dersler", "kelime", "okuma", "bilsem", "ses", "ingilizce", "carpim", "bolme", "hikaye", "fen"],
   "subjects": [
     {
       "id": "matematik",
@@ -93,6 +93,17 @@
           "color": "sky",
           "image": null,
           "progressKey": "gulce.konusma",
+          "daily": false
+        },
+        {
+          "id": "dersler",
+          "href": "dersler/",
+          "title": "Nova ile Dersler",
+          "text": "Kaptan Nova ile İngilizce matematik ve fen dersleri: terimleri öğren, soruları cevapla.",
+          "glyph": "🧑‍🚀",
+          "color": "sky",
+          "image": "img/moduller/dersler.svg",
+          "progressKey": "gulce.dersler",
           "daily": false
         }
       ]

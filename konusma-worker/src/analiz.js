@@ -1,4 +1,4 @@
-/* Sohbet ve sesli okuma analizi: dökümü Gemini metin modeline (generateContent, JSON çıktı, responseSchema) verir.
+/* Sohbet, sesli okuma ve ders analizi: dökümü Gemini metin modeline (generateContent, JSON çıktı, responseSchema) verir.
    Worker (index.js) ve Node'daki gerçek deneme aynı işlevi kullanır; fetchFn testte değiştirilebilir. */
 import { analizIstegi, yanitMetni, analizTemizle, ANALIZ_MODEL } from "./mantik.js";
 
@@ -12,7 +12,7 @@ export async function analizYap(apiKey, dokum, fetchFn = fetch) {
   if (!r.ok) throw new Error("analiz " + r.status + " " + ((j.error && j.error.status) || ""));
   let o = null;
   try { o = JSON.parse(yanitMetni(j)); } catch (e) { o = null; }
-  const temiz = analizTemizle(o, dokum.tur);
+  const temiz = analizTemizle(o, dokum.tur, dokum);
   if (!temiz) throw new Error("analiz-bicim");
   return temiz;
 }

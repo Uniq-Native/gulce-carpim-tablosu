@@ -11,6 +11,7 @@
      POST /ayar    yalnız veli: {gunlukDk} (15/30/45/60/90) ya da {bugunEkDk}.
      POST /analiz  sohbet dökümü (en çok 40 KB) → Gemini metin modeli (ANALIZ_MODEL) → denetlenmiş JSON. Döküm saklanmaz.
                    tur:"okuma" (Okuma köşesinde sesli okuma) ise sayfa metinleri ve hizalama da alınır, çıktıya okuma eklenir.
+                   tur:"ders" (Nova ile Dersler) ise ders başlığı, terimleri, hedefleri alınır, çıktıya ders eklenir.
      GET  /saglik
    Yerel test kancası: YALNIZ `wrangler dev --var YEREL_TEST:1` ile ve istek adresi localhost/127.0.0.1 iken
    "X-Test-Rol: gulce|veli" başlığı Firebase doğrulamasının yerine geçer. Canlıda adres workers.dev olduğu için

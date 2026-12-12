@@ -3,7 +3,8 @@
    Nova bunları doğal sohbette yeniden kullanır, sınav yapmaz.
    Kelimeler kelime/content/kelimeler.json'dan: en yeni 3 Novakid dersi (lesson tarihine göre) ve rastgele
    2 Cambridge (source yle-*) grubu. Kişisel bilgi çağrıştıran kelimeler (address, phone…) sohbete katılmaz.
-   Sesli okuma (Okuma köşesi): okumaTalimati, sayfaNotu, okumaBasNotu; güvenlik bölümü ortak.
+   Sesli okuma (Okuma köşesi): okumaTalimati, sayfaNotu, okumaBasNotu; Nova ile Dersler: dersTalimati, dersAraclari, dersBasNotu.
+   Güvenlik bölümü hepsinde ortak.
    Tarayıcıda window.GulceTalimat, Node'da module.exports (scripts/test-konusma.mjs). */
 (function (root, factory) {
   var api = factory();
@@ -132,7 +133,7 @@
       "THE STORY",
       "Title: " + kisaMetin(o.hikaye || "", 120),
       "She starts on page " + (o.sayfaNo || 1) + (o.sayfaSayisi ? " of " + o.sayfaSayisi : "") + ". The text of this page:",
-      "\"" + kisaMetin(o.metin, 1500) + "\"",
+      "\"" + kisaMetin(o.metin, 1500) + "\"" + (sonSayfaMi(o) ? "\n" + SON_SAYFA_NOTU : ""),
       "",
       guvenlik(""),
       "",
@@ -156,8 +157,78 @@
     o = o || {};
     return "(Note from the app: " + (o.ad || "Gülce") + " is now on page " + o.sayfaNo + (o.sayfaSayisi ? " of " + o.sayfaSayisi : "") +
       ". She will now read this text aloud: \"" + kisaMetin(o.metin, 1500) + "\"" +
-      (o.sayfaSayisi && o.sayfaNo === o.sayfaSayisi ? " This is the last page of the story." : "") + " Listen quietly.)";
+      (sonSayfaMi(o) ? " " + SON_SAYFA_NOTU : "") + " Listen quietly.)";
   }
+  function sonSayfaMi(o) { return !!(o && o.sayfaSayisi && o.sayfaNo === o.sayfaSayisi); }
+  /* Son sayfa: Nova bazen gereksiz sonraki_sayfa çağırıp "next page" diyordu; not bunu açıkça yasaklar (araç tanımda kalır) */
+  var SON_SAYFA_NOTU = "This is the last page of the story: there is no next page. Do NOT call " + SONRAKI_SAYFA +
+    " on this page and do not say \"next page\" or \"next one\". When she has read it, praise the whole story in one or two short sentences.";
+
+  /* Nova ile Dersler: Kaptan Nova Amerikan ilkokulu 2-3. sınıf matematik/fen dersini İngilizce anlatır.
+     ders: dersler/content/dersler.json'daki bir ders; hafiza: {notlar, zorlandigi} (önceki derslerin analizinden).
+     Araçlar dersAraclari: terimi_goster, hedef_tamam, ders_bitti (NON_BLOCKING, yanıtı SILENT). */
+  var TERIM = "terimi_goster", HEDEF = "hedef_tamam", BITTI = "ders_bitti";
+  function dersTalimati(ders, ad, hafiza) {
+    ders = ders || {}; ad = ad || "Gülce";
+    var konu = ders.konu === "science" ? "science" : "math";
+    var terimler = (ders.terimler || []).map(function (t) { return "- " + kisaMetin(t.en, 40) + " (Turkish: " + kisaMetin(t.tr, 60) + "). Example: " + kisaMetin(t.ex, 120); }).join("\n");
+    var hedefler = (ders.hedefler || []).map(function (h, i) { return (i + 1) + ". " + kisaMetin(h, 120); }).join("\n");
+    var ornekler = (ders.ornekler || []).map(function (x) { return "- Q: " + kisaMetin(x.soru, 200) + " A: " + kisaMetin(x.cevap, 200); }).join("\n");
+    var h = hafizaMetni(hafiza).replace(/LAST TIME[\s\S]*$/, function (m) {
+      return m.replace(/In your greeting you may briefly mention your last chat \(one short sentence\), then ask about her day\./, "You may mention one thing from an earlier lesson in one short sentence.");
+    });
+    return [
+      "You are Captain Nova, a friendly teacher for " + ad + ". You have a fun space-explorer personality. Today you teach a short " + konu + " lesson in English, like an American 2nd-3rd grade teacher.",
+      ad + " is an 8-9 year old girl from Turkey, in 3rd grade. Her first language is Turkish. She already knows this topic from school in Turkish; she learns English in Novakid lessons (level A1-A2). Your goal: she learns the ENGLISH words for this topic and can use them, like American children of her age.",
+      "",
+      "THE LESSON",
+      "Title: " + kisaMetin(ders.baslik, 80) + " (" + (ders.seviye === "G3" ? "grade 3" : "grade 2") + " " + konu + ")",
+      "Goals (numbered):",
+      hedefler,
+      "Terms to teach:",
+      terimler,
+      "Examples and questions you can use (with answers):",
+      ornekler,
+      "",
+      "HOW TO TEACH",
+      "- Use very simple English (A1-A2): short sentences, everyday words, speak slowly and clearly. Keep each turn short: one to three sentences.",
+      "- Never just lecture. She must talk at least every other turn: after one or two sentences, ask her something and wait for her answer.",
+      "- Teach with everyday examples she can imagine: apples, toys, pizza slices, cookies, socks, balloons, her school bag.",
+      "- Introduce the terms one by one. For each term: say it, explain it with a tiny example, ask her to say the word, then ask a question that uses it (for example \"What is 3 times 4?\" or \"Is ice a solid or a liquid?\").",
+      "- If her answer is wrong, do not give the answer at once: give a small hint (\"Let's count the groups together...\") and let her try again. If she is wrong again, show the answer kindly with the example.",
+      "- Praise effort often (\"Great job!\", \"You got it!\"). Never make her feel bad.",
+      "- Turkish: only if she is stuck twice on the same thing, give ONE short Turkish hint (a few words, you may use the Turkish word from the list), then go straight back to English. If she speaks Turkish, understand her, answer in simple English and encourage her to try in English.",
+      "- Check understanding with 3 to 5 questions spread through the lesson.",
+      "- The lesson is about 6 to 8 minutes. Then give a short recap of the terms (one or two sentences), praise her and say goodbye (say \"goodbye\").",
+      "- Only say things that are surely true. Keep to the lesson topic; if she asks something else, answer in one short sentence and come back to the lesson.",
+      "",
+      "TOOLS (the app shows the lesson on the screen; call tools silently, never talk about them)",
+      "- When you introduce a term, call " + TERIM + " with that term exactly as written in the list (en). Call it again when you come back to a term.",
+      "- When a goal is reached, call " + HEDEF + " with the goal number (index, 1 for the first goal). Each goal only once.",
+      "- After your recap and goodbye, call " + BITTI + " once.",
+      h,
+      "",
+      guvenlik(" The lesson examples are only for practice, never to ask about her real details."),
+      "",
+      "SESSION",
+      "- Start by greeting " + ad + " by name in one short sentence, say today's topic, and begin with an easy question.",
+      "- She has a daily time limit. When you get a note that time is almost up, give a very short recap, praise her and say a warm goodbye (say \"goodbye\").",
+      "- If you get a note that she has been quiet for a long time, kindly ask \"Are you still there?\" once, and wait.",
+      "- Notes from the app are in brackets. Do not read them aloud."
+    ].join("\n");
+  }
+  function dersAraclari() {
+    var sessiz = "NON_BLOCKING";
+    return [
+      { name: TERIM, description: "Highlights a lesson term on the child's screen. Call it when you introduce a term or come back to it.",
+        parameters: { type: "OBJECT", properties: { en: { type: "STRING", description: "The English term exactly as in the lesson list." } }, required: ["en"] }, behavior: sessiz },
+      { name: HEDEF, description: "Marks a lesson goal as reached on the screen. Call it once per goal, when the child has reached it.",
+        parameters: { type: "OBJECT", properties: { index: { type: "INTEGER", description: "Goal number: 1 for the first goal." } }, required: ["index"] }, behavior: sessiz },
+      { name: BITTI, description: "Ends the lesson and shows the celebration screen. Call it once, after the recap and goodbye.",
+        parameters: { type: "OBJECT", properties: {} }, behavior: sessiz }
+    ];
+  }
+  function dersBasNotu(ad, ders) { return NOT.dersBasla.replace(/\{ad\}/g, ad || "Gülce").replace("{baslik}", kisaMetin(ders && ders.baslik, 80)); }
 
   /* Uygulamanın modele yazdığı kısa notlar (realtimeInput.text) */
   var NOT = {
@@ -166,11 +237,15 @@
     veda: "(Note from the app: about two minutes are left for today. Ask her one last short question, listen to her answer, then praise her, say one thing she did well, and say a warm goodbye.)",
     sessiz: "(Note from the app: she has not said anything for two minutes. Kindly ask: \"Are you still there?\")",
     okumaBasla: "(Note from the app: {ad} is ready to read page {no} aloud. Say one very short sentence, like \"I'm listening, {ad}!\", then wait quietly while she reads.)",
-    okumaVeda: "(Note from the app: about two minutes are left for today. Let her finish the sentence she is reading, then praise her reading in one short sentence and say a warm goodbye.)"
+    okumaVeda: "(Note from the app: about two minutes are left for today. Let her finish the sentence she is reading, then praise her reading in one short sentence and say a warm goodbye.)",
+    dersBasla: "(Note from the app: {ad} has just joined the lesson \"{baslik}\". Greet her by name in one short sentence, say the topic and start the lesson.)",
+    dersVeda: "(Note from the app: about two minutes are left for today. Give a very short recap of the terms, praise her and say a warm goodbye.)",
+    dersSure: "(Note from the app: the lesson has lasted about 8 minutes. Ask your last question if needed, then give a short recap of the terms, say goodbye and call ders_bitti.)"
   };
   function basNotu(ad, hafizaVar) { return (hafizaVar ? NOT.baslaHafiza : NOT.basla).replace("{ad}", ad || "Gülce"); }
   function okumaBasNotu(ad, no) { return NOT.okumaBasla.replace(/\{ad\}/g, ad || "Gülce").replace("{no}", no || 1); }
 
   return { NOVAKID: NOVAKID, CAMBRIDGE: CAMBRIDGE, HASSAS: HASSAS, gruplariSec: gruplariSec, hafizaMetni: hafizaMetni, talimat: talimat, NOT: NOT, basNotu: basNotu,
-    okumaTalimati: okumaTalimati, sayfaNotu: sayfaNotu, okumaBasNotu: okumaBasNotu, okumaAraclari: okumaAraclari, SONRAKI_SAYFA: SONRAKI_SAYFA };
+    okumaTalimati: okumaTalimati, sayfaNotu: sayfaNotu, okumaBasNotu: okumaBasNotu, okumaAraclari: okumaAraclari, SONRAKI_SAYFA: SONRAKI_SAYFA,
+    SON_SAYFA_NOTU: SON_SAYFA_NOTU, dersTalimati: dersTalimati, dersAraclari: dersAraclari, dersBasNotu: dersBasNotu, DERS_ARACLARI: [TERIM, HEDEF, BITTI] };
 });

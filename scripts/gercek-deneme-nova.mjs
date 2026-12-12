@@ -6,6 +6,9 @@
 //   node scripts/gercek-deneme-nova.mjs okuma    Okuma köşesindeki "Nova ile sesli oku": okumaTalimati + sonraki_sayfa aracıyla bağlanır;
 //        bir sayfayı doğru, birini kelime atlayarak, sonuncuyu doğru okur (say). Doğru sayfada Nova'nın kısa övüp aracı
 //        çağırdığını ve sayfanın kendiliğinden geçtiğini, hatalı sayfada önce düzelttiğini, son sayfada kapanış övgüsünü gösterir.
+//   node scripts/gercek-deneme-nova.mjs ders     Nova ile Dersler: multiplication dersini dersTalimati + dersAraclari ile kısaca yürütür;
+//        Gülce (say) 3 cevap verir, biri yanlış. terimi_goster/hedef_tamam/ders_bitti çağrılarını, Nova'nın sorularını, yanlışta
+//        ipucunu ve cümle uzunluğunu (A1-A2) gösterir; sonunda analizin (tur "ders") ders çıktısını alır. Toplam ≤ 4 dk (DENEME_SN).
 import { createRequire } from "node:module";
 import { readFileSync, rmSync, mkdtempSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -48,7 +51,8 @@ if (kip === "analiz") {
   process.exit(0);
 }
 if (kip === "okuma") { await okumaDenemesi(); process.exit(0); }
-if (kip !== "canli") { console.error("kip: analiz | canli | okuma"); process.exit(1); }
+if (kip === "ders") { await dersDenemesi(); process.exit(0); }
+if (kip !== "canli") { console.error("kip: analiz | canli | okuma | ders"); process.exit(1); }
 
 const C = req(W + "konusma/canli.js"), T = req(W + "konusma/talimat.js"), N = req(W + "shared/nova.js");
 const gecici = mkdtempSync(join(tmpdir(), "nova-"));
@@ -206,4 +210,110 @@ async function okumaDenemesi() {
     const r = H.hizala(hikaye.pages[i].text, k.okunan, { yardim, bitti: true });
     console.log("sayfa " + (i + 1) + ":", r.kelimeler.map((w) => (w.durum === "okundu" || w.durum === "bos" ? w.yazi : "[" + w.yazi + ":" + w.durum + "]")).join(" "), "| oran", r.oran);
   }
+}
+
+/* ---------------- ders: Nova ile Dersler ---------------- */
+/* multiplication dersi. İstemci dersler/app.js gibi davranır: araç çağrısına hemen SILENT toolResponse (dersler/logic.js aracIsle,
+   çift tetikleme süzülür). Gülce (macOS say, o anda üretilir) Nova'nın her sorusuna cevap verir: "say X" isteğinde kelimeyi
+   söyler; ilk hesap sorusuna (ör. "What is 2 times 5?") YANLIŞ cevap verir (doğrunun bir fazlası), Nova'nın ipucundan sonra
+   doğrusunu söyler; sonraki hesap sorularına doğru cevap verir. Süre dolmadan toparlama notu (NOT.dersSure) gider. */
+async function dersDenemesi() {
+  const C = req(W + "konusma/canli.js"), T = req(W + "konusma/talimat.js"), D = req(W + "dersler/logic.js");
+  const ders = JSON.parse(readFileSync(W + "dersler/content/dersler.json", "utf8")).lessons.find((x) => x.id === "multiplication");
+  const gecici = mkdtempSync(join(tmpdir(), "nova-ders-"));
+  process.on("exit", () => rmSync(gecici, { recursive: true, force: true }));
+  let sesNo = 0;
+  const sesUret = (metin) => {
+    const yol = join(gecici, (sesNo++) + ".wav");
+    execFileSync("say", ["-v", "Samantha", "-r", "150", metin, "-o", yol, "--data-format=LEI16@16000"]);
+    const wav = readFileSync(yol); return wav.subarray(wav.indexOf(Buffer.from("data")) + 8);
+  };
+  const SINIR = Math.min(240, Number(process.env.DENEME_SN || 220)) * 1000;
+  const t0 = Date.now(); const ts = () => ((Date.now() - t0) / 1000).toFixed(1) + "s";
+  async function token() {
+    const now = Date.now();
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/auth_tokens", { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+      body: JSON.stringify({ uses: 1, expireTime: new Date(now + 260e3).toISOString(), newSessionExpireTime: new Date(now + 60e3).toISOString(), bidiGenerateContentSetup: { model: "models/gemini-4-live" }, fieldMask: "model" }) });
+    const j = await r.json(); if (!r.ok) throw new Error("token " + r.status + " " + (j.error && j.error.message));
+    return j.name;
+  }
+  const durum = D.yeniDurum(ders), araclar = [], turlar = [], dokum = [], olaylar = [];
+  let nova = "", ben = "", kapandi = null;
+  const dokumEkle = (kim, v) => { const son = dokum[dokum.length - 1]; if (son && son.kim === kim) son.metin += v; else dokum.push({ kim, metin: v }); };
+  const o = new C.Oturum({ getToken: token,
+    setup: { talimat: T.dersTalimati(ders, "Gülce", { notlar: [], zorlandigi: [] }), araclar: T.dersAraclari() },
+    olay: (ad, v) => {
+      if (ad === "cikisYazi") { nova += v; dokumEkle("nova", v); }
+      else if (ad === "girisYazi") { ben += v; dokumEkle("cocuk", v); }
+      else if (ad === "arac") {
+        const r = D.aracIsle(durum, ders, v);
+        araclar.push({ ad: v.ad, args: v.args, etki: r.etki });
+        console.log(ts(), "ARAÇ:", v.ad, JSON.stringify(v.args), r.etki ? "→ " + JSON.stringify(r.etki) : "(etki yok: çift ya da bilinmeyen)");
+        o.aracYaniti(v.id, v.ad, r.yanit);
+      }
+      else if (ad === "turBitti" || ad === "kesildi") {
+        if (ben.trim()) console.log(ts(), "GÜLCE (ASR):", ben.trim());
+        if (nova.trim()) { console.log(ts(), "NOVA" + (ad === "kesildi" ? " (kesildi)" : "") + ":", nova.trim()); turlar.push(nova.trim()); }
+        nova = ""; ben = "";
+      }
+      else if (ad === "hata") console.log(ts(), "hata:", JSON.stringify(v).slice(0, 300));
+      else if (ad === "kapandi") kapandi = v;
+    } });
+  await o.baslat();
+  console.log(ts(), "bağlandı (tools: " + T.DERS_ARACLARI.join(", ") + "); ders:", ders.baslik);
+  const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+  const sessiz = Buffer.alloc(3200).toString("base64");
+  const vakit = (pay) => !kapandi && Date.now() - t0 < SINIR - (pay || 0);
+  const turBekle = async (n, ms) => { const s = Date.now(); while (turlar.length < n && Date.now() - s < ms && vakit()) { o.ses(sessiz); await bekle(100); } };
+  const konus = async (b) => { for (let i = 0; i < b.length && vakit(); i += 3200) { o.ses(b.subarray(i, i + 3200).toString("base64")); await bekle(100); } };
+  const sus = async (ms) => { const s = Date.now(); while (Date.now() - s < ms && vakit()) { o.ses(sessiz); await bekle(100); } };
+  const SAYI = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+  const sayi = (x) => (/^\d+$/.test(x) ? Number(x) : SAYI[x.toLowerCase()]);
+  /* Nova'nın turuna Gülce'nin cevabı: {tur, metin} */
+  let yanlisVerildi = false, yanlisSoru = null;
+  function cevap(t) {
+    const NUM = "(\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)";
+    const m = new RegExp(NUM + "\\s*(?:times|x|×|groups of|bags? of|bags with|rows of|boxes of|plates? of)\\s*" + NUM, "i").exec(t);
+    const hesap = /\?/.test(t) && (/how many|what is|what's|can you (?:find|tell)|total/i.test(t));
+    if (hesap && m && sayi(m[1]) && sayi(m[2])) {
+      const dogru = sayi(m[1]) * sayi(m[2]);
+      if (!yanlisVerildi) { yanlisVerildi = true; yanlisSoru = dogru; return { tur: "YANLIŞ", metin: String(dogru + 1) + "." }; }
+      return { tur: "doğru", metin: "It is " + dogru + "." };
+    }
+    if (hesap && yanlisSoru && !m) { const d = yanlisSoru; yanlisSoru = null; return { tur: "doğru (ipucundan sonra)", metin: "Oh! It is " + d + "." }; }
+    const s = /(?:say|repeat)[^?]*?["“']?\b([a-z]+(?: [a-z]+)?)\b["”']?\s*\?/i.exec(t);
+    const terim = ders.terimler.find((x) => s && s[1].toLowerCase().includes(x.en.toLowerCase())) || ders.terimler.find((x) => /say|repeat/i.test(t) && new RegExp("\\b" + x.en + "\\b", "i").test(t.split(/(?<=[.!])\s+/).pop()));
+    if (terim) return { tur: "terimi söylüyor", metin: terim.en + "." };
+    if (/\?/.test(t)) return { tur: "kısa cevap", metin: "Yes!" };
+    return { tur: "kısa", metin: "Okay." };
+  }
+  o.metin(T.dersBasNotu("Gülce", ders));
+  await turBekle(1, 25000);
+  let islenen = 0, notGitti = false;
+  while (vakit(25000)) {
+    if (!notGitti && Date.now() - t0 > SINIR - 75000) { notGitti = true; console.log(ts(), "→ toparlama notu (NOT.dersSure)"); o.metin(T.NOT.dersSure); }
+    if (turlar.length > islenen) {
+      const t = turlar[turlar.length - 1]; islenen = turlar.length;
+      await sus(1500);
+      if (turlar.length > islenen) continue;
+      const c = notGitti ? null : cevap(t);
+      if (c) { console.log(ts(), "— Gülce (" + c.tur + "):", c.metin); olaylar.push({ c, i: turlar.length }); await konus(sesUret(c.metin)); await sus(600); }
+    } else { o.ses(sessiz); await bekle(100); }
+    if (durum.bitti) { const n = turlar.length; await turBekle(n + 1, 12000); await sus(1500); break; }
+  }
+  const secs = Math.round((Date.now() - t0) / 1000);
+  o.kapat("bitti");
+  const yanlis = olaylar.find((x) => x.c.tur === "YANLIŞ");
+  const kelimeSayisi = turlar.map((t) => t.split(/[.!?]+/).filter((x) => x.trim()).map((x) => x.trim().split(/\s+/).length)).flat();
+  console.log("\n=== Sonuç (" + secs + " sn) ===");
+  console.log("terimi_goster çağrıları:", araclar.filter((a) => a.ad === T.DERS_ARACLARI[0]).map((a) => a.args.en).join(", ") || "yok");
+  console.log("hedef_tamam:", araclar.filter((a) => a.ad === T.DERS_ARACLARI[1]).map((a) => a.args.index).join(", ") || "yok", "| ders_bitti:", araclar.some((a) => a.ad === T.DERS_ARACLARI[2]));
+  console.log("Nova soru sordu:", turlar.filter((t) => /\?/.test(t)).length, "tur");
+  console.log("yanlış cevaptan sonraki Nova turu:", yanlis ? JSON.stringify(turlar[yanlis.i] || "(yok)") : "(yanlış cevap verilemedi: hesap sorusu gelmedi)");
+  console.log("cümle başına kelime: ort", (kelimeSayisi.reduce((a, b) => a + b, 0) / Math.max(1, kelimeSayisi.length)).toFixed(1), "en çok", Math.max(...kelimeSayisi, 0));
+  const d = dokumDogrula({ tur: "ders", ad: "Gülce", sureSn: secs, dokum, ders: { baslik: ders.baslik, konu: ders.konu, terimler: ders.terimler.map((t) => t.en), hedefler: ders.hedefler } }, 3000);
+  if (d.hata) { console.log("analiz yok:", d.hata); return; }
+  const a = await analizYap(process.env.GEMINI_API_KEY, d);
+  console.log("\n=== Analiz (tur ders) ===");
+  console.log(JSON.stringify({ ozet: a.ozet, ders: a.ders, tekrarKelimeleri: a.tekrarKelimeleri, sonrakiSohbet: a.sonrakiSohbet, seviye: a.seviye }, null, 1));
 }
