@@ -25,8 +25,8 @@
   var GIRIS_HIZI = 16000, CIKIS_HIZI = 24000;
   var GIRIS_MIME = "audio/pcm;rate=16000";
 
-  /* Süre: oturum en çok 12 dk; 10. dakikada vedalaşma istenir. */
-  var SURE = { toplam: 12 * 60, veda: 10 * 60 };
+  /* Süre: oturum en çok 15 dk; 13. dakikada son soru + vedalaşma istenir. */
+  var SURE = { toplam: 15 * 60, veda: 13 * 60 };
   function sureDurumu(gecen) {
     gecen = Math.max(0, gecen || 0);
     return { gecen: gecen, kalan: Math.max(0, SURE.toplam - gecen), veda: gecen >= SURE.veda, bitti: gecen >= SURE.toplam };

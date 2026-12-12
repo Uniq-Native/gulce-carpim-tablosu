@@ -43,19 +43,19 @@ const ms = T.gruplariSec(mini, () => 0);
 ok(ms.map((x) => x.id).join() === "yeni,orta,eski,cam1", "sıralama: " + ms.map((x) => x.id));
 ok(ms[0].words.join() === "rocket" && ms[3].words.join() === "kitchen", "hassas kelimeler (address, phone) süzülmeli");
 const metin = T.talimat({ ad: "Gülce", gruplar: ms });
-for (const parca of ["Gülce", "8-9", "Novakid", "Turkey", "A1-A2", "ONE question", "Turkish", "rocket", "kitchen", "personal information", "address", "Gemini", "12 minutes", "goodbye"])
+for (const parca of ["Gülce", "8-9", "Novakid", "Turkey", "A1-A2", "ONE question", "Turkish", "rocket", "kitchen", "personal information", "address", "Gemini", "15 minutes", "goodbye", "How was your day", "school and friends", "not only about space"])
   ok(metin.includes(parca), "talimatta geçmeli: " + parca);
 ok(!/\brocket, address\b/.test(metin), "hassas kelime konu listesinde olmamalı");
 ok(T.talimat({ ad: "Mira", gruplar: [] }).includes("Mira"), "talimat çocuğun adını kullanmalı");
 ok(T.basNotu("Gülce").includes("Gülce") && /time|minutes/.test(T.NOT.veda), "açılış ve veda notları");
 
 /* ---------------- süre ---------------- */
-ok(C.SURE.toplam === 720 && C.SURE.veda === 600, "süre: 12 dk toplam, 10 dk veda");
-const d0 = C.sureDurumu(0), d9 = C.sureDurumu(599.9), d10 = C.sureDurumu(600), d12 = C.sureDurumu(720), d13 = C.sureDurumu(800);
-ok(d0.kalan === 720 && !d0.veda && !d0.bitti, "başta 12 dk kalır");
-ok(!d9.veda && d10.veda && !d10.bitti, "veda 10. dakikada");
-ok(d12.bitti && d12.kalan === 0 && d13.kalan === 0, "12. dakikada biter");
-ok(C.sureYazi(720) === "12:00" && C.sureYazi(61) === "1:01" && C.sureYazi(0.2) === "0:01", "süre yazısı");
+ok(C.SURE.toplam === 900 && C.SURE.veda === 780, "süre: 15 dk toplam, 13 dk veda");
+const d0 = C.sureDurumu(0), d9 = C.sureDurumu(779.9), d10 = C.sureDurumu(780), d12 = C.sureDurumu(900), d13 = C.sureDurumu(980);
+ok(d0.kalan === 900 && !d0.veda && !d0.bitti, "başta 15 dk kalır");
+ok(!d9.veda && d10.veda && !d10.bitti, "veda 13. dakikada");
+ok(d12.bitti && d12.kalan === 0 && d13.kalan === 0, "15. dakikada biter");
+ok(C.sureYazi(900) === "15:00" && C.sureYazi(61) === "1:01" && C.sureYazi(0.2) === "0:01", "süre yazısı");
 
 /* ---------------- protokol mesajları ---------------- */
 const url = C.wsUrl("auth_tokens/abc", "v1beta");
@@ -177,7 +177,7 @@ ok(/addModule\("ses-worklet\.js"\)/.test(app) && /registerProcessor\("mikrofon"/
 const veli = read("veli/app.js");
 ok(veli.includes('"gulce.konusma"') && veli.includes("renderKonusma") && read("veli/index.html").includes('id="konusma"'), "veli ekranında konuşma bölümü");
 const sw = read("sw.js");
-ok(/var VERSION = "gulce-v22";/.test(sw), "sw.js VERSION gulce-v22");
+ok(Number((/var VERSION = "gulce-v(\d+)";/.exec(sw) || [])[1]) >= 22, "sw.js VERSION konuşma modülüyle (gulce-v22) ya da sonrası");
 for (const f of ["konusma/index.html", "konusma/app.js", "konusma/canli.js", "konusma/talimat.js", "konusma/ses-worklet.js", "konusma/style.css"]) {
   ok(sw.includes('"' + f + '"'), "sw.js SHELL'de olmalı: " + f);
   ok(existsSync(join(root, f)), "dosya yok: " + f);
