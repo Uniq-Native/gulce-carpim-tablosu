@@ -30,3 +30,4 @@ jobs:
       - run: node scripts/dersler-kelime.mjs --check
       - run: node scripts/test-dersler.mjs
       - run: node scripts/test-yolculuk.mjs
+      - run: node scripts/test-hikaye.mjs

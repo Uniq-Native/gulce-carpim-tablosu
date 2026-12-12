@@ -1,0 +1,317 @@
+/* Hikâye atölyesi: saf mantık (ağ ve DOM yok). Atölye sayfası, veli ekranı ve testler (scripts/test-hikaye.mjs) kullanır.
+   Kayıt Gulce.store "gulce.hikaye" (bulut eşitlemesi kapsar; yalnız metin, banka resim kimliği ve küçük kapak):
+     { kitaplar: [{ id, baslik, dil: "tr"|"en", olustu, guncel (ms), bitti, bitisTarih ("YYYY-MM-DD"),
+                    sayfalar: [{ metin, kim: "nova"|"ben", resim: null | {tur: "banka", id: "0006-03"} | {tur: "cizim", anahtar} }],
+                    kapak: null | "data:image/jpeg;base64,..." (yalnız kapak çizimi, en çok KAPAK_UST karakter) }],   en yeni başta
+       sessions: [{ date, time, kitap, baslik, sayfa, secs, nova, tur: "bitti"|"nova" }],                     son OTURUM_UST
+       acik: kitap kimliği (yarım kalan, açık kitap) | null }
+   Çizimlerin kendisi cihazda kalır (IndexedDB, hikaye/depo.js; anahtar "<kitap>/<sayfa>-<zaman>"); buluta gitmez.
+   Kapak çiziminin küçük kopyası (en çok 192x144 JPEG, KAPAK_UST) rafta ve veli ekranında görünsün diye kayıtta durur.
+   Kayıt bulut belgesinin sınırını aşmasın: bulutSigdir en eski kitapların kapak kopyasını, sonra eski oturumları atar.
+   Araçlar (Gemini Live function calling, NON_BLOCKING, yanıt SILENT): sayfa_yaz({no, metin}), baslik_yaz({baslik}), hikaye_bitti().
+   aracIsle çift tetiklemeyi ve sınır dışını süzer (aynı metin aynı sayfaya, 6'dan fazla sayfa, boş metin, ikinci hikaye_bitti).
+   Tarayıcıda window.GulceHikaye, Node'da module.exports. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.GulceHikaye = api;
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var KEY = "gulce.hikaye";
+  var SAYFA_EN_AZ = 4, SAYFA_EN_COK = 6, METIN_UST = 240, BASLIK_UST = 60;
+  var KITAP_UST = 40, OTURUM_UST = 200, KAPAK_UST = 14000, BULUT_UST = 400000;
+  var SAYFA_YAZ = "sayfa_yaz", BASLIK_YAZ = "baslik_yaz", BITTI = "hikaye_bitti";
+  var DILLER = ["tr", "en"];
+  var BANKA_ID = /^\d{4}-\d{2}$/;
+
+  function obj(v) { return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+  function dizi(v) { return Array.isArray(v) ? v : []; }
+  function sayi(v) { var n = Number(v); return isFinite(n) && n > 0 ? Math.round(n) : 0; }
+
+  /* Metin temizliği: kontrol karakterleri, fazla boşluk; e-posta, bağlantı ve uzun rakam dizileri (telefon gibi) hikâyeye
+     yazılmaz (talimat da yasaklar, bu son süzgeç). max: karakter üst sınırı, kelime sınırında kesilir. */
+  function metinTemizle(t, max) {
+    max = max || METIN_UST;
+    t = String(t == null ? "" : t)
+      .replace(/[\u0000-\u001F\u007F]/g, " ")
+      .replace(/\S+@\S+\.\S+/g, "…")
+      .replace(/\b(?:https?:\/\/|www\.)\S+/gi, "…")
+      .replace(/(?:\+?\d[\d\s().-]{5,}\d)/g, function (m) { return m.replace(/\D/g, "").length >= 6 ? "…" : m; })
+      .replace(/\s+/g, " ").trim();
+    if (t.length > max) {
+      var kes = t.slice(0, max), bosluk = kes.lastIndexOf(" ");
+      t = (bosluk > max * 0.6 ? kes.slice(0, bosluk) : kes).replace(/[\s,;:]+$/, "") + "…";
+    }
+    return t;
+  }
+
+  function resimOku(r) {
+    r = obj(r);
+    if (r.tur === "banka" && BANKA_ID.test(String(r.id || ""))) return { tur: "banka", id: String(r.id) };
+    if (r.tur === "cizim" && typeof r.anahtar === "string" && r.anahtar) return { tur: "cizim", anahtar: r.anahtar };
+    return null;
+  }
+  function kitapOku(k) {
+    k = obj(k);
+    if (!k.id) return null;
+    var kapak = typeof k.kapak === "string" && /^data:image\/(jpeg|webp|png);base64,/.test(k.kapak) && k.kapak.length <= KAPAK_UST ? k.kapak : null;
+    return {
+      id: String(k.id), baslik: metinTemizle(k.baslik || "", BASLIK_UST), dil: DILLER.indexOf(k.dil) >= 0 ? k.dil : "tr",
+      olustu: sayi(k.olustu), guncel: sayi(k.guncel) || sayi(k.olustu), bitti: !!k.bitti, bitisTarih: k.bitisTarih || "",
+      sayfalar: dizi(k.sayfalar).slice(0, SAYFA_EN_COK).map(function (s) {
+        s = obj(s);
+        return { metin: metinTemizle(s.metin || ""), kim: s.kim === "nova" ? "nova" : "ben", resim: resimOku(s.resim) };
+      }),
+      kapak: kapak
+    };
+  }
+  function oku(v) {
+    v = obj(v);
+    var kitaplar = dizi(v.kitaplar).map(kitapOku).filter(Boolean);
+    var acik = kitaplar.some(function (k) { return k.id === v.acik && !k.bitti; }) ? v.acik : null;
+    return { kitaplar: kitaplar, sessions: dizi(v.sessions).filter(function (s) { return s && s.date; }).slice(-OTURUM_UST), acik: acik };
+  }
+
+  function bul(kayit, id) { return kayit.kitaplar.filter(function (k) { return k.id === id; })[0] || null; }
+
+  /* Yeni boş kitap (en başa). o: {dil, simdi (ms)} */
+  function yeniKitap(kayit, o) {
+    o = o || {};
+    var simdi = o.simdi || Date.now();
+    var id = "k" + simdi.toString(36);
+    while (bul(kayit, id)) id += "x";
+    var k = { id: id, baslik: "", dil: DILLER.indexOf(o.dil) >= 0 ? o.dil : "tr", olustu: simdi, guncel: simdi, bitti: false, bitisTarih: "",
+      sayfalar: [], kapak: null };
+    kayit.kitaplar.unshift(k);
+    kayit.acik = id;
+    /* çok kitap birikirse en eski BİTMEMİŞ boş taslaklar atılır; biten kitap atılmaz */
+    while (kayit.kitaplar.length > KITAP_UST) {
+      var bos = -1;
+      for (var i = kayit.kitaplar.length - 1; i > 0; i--) if (!kayit.kitaplar[i].bitti) { bos = i; break; }
+      if (bos < 0) break;
+      kayit.kitaplar.splice(bos, 1);
+    }
+    return k;
+  }
+
+  /* Sayfaya metin yazar. no: 1'den; boşluk bırakılmaz (no en çok sayfa sayısı + 1). Dönüş {ok, no, yeni, hata} */
+  function sayfaYaz(kitap, no, metin, kim, simdi) {
+    var t = metinTemizle(metin);
+    if (!t) return { ok: false, hata: "bos" };
+    no = Math.floor(Number(no));
+    if (!isFinite(no) || no < 1) no = kitap.sayfalar.length + 1;
+    if (no > kitap.sayfalar.length + 1) no = kitap.sayfalar.length + 1;
+    if (no > SAYFA_EN_COK) return { ok: false, hata: "dolu" };
+    var yeni = no > kitap.sayfalar.length;
+    if (yeni) kitap.sayfalar.push({ metin: t, kim: kim === "nova" ? "nova" : "ben", resim: null });
+    else {
+      if (kitap.sayfalar[no - 1].metin === t) return { ok: false, no: no, hata: "ayni" };
+      kitap.sayfalar[no - 1].metin = t; kitap.sayfalar[no - 1].kim = kim === "nova" ? "nova" : "ben";
+    }
+    kitap.guncel = simdi || Date.now();
+    return { ok: true, no: no, yeni: yeni };
+  }
+  function sayfaSil(kitap, no) {
+    if (no < 1 || no > kitap.sayfalar.length) return false;
+    kitap.sayfalar.splice(no - 1, 1);
+    kitap.guncel = Date.now();
+    return true;
+  }
+  function resimKoy(kitap, no, resim) {
+    var s = kitap.sayfalar[no - 1]; if (!s) return false;
+    s.resim = resimOku(resim);
+    kitap.guncel = Date.now();
+    return true;
+  }
+  function baslikYaz(kitap, b) {
+    var t = metinTemizle(b, BASLIK_UST).replace(/^["“'«]+|["”'»]+$/g, "");
+    if (!t) return false;
+    kitap.baslik = t; kitap.guncel = Date.now();
+    return true;
+  }
+  /* Kapak çiziminin küçük kopyası (dataURL). Sınırı aşan kopya alınmaz (null). */
+  function kapakAyarla(kitap, veri) {
+    kitap.kapak = typeof veri === "string" && /^data:image\/(jpeg|webp|png);base64,/.test(veri) && veri.length <= KAPAK_UST ? veri : null;
+    return !!kitap.kapak;
+  }
+
+  /* Uzun sayfa metnini (3'ten çok cümle) sayfalara böler: her parça en çok 2 cümle. Nova bazen bütün hikâyeyi tek sayfaya
+     yazmak istiyor (12 Ara 2026 gerçek denemesi); parçalar sıradaki sayfalara yazılır. Dönüş: [metin] */
+  var SAYFA_CUMLE = 3;
+  function cumleler(t) { return (String(t || "").match(/[^.!?…]+[.!?…]+["'”»)]*|[^.!?…]+$/g) || []).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function sayfalaraBol(t) {
+    var c = cumleler(metinTemizle(t, 2000));
+    if (c.length <= SAYFA_CUMLE) return [c.join(" ")].filter(Boolean);
+    var out = [];
+    for (var i = 0; i < c.length; i += 2) out.push(c.slice(i, i + 2).join(" "));
+    return out;
+  }
+
+  /* Araç durumu (oturum başına) */
+  function yeniDurum() { return { bitti: false }; }
+  /* Gemini Live araç çağrısı → {etki, yanit}. etki: {tur: "sayfa", no, yeni} | {tur: "baslik"} | {tur: "bitti"} | null.
+     Yanıt her zaman SILENT gider (model yanıta konuşmaz); hata yanıtı modelin bir sonraki çağrısını düzeltmesine yarar. */
+  function aracIsle(durum, kitap, a) {
+    a = a || {};
+    var args = obj(a.args), etki = null, yanit = { result: "ok" };
+    if (!kitap || kitap.bitti) yanit = { result: "ignored: the book is closed" };
+    else if (a.ad === SAYFA_YAZ) {
+      var parca = sayfalaraBol(args.metin != null ? args.metin : args.text);
+      var r = sayfaYaz(kitap, args.no, parca[0] || "", "nova"), ilk = r.no, son = r.no, bolundu = false;
+      /* bölünen metnin kalanı sıradaki sayfalara (var olanın üstüne yazar, en çok SAYFA_EN_COK) */
+      for (var i = 1; r.ok && i < parca.length; i++) {
+        var r2 = sayfaYaz(kitap, son + 1, parca[i], "nova");
+        if (!r2.ok) break;
+        son = r2.no; bolundu = true;
+      }
+      if (r.ok) {
+        etki = { tur: "sayfa", no: ilk, yeni: r.yeni, son: son };
+        yanit = { result: bolundu ? "ok: the text was too long for one page, the app split it into pages " + ilk + "-" + son + ". Write one short page at a time." : "ok",
+          page: ilk, pages: kitap.sayfalar.length };
+      }
+      else if (r.hata === "dolu") yanit = { result: "error: the book already has " + SAYFA_EN_COK + " pages; change an existing page instead", pages: kitap.sayfalar.length };
+      else if (r.hata === "ayni") yanit = { result: "ok (unchanged)", page: r.no, pages: kitap.sayfalar.length };
+      else yanit = { result: "error: empty text" };
+    } else if (a.ad === BASLIK_YAZ) {
+      if (baslikYaz(kitap, args.baslik != null ? args.baslik : args.title)) { etki = { tur: "baslik" }; yanit = { result: "ok", title: kitap.baslik }; }
+      else yanit = { result: "error: empty title" };
+    } else if (a.ad === BITTI) {
+      if (!durum.bitti) { durum.bitti = true; etki = { tur: "bitti" }; }
+    } else yanit = { result: "error: unknown function" };
+    yanit.scheduling = "SILENT";
+    return { etki: etki, yanit: yanit };
+  }
+
+  /* Kitap bitebilir mi: en az SAYFA_EN_AZ yazılı sayfa ve başlık. eksikResim: resmi olmayan sayfa numaraları (uyarı içindir) */
+  function hazirMi(kitap) {
+    var yazili = kitap.sayfalar.filter(function (s) { return s.metin; }).length;
+    var eksik = [];
+    if (yazili < SAYFA_EN_AZ) eksik.push("sayfa");
+    if (!kitap.baslik) eksik.push("baslik");
+    var eksikResim = [];
+    kitap.sayfalar.forEach(function (s, i) { if (!s.resim) eksikResim.push(i + 1); });
+    return { tamam: !eksik.length, eksik: eksik, yazili: yazili, eksikResim: eksikResim };
+  }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function gun(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function saat(d) { return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+
+  /* Kitabı bitirir (rafa girer). meta: {simdi (Date)} */
+  function kitapBitir(kayit, kitap, meta) {
+    var h = hazirMi(kitap);
+    if (!h.tamam) return false;
+    var d = (meta && meta.simdi) || new Date();
+    if (!kitap.bitti) {
+      kitap.bitti = true; kitap.bitisTarih = gun(d); kitap.guncel = d.getTime();
+      kayit.sessions.push({ date: gun(d), time: saat(d), kitap: kitap.id, baslik: kitap.baslik, sayfa: kitap.sayfalar.length, tur: "bitti" });
+      if (kayit.sessions.length > OTURUM_UST) kayit.sessions = kayit.sessions.slice(-OTURUM_UST);
+    }
+    if (kayit.acik === kitap.id) kayit.acik = null;
+    return true;
+  }
+  /* Nova ile çalışılan süre (pano gün kaydı ve veli özeti için) */
+  function novaOturumu(kayit, kitap, meta) {
+    if (!meta || !meta.date || !(meta.secs >= 5)) return null;
+    var o = { date: meta.date, time: meta.time || "", kitap: kitap ? kitap.id : "", baslik: kitap ? kitap.baslik : "", sayfa: kitap ? kitap.sayfalar.length : 0,
+      secs: meta.secs, nova: true, tur: "nova" };
+    kayit.sessions.push(o);
+    if (kayit.sessions.length > OTURUM_UST) kayit.sessions = kayit.sessions.slice(-OTURUM_UST);
+    return o;
+  }
+  function kitapSil(kayit, id) {
+    var n = kayit.kitaplar.length;
+    kayit.kitaplar = kayit.kitaplar.filter(function (k) { return k.id !== id; });
+    if (kayit.acik === id) kayit.acik = null;
+    return kayit.kitaplar.length < n;
+  }
+
+  /* Çizim anahtarı her çizimde yenidir (sayfa silinip kayınca eski çizimin üstüne yazılmasın) */
+  function cizimAnahtari(kitapId, no, simdi) { return kitapId + "/" + no + "-" + (simdi || Date.now()).toString(36); }
+  /* Kitaptaki çizim anahtarları (silinince cihazdan da silinsin) */
+  function cizimler(kitap) {
+    return dizi(kitap && kitap.sayfalar).map(function (s) { return s.resim && s.resim.tur === "cizim" ? s.resim.anahtar : null; }).filter(Boolean);
+  }
+
+  /* Bulut belgesi sınırı: kayıt JSON'u BULUT_UST karakteri aşarsa önce en eski kitapların kapak kopyası, sonra en eski
+     oturumlar atılır. Kitap ve metin asla atılmaz. Dönüş: atılan kapak sayısı. */
+  function bulutSigdir(kayit, ust) {
+    ust = ust || BULUT_UST;
+    var atilan = 0;
+    for (var i = kayit.kitaplar.length - 1; i >= 0 && JSON.stringify(kayit).length > ust; i--) {
+      if (kayit.kitaplar[i].kapak) { kayit.kitaplar[i].kapak = null; atilan++; }
+    }
+    while (JSON.stringify(kayit).length > ust && kayit.sessions.length) kayit.sessions.splice(0, Math.max(1, Math.ceil(kayit.sessions.length / 4)));
+    return atilan;
+  }
+
+  /* Raf sırası: biten kitaplar, en yeni biten önce */
+  function raf(kayit) {
+    return kayit.kitaplar.filter(function (k) { return k.bitti; }).slice().sort(function (a, b) { return b.guncel - a.guncel; });
+  }
+  function taslaklar(kayit) {
+    return kayit.kitaplar.filter(function (k) { return !k.bitti; }).slice().sort(function (a, b) { return b.guncel - a.guncel; });
+  }
+  /* Kapak resmi: kapak çizimi kopyası > ilk sayfanın banka resmi > ilk banka resmi olan sayfa. {tur: "veri"|"banka", deger} | null */
+  function kapakResmi(kitap) {
+    if (!kitap) return null;
+    var ilk = kitap.sayfalar[0];
+    if (ilk && ilk.resim && ilk.resim.tur === "cizim" && kitap.kapak) return { tur: "veri", deger: kitap.kapak };
+    for (var i = 0; i < kitap.sayfalar.length; i++) {
+      var r = kitap.sayfalar[i].resim;
+      if (r && r.tur === "banka") return { tur: "banka", deger: r.id };
+    }
+    return kitap.kapak ? { tur: "veri", deger: kitap.kapak } : null;
+  }
+  /* Veli ekranı özeti */
+  function ozet(kayitHam, bugun) {
+    var k = oku(kayitHam), r = raf(k);
+    var son = r[0] || null;
+    var novaSn = 0, novaGun = 0, gunler = {};
+    k.sessions.forEach(function (s) { if (s.nova) { novaSn += Number(s.secs) || 0; gunler[s.date] = 1; } });
+    novaGun = Object.keys(gunler).length;
+    return {
+      biten: r.length, taslak: taslaklar(k).filter(function (x) { return x.sayfalar.length; }).length,
+      sayfa: r.reduce(function (t, x) { return t + x.sayfalar.length; }, 0),
+      bugun: r.filter(function (x) { return x.bitisTarih === bugun; }).length,
+      novaDk: Math.round(novaSn / 60), novaGun: novaGun,
+      son: son ? { baslik: son.baslik, tarih: son.bitisTarih, sayfa: son.sayfalar.length, kapak: kapakResmi(son), ilk: (son.sayfalar[0] || {}).metin || "" } : null,
+      kitaplar: r.slice(0, 12).map(function (x) { return { baslik: x.baslik, tarih: x.bitisTarih, sayfa: x.sayfalar.length }; })
+    };
+  }
+
+  /* Resim bankası araması: q (Türkçe/İngilizce), etiket (kimlik ya da ""). Türkçe karakterler ve büyük/küçük harf eşlenir. */
+  function sade(t) {
+    return String(t || "").toLocaleLowerCase("tr-TR").replace(/[çğıöşüâî]/g, function (c) { return { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i" }[c]; });
+  }
+  function resimAra(resimler, q, etiket) {
+    var kel = sade(q).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 2; });
+    return dizi(resimler).filter(function (r) {
+      if (etiket && dizi(r.etiket).indexOf(etiket) < 0) return false;
+      if (!kel.length) return true;
+      var hay = " " + sade(dizi(r.ara).join(" ") + " " + (r.en || "")) + " ";
+      return kel.every(function (w) { return hay.indexOf(" " + w) >= 0; });
+    });
+  }
+  /* Kitapta kullanılan banka resimlerinin künyesi (tekrarsız), okuyucunun son sayfası için */
+  function kunyeler(kitap, resimler) {
+    var by = {}; dizi(resimler).forEach(function (r) { by[r.id] = r; });
+    var out = [], gor = {};
+    dizi(kitap && kitap.sayfalar).forEach(function (s) {
+      var r = s.resim && s.resim.tur === "banka" && by[s.resim.id];
+      if (!r || gor[r.id]) return; gor[r.id] = 1;
+      out.push(r.kunye || {});
+    });
+    return out;
+  }
+
+  return {
+    KEY: KEY, SAYFA_EN_AZ: SAYFA_EN_AZ, SAYFA_EN_COK: SAYFA_EN_COK, METIN_UST: METIN_UST, BASLIK_UST: BASLIK_UST,
+    KITAP_UST: KITAP_UST, OTURUM_UST: OTURUM_UST, KAPAK_UST: KAPAK_UST, BULUT_UST: BULUT_UST, ARACLAR: [SAYFA_YAZ, BASLIK_YAZ, BITTI],
+    metinTemizle: metinTemizle, oku: oku, bul: bul, yeniKitap: yeniKitap, sayfaYaz: sayfaYaz, sayfaSil: sayfaSil, resimKoy: resimKoy,
+    baslikYaz: baslikYaz, kapakAyarla: kapakAyarla, yeniDurum: yeniDurum, aracIsle: aracIsle, hazirMi: hazirMi, kitapBitir: kitapBitir,
+    novaOturumu: novaOturumu, kitapSil: kitapSil, cizimAnahtari: cizimAnahtari, cizimler: cizimler, bulutSigdir: bulutSigdir,
+    raf: raf, taslaklar: taslaklar, sayfalaraBol: sayfalaraBol, kapakResmi: kapakResmi, ozet: ozet, resimAra: resimAra, kunyeler: kunyeler, sade: sade
+  };
+});

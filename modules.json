@@ -125,12 +125,14 @@
         },
         {
           "id": "hikaye",
+          "href": "hikaye/",
           "title": "Hikâye atölyesi",
-          "text": "Kendi hikâyeni yaz, resimlerini birlikte çizelim.",
+          "text": "Captain Nova ile konuşarak kendi hikâyeni kur, resimlerini çiz ya da seç; kitabın rafa girsin.",
           "glyph": "✎",
           "color": "coral",
           "image": "img/moduller/hikaye.webp",
-          "soon": true
+          "progressKey": "gulce.hikaye",
+          "daily": false
         }
       ]
     }

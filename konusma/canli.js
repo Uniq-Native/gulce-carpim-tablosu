@@ -45,8 +45,11 @@
   }
   /* Bağlantı beklenmedik kapanınca: kalan süre bitmek üzereyse Gemini süre dolduğu için kesmiştir */
   function kapanisNedeni(kalan) { return kalan <= SURE.sonPay ? "sure" : "koptu"; }
-  /* Veda notundan sonra modelin vedalaştığı tur */
-  function vedaMi(t) { return /\b(good ?bye|bye|see you)\b/i.test(String(t || "")); }
+  /* Veda notundan sonra modelin vedalaştığı tur (İngilizce; Hikâye atölyesinde Türkçe "hoşça kal", "görüşürüz") */
+  function vedaMi(t) {
+    t = String(t || "");
+    return /\b(good ?bye|bye|see you)\b/i.test(t) || /(^|[^a-zçğıöşü])(hoşça ?kal|görüşürüz|güle güle)/i.test(t.toLocaleLowerCase("tr-TR"));
+  }
   function sureYazi(sn) {
     sn = Math.max(0, Math.ceil(sn));
     var m = Math.floor(sn / 60), s = sn % 60;

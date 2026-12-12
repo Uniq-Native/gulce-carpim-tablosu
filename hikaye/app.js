@@ -1,0 +1,666 @@
+/* Hikâye atölyesi: Gülce Captain Nova ile SESLİ ve Türkçe konuşarak 4-6 sayfalık kendi hikâyesini kurar; resimleri kendisi
+   çizer ya da Pratham Books resim bankasından seçer; biten kitap rafa girer, sayfa sayfa okunur ("Sesli oku": cihazın sesi).
+   - Saf mantık logic.js (GulceHikaye), çizimler depo.js (IndexedDB, yalnız cihazda), tuval cizim.js.
+   - Nova: oturum motoru konusma/oturum.js (aynı günlük Nova süresi, /token ve /sayac). Talimat konusma/talimat.js
+     hikayeTalimati (dil kitapta: "tr"; ileride "en"), araçlar hikayeAraclari: sayfa_yaz (sayfa metni ekrana), baslik_yaz,
+     hikaye_bitti (Nova'nın sözü bitince oturum kapanır, resim zamanı). Araç yanıtı SILENT; süzgeç logic.js aracIsle.
+     "Yeni hikâye" dokunuşunda Nova kendiliğinden gelir (ses ve mikrofon bu kullanıcı hareketinde açılır); yarım kitapta
+     "Nova'yı çağır" düğmesi. Gülce bir sayfayı elle değiştirirse Nova'ya sessiz bağlam notu gider.
+   - Nova gelemezse (girişsiz, süre dolmuş, izin yok, internet yok) atölye yine çalışır: yazıyı klavyeyle yazar, resmi
+     seçer ya da çizer; kısa not nedenini söyler. Analiz gönderilmez (hikâye dökümü Worker'a gitmez).
+   - Kayıt Gulce.store "gulce.hikaye" (logic.js başındaki biçim). */
+(function () {
+  "use strict";
+  var G = window.Gulce, B = window.GulceBulut, T = window.GulceTalimat, C = window.GulceCanli, H = window.GulceHikaye;
+  var Depo = window.GulceHikayeDepo, Cz = window.GulceCizim;
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* ---------------- kayıt ---------------- */
+  var data = H.oku(G.store.get(H.KEY, null));
+  function save() { H.bulutSigdir(data); G.store.set(H.KEY, data); }
+  if (G.KID !== G.DEFAULT_KID) $("homeLink").href = G.withKid("../");
+
+  var banka = { resimler: [], etiketler: [] }, bankaBy = {};
+  var kitap = null, no = 1, duzenle = false;
+
+  function show(id) {
+    ["raf", "atolye", "okuyucu"].forEach(function (s) { $(s).classList.toggle("on", s === id); });
+    window.scrollTo(0, 0);
+  }
+  function resimYolu(id, kucuk) { return "resim/" + (kucuk ? "k/" : "") + id + ".webp"; }
+
+  /* Çizimleri bellekte de tutar (aynı çizimi her çizişte IndexedDB'den okumasın) */
+  var cizimOnbellek = {};
+  function cizimAl(anahtar) {
+    if (cizimOnbellek[anahtar]) return Promise.resolve(cizimOnbellek[anahtar]);
+    return Depo.al(anahtar).then(function (v) { if (v) cizimOnbellek[anahtar] = v; return v; });
+  }
+  /* Sayfa resmini kutuya koyar. k: kitap, s: sayfa nesnesi, sayfaNo (kapak kopyası için) */
+  function resimCiz(kutu, k, s, sayfaNo, kucuk) {
+    kutu.textContent = "";
+    var r = s && s.resim;
+    if (!r) { kutu.appendChild(el("span", "resim-bos", kucuk ? "" : "Bu sayfanın resmi yok")); return; }
+    var img = el("img"); img.alt = ""; img.decoding = "async";
+    if (r.tur === "banka") {
+      img.src = resimYolu(r.id, kucuk);
+      var b = bankaBy[r.id]; if (b && !kucuk) img.alt = b.en;
+      kutu.appendChild(img);
+    } else {
+      kutu.appendChild(img);
+      cizimAl(r.anahtar).then(function (v) {
+        if (v) img.src = v;
+        else if (sayfaNo === 1 && k.kapak) img.src = k.kapak;
+        else { kutu.textContent = ""; kutu.appendChild(el("span", "resim-bos", kucuk ? "🖍️" : "Bu çizim başka bir cihazda kaldı")); }
+      });
+    }
+  }
+  function kapakCiz(kutu, k) {
+    kutu.textContent = "";
+    var ilk = k.sayfalar[0];
+    if (ilk && ilk.resim) { resimCiz(kutu, k, ilk, 1, true); return; }
+    var kr = H.kapakResmi(k);
+    if (kr) { var img = el("img"); img.alt = ""; img.src = kr.tur === "banka" ? resimYolu(kr.deger, true) : kr.deger; kutu.appendChild(img); return; }
+    kutu.appendChild(el("span", "kapak-bos", "✎"));
+  }
+
+  /* ---------------- raf ---------------- */
+  function renderRaf() {
+    data = H.oku(G.store.get(H.KEY, null));
+    var r = H.raf(data), t = H.taslaklar(data).filter(function (k) { return k.sayfalar.length || k.baslik || k.id === data.acik; });
+    $("rafBadge").textContent = "Rafta " + r.length + " kitap";
+    $("rafBadge").classList.toggle("on", r.length > 0);
+    var tb = $("taslaklar"); tb.textContent = "";
+    t.slice(0, 3).forEach(function (k) {
+      var b = el("button", "taslak"); b.type = "button";
+      var kp = el("span", "taslak-kapak"); kapakCiz(kp, k); b.appendChild(kp);
+      var y = el("span", "taslak-yazi");
+      y.appendChild(el("small", null, "Yarım kalan"));
+      y.appendChild(el("b", null, k.baslik || "Adsız hikâye"));
+      y.appendChild(el("span", null, k.sayfalar.length + " sayfa"));
+      b.appendChild(y);
+      b.addEventListener("click", function () { atolyeAc(k, false); });
+      tb.appendChild(b);
+    });
+    var box = $("rafListe"); box.textContent = "";
+    r.forEach(function (k) {
+      var b = el("button", "kitap"); b.type = "button";
+      var kp = el("span", "kitap-kapak"); kapakCiz(kp, k); b.appendChild(kp);
+      b.appendChild(el("b", "kitap-ad", k.baslik));
+      b.appendChild(el("small", null, k.sayfalar.length + " sayfa"));
+      b.setAttribute("aria-label", k.baslik + ", " + k.sayfalar.length + " sayfa");
+      b.addEventListener("click", function () { okuyucuAc(k); });
+      box.appendChild(b);
+    });
+    if (!r.length) box.appendChild(el("p", "raf-bos", "Rafın şimdilik boş. İlk hikâyeni yaz, kitabın buraya gelsin!"));
+    $("rafNot").textContent = "Resimleri ya kendin çizersin ya da Pratham Books'un açık lisanslı (CC BY 4.0) resimlerinden seçersin. " +
+      "Çizimlerin yalnız bu cihazda saklanır.";
+  }
+
+  $("yeniBtn").addEventListener("click", function () {
+    var k = H.yeniKitap(data, { dil: "tr" });
+    save();
+    atolyeAc(H.bul(data, k.id), true);
+  });
+
+  /* ---------------- atölye ---------------- */
+  function atolyeAc(k, novaGelsin) {
+    kitap = k; no = Math.max(1, Math.min(k.sayfalar.length || 1, H.SAYFA_EN_COK));
+    if (k.sayfalar.length && !k.bitti) no = k.sayfalar.length;
+    data.acik = k.id; save();
+    duzenle = false;
+    $("baslikGir").value = k.baslik;
+    $("party").hidden = true;
+    soz(""); novaNot("");
+    renderAtolye();
+    show("atolye");
+    if (history.state !== "atolye") history.pushState("atolye", "");
+    if (novaGelsin) novaBaslat(); else { novaDugme(); novaNot(novaEngeli()); }
+  }
+  function sayfa() { return kitap.sayfalar[no - 1] || null; }
+
+  function renderAtolye() {
+    if (!kitap) return;
+    var s = sayfa();
+    $("sayfaNo").textContent = "Sayfa " + no + (no === 1 ? " · kapak sayfası" : "");
+    var m = $("metin");
+    m.textContent = s ? s.metin : (novaAktif() ? "Captain Nova'yla konuş, bu sayfanın yazısı burada belirecek." : "Bu sayfanın yazısını yazmak için Yaz'a dokun.");
+    m.classList.toggle("bos", !s);
+    $("metinGir").hidden = !duzenle; m.hidden = duzenle;
+    $("kaydetBtn").hidden = !duzenle; $("vazgecBtn").hidden = !duzenle;
+    $("degistirBtn").hidden = duzenle; $("silBtn").hidden = duzenle || !s;
+    $("degistirBtn").textContent = s ? "✏️ Değiştir" : "✏️ Yaz";
+    resimCiz($("resimIc"), kitap, s, no, false);
+    $("resimSecBtn").disabled = $("cizBtn").disabled = !s;
+    $("resimKutu").classList.toggle("kapali", !s);
+    renderSekmeler();
+    var h = H.hazirMi(kitap);
+    $("bitirBtn").disabled = h.yazili < H.SAYFA_EN_AZ;
+    $("bitirBtn").title = h.yazili < H.SAYFA_EN_AZ ? "En az " + H.SAYFA_EN_AZ + " sayfa gerekir" : "";
+  }
+  function renderSekmeler() {
+    var box = $("sekmeler"); box.textContent = "";
+    var n = kitap.sayfalar.length;
+    for (var i = 1; i <= Math.min(H.SAYFA_EN_COK, n + 1); i++) {
+      var s = kitap.sayfalar[i - 1];
+      var b = el("button", "sekme" + (i === no ? " simdi" : "") + (s ? "" : " ekle")); b.type = "button";
+      b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(i === no));
+      if (s) {
+        var kp = el("span", "sekme-resim"); resimCiz(kp, kitap, s, i, true); b.appendChild(kp);
+        b.appendChild(el("b", null, String(i)));
+        b.setAttribute("aria-label", "Sayfa " + i + (s.resim ? "" : ", resim yok"));
+        if (!s.resim) b.classList.add("resimsiz");
+      } else { b.appendChild(el("b", null, "+")); b.setAttribute("aria-label", "Yeni sayfa"); }
+      (function (x) { b.addEventListener("click", function () { sayfayaGit(x); }); })(i);
+      box.appendChild(b);
+    }
+  }
+  function sayfayaGit(x) {
+    if (duzenle) metinKaydet(true);
+    no = x; duzenle = false; renderAtolye();
+    if (!sayfa() && !novaAktif()) metinDuzenle();
+  }
+  /* Nova yeni bir sayfa yazınca o sayfa öne gelir ve kısa parlar */
+  function parla() { var k = $("metinKutu"); k.classList.remove("parla"); void k.offsetWidth; k.classList.add("parla"); }
+
+  function metinDuzenle() {
+    duzenle = true;
+    var s = sayfa();
+    $("metinGir").value = s ? s.metin : "";
+    renderAtolye();
+    try { $("metinGir").focus(); } catch (e) {}
+  }
+  function metinKaydet(sessiz) {
+    var t = $("metinGir").value, s = sayfa();
+    duzenle = false;
+    if (!H.metinTemizle(t)) { renderAtolye(); return; }
+    var r = H.sayfaYaz(kitap, no, t, "ben");
+    if (r.ok) {
+      no = r.no; save();
+      if (novaAktif()) K.bilgi(T.hikayeNotu("duzenledi", kitap.dil, { ad: G.KID, no: r.no, metin: kitap.sayfalar[r.no - 1].metin }));
+    }
+    if (!sessiz) renderAtolye();
+    return s;
+  }
+  $("degistirBtn").addEventListener("click", metinDuzenle);
+  $("kaydetBtn").addEventListener("click", function () { metinKaydet(false); });
+  $("vazgecBtn").addEventListener("click", function () { duzenle = false; renderAtolye(); });
+  $("metinGir").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); metinKaydet(false); } });
+  $("silBtn").addEventListener("click", function () {
+    var s = sayfa(); if (!s) return;
+    if (!confirm("Sayfa " + no + " silinsin mi?")) return;
+    if (s.resim && s.resim.tur === "cizim") Depo.sil(s.resim.anahtar);
+    H.sayfaSil(kitap, no);
+    if (no === 1) kitap.kapak = null;
+    no = Math.max(1, Math.min(no, kitap.sayfalar.length));
+    save(); renderAtolye();
+    if (novaAktif()) K.bilgi(T.hikayeNotu("sildi", kitap.dil, { ad: G.KID, no: no, n: kitap.sayfalar.length }));
+  });
+  $("baslikGir").addEventListener("change", function () {
+    if (!kitap) return;
+    if (H.baslikYaz(kitap, this.value)) {
+      save();
+      if (novaAktif()) K.bilgi(T.hikayeNotu("baslik", kitap.dil, { ad: G.KID, metin: kitap.baslik }));
+    }
+    this.value = kitap.baslik;
+  });
+
+  $("bitirBtn").addEventListener("click", function () {
+    if (duzenle) metinKaydet(true);
+    if (!kitap.baslik) {
+      var b = $("baslikGir").value || prompt("Kitabının adı ne olsun?", "") || "";
+      if (!H.baslikYaz(kitap, b)) { novaNot("Kitabı bitirmeden önce ona bir ad ver (en üstteki kutu)."); $("baslikGir").focus(); return; }
+      $("baslikGir").value = kitap.baslik;
+    }
+    var h = H.hazirMi(kitap);
+    if (!h.tamam) { novaNot("Kitabın en az " + H.SAYFA_EN_AZ + " sayfası olmalı."); return; }
+    if (h.eksikResim.length && !confirm("Sayfa " + h.eksikResim.join(", ") + " resimsiz. Yine de kitabı bitirelim mi?")) return;
+    if (novaAktif()) K.bitir("dugme");
+    H.kitapBitir(data, kitap, { simdi: new Date() });
+    save();
+    kutla(kitap);
+  });
+
+  /* ---------------- resim seçici ---------------- */
+  var seciliResim = null, etiketSecili = "";
+  function ciplerCiz() {
+    var box = $("cipler"); box.textContent = "";
+    var oneri = oneriler(sayfa() && sayfa().metin);
+    function cip(ad, deger, tur) {
+      var b = el("button", "cip" + (tur ? " " + tur : "")); b.type = "button"; b.textContent = ad;
+      var secili = tur === "oneri" ? H.sade($("araGir").value) === H.sade(deger) : (!$("araGir").value && etiketSecili === deger);
+      b.setAttribute("aria-pressed", String(secili));
+      b.addEventListener("click", function () {
+        if (tur === "oneri") { $("araGir").value = deger; etiketSecili = ""; }
+        else { etiketSecili = deger; $("araGir").value = ""; }
+        ciplerCiz(); izgaraCiz();
+      });
+      box.appendChild(b);
+    }
+    oneri.forEach(function (w) { cip("✨ " + w, w, "oneri"); });
+    cip("Hepsi", "");
+    banka.etiketler.forEach(function (e) { cip(e.ad, e.id); });
+  }
+  /* Sayfa yazısındaki kelimelerden resim önerisi: bankadaki Türkçe arama sözcükleriyle eşleşenler (kediye → kedi) */
+  var sozcukler = null;
+  function oneriler(metin) {
+    if (!metin) return [];
+    if (!sozcukler) {
+      var set = {};
+      banka.resimler.forEach(function (r) { (r.ara || []).forEach(function (w) { if (w.length >= 2 && w.indexOf(" ") < 0) set[w] = 1; }); });
+      sozcukler = Object.keys(set).sort(function (a, b) { return b.length - a.length; });
+    }
+    var kel = H.sade(metin).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 2; }), out = [];
+    kel.forEach(function (w) {
+      for (var i = 0; i < sozcukler.length; i++) {
+        var s = H.sade(sozcukler[i]);
+        if ((w === s || (s.length >= 3 && w.indexOf(s) === 0)) && out.indexOf(sozcukler[i]) < 0) { out.push(sozcukler[i]); break; }
+      }
+    });
+    return out.slice(0, 4);
+  }
+  function izgaraCiz() {
+    var box = $("izgara"); box.textContent = "";
+    var list = H.resimAra(banka.resimler, $("araGir").value, $("araGir").value ? "" : etiketSecili);
+    if (!list.length) { box.appendChild(el("p", "muted izgara-bos", "Bu aramayla resim bulamadım. Başka bir kelime dene ya da kendin çiz!")); return; }
+    list.forEach(function (r) {
+      var b = el("button", "kare" + (seciliResim === r.id ? " secili" : "")); b.type = "button";
+      var img = el("img"); img.loading = "lazy"; img.decoding = "async"; img.alt = r.en; img.src = resimYolu(r.id, true);
+      b.appendChild(img);
+      b.addEventListener("click", function () { resimSec(r.id); });
+      b.addEventListener("dblclick", function () { resimSec(r.id); resimKoy(); });
+      box.appendChild(b);
+    });
+  }
+  function kunyeYazi(k) {
+    if (!k) return "";
+    return "Çizen: " + (k.cizer || "?") + " · “" + (k.hikaye || "") + "”, Pratham Books · " + (k.lisans || "");
+  }
+  function resimSec(id) {
+    seciliResim = id;
+    Array.prototype.forEach.call($("izgara").children, function (c) { c.classList.toggle("secili", c.querySelector("img") && /\/([\d-]+)\.webp$/.exec(c.querySelector("img").src)[1] === id); });
+    $("seciliKunye").textContent = kunyeYazi((bankaBy[id] || {}).kunye);
+    $("resimKoyBtn").disabled = false;
+  }
+  function seciciAc() {
+    if (!sayfa()) return;
+    var r = sayfa().resim;
+    seciliResim = r && r.tur === "banka" ? r.id : null;
+    $("resimKoyBtn").disabled = !seciliResim;
+    $("seciliKunye").textContent = seciliResim ? kunyeYazi((bankaBy[seciliResim] || {}).kunye) : "Bir resme dokun.";
+    var on = oneriler(sayfa().metin);
+    $("araGir").value = on[0] || ""; etiketSecili = "";
+    $("secici").hidden = false;
+    ciplerCiz(); izgaraCiz();
+    if (!banka.resimler.length) bankaYukle().then(function () { ciplerCiz(); izgaraCiz(); });
+  }
+  function resimKoy() {
+    if (!seciliResim || !sayfa()) return;
+    var eski = sayfa().resim;
+    if (eski && eski.tur === "cizim") Depo.sil(eski.anahtar);
+    H.resimKoy(kitap, no, { tur: "banka", id: seciliResim });
+    if (no === 1) kitap.kapak = null;
+    save();
+    $("secici").hidden = true;
+    renderAtolye();
+  }
+  $("resimSecBtn").addEventListener("click", seciciAc);
+  $("seciciKapat").addEventListener("click", function () { $("secici").hidden = true; });
+  $("resimKoyBtn").addEventListener("click", resimKoy);
+  $("araGir").addEventListener("input", function () { etiketSecili = ""; ciplerCiz(); izgaraCiz(); });
+
+  /* ---------------- çizim ---------------- */
+  var RENKLER = ["#1B1B3A", "#FFFFFF", "#E53935", "#FB8C00", "#FDD835", "#43A047", "#1E88E5", "#8E24AA", "#F06292", "#8D6E63"];
+  var KALIN = [5, 12, 24];
+  var tuval = null;
+  function cizimAraclari() {
+    var rb = $("renkler"); rb.textContent = "";
+    var a = tuval.ayar();
+    RENKLER.forEach(function (c) {
+      var b = el("button", "renk"); b.type = "button"; b.style.background = c;
+      b.setAttribute("aria-label", "Renk " + c); b.setAttribute("aria-pressed", String(!a.silgi && a.renk === c));
+      b.addEventListener("click", function () { tuval.renk(c); cizimAraclari(); });
+      rb.appendChild(b);
+    });
+    var kb = $("kalinliklar"); kb.textContent = "";
+    KALIN.forEach(function (n, i) {
+      var b = el("button", "kalin"); b.type = "button";
+      var d = el("i"); d.style.width = d.style.height = (8 + i * 8) + "px"; b.appendChild(d);
+      b.setAttribute("aria-label", ["İnce", "Orta", "Kalın"][i] + " kalem"); b.setAttribute("aria-pressed", String(a.kalinlik === n));
+      b.addEventListener("click", function () { tuval.kalinlik(n); cizimAraclari(); });
+      kb.appendChild(b);
+    });
+    $("silgiBtn").setAttribute("aria-pressed", String(a.silgi));
+  }
+  function tuvalBoyut() {
+    var alan = $("tuvalAlan"), w = alan.clientWidth, h = alan.clientHeight;
+    var cw = Math.min(w, h * 4 / 3);
+    $("tuval").style.width = Math.floor(cw) + "px"; $("tuval").style.height = Math.floor(cw * 3 / 4) + "px";
+  }
+  function cizimAc() {
+    if (!sayfa()) return;
+    if (!tuval) tuval = Cz.olustur($("tuval"));
+    $("cizimKatman").hidden = false;
+    tuvalBoyut();
+    var r = sayfa().resim;
+    var yukle = r && r.tur === "cizim" ? cizimAl(r.anahtar) : Promise.resolve(null);
+    yukle.then(function (v) { return tuval.yukle(v); }).then(cizimAraclari);
+    cizimAraclari();
+  }
+  function cizimKaydet() {
+    if (!sayfa()) return;
+    if (!tuval.degisti()) { $("cizimKatman").hidden = true; return; }
+    var veri = tuval.disari(), eski = sayfa().resim, anahtar = H.cizimAnahtari(kitap.id, no);
+    cizimOnbellek[anahtar] = veri;
+    Depo.koy(anahtar, veri).then(function (ok) {
+      if (!ok && !Depo.kalici()) novaNot("Bu tarayıcı çizimi kalıcı saklayamıyor; sayfa kapanınca çizim kaybolabilir.");
+    });
+    if (eski && eski.tur === "cizim" && eski.anahtar !== anahtar) { Depo.sil(eski.anahtar); delete cizimOnbellek[eski.anahtar]; }
+    H.resimKoy(kitap, no, { tur: "cizim", anahtar: anahtar });
+    if (no === 1) {
+      /* kapak kopyası: sınıra sığmazsa daha küçük ve düşük kaliteli dene */
+      if (!H.kapakAyarla(kitap, tuval.kucuk(192, 144))) H.kapakAyarla(kitap, tuval.kucuk(128, 96));
+    }
+    save();
+    $("cizimKatman").hidden = true;
+    renderAtolye();
+  }
+  $("cizBtn").addEventListener("click", cizimAc);
+  $("cizimBitti").addEventListener("click", cizimKaydet);
+  $("cizimVazgec").addEventListener("click", function () {
+    if (tuval && tuval.degisti() && !confirm("Çizim kaydedilmeden kapansın mı?")) return;
+    $("cizimKatman").hidden = true;
+  });
+  $("silgiBtn").addEventListener("click", function () { tuval.silgi(!tuval.ayar().silgi); cizimAraclari(); });
+  $("geriAlBtn").addEventListener("click", function () { tuval.geriAl(); });
+  $("temizleBtn").addEventListener("click", function () { tuval.temizle(); });
+  addEventListener("resize", function () { if (!$("cizimKatman").hidden) tuvalBoyut(); });
+
+  /* ---------------- okuyucu ---------------- */
+  var okunan = null, okuNo = 0, sesliAcik = false;
+  /* Sayfa 0: kapak (başlık, yazan), 1..N: sayfalar, N+1: künye */
+  function okuyucuAc(k) {
+    okunan = k; okuNo = 0;
+    $("okuBaslik").textContent = k.baslik;
+    show("okuyucu");
+    if (history.state !== "oku") history.pushState("oku", "");
+    okuCiz();
+  }
+  function okuCiz() {
+    var k = okunan, n = k.sayfalar.length, res = $("okuResim"), met = $("okuMetin");
+    var sayfaEl = $("okuSayfa");
+    sayfaEl.classList.toggle("kapak", okuNo === 0); sayfaEl.classList.toggle("son", okuNo === n + 1);
+    met.textContent = ""; res.textContent = "";
+    if (okuNo === 0) {
+      kapakCiz(res, k);
+      met.appendChild(el("b", "oku-kapak-ad", k.baslik));
+      met.appendChild(el("span", "oku-yazan", "Yazan ve resimleyen: " + G.KID));
+      met.appendChild(el("small", "muted", k.bitisTarih ? tarihYazi(k.bitisTarih) : ""));
+    } else if (okuNo <= n) {
+      var s = k.sayfalar[okuNo - 1];
+      resimCiz(res, k, s, okuNo, false);
+      var p = el("p", "oku-yazi", s.metin); p.lang = k.dil; met.appendChild(p);
+    } else {
+      res.appendChild(el("span", "son-yildiz", "★"));
+      met.appendChild(el("b", "oku-kapak-ad", "Son"));
+      met.appendChild(el("span", "oku-yazan", "Bu kitabı " + G.KID + (k.sayfalar.some(function (s) { return s.kim === "nova"; }) ? " Captain Nova ile birlikte yazdı." : " yazdı.")));
+      var kun = H.kunyeler(k, banka.resimler);
+      if (kun.length) {
+        var ul = el("ul", "kunye-liste");
+        kun.forEach(function (x) {
+          var li = el("li");
+          li.appendChild(document.createTextNode("Resim: " + (x.cizer || "?") + ", “" + (x.hikaye || "") + "”" + (x.yazar ? " (" + x.yazar + ")" : "") + ", Pratham Books, StoryWeaver · "));
+          if (x.lisansUrl) { var a = el("a", null, x.lisans); a.href = x.lisansUrl; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); }
+          else li.appendChild(document.createTextNode(x.lisans || ""));
+          ul.appendChild(li);
+        });
+        met.appendChild(ul);
+      }
+    }
+    $("okuNo").textContent = okuNo === 0 ? "Kapak" : okuNo <= n ? okuNo + " / " + n : "Son";
+    $("okuGeri").disabled = okuNo === 0;
+    $("okuIleri").disabled = okuNo === n + 1;
+    if (sesliAcik) sesliOku();
+  }
+  function tarihYazi(g) {
+    try { return new Date(g + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return g; }
+  }
+  function okuGit(d) {
+    var n = okunan.sayfalar.length;
+    okuNo = Math.max(0, Math.min(n + 1, okuNo + d));
+    okuCiz();
+  }
+  $("okuGeri").addEventListener("click", function () { okuGit(-1); });
+  $("okuIleri").addEventListener("click", function () { okuGit(1); });
+  (function () {
+    var x0 = null;
+    $("okuSayfa").addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    $("okuSayfa").addEventListener("pointerup", function (e) { if (x0 == null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 60) okuGit(dx < 0 ? 1 : -1); });
+  })();
+
+  /* Sesli oku: cihazın konuşma sesi, kitabın dilinde (tr → tr-TR; ileride en → en-US) */
+  var SES_DILI = { tr: "tr-TR", en: "en-US" };
+  function sesliOku() {
+    if (!("speechSynthesis" in window)) return;
+    var k = okunan, n = k.sayfalar.length, t = "";
+    if (okuNo === 0) t = k.baslik;
+    else if (okuNo <= n) t = k.sayfalar[okuNo - 1].metin;
+    else t = "Son.";
+    try {
+      speechSynthesis.cancel();
+      var dil = SES_DILI[k.dil] || "tr-TR";
+      var u = new SpeechSynthesisUtterance(t);
+      var ses = (speechSynthesis.getVoices() || []).filter(function (v) { return v.lang && v.lang.replace("_", "-").toLowerCase().indexOf(dil.slice(0, 2).toLowerCase()) === 0; });
+      u.lang = dil; if (ses[0]) u.voice = ses[0]; u.rate = 0.9;
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  $("sesliBtn").addEventListener("click", function () {
+    sesliAcik = !sesliAcik;
+    this.setAttribute("aria-pressed", String(sesliAcik));
+    this.textContent = sesliAcik ? "🔊 Sesli okuyor" : "🔊 Sesli oku";
+    if (sesliAcik) sesliOku(); else try { speechSynthesis.cancel(); } catch (e) {}
+  });
+  if (!("speechSynthesis" in window)) $("sesliBtn").hidden = true;
+
+  /* ---------------- Captain Nova (konusma/oturum.js) ---------------- */
+  var bitis = null, bitisSaat = 0, novaTur = "";
+  var notlar = { veda: T.hikayeNotu("veda", "tr"), sessiz: T.hikayeNotu("sessiz", "tr") };
+  var K = window.GulceKapsul ? window.GulceKapsul.olustur({
+    worklet: "../konusma/ses-worklet.js",
+    notlar: notlar,
+    kur: function () {
+      var k = kitap;
+      return {
+        talimat: T.hikayeTalimati({ ad: G.KID, dil: k.dil, baslik: k.baslik, sayfalar: k.sayfalar.map(function (s) { return s.metin; }),
+          enAz: H.SAYFA_EN_AZ, enCok: H.SAYFA_EN_COK }),
+        acilis: T.hikayeNotu(k.sayfalar.length ? "devam" : "basla", k.dil, { ad: G.KID, n: k.sayfalar.length }),
+        araclar: T.hikayeAraclari()
+      };
+    },
+    ui: {
+      basliyor: function (s) {
+        s.kitap = kitap; s.durum = H.yeniDurum(); bitis = null; novaTur = "";
+        notlar.veda = T.hikayeNotu("veda", kitap.dil); notlar.sessiz = T.hikayeNotu("sessiz", kitap.dil);
+        $("novaBar").hidden = false; $("novaKalan").textContent = ""; $("novaKalan").hidden = false;
+        novaNot(""); novaDugme();
+      },
+      durum: function (d) { $("novaBar").setAttribute("data-durum", d); if (NOVA_YAZI[d]) $("novaDurum").textContent = NOVA_YAZI[d]; },
+      yazi: function (kim, parca) { if (kim !== "nova") return; novaTur += parca; soz(sonCumle(novaTur)); },
+      turKapat: function () { novaTur = ""; if (bitis) bitis.hazir = true; },
+      arac: aracCagrisi,
+      duzey: function (x) { $("novaBar").style.setProperty("--duzey", x.toFixed(2)); },
+      kalan: function (sn, az) { var e = $("novaKalan"); e.textContent = C.sureYazi(sn); e.classList.toggle("az", az); },
+      basladi: function () { izinKapali = false; novaDugme(); renderAtolye(); },
+      kalanDegisti: function () { novaDugme(); },
+      bitti: novaBitti,
+      hata: function (m) { $("novaBar").hidden = true; $("novaKalan").hidden = true; novaNot(m ? m + " " + KENDIN : SURE_DOLDU, m ? "err" : ""); novaDugme(); renderAtolye(); }
+    }
+  }) : null;
+  var NOVA_YAZI = { izin: "Nova geliyor… Tarayıcı mikrofonu sorarsa Allow (İzin ver) de.", baglaniyor: "Nova geliyor…",
+    dinliyorum: "Captain Nova dinliyor, anlat!", konusuyor: "Captain Nova konuşuyor", yeniden: "Bağlantı tazeleniyor…" };
+
+  /* Araç çağrısı: etkisi ekrana, yanıt SILENT. hikaye_bitti: Nova'nın sözü bitince (tur sonu + ses sustu; gelmezse 10 sn)
+     oturum kapanır, resim zamanı notu çıkar. */
+  function aracCagrisi(a, s) {
+    if (!s || s.kitap !== kitap || !kitap) return { result: "ignored", scheduling: "SILENT" };
+    var r = H.aracIsle(s.durum, kitap, a), e = r.etki;
+    if (e && e.tur === "sayfa") {
+      save();
+      if (duzenle && no === e.no) duzenle = false;
+      if (!duzenle) { no = e.no; renderAtolye(); parla(); } else renderSekmeler();
+    } else if (e && e.tur === "baslik") { save(); $("baslikGir").value = kitap.baslik; }
+    else if (e && e.tur === "bitti") {
+      bitis = { zaman: Date.now(), hazir: false };
+      clearInterval(bitisSaat);
+      bitisSaat = setInterval(bitisDenetle, 150);
+    }
+    return r.yanit;
+  }
+  function bitisDenetle() {
+    if (!bitis || !novaAktif()) { clearInterval(bitisSaat); return; }
+    var gecen = Date.now() - bitis.zaman;
+    if ((bitis.hazir && !K.caliyor() && gecen > 400) || gecen > 10000) { clearInterval(bitisSaat); K.bitir("bitti"); }
+  }
+  function soz(t) { $("soz").textContent = t || ""; }
+  function sonCumle(t) {
+    t = String(t || "").replace(/\s+/g, " ").trim();
+    var p = t.match(/[^.!?]+[.!?]*/g) || [];
+    var son = p.slice(-2).join("").trim();
+    if (son.length > 150) son = (p[p.length - 1] || "").trim();
+    return son.length > 180 ? "…" + son.slice(-180) : son;
+  }
+  function novaNot(t, tur) { var e = $("novaNot"); e.textContent = t || ""; e.className = "nova-not small" + (tur ? " " + tur : ""); e.hidden = !t; }
+  function novaAktif() { return !!(K && K.aktif()); }
+  var izinKapali = false, KENDIN = "Yazıyı kendin yazabilir, resimleri seçip çizebilirsin.";
+  var SURE_DOLDU = "Bugünlük Nova süren doldu. Hikâyeni kendin yazmaya devam edebilirsin, yarın Nova yine gelir!";
+  function novaEngeli() {
+    if (!K) return "Bu tarayıcıda Captain Nova gelemiyor. " + KENDIN;
+    if (!K.girisVar()) return B && B.enabled ? "Captain Nova'nın gelmesi için ana sayfada şifreyle giriş yapılmalı. " + KENDIN
+      : "Captain Nova bu cihazda kapalı (Gülce Hub girişi gerekir). " + KENDIN;
+    if (K.kalan() === 0) return SURE_DOLDU;
+    if (navigator.onLine === false) return "İnternet yok, Captain Nova bu sefer gelemedi. " + KENDIN;
+    if (izinKapali) return "Mikrofon izni kapalı, Captain Nova seni duyamıyor. " + KENDIN +
+      " (İzin için: adres çubuğundaki simge → Site settings → Microphone → Allow)";
+    return "";
+  }
+  function novaDugme() {
+    var b = $("novaBtn"), aktif = novaAktif();
+    b.textContent = aktif ? "Nova'yı bitir" : "🚀 Nova'yı çağır";
+    b.classList.toggle("primary", !aktif);
+    b.hidden = !aktif && (!K || !K.girisVar() || K.kalan() === 0);
+  }
+  /* "Yeni hikâye" ya da "Nova'yı çağır" dokunuşunun içinde çağrılır (ses ve mikrofon bu kullanıcı hareketinde açılsın) */
+  function novaBaslat() {
+    var engel = novaEngeli();
+    if (engel) { $("novaBar").hidden = true; novaNot(engel); novaDugme(); if (!sayfa()) metinDuzenle(); return; }
+    $("novaBar").hidden = false; $("novaBar").setAttribute("data-durum", "izin"); $("novaDurum").textContent = NOVA_YAZI.izin;
+    K.baslat();
+  }
+  $("novaBtn").addEventListener("click", function () { if (novaAktif()) K.bitir("dugme"); else novaBaslat(); });
+
+  function novaBitti(neden, s, meta) {
+    clearInterval(bitisSaat); bitis = null;
+    $("novaBar").hidden = true; $("novaKalan").hidden = true;
+    var k = s.kitap;
+    if (k && meta.secs >= 5) { H.novaOturumu(data, k, meta); save(); }
+    novaDugme();
+    if (!$("atolye").classList.contains("on") || !kitap) return;
+    var hazir = kitap && H.hazirMi(kitap);
+    novaNot(neden === "bitti" ? "Hikâyen hazır! Şimdi her sayfaya bir resim seç ya da kendin çiz, sonra Kitabı bitir'e dokun."
+      : neden === "sure" ? SURE_DOLDU
+      : neden === "sessiz" ? "Captain Nova sesini duyamayınca ayrıldı. İstersen Nova'yı çağır'a dokun, istersen kendin devam et."
+      : neden === "koptu" ? "Bağlantı koptu. Nova'yı çağır'a dokunursan kaldığın yerden devam eder."
+      : neden === "dugme" ? (hazir && hazir.tamam ? "" : "Nova gitti. Hikâyeni kendin de yazabilirsin.")
+      : "", neden === "koptu" ? "err" : "");
+    renderAtolye();
+  }
+
+  /* ---------------- kutlama ---------------- */
+  var partyKitap = null;
+  function kutla(k) {
+    partyKitap = k;
+    $("partyTitle").textContent = "Kitabın rafta, " + G.KID + "!";
+    $("partySub").textContent = "“" + k.baslik + "”, " + k.sayfalar.length + " sayfa.";
+    burst(); fanfare();
+    $("party").hidden = false;
+  }
+  $("partyRaf").addEventListener("click", function () { $("party").hidden = true; rafaDon(); });
+  $("partyOku").addEventListener("click", function () {
+    $("party").hidden = true; var k = partyKitap; kitap = null;
+    if (history.state === "atolye") history.replaceState(null, "");
+    renderRaf(); okuyucuAc(H.bul(data, k.id) || k);
+  });
+  function burst() {
+    var b = $("burst"); b.textContent = "";
+    var glyphs = ["★", "✦", "✧", "•"], colors = ["var(--star)", "var(--aurora)", "var(--nova)", "var(--sky)", "var(--coral)"];
+    for (var i = 0; i < 26; i++) {
+      var s = el("span", null, glyphs[i % glyphs.length]);
+      var a = (i / 26) * Math.PI * 2, r = 120 + Math.random() * 180;
+      s.style.setProperty("--x", Math.round(Math.cos(a) * r) + "px");
+      s.style.setProperty("--y", Math.round(Math.sin(a) * r) + "px");
+      s.style.color = colors[i % colors.length];
+      b.appendChild(s);
+    }
+  }
+  function fanfare() {
+    try {
+      var actx = new (window.AudioContext || window.webkitAudioContext)();
+      [523, 659, 784, 1046].forEach(function (f, i) {
+        var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + i * 0.12;
+        o.type = "triangle"; o.frequency.value = f; o.connect(g); g.connect(actx.destination);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+        o.start(t); o.stop(t + 0.4);
+      });
+      setTimeout(function () { try { actx.close(); } catch (e) {} }, 1500);
+    } catch (e) {}
+  }
+
+  /* ---------------- gezinme ---------------- */
+  function rafaDon() {
+    if (novaAktif()) K.bitir("dugme");
+    if (duzenle && kitap) metinKaydet(true);
+    try { speechSynthesis.cancel(); } catch (e) {}
+    $("secici").hidden = true; $("cizimKatman").hidden = true;
+    kitap = null; okunan = null;
+    renderRaf(); show("raf");
+  }
+  $("rafaBtn").addEventListener("click", function () { if (history.state === "atolye") history.back(); else rafaDon(); });
+  $("okuRafBtn").addEventListener("click", function () { if (history.state === "oku") history.back(); else rafaDon(); });
+  addEventListener("popstate", function () {
+    if (!$("cizimKatman").hidden) { $("cizimKatman").hidden = true; }
+    if (!$("secici").hidden) { $("secici").hidden = true; }
+    if (kitap || okunan) rafaDon();
+  });
+
+  if (K) {
+    K.durumYukle();
+    K.izinDurumu(function (st) { izinKapali = st === "denied"; });
+  }
+
+  /* ---------------- yükleme ---------------- */
+  var bankaSoz = null;
+  function bankaYukle() {
+    return bankaSoz || (bankaSoz = fetch("content/resimler.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (b) {
+        banka = { resimler: (b.resimler || []).filter(function (r) { return r && r.id; }), etiketler: b.etiketler || [] };
+        bankaBy = {}; banka.resimler.forEach(function (r) { bankaBy[r.id] = r; });
+        sozcukler = null;
+        return banka;
+      })
+      .catch(function () { bankaSoz = null; $("seciliKunye").textContent = "Resimler yüklenemedi. İnternete bağlanıp yeniden dene."; return banka; }));
+  }
+  bankaYukle();
+  renderRaf();
+  addEventListener("pageshow", function (e) { if (e.persisted && $("raf").classList.contains("on")) renderRaf(); });
+
+  /* Deneme kancası (yalnız tarayıcı denetimi için): sahte araç çağrısı, Nova olmadan */
+  window.GulceHikayeDeneme = {
+    arac: function (ad, args) { return aracCagrisi({ ad: ad, args: args || {} }, { kitap: kitap, durum: H.yeniDurum() }); },
+    ac: function (id) { var k = H.bul(data, id); if (k) { if (k.bitti) okuyucuAc(k); else atolyeAc(k, false); } return !!k; },
+    seciciAc: seciciAc, cizimAc: cizimAc, rafaDon: rafaDon
+  };
+  G.registerSW("../sw.js");
+})();
