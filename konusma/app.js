@@ -1,7 +1,7 @@
 /* Konuşma Kapsülü: Gemini Live ile gerçek zamanlı sesten sese İngilizce sohbet.
    - Token: konusma-worker (POST /token, Firebase ID token ile). API anahtarı sayfaya gelmez.
    - Protokol: canli.js (çıplak WebSocket), talimat: talimat.js, ses: ses-worklet.js (AudioWorklet).
-   - Süre: en çok 12 dk; 10. dakikada modelden vedalaşması istenir. ~10 dk'lık bağlantı sınırı
+   - Süre: en çok 15 dk; 13. dakikada modelden son soru ve vedalaşma istenir. ~10 dk'lık bağlantı sınırı
      canli.js'te sessionResumption ile aşılır.
    - İlerleme: Gulce.store "gulce.konusma" → { sessions: [{date, time, secs, topics, end}], altyazi }. */
 (function () {
@@ -36,7 +36,7 @@
   /* ---------------- görünüm ---------------- */
   var kapsul = $("kapsul");
   var YAZI = {
-    hazir: ["Kaptan Nova seni bekliyor", "İngilizce sohbet: sen konuş, o dinlesin. En çok 12 dakika."],
+    hazir: ["Kaptan Nova seni bekliyor", "İngilizce sohbet: sen konuş, o dinlesin. En çok 15 dakika."],
     izin: ["Mikrofon açılıyor…", "Tarayıcı sorarsa Allow (İzin ver) düğmesine dokun."],
     baglaniyor: ["Kapsüle bağlanıyor…", "Birkaç saniye sürebilir."],
     dinliyorum: ["Dinliyorum, konuş!", "İngilizce cevap ver. Takılırsan ipucu iste: \"Can you help me?\""],
