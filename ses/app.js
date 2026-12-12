@@ -232,8 +232,9 @@
     /* Sesi duy, harfi seç: kelime söylenir, boşluğa gelen harf(ler) 3-4 şıktan seçilir */
     hear: function (card, x) {
       var pos = S.position(x), answer = x.g[x.f], many = answer.length > 1;
-      ask(card, "Which " + (many ? "letters make" : "letter makes") + " the " + POS_EN[pos] + " sound in “" + x.word + "”?",
-        "“" + x.word + "” kelimesinin " + POS_TR[pos] + " sesi hangisi?");
+      /* Kelime soruda YAZILMAZ (cevabı ele verir): yalnız söylenir ve boşluklu gösterilir */
+      ask(card, "Listen. Which " + (many ? "letters make" : "letter makes") + " the " + POS_EN[pos] + " sound?",
+        "Dinle: kelimenin " + POS_TR[pos] + " sesi hangisi?");
       card.appendChild(listenBtn(x.word));
       var m = el("div", "masked");
       S.masked(x).forEach(function (g) { m.appendChild(g == null ? el("span", "gap", "?") : el("span", "gl", g)); });
