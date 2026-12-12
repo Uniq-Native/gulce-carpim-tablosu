@@ -9,7 +9,6 @@ Komutlar repo kökünden çalışır; paket `flux-paketi/` klasöründe.
 | `gulce-flux-paket.json` | 21 görsel: 15 modül icon'u, 2 rozet, uygulama simgesi, 3 sahne. Her birinde prompt, boyut, hedef yol, kontrol notu. |
 | `uret.sh` | Studio'da üretim. Kurulu ve çalışan Flux'u aynen çağırır (`mflux-generate-flux2`, `flux2-klein-4b-q4`, 4 adım); hiçbir şey kurmaz, yalnız ebat değişir. Her görsel 2 tohum (7, 21). Sonunda `temas.png` seçim sayfası. |
 | `yerlestir.py` | Seçilen tohumları repoya doğru boyut ve biçimde yazar (`secim.json`: `{"carpim": 21}`). |
-| `kelime-sablonu.json`, `kelime.py` | Kelime ve kavram kartları: aday -> tarif -> istek -> üretim -> dizin akışı. |
 
 ## Akış
 
@@ -23,10 +22,6 @@ Komutlar repo kökünden çalışır; paket `flux-paketi/` klasöründe.
 
 Sahne görselleri (`img/sahne/`) sayfada henüz yer olmadığı için şimdilik üretilip bekletilir.
 
-## Kelime ve kavram görselleri
+## Kelime görselleri: artık Flux ile üretilmiyor
 
-1. `python3 flux-paketi/kelime.py aday . > kelime-adaylar.json` (İngilizce içerikteki eşleştirme kelimeleri ve tek kelimelik dinleme cevapları; görseli olanlar atlanır).
-2. Her adaya kısa İngilizce `tarif` yazılır; soyut kelimeler `"gorsel": false`.
-3. `python3 flux-paketi/kelime.py istek kelime-adaylar.json > kelime-istek.json` ve `bash flux-paketi/uret.sh kelime-istek.json` (2 tohum, Studio boşken).
-4. Seçilenler `yerlestir.py` ile `img/kelime/<slug>.webp` olur; `python3 flux-paketi/kelime.py dizin .` `index.json` yazar.
-5. Uygulama kartı dizinde olan kelimeye görsel koyar, olmayanda bugünkü metin ve emoji kalır (bu küçük kod değişikliği ayrı PR).
+Kelime Kâşifi kart görselleri Aralık 2026'dan beri yalnız onaylı sembol setlerinden (ARASAAC, Mulberry Symbols, OpenMoji) seçiliyor ve her biri gözle doğrulanıyor; Flux'la üretilen kelime görselleri kaldırıldı. Eski kelime akışının dosyaları (`kelime.py`, `kelime-sablonu.json`, `kelime-adaylar.json`, `kelime-istek.json`, `KELIME.md`, `arasaac.py`, `arasaac-secim.json`) silindi; `uret.sh` ve `yerlestir.py` yalnız modül görselleri içindir, kelime paketiyle çalıştırılmaz. Yeni kelimenin görseli: ana README, "Kelime Kâşifi → Görseller" (`scripts/kelime-gorsel.py`).

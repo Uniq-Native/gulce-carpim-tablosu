@@ -105,7 +105,7 @@ Novakid derslerindeki kelimelerle resimli kelime testi; Novakid kelimeleri bitin
 - **Novakid önce**: yeni kelime seçilirken önce Novakid gruplarına bakılır; Cambridge paketlerinden yeni kelime yalnız Novakid'de yeni kelime kalmayınca, önce Movers sonra Flyers sırasıyla gelir. Yeni bir Novakid dersi eklenince ertesi setten itibaren yine o öne geçer. Kelime defterinde de Novakid dersleri üstte, Cambridge paketleri altta ("Cambridge A1 Movers" / "Cambridge A2 Flyers" etiketiyle) durur.
 
 - **Aralıklı tekrar (Leitner)**: her kelime bir yörüngede durur: Fırlatma rampası → Ay → Mars → Jüpiter → Yıldızlar. Doğru bilince bir üst yörüngeye çıkar ve 1, 2, 4, 7, 14 gün sonra tekrar gelir. Yanlışta rampaya döner, aynı setin sonunda kolay bir soruyla bir kez daha ve ertesi gün yine sorulur.
-- **Soru türleri yörüngeyle zorlaşır**: tanıma (dinle ve doğru resmi bul, resme bak ve kelimeyi seç; resmi olmayan kelimede dinle ve anlamını seç) → hatırlama (harfleri sıraya diz, resme bakıp sesli söyle). Sesli söylemede ipucu dinlenirse kelime yörünge atlamaz.
+- **Soru türleri yörüngeyle zorlaşır**: tanıma (dinle ve doğru resmi bul, resme bak ve kelimeyi seç; resmi olmayan kelimede dinle ve anlamını seç, Türkçesinden İngilizcesini seç) → hatırlama (harfleri sıraya diz, resme bakıp sesli söyle). Görselsiz kelime resimli soru türüne hiç girmez; harf dizme ve sesli söylemede resim yerine Türkçe anlamı görünür. Sesli söylemede ipucu dinlenirse kelime yörünge atlamaz.
 - Ses tanıma yoksa "Cevabı göster" ile kendi değerlendirmesini yapar (Bildim / Bilemedim).
 - Kelime defteri: ders ders bütün kelimeler, dokununca okunur; yanındaki simge yörüngesini gösterir.
 - **Nova'dan tekrar**: Captain Nova Konuşma Atölyesi'ndeki sohbet analizinin tekrar kelimeleri (`tekrarKelimeleri`: Gülce'nin zorlandığı ya da sohbette yeni karşılaştığı A1-A2 kelimeler, çocuğa uygun örnek cümleyle) ayrı bir grupta, "Nova'dan tekrar" (`source: "nova"`, "Kaptan Nova ile sohbetlerden"). Bu kelimeler statik JSON'da değil, Gülce'nin `gulce.nova` kaydındadır (`shared/nova.js`); `kelime/logic.js` `novaGroup()` ile dinamik grup olarak kitaplığa katar (`flatten(bank, [novaGroup(...)])`). Sıra: Novakid → Nova'dan tekrar → Movers → Flyers; günlük sette Novakid'in yeni kelimesi çok olsa da Nova kelimelerine en çok 3 yer ayrılır. Görselleri yoktur, yazılı sorularda (dinle ve anlamını seç, Türkçesinden İngilizcesini seç) çıkar. Aynı kelime yine gelirse tek kayıtta birleşir; en çok 40 kelime tutulur, Yıldızlar'a (5. yörünge) çıkan kelime listeden düşer, fazlalıkta önce yüksek yörüngedekiler çıkar. Kimlikler `nova-<kelime>` biçimindedir; bu önek ve `source: "nova"` statik bankada kullanılamaz (`test-kelime` denetler).
@@ -117,12 +117,11 @@ Novakid derslerindeki kelimelerle resimli kelime testi; Novakid kelimeleri bitin
 
 ```json
 { "id": "lunapark", "title": "Theme park", "titleTr": "Lunapark", "lesson": "2026-12-08",
-  "words": [ { "id": "ferris-wheel", "en": "Ferris wheel", "tr": "dönme dolap", "emoji": "🎡", "ex": "We can see the city from the Ferris wheel." } ] }
+  "words": [ { "id": "ferris-wheel", "en": "Ferris wheel", "tr": "dönme dolap", "ex": "We can see the city from the Ferris wheel." } ] }
 ```
 
 - `id` aynı zamanda görsel adıdır (`img/kelime/<id>.webp`); küçük harf, rakam, tire.
-- `emoji` görsel gelene kadar resim yerine geçer; emojisi de görseli de olmayan kelime yalnız yazılı sorularda çıkar.
-- `flux: false`: soyut kelime (duygu, sıfat, fiil), Flux görseli istenmez.
+- Görsel kararı kelime satırında değil, `kelime/content/gorsel-secim.json`'dadır (aşağıda "Görseller"). `emoji` ve `flux` alanları artık kullanılmaz; `test-kelime` bunları reddeder.
 - `ex`: kelimeyi içeren en çok 14 kelimelik örnek cümle; doğru/yanlış sonrası gösterilir ve okunur.
 - `cefr`: CEFR-J seviyesi (`"A1"`, `"A2"` ya da `"B1"`); elle yazılmaz, `scripts/cefr-ekle.py` yazar (aşağıda). Seviyesi bulunamayan ya da B2 olan kelimede alan yoktur.
 
@@ -137,7 +136,7 @@ python3 scripts/cefr-ekle.py --kuru   # yalnız sayar
 
 - Betik listeyi resmî adresten (`https://www.cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip`) indirip `~/.cache/gulce-evren/` altında saklar; elle indirilmiş dosya `--kaynak <xlsx ya da zip>` ile verilebilir. **Liste depoya kopyalanmaz**; yalnız bizim kelimelerimize düşen seviye `kelimeler.json`'a yazılır.
 - Yeniden çalıştırılabilir: her seferinde bütün kelimeler baştan hesaplanır, değişmeyen satıra dokunulmaz. Kelime satırı tek satırda kalmalıdır (bugünkü biçim).
-- **Yeni Novakid kelimeleri**: her akşam 20:41'de Novakid'den kelime ekleyen rutin, kelimeleri ekledikten sonra `python3 scripts/cefr-ekle.py` çalıştırmalı; yeni kelimeler de böylece etiketlenir. Unutulursa kelime yalnız seviye ilerlemesinde sayılmaz, başka bir şey bozulmaz.
+- **Yeni Novakid kelimeleri**: her akşam 20:41'de Novakid'den kelime ekleyen rutin, kelimeleri ekledikten sonra `python3 scripts/cefr-ekle.py` çalıştırmalı; yeni kelimeler de böylece etiketlenir. Unutulursa kelime yalnız seviye ilerlemesinde sayılmaz, başka bir şey bozulmaz. Aynı rutin yeni kelimenin görsel kaydını da açmalıdır (aşağıda "Yeni kelimede görsel"); kaydı olmayan kelimede `test-kelime` kırmızıya döner.
 - Eşleme: küçük harf; tam eşleşme yoksa tire/boşluk değişkeni ve çoğul eki atılmış hâl (`noodles` → `noodle`). Bir başlık birden çok sözcük türünde geçiyorsa en düşük seviye alınır. Listede olmayan çok kelimeli ifadeler (`bumper cars`, `life jacket`…) ve listede bulunmayan kelimeler etiketsiz kalır.
 - `node scripts/test-kelime.mjs`, `cefr` alanının yalnız `A1`, `A2`, `B1` alabildiğini denetler.
 
@@ -147,11 +146,29 @@ python3 scripts/cefr-ekle.py --kuru   # yalnız sayar
 
 ### Görseller
 
-Flux görselleri `img/kelime/<id>.webp` (384×384) olarak eklenir ve `img/kelime/index.json` (`{"<id>": "img/kelime/<id>.webp"}`) yazılır. Dizinde olan kelime görselini, olmayan emojisini gösterir. `node scripts/test-kelime.mjs` bankayı, görsel dizinini ve mantığı denetler.
+Kart görselleri **yalnız onaylı sembol setlerinden** gelir ve **her biri gözle doğrulanır**; gerçek fotoğraf ve bizim ürettiğimiz (Flux vb.) görsel kullanılmaz. Görsel kelimenin anlamını 8–9 yaşındaki bir çocuğa açıkça göstermiyorsa (soyut kelimeler: *comedy, idea, because, important*; ay ve gün adları; aynı gruptaki başka kelimeyle karışan görsel) kelime **görselsiz** kalır: emoji ya da "yakın" bir resim de gösterilmez, kelime yalnız yazılı/sesli sorularda çıkar. Yanıltıcı bir görsel, görselsiz karttan kötüdür (ör. eskiden *comedy* kartında gülen yüz emojisi vardı; o komediyi değil gülmeyi gösteriyordu).
 
-Flux'la üretilmeyen ya da Flux görseli kelimeyi anlatmayan kelimelerde hazır **ARASAAC** piktogramı kullanılır: seçim `flux-paketi/arasaac-secim.json` (kelime → piktogram no), kurulum `python3 flux-paketi/arasaac.py` (indirir, beyaz zeminli 384 webp yazar, `index.json`'u yeniler). Yeni ders gelince önce ARASAAC'ta bakılır (`https://api.arasaac.org/api/pictograms/en/search/<kelime>`), yanlış anlam çıkarsa (ör. *lens* → göz merceği) emoji kalır ya da Flux üretilir.
+- Kararlar: `kelime/content/gorsel-secim.json`, kelime başına bir satır: `{"<id>": {"kaynak", "ref", "karar", "not", "onceki"}}`.
+  - `karar`: `uygun` (eski görsel gözle doğrulandı), `degis` (yeni görsel seçildi, gözle doğrulandı), `yok` (görselsiz; `not` alanında neden), `bekliyor` (otomatik aday, gözle doğrulanmadı: **gösterilmez**).
+  - `kaynak`/`ref`: `arasaac` + piktogram no, `mulberry` + `EN/<ref>.svg` adı, `openmoji` + hexcode. `onceki`: değişen kaydın eski görseli (`flux` ya da `arasaac:<no>`).
+- Kurulum: `python3 scripts/kelime-gorsel.py kur` (Pillow; Mulberry için `cairosvg` ya da `rsvg-convert`): `uygun`/`degis` kayıtlarının görselini kaynaktan indirir, beyaz zeminli **384×384 webp** yazar (`img/kelime/<id>.webp`), diğer kelimelerin webp'sini siler ve `img/kelime/index.json`'u (`{"<id>": "img/kelime/<id>.webp"}`) yeniden yazar. İndirmeler `~/.cache/gulce-evren/kelime-gorsel/` altında tutulur, depoya girmez.
+- Uygulama yalnız `index.json`'daki kelimeye resim koyar (`K.hasPic`); dizinde olmayan kelime resimli soru türüne (dinle-resmi bul, resme bak-seç) girmez, resimli soruda yanlış şıklar da yalnız resimli kelimelerden seçilir. Kelime defterinde görselsiz kelimenin yanında yalnız baş harfi durur.
+- `node scripts/test-kelime.mjs` denetler: her kelimenin kaydı var; gösterilen her görselin kaydı `uygun`/`degis` ve kaynağı arasaac/mulberry/openmoji; Flux kaydı yok; `yok`/`bekliyor` görsel gösterilmez; iki kelime aynı görseli paylaşmaz; dizinde olmayan dosya yok; kullanılan her kaynak `.credit` satırında lisansıyla anılıyor; görselsiz kelimeler hiçbir yörüngede resimli soruya girmiyor.
 
-> Piktogramlar: Sergio Palao. Kaynak: ARASAAC (https://arasaac.org). Lisans: CC BY-NC-SA 4.0. Sahibi: Gobierno de Aragón (İspanya). Ticari olmayan kullanım içindir.
+#### Yeni kelimede görsel (20:41 Novakid rutini dahil)
+
+1. Kelimeyi `kelimeler.json`'a ekle, sonra `python3 scripts/kelime-gorsel.py denetle` (kaydı olmayanları listeler).
+2. `python3 scripts/kelime-gorsel.py aday <id> [<id> ...]` (gerekirse `--sorgu "roller coaster,big dipper"`): ARASAAC (`api.arasaac.org/api/pictograms/en/bestsearch|search/<kelime>`), Mulberry (ad eşleşmesi) ve OpenMoji (ad/etiket eşleşmesi) adaylarını getirir, kodlu bir **temas tablosu PNG'si** yazar ve kaydı olmayan kelimeye ilk adayla `bekliyor` kaydı açar. `bekliyor` kelime gösterilmez; test geçer, kelime yazılı sorularda çalışır.
+3. **Tabloya gözle bak.** Görsel anlamı çocuğa açıkça gösteriyor ve aynı gruptaki bir kelimeyle karışmıyorsa `python3 scripts/kelime-gorsel.py onayla <id> <kod>` (ör. `A2`, `M1`, `O1`); göstermiyorsa `python3 scripts/kelime-gorsel.py yok <id> --not "neden"`. Öncelik: ARASAAC → Mulberry → OpenMoji (OpenMoji yalnız nesnenin kendisini birebir gösteriyorsa).
+4. `python3 scripts/kelime-gorsel.py kur`, `node scripts/test-kelime.mjs`, `sw.js` VERSION artır.
+
+Görseli gözle doğrulayamayan otomatik bir akış (ör. görüntüye bakamayan rutin) 2. adımda durur: kelime `bekliyor` kalır ve görselsiz çalışır; onay kurucuya ya da bir sonraki el ile çalışmaya bırakılır. Otomatik akış `onayla` çalıştırmaz.
+
+> Görsel kaynakları ve lisansları (resmî sayfalardan doğrulandı, 12 Aralık 2026):
+> - **ARASAAC** piktogramları: yazar Sergio Palao, sahibi Gobierno de Aragón (İspanya), kaynak https://arasaac.org. Lisans **CC BY-NC-SA 4.0** (arasaac.org kullanım koşulları; sitedeki lisans bağlantısı `creativecommons.org/licenses/by-nc-sa/4.0`). Ticari olmayan kullanım içindir; türev aynı lisansla paylaşılır; yazar, sahip, kaynak ve lisans anılır.
+> - **Mulberry Symbols**: © 2018-2026 Steve Lee (tasarım Garry Paxton), https://mulberrysymbols.org. Lisans **CC BY-SA 4.0** (resmî depo `github.com/mulberrysymbols/mulberry-symbols`, `LICENSE.txt` ve site metni `docs/README.md`). Önerilen atıf: "Mulberry Symbols by Steve Lee are licenced under CC BY-SA 4.0".
+> - **OpenMoji** (sürüm 17.0.0): https://openmoji.org, lisans **CC BY-SA 4.0** (openmoji.org/faq). Önerilen atıf: "All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0".
+> - Değişiklik: görseller yeniden boyutlandırılıp 384 px beyaz zemine yerleştirildi (webp). Atıf kelime sayfasının altındaki `.credit` satırındadır.
 
 ## Ses ve kelime oyunları (`ses/`)
 

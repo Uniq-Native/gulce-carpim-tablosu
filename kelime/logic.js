@@ -27,6 +27,8 @@
   /* Türler:
      listenPic  dinle, doğru resmi bul      (resim gerekir)
      picWord    resme bak, İngilizcesini seç (resim gerekir)
+     Resim yalnız img/kelime/index.json'daki onaylı görseldir (kelime/content/gorsel-secim.json: uygun/degis);
+     emoji ya da yakın bir görsel yerine geçmez. Görselsiz kelime yalnız yazılı/sesli türlerde çıkar.
      listenTr   dinle, anlamını seç         (resimsiz kelimeler)
      trWord     Türkçesini oku, İngilizcesini seç
      spell      harfleri sıraya diz         (tek kelime, en çok 9 harf)
@@ -60,7 +62,7 @@
   var NOVA_GROUP = "nova-tekrar";
   function novaGroup(kelimeler) {
     var words = (kelimeler || []).filter(function (w) { return w && /^nova-[a-z0-9-]+$/.test(w.id || "") && w.en && w.tr; })
-      .map(function (w) { return { id: w.id, en: w.en, tr: w.tr, ex: w.ex || "", emoji: "", flux: false }; });
+      .map(function (w) { return { id: w.id, en: w.en, tr: w.tr, ex: w.ex || "" }; });
     if (!words.length) return null;
     return { id: NOVA_GROUP, title: "Review from Nova", titleTr: "Nova'dan tekrar", source: "nova", words: words };
   }
@@ -77,7 +79,7 @@
     groups.forEach(function (g, gi) {
       g.words.forEach(function (w) {
         if (byId[w.id]) return;
-        var x = { id: w.id, en: w.en, tr: w.tr, emoji: w.emoji || "", ex: w.ex || "", flux: w.flux !== false, cefr: w.cefr || "",
+        var x = { id: w.id, en: w.en, tr: w.tr, ex: w.ex || "", cefr: w.cefr || "",
           group: g.id, groupTr: g.titleTr, order: gi, tier: tier(g) };
         words.push(x); byId[x.id] = x;
       });
@@ -85,8 +87,8 @@
     return { groups: groups, words: words, byId: byId };
   }
 
-  /* resim: Flux görseli (img/kelime/index.json) ya da emoji */
-  function hasPic(w, images) { return !!(images && images[w.id]) || !!w.emoji; }
+  /* resim: yalnız onaylı sembol görseli (img/kelime/index.json); emoji resim sayılmaz */
+  function hasPic(w, images) { return !!(w && images && images[w.id]); }
   function canSpell(w) { return /^[a-z]{3,9}$/i.test(w.en); }
 
   function state(data, id) {
@@ -139,7 +141,7 @@
     });
   }
 
-  /* Yörüngeye göre soru türü. images: resim dizini (yoksa emoji sayılır). */
+  /* Yörüngeye göre soru türü. images: resim dizini; dizinde olmayan kelime görselsizdir. */
   function pickType(w, s, images, rnd) {
     rnd = rnd || Math.random;
     var box = s ? s.box : 0, pic = hasPic(w, images), opts;
@@ -150,11 +152,11 @@
     return opts[Math.floor(rnd() * opts.length)];
   }
 
-  /* Yanlış şıklar: aynı gruptan önce, aynı emojiyi taşıyan kelime asla. */
+  /* Yanlış şıklar: aynı gruptan önce; resimli soruda yalnız resimli kelimeler. */
   function distractors(lib, w, n, needPic, images, rnd) {
     var ok = function (x) {
       if (x.id === w.id || x.en.toLowerCase() === w.en.toLowerCase() || x.tr === w.tr) return false;
-      if (needPic) return hasPic(x, images) && !(x.emoji && x.emoji === w.emoji);
+      if (needPic) return hasPic(x, images);
       return true;
     };
     var same = shuffle(lib.words.filter(function (x) { return x.group === w.group && ok(x); }), rnd);

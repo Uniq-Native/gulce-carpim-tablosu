@@ -1,6 +1,6 @@
 // Kelime Kâşifi: kelime bankası denetimi ve mantık testleri. node scripts/test-kelime.mjs
 import { createRequire } from "node:module";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
@@ -12,6 +12,8 @@ const Nv = require(join(root, "shared", "nova.js"));
 const bank = JSON.parse(readFileSync(join(root, "kelime", "content", "kelimeler.json"), "utf8"));
 const imgIndex = join(root, "img", "kelime", "index.json");
 const images = existsSync(imgIndex) ? JSON.parse(readFileSync(imgIndex, "utf8")) : {};
+const secimYol = join(root, "kelime", "content", "gorsel-secim.json");
+const secim = existsSync(secimYol) ? JSON.parse(readFileSync(secimYol, "utf8")) : {};
 
 /* ---------- kelime bankası ---------- */
 const dersler = JSON.parse(readFileSync(join(root, "dersler", "content", "dersler.json"), "utf8"));
@@ -47,14 +49,55 @@ for (const g of bank.groups || []) {
     if (!w.tr || /[<>]|https?:/i.test(w.tr)) err(ww, "tr gerekli, bağlantı/HTML olamaz");
     if (w.ex != null && (typeof w.ex !== "string" || /[<>]|https?:/i.test(w.ex) || w.ex.split(/\s+/).length > 14)) err(ww, "ex en çok 14 kelimelik düz cümle olmalı");
     if (w.ex && !new RegExp("\\b" + w.en.split(" ")[0].replace(/[-']/g, ".") , "i").test(w.ex)) err(ww, "ex kelimeyi içermeli");
-    if (w.emoji != null && (typeof w.emoji !== "string" || w.emoji.length > 8)) err(ww, "emoji tek bir emoji olmalı");
-    if (w.flux != null && typeof w.flux !== "boolean") err(ww, "flux true/false olmalı");
+    if (w.emoji != null || w.flux != null) err(ww, "emoji/flux alanı kullanılmıyor; görsel kararı kelime/content/gorsel-secim.json'da (scripts/kelime-gorsel.py)");
     if (w.cefr != null && !["A1", "A2", "B1"].includes(w.cefr)) err(ww, "cefr yalnız A1, A2 ya da B1 olabilir (seviyesi yoksa alan yazılmaz; scripts/cefr-ekle.py)");
   }
 }
 for (const [id, p] of Object.entries(images)) {
   if (!wids.has(id)) err("img/kelime/index.json", id + " kelime bankasında yok");
   if (!/^img\/kelime\/[a-z0-9-]+\.(webp|png|jpg)$/.test(p) || !existsSync(join(root, p))) err("img/kelime/index.json", id + " yolu geçersiz: " + p);
+}
+
+/* ---------- görsel kararları (kelime/content/gorsel-secim.json) ----------
+   Her kelimenin kaydı olmalı; gösterilen görsel yalnız gözle doğrulanmış (uygun/degis) onaylı kaynaktan gelir.
+   Flux ya da başka üretilmiş görsel yok; bekliyor/yok kayıtları gösterilmez. */
+const KAYNAK = { arasaac: (r) => Number.isInteger(r) && r > 0, mulberry: (r) => typeof r === "string" && /^[A-Za-z0-9_,.'()-]+$/.test(r),
+  openmoji: (r) => typeof r === "string" && /^[0-9A-F]{4,6}(-[0-9A-F]{4,6})*$/.test(r) };
+const KARAR = ["uygun", "degis", "yok", "bekliyor"];
+const gosterilen = new Set(), refler = new Map();
+if (!existsSync(secimYol)) err("gorsel-secim.json", "dosya yok");
+for (const id of wids) if (!secim[id]) err("gorsel-secim.json", id + " için kayıt yok (python3 scripts/kelime-gorsel.py aday " + id + ")");
+for (const [id, r] of Object.entries(secim)) {
+  if (id.startsWith("_")) continue;
+  const ww = "gorsel-secim.json/" + id;
+  if (!wids.has(id)) { err(ww, "kelime bankasında yok"); continue; }
+  if (!r || !KARAR.includes(r.karar)) { err(ww, "karar yalnız " + KARAR.join(", ")); continue; }
+  if (/flux/i.test(JSON.stringify([r.kaynak, r.ref]))) err(ww, "Flux kaynaklı görsel kullanılmaz");
+  if (r.karar === "uygun" || r.karar === "degis") {
+    if (!KAYNAK[r.kaynak]) err(ww, "kaynak yalnız " + Object.keys(KAYNAK).join(", "));
+    else if (!KAYNAK[r.kaynak](r.ref)) err(ww, "ref geçersiz: " + r.ref);
+    const k = r.kaynak + ":" + r.ref;
+    if (refler.has(k)) err(ww, "aynı görsel " + refler.get(k) + " kelimesinde de var (iki kelime aynı resimle ayırt edilemez)");
+    refler.set(k, id);
+    gosterilen.add(id);
+    if (!images[id]) err(ww, "onaylı görsel img/kelime/index.json'da yok (python3 scripts/kelime-gorsel.py kur)");
+  } else {
+    if (images[id]) err(ww, r.karar + " kaydı gösterilemez ama img/kelime/index.json'da var");
+    if (r.karar === "yok" && (r.kaynak != null || r.ref != null)) err(ww, "yok kaydında kaynak/ref olmaz");
+    if (r.karar === "yok" && !r.not) err(ww, "yok kaydında not (neden) yazılmalı");
+  }
+}
+for (const id of Object.keys(images)) if (!gosterilen.has(id)) err("img/kelime/index.json", id + " için uygun/degis kaydı yok");
+for (const f of readdirSync(join(root, "img", "kelime"))) {
+  if (f === "index.json") continue;
+  const id = f.replace(/\.(webp|png|jpg)$/, "");
+  if (!images[id]) err("img/kelime/" + f, "dizinde olmayan dosya (python3 scripts/kelime-gorsel.py kur siler)");
+}
+{
+  const kh = readFileSync(join(root, "kelime", "index.html"), "utf8");
+  const ad = { arasaac: /ARASAAC[\s\S]*CC BY-NC-SA 4\.0/, mulberry: /Mulberry Symbols[\s\S]*CC BY-SA 4\.0/, openmoji: /OpenMoji[\s\S]*CC BY-SA 4\.0/ };
+  const kullanilan = new Set([...gosterilen].map((id) => secim[id].kaynak));
+  for (const k of kullanilan) if (ad[k] && !ad[k].test(kh)) err("kelime/index.html", k + " görseli kullanılıyor ama .credit satırında lisansıyla anılmıyor");
 }
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 
@@ -91,7 +134,7 @@ ok(lib.groups[0].lesson >= (lib.groups[1].lesson || lib.groups[1].period), "en y
   const ng = K.novaGroup(kayit.kelimeler.concat([{ id: "kotu id", en: "x", tr: "y" }, { id: "nova-eksik", en: "x" }]));
   ok(ng && ng.source === "nova" && ng.id === K.NOVA_GROUP && ng.titleTr === "Nova'dan tekrar" && ng.words.length === 5, "Nova grubu: source nova, geçersizler ayıklanır");
   for (const w of ng.words) {
-    ok(/^nova-[a-z0-9]+(-[a-z0-9]+)*$/.test(w.id) && /^[A-Za-z][A-Za-z ' -]*$/.test(w.en) && w.tr && !w.emoji && w.flux === false, "Nova kelimesi geçerli ve görselsiz: " + w.id);
+    ok(/^nova-[a-z0-9]+(-[a-z0-9]+)*$/.test(w.id) && /^[A-Za-z][A-Za-z ' -]*$/.test(w.en) && w.tr && !K.hasPic(w, images), "Nova kelimesi geçerli ve görselsiz: " + w.id);
     if (w.ex) ok(new RegExp("\\b" + w.en.split(" ")[0], "i").test(w.ex), "Nova örnek cümlesi kelimeyi içerir: " + w.id);
   }
   const lib2 = K.flatten(bank, [ng]);
@@ -205,9 +248,23 @@ for (let seed = 1; seed <= 200; seed++) {
       ok(ds.length === 3, "3 yanlış şık: " + w.id);
       ok(new Set(ds.map((x) => x.id)).size === 3 && !ds.some((x) => x.id === w.id), "şıklar farklı");
       ok(!ds.some((x) => x.tr === w.tr), "aynı anlamda şık yok");
-      if (needPic) ok(ds.every((x) => K.hasPic(x, images) && !(x.emoji && x.emoji === w.emoji)), "resimli şıklar ayırt edilir: " + w.id);
+      if (needPic) ok(ds.every((x) => K.hasPic(x, images)), "resimli şıklar resimli kelimelerden: " + w.id);
     }
   }
+}
+
+// görselsiz kelimeler (yok/bekliyor ve Nova) hiçbir yörüngede resimli soru türüne girmez; emoji resim sayılmaz
+{
+  const gorselsiz = lib.words.filter((w) => !K.hasPic(w, images));
+  ok(gorselsiz.length > 0 && gorselsiz.every((w) => ["yok", "bekliyor"].includes(secim[w.id].karar)), "görselsiz kelimelerin kaydı yok/bekliyor: " + gorselsiz.length);
+  ok(!K.hasPic({ id: "x-yok", emoji: "😂" }, images), "emoji resim sayılmaz");
+  const r = rng(11);
+  for (const w of gorselsiz) for (let box = 0; box <= K.BOXES; box++) for (let i = 0; i < 12; i++) {
+    const t = K.pickType(w, box ? { box } : null, images, r);
+    ok(t !== "listenPic" && t !== "picWord", "görselsiz kelime resimli soruda değil: " + w.id + " " + t);
+  }
+  const resimli = lib.words.filter((w) => K.hasPic(w, images));
+  ok(resimli.length === Object.keys(images).length, "her görsel bir kelimede");
 }
 
 // harf dizme
@@ -228,4 +285,5 @@ ok(K.heardMatch("dolphin", "Dolphins"), "çoğul");
 ok(!K.heardMatch("owl", "bowl"), "başka kelime");
 ok(K.heardMatch("comb", "come"), "comb ~ come");
 
-console.log("Kelime Kâşifi: " + wids.size + " kelime, " + gids.size + " grup, " + Object.keys(images).length + " görsel; " + n + " test geçti");
+console.log("Kelime Kâşifi: " + wids.size + " kelime, " + gids.size + " grup, " + Object.keys(images).length + " görsel (" +
+  KARAR.map((k) => k + " " + Object.values(secim).filter((r) => r && r.karar === k).length).join(", ") + "); " + n + " test geçti");
