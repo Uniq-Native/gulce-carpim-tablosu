@@ -1,4 +1,4 @@
-/* Konuşma Kapsülü ses işçileri (AudioWorklet).
+/* Captain Nova Konuşma Atölyesi ses işçileri (AudioWorklet).
    - "mikrofon": bağlamın hızındaki sesi 16 kHz'e indirir, 100 ms'lik 16-bit PCM parçalar yollar (+ ses düzeyi).
    - "oynatici": 24 kHz model sesini sıraya alır, bağlamın hızına çevirerek takılmadan çalar.
      "temizle" mesajı (araya girme) sıradaki her şeyi atar. Çalma başlayınca/bitince haber verir. */

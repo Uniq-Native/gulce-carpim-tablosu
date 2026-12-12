@@ -111,3 +111,13 @@ h2 { font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: va
   .slot.wide { min-width: 70px; }
   .hero .key { width: 100%; }
 }
+
+/* Ekrana sığma (shared/ui.css .screen.fit): kelime, harf kartları ve düğmeler pencere yüksekliğine göre küçülür */
+#quiz .ask-en { font-size: clamp(18px, min(2.6vw, 3vh), 26px); }
+#quiz .listenbig { width: clamp(60px, 10vh, 96px); height: clamp(60px, 10vh, 96px); font-size: clamp(26px, 4.4vh, 40px); }
+#quiz .masked { font-size: clamp(32px, min(8vw, 8vh), 64px); }
+#quiz .opt { padding: clamp(8px, 1.8vh, 18px) 10px; font-size: clamp(19px, 3vh, 24px); min-height: clamp(48px, 8vh, 72px); }
+#quiz .opts.letters4 .opt { font-size: clamp(26px, min(6vw, 5.4vh), 44px); padding: clamp(8px, 1.6vh, 16px) 6px; min-height: clamp(52px, 9vh, 84px); }
+#quiz .slot { height: clamp(48px, 8vh, 68px); font-size: clamp(26px, 4.4vh, 34px); }
+#quiz .tile { height: clamp(48px, 8vh, 66px); font-size: clamp(24px, 4vh, 30px); }
+#quiz .flashword { font-size: clamp(44px, min(12vw, 13vh), 110px); padding: clamp(8px, 2.4vh, 24px) 0; }

@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "homeOrder": ["konusma", "kelime", "okuma", "bilsem", "ses", "ingilizce", "carpim", "bolme", "hikaye", "fen"],
   "subjects": [
     {
       "id": "matematik",
@@ -86,7 +87,7 @@
         {
           "id": "konusma",
           "href": "konusma/",
-          "title": "Konuşma Kapsülü",
+          "title": "Captain Nova Konuşma Atölyesi",
           "text": "Kaptan Nova ile İngilizce sesli sohbet: konuş, dinle, cevap ver.",
           "glyph": "🎙️",
           "color": "sky",
@@ -104,7 +105,7 @@
           "id": "okuma",
           "href": "okuma/",
           "title": "Okuma köşesi",
-          "text": "İngilizce resimli hikâyeler: oku, dinle, bitir.",
+          "text": "İngilizce resimli hikâyeler: sen sesli oku, Kaptan Nova dinlesin.",
           "glyph": "📖",
           "color": "amber",
           "image": "img/moduller/okuma.webp",

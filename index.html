@@ -50,11 +50,11 @@ body {
            calc(env(safe-area-inset-bottom) + 16px) calc(env(safe-area-inset-left) + var(--pad));
 }
 
-/* Üst şerit: marka + selam solda, bugünün durumu sağda */
-header { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 18px); flex: 1 1 320px; min-width: 0; }
-.logo { position: relative; flex: none; width: clamp(62px, 7.5vw, 82px); height: clamp(62px, 7.5vw, 82px); border-radius: 50%;
-  display: grid; place-items: center; color: #2A1E00; font-family: var(--num); font-weight: 800; font-size: clamp(30px, 4vw, 40px);
+/* Üst şerit: marka + selam solda, günün bilgisi sağda (dar ekranda altta) */
+header { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
+.brand { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 18px); flex: 1 1 0; min-width: 0; }
+.logo { position: relative; flex: none; width: clamp(56px, 7vw, 82px); height: clamp(56px, 7vw, 82px); border-radius: 50%;
+  display: grid; place-items: center; color: #2A1E00; font-family: var(--num); font-weight: 800; font-size: clamp(28px, 3.8vw, 40px);
   background: radial-gradient(circle at 35% 30%, #FFF1C2 0%, var(--star) 45%, var(--star-deep) 100%);
   box-shadow: 0 0 0 6px rgba(255,209,102,.10), 0 0 34px rgba(255,209,102,.35); }
 .logo::after { content: ""; position: absolute; left: -16%; right: -16%; top: 58%; height: 22%; border-radius: 50%;
@@ -63,63 +63,57 @@ header { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); flex
 h1 { margin: 2px 0 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.02em; line-height: 1.1; }
 .date { color: var(--muted); font-size: clamp(14px, 1.6vw, 17px); margin-top: 4px; }
 
-.today { display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; border-radius: 24px;
-  background: rgba(255,255,255,.04); border: 1px solid var(--line); }
-.ring { --p: 0; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; flex: none;
-  background: conic-gradient(var(--aurora) calc(var(--p) * 1%), var(--key) 0); }
-.ring b { width: 50px; height: 50px; border-radius: 50%; background: var(--panel); display: grid; place-items: center;
-  font-family: var(--num); font-size: 18px; }
-.today .t1 { font-weight: 800; font-size: 17px; }
-.today .t2 { color: var(--muted); font-size: 14px; margin-top: 3px; }
-.week { display: flex; gap: 5px; margin-top: 8px; }
-.week i { width: 14px; height: 14px; border-radius: 5px; background: var(--key); }
-.week i.on { background: var(--star); box-shadow: 0 0 8px rgba(255,209,102,.55); }
-.week i.now { outline: 2px solid var(--aurora); outline-offset: 2px; }
-.today { background: rgba(22,29,61,.72); backdrop-filter: blur(6px); }
-.today.all { border-color: rgba(94,230,200,.6); background: rgba(94,230,200,.1); }
-
-/* Sırada olan görev ve günün uzay bilgisi */
-.top2 { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 22px); }
-@media (max-width: 860px) { .top2 { grid-template-columns: 1fr; } }
-.hero { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 26px); padding: clamp(16px, 2.6vh, 26px) clamp(16px, 2.4vw, 28px);
-  border-radius: 28px; text-decoration: none; color: inherit; min-height: 150px;
-  background: linear-gradient(115deg, rgba(155,140,255,.30), rgba(94,230,200,.14) 70%), var(--panel);
-  border: 1px solid rgba(155,140,255,.45); box-shadow: 0 6px 0 var(--key-deep), 0 16px 34px rgba(0,0,0,.4); }
-.hero:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--key-deep); }
-.hero .art { width: clamp(84px, 11vw, 124px); flex: none; }
-.hero .k { font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--aurora); }
-.hero .h { font-size: clamp(22px, 3vw, 32px); font-weight: 800; margin: 4px 0 6px; line-height: 1.15; }
-.hero .d { color: var(--muted); font-size: clamp(14px, 1.6vw, 17px); line-height: 1.35; }
-.go { margin-left: auto; flex: none; padding: 16px 26px; border-radius: 999px; font-weight: 800; font-size: clamp(17px, 2vw, 21px);
-  background: var(--star); color: #2A1E00; box-shadow: inset 0 1px 0 #FFF1C2, 0 4px 0 var(--star-deep); }
-.hero.done { background: linear-gradient(115deg, rgba(94,230,200,.22), rgba(255,209,102,.12) 70%), var(--panel); border-color: rgba(94,230,200,.5); }
-.fact { padding: clamp(16px, 2.6vh, 24px) clamp(16px, 2vw, 24px); border-radius: 28px; min-height: 150px; position: relative; overflow: hidden;
-  background: radial-gradient(120% 120% at 100% 0%, rgba(255,209,102,.16), transparent 55%), var(--panel); border: 1px solid var(--line); }
-.fact .k { font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--star); }
-.fact p { margin: 8px 0 0; font-size: clamp(16px, 1.8vw, 19px); line-height: 1.4; }
-.fact .more { margin-top: 10px; border: 0; background: none; color: var(--nova); font: inherit; font-weight: 800; font-size: 14px; padding: 6px 0; cursor: pointer; }
-.fact::after { content: ""; position: absolute; right: -26px; bottom: -26px; width: 90px; height: 90px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #CFC7FF, var(--nova) 60%, #5B4BC4); opacity: .55; }
+/* Günün bilgisi: konu etiketi, bilgi, "Bir tane daha" */
+.fact { flex: 0 1 min(440px, 42vw); min-width: 0; padding: clamp(12px, 1.8vh, 18px) clamp(14px, 1.8vw, 20px); border-radius: 24px;
+  position: relative; overflow: hidden;
+  background: radial-gradient(120% 120% at 100% 0%, rgba(255,209,102,.16), transparent 55%), rgba(22,29,61,.85); border: 1px solid var(--line); }
+.fact .fk { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fact .k { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--star); }
+.fact .konu { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(155,140,255,.22); color: #CFC7FF; }
+.fact p { position: relative; z-index: 1; margin: 6px 0 0; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.38; }
+.fact .more { position: relative; z-index: 1; margin-top: 4px; border: 0; background: none; color: var(--nova); font: inherit; font-weight: 800; font-size: 14px; padding: 6px 0; cursor: pointer; }
+.fact::after { content: ""; position: absolute; right: -26px; bottom: -26px; width: 80px; height: 80px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #CFC7FF, var(--nova) 60%, #5B4BC4); opacity: .45; }
+@media (max-width: 700px) {
+  header { flex-direction: column; align-items: stretch; }
+  .fact { flex: none; }
+}
 .section { font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: -4px; }
 
-/* Uygulama kutucukları: hepsi yan yana, tablette tek ekranda */
+/* Uygulama kutucukları: sayfanın ana öğesi; tablette ilk bakışta hepsi görünür */
 .tiles { display: grid; gap: clamp(12px, 2vw, 22px); align-content: start;
-  grid-template-columns: repeat(auto-fill, minmax(clamp(128px, 17vw, 220px), 1fr)); }
+  grid-template-columns: repeat(auto-fill, minmax(clamp(132px, 19vw, 240px), 1fr)); }
+/* Yatay tablet: 5 sütun, bütün kartlar iki sırada ilk bakışta görünür */
+@media (orientation: landscape) and (min-width: 1000px) { .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* Alçak yatay ekran (telefon yatay): kartlar küçülür, ilk sıra hemen görünür */
+@media (orientation: landscape) and (max-height: 500px) {
+  body { gap: 8px; padding-top: calc(env(safe-area-inset-top) + 10px); }
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .tile { gap: 6px; padding: 10px 8px; }
+  .tile .art { width: 48px; }
+  .tile .subj { display: none; }
+  .logo { width: 48px; height: 48px; font-size: 24px; }
+  h1 { font-size: 24px; }
+  .date { display: none; }
+  .fact { padding: 8px 14px; }
+  .fact p { font-size: 14px; margin-top: 2px; }
+  .fact .more { padding: 2px 0; }
+}
 .tile {
   --c: var(--lime);
-  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
-  padding: clamp(16px, 2.4vh, 22px) 12px clamp(14px, 2vh, 18px); border-radius: 26px; text-decoration: none; color: inherit;
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: clamp(6px, 1.3vh, 10px);
+  padding: clamp(10px, 2.2vh, 22px) 12px clamp(10px, 1.8vh, 18px); border-radius: 26px; text-decoration: none; color: inherit;
   background: linear-gradient(180deg, rgba(30,39,80,.92), rgba(22,29,61,.92)); border: 1px solid var(--line);
   box-shadow: 0 6px 0 var(--key-deep), 0 14px 28px rgba(0,0,0,.4); transition: transform .08s, box-shadow .08s;
 }
 .tile:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--key-deep), 0 6px 14px rgba(0,0,0,.32); }
 .tile.next { border-color: var(--c); box-shadow: 0 6px 0 var(--key-deep), 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent), 0 14px 28px rgba(0,0,0,.32); }
-.art { width: clamp(76px, 10vw, 112px); aspect-ratio: 1; border-radius: 28%; display: grid; place-items: center; overflow: hidden;
+.art { width: clamp(64px, min(11vw, 11.5vh), 128px); aspect-ratio: 1; border-radius: 28%; display: grid; place-items: center; overflow: hidden;
   background: var(--c); color: var(--ink); font-family: var(--num); font-weight: 800; font-size: clamp(36px, 5vw, 54px);
   box-shadow: inset 0 -6px 0 rgba(0,0,0,.16); }
 .art img { width: 100%; height: 100%; object-fit: cover; }
 .name { font-weight: 800; font-size: clamp(16px, 1.8vw, 20px); line-height: 1.2; }
-.subj { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: -4px; }
+.subj { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: -2px; }
 .state { margin-top: auto; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--faint); }
 .state.done { background: var(--aurora); border-color: var(--aurora); color: var(--ink); }
 .state.todo { color: var(--star); border-color: rgba(255,209,102,.55); background: rgba(255,209,102,.1); }
@@ -136,6 +130,7 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
 <script src="shared/bulut-ayar.js"></script>
 <script src="shared/bulut.js"></script>
 <script src="shared/gulce.js"></script>
+<script src="shared/bilgi.js"></script>
 </head>
 <body>
 <header>
@@ -147,19 +142,8 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
       <div class="date" id="date"></div>
     </div>
   </div>
-  <div class="today" id="today">
-    <div class="ring" id="ring"><b id="ringText">0/0</b></div>
-    <div>
-      <div class="t1" id="todayLine">Bugünün görevleri</div>
-      <div class="t2" id="weekLine"></div>
-      <div class="week" id="week"></div>
-    </div>
-  </div>
+  <div class="fact" id="fact" aria-live="polite" hidden><div class="fk"><span class="k">Günün bilgisi</span><span class="konu" id="factKonu"></span></div><p id="factText"></p><button class="more" id="factMore" type="button">Bir tane daha</button></div>
 </header>
-<section class="top2">
-  <a class="hero" id="hero" hidden></a>
-  <div class="fact" id="fact" hidden><div class="k">Günün uzay bilgisi</div><p id="factText"></p><button class="more" id="factMore" type="button">Bir tane daha</button></div>
-</section>
 <div class="section">Uygulamalar</div>
 <main class="tiles" id="tiles"></main>
 <footer id="foot">İlerleme sadece bu tablette saklanır.</footer>
@@ -183,11 +167,23 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  function render(reg) {
-    var tiles = document.getElementById("tiles"), done = 0, total = 0, days = {}, firstTodo = null, nextMod = null;
-    tiles.textContent = "";
+  /* Ana sayfa tek düz liste: sıra modules.json "homeOrder" dizisinden (yeni modülü başa koymak için id'sini dizinin
+     başına yazmak yeter). Dizide olmayan modüller sona, "yakında" kartları her zaman en sona düşer. Konu adı kartta kalır. */
+  function homeList(reg) {
+    var list = [], order = reg.homeOrder || [];
     (reg.subjects || []).forEach(function (sub) {
-      (sub.modules || []).forEach(function (m) {
+      (sub.modules || []).forEach(function (m) { list.push({ m: m, sub: sub, i: list.length }); });
+    });
+    function rank(x) { var r = order.indexOf(x.m.id); return (x.m.soon ? 1e6 : 0) + (r < 0 ? 1e3 + x.i : r); }
+    return list.sort(function (a, b) { return rank(a) - rank(b); });
+  }
+
+  function render(reg) {
+    var tiles = document.getElementById("tiles"), firstTodo = null;
+    tiles.textContent = "";
+    homeList(reg).forEach(function (x) {
+      var m = x.m, sub = x.sub;
+      {
         var t = el(m.soon ? "div" : "a", "tile" + (m.soon ? " soon" : ""));
         t.style.setProperty("--c", COLORS[m.color] || COLORS.lime);
         t.appendChild(makeArt(m));
@@ -200,11 +196,9 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
           t.href = G.withKid(m.href);
           var st = G.store.get(m.progressKey, null) || {};
           var sessions = Array.isArray(st.sessions) ? st.sessions : [];
-          sessions.forEach(function (x) { if (x && x.date) days[x.date] = 1; });
           if (m.daily !== false) {
-            total++;
             var today = G.doneOn(sessions, G.today()), streak = G.dayStreak(sessions);
-            if (today) done++; else if (!firstTodo) { firstTodo = t; nextMod = m; }
+            if (!today && !firstTodo) firstTodo = t;
             t.appendChild(el("span", "state " + (today ? "done" : "todo"), today ? "Bugün tamam ✓" : "Sırada"));
             if (streak > 1) t.appendChild(el("span", "streak", streak + " gün"));
           } else {
@@ -212,26 +206,9 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
           }
         }
         tiles.appendChild(t);
-      });
+      }
     });
     if (firstTodo) firstTodo.classList.add("next");
-    renderHero(nextMod, total);
-
-    var all = total > 0 && done === total;
-    document.getElementById("ring").style.setProperty("--p", total ? Math.round(done / total * 100) : 0);
-    document.getElementById("ringText").textContent = done + "/" + total;
-    document.getElementById("todayLine").textContent = all ? "Bugün hepsi tamam!" : "Bugünün görevleri";
-    document.getElementById("today").classList.toggle("all", all);
-
-    var week = document.getElementById("week"), count = 0, d = new Date();
-    week.textContent = "";
-    for (var i = 6; i >= 0; i--) {
-      var day = G.dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - i));
-      var on = !!days[day]; if (on) count++;
-      var b = el("i", (on ? "on" : "") + (i === 0 ? " now" : "")); b.title = day; week.appendChild(b);
-    }
-    var streakAll = G.dayStreak(Object.keys(days).map(function (k) { return { date: k }; }));
-    document.getElementById("weekLine").textContent = "Son 7 günde " + count + " gün" + (streakAll > 1 ? " · " + streakAll + " gün üst üste" : "");
   }
 
   function makeArt(m) {
@@ -246,37 +223,18 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
     return art;
   }
 
-  /* Büyük kart: bugün sırada olan görev ya da "hepsi tamam" */
-  function renderHero(m, total) {
-    var hero = document.getElementById("hero"); hero.textContent = ""; hero.hidden = !total;
-    if (!total) return;
-    var box = el("div");
-    if (m) {
-      hero.className = "hero"; hero.href = G.withKid(m.href);
-      hero.appendChild(makeArt(m));
-      box.appendChild(el("div", "k", "Sırada"));
-      box.appendChild(el("div", "h", m.title));
-      box.appendChild(el("div", "d", m.text || ""));
-      hero.appendChild(box);
-      hero.appendChild(el("span", "go", "Başla"));
-    } else {
-      hero.className = "hero done"; hero.removeAttribute("href");
-      box.appendChild(el("div", "k", "Bugünün görevleri"));
-      box.appendChild(el("div", "h", "Hepsi tamam, harikasın!"));
-      box.appendChild(el("div", "d", "İstersen aşağıdan bir uygulama seçip serbest çalışabilirsin."));
-      hero.appendChild(box);
-    }
-  }
-
-  /* Günün uzay bilgisi: content/uzay.json, her gün sıradaki bilgi */
-  fetch("content/uzay.json", { cache: "no-cache" })
+  /* Günün bilgisi: content/bilgi.json (10 konu), shared/bilgi.js konuları karıştırır; aynı konu arka arkaya gelmez */
+  fetch("content/bilgi.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
-      var facts = (data && data.facts) || []; if (!facts.length) return;
-      var d = new Date(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % facts.length;
-      var show = function () { document.getElementById("factText").textContent = facts[n]; };
+      var B = window.GulceBilgi, liste = B.sirala(data), n = B.gunun(liste);
+      if (n < 0) return;
+      var show = function () {
+        document.getElementById("factKonu").textContent = liste[n].konu || "";
+        document.getElementById("factText").textContent = liste[n].text;
+      };
       show(); document.getElementById("fact").hidden = false;
-      document.getElementById("factMore").onclick = function () { n = (n + 1) % facts.length; show(); };
+      document.getElementById("factMore").onclick = function () { n = B.sonraki(liste, n); show(); };
     }).catch(function () {});
 
   fetch("modules.json", { cache: "no-cache" })

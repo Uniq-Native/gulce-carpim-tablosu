@@ -20,7 +20,7 @@
     { key: "gulce.ses", ad: "Ses ve kelime oyunları", birim: "soru" },
     { key: "gulce.bilsem", ad: "BİLSEM denemesi", birim: "soru" },
     { key: "gulce.okuma", ad: "Okuma köşesi", birim: "hikâye" },
-    { key: "gulce.konusma", ad: "Konuşma Kapsülü", birim: "sohbet" }
+    { key: "gulce.konusma", ad: "Captain Nova Konuşma Atölyesi", birim: "sohbet" }
   ];
   var SEVIYELER = ["A1", "A2", "B1"];
   var OGRENILDI_KUTU = 4;   // kelime/logic.js LEARNED_BOX ile aynı

@@ -1,0 +1,650 @@
+{
+  "schema": 1,
+  "title": "Günün bilgisi",
+  "konular": [
+    "Uzay",
+    "Hayvanlar",
+    "İnsan vücudu",
+    "Doğa ve dünya",
+    "Bilim",
+    "Matematik",
+    "Tarih",
+    "Bitkiler",
+    "Okyanus",
+    "İcatlar"
+  ],
+  "facts": [
+    {
+      "konu": "Uzay",
+      "text": "Güneş'ten çıkan ışık Dünya'ya yaklaşık 8 dakikada ulaşır."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Venüs'te bir gün, bir yıldan daha uzun sürer: kendi çevresinde dönmesi, Güneş'in çevresini dolaşmasından uzun."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Satürn'ün yoğunluğu sudan azdır. Sığacak kadar büyük bir havuz olsaydı, üstünde yüzerdi."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Ay her yıl Dünya'dan yaklaşık 3,8 santimetre uzaklaşıyor."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Jüpiter'deki Büyük Kırmızı Leke, Dünya'dan daha geniş, yüzyıllardır süren dev bir fırtına."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Mars'ta gün batımı mavimsi görünür; kırmızı gezegenin akşamları mavidir."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Uluslararası Uzay İstasyonu Dünya'nın çevresini yaklaşık 90 dakikada bir dolaşır. Astronotlar bir günde 16 kez gün doğumu görür."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Güneş sisteminin en yüksek dağı Mars'taki Olympus Dağı. Everest'in yaklaşık 2,5 katı yüksekliğinde."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Güneş'e en yakın gezegen Merkür, ama en sıcak gezegen kalın bulutlarıyla ısıyı tutan Venüs."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Uzayda ses yayılmaz, çünkü sesi taşıyacak hava yoktur."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Güneş'in içine yaklaşık 1,3 milyon Dünya sığar."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Gece gördüğün bazı yıldızların ışığı, sana ulaşmak için yüzlerce yıl önce yola çıktı."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Galaksimiz Samanyolu'nda 100 milyardan fazla yıldız var."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Neptün'de rüzgâr saatte 2.000 kilometreyi geçebilir; Güneş sisteminin en hızlı rüzgârları orada."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Astronotlar uzayda birkaç santimetre uzar, çünkü yerçekimi olmayınca omurgaları gevşer."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Ay bize hep aynı yüzünü gösterir; arka yüzünü ancak uzay araçları görebildi."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Plüton'un üzerinde kalp biçiminde büyük bir buz ovası var."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Satürn'ün halkaları çoğunlukla buz ve kaya parçalarından oluşur; bazıları kum tanesi, bazıları ev büyüklüğünde."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Ay'a ilk kez 1969'da Apollo 11 göreviyle ayak basıldı."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Türkiye'nin ilk astronotu Alper Gezeravcı, 2024'te Uluslararası Uzay İstasyonu'na gitti."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Güneş de bir yıldız. Gece gördüğün yıldızların çoğu ondan çok daha uzakta olduğu için küçük görünüyor."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Mars'ın iki küçük uydusu var: Phobos ve Deimos."
+    },
+    {
+      "konu": "Uzay",
+      "text": "Jüpiter'in 90'dan fazla uydusu var; en büyüğü Ganymede, Merkür gezegeninden bile büyük."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Ahtapotun üç kalbi var ve kanı mavidir."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Zürafanın dili yarım metreye yakın uzunluktadır; onunla yüksek dallardaki yaprakları toplar."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Kelebekler tatları ayaklarıyla alır."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Kutup ayısının kürkü beyaz görünür ama derisi siyahtır."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Yetişkin bir fil bir günde 100 kilogramdan fazla bitki yiyebilir."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Bal arıları dans ederek arkadaşlarına çiçeklerin yerini anlatır."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "İmparator penguen babalar yumurtayı yaklaşık iki ay ayaklarının üstünde, karınlarının altında sıcak tutar."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Devekuşunun gözü beyninden daha büyüktür."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Yunuslar uyurken beyinlerinin yarısı uyanık kalır."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Bukalemun iki gözünü ayrı ayrı, iki farklı yöne çevirebilir."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Çita karada en hızlı koşan hayvandır; saatte yaklaşık 100 kilometreye ulaşabilir."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Salyangozun binlerce minicik dişi vardır."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Koalalar günde 18 saate kadar uyuyabilir."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Yeni doğan kanguru yavrusu bir fasulye tanesi kadar küçüktür ve annesinin kesesinde büyür."
+    },
+    {
+      "konu": "Hayvanlar",
+      "text": "Baykuşlar başlarını yaklaşık 270 derece çevirebilir."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Yetişkin bir insanın vücudunda 206 kemik vardır."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Bebekler yaklaşık 300 kemikle doğar; büyüdükçe bazı kemikler birleşir."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Vücudundaki en küçük kemik, kulağının içindeki üzengi kemiğidir."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Vücudundaki en uzun kemik uyluk kemiğidir."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Kalbin bir günde yaklaşık 100.000 kez atar."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Parmak izin yalnız sana özeldir; tek yumurta ikizlerinin bile parmak izleri farklıdır."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Yutkunduğun lokmayı yemek borusundaki kaslar iter; bu yüzden baş aşağı dururken bile yutabilirsin."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Vücudunun yaklaşık yüzde 60'ı sudur."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Dilinin her bölgesi bütün tatları alabilir: tatlı, tuzlu, ekşi ve acı."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Saçların ayda yaklaşık 1 santimetre uzar."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "El tırnakların ayak tırnaklarından daha hızlı uzar."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Sabah, akşama göre yaklaşık 1 santimetre daha uzunsun: gün içinde omurganın arasındaki yastıkçıklar biraz sıkışır."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Kanın, dinlenirken vücudunu yaklaşık bir dakikada bir tur dolaşır."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Hapşırırken gözlerin kendiliğinden kapanır."
+    },
+    {
+      "konu": "İnsan vücudu",
+      "text": "Burnun binlerce farklı kokuyu birbirinden ayırt edebilir."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Dünya'nın en yüksek dağı Everest; yüksekliği yaklaşık 8.849 metre."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Türkiye'nin en yüksek dağı Ağrı Dağı; yüksekliği yaklaşık 5.137 metre."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Dünya yüzeyinin yaklaşık yüzde 70'i sularla kaplıdır."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Gökkuşağında yedi renk sayarız: kırmızı, turuncu, sarı, yeşil, mavi, lacivert ve mor."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Şimşeği gök gürültüsünden önce görürüz, çünkü ışık sesten çok daha hızlıdır."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Dünyanın en büyük çölü buzlarla kaplı Antarktika'dır; çöl, çok az yağış alan yer demektir."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Kar taneleri genellikle altı kolludur."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Dünya'nın merkezi neredeyse Güneş'in yüzeyi kadar sıcaktır."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Dünya kendi çevresinde bir turu yaklaşık 24 saatte atar; gece ve gündüz bu yüzden olur."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Mevsimler, Dünya'nın eğik durmasından olur; Güneş'e yakın ya da uzak olmasından değil."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Kapadokya'daki peri bacaları, rüzgâr ve yağmurun yumuşak kayaları çok uzun yıllar boyunca aşındırmasıyla oluştu."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Pamukkale'nin bembeyaz basamakları, sıcak kaynak suyunun bıraktığı kireçten oluşur."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "En büyük sıcak çöl olan Sahra, neredeyse Avrupa kıtası kadar büyüktür."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Bulutlar milyonlarca minicik su damlasından ya da buz kristalinden oluşur."
+    },
+    {
+      "konu": "Doğa ve dünya",
+      "text": "Dünyanın en büyük gölü Hazar Denizi; adında deniz geçse de aslında bir göldür."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Deniz seviyesinde su 100 derecede kaynar, 0 derecede donar."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Buz suda yüzer, çünkü su donunca genişler ve hafifler."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Işık bir saniyede yaklaşık 300.000 kilometre yol alır."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Mıknatısın iki kutbu vardır: aynı kutuplar birbirini iter, farklı kutuplar birbirini çeker."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Gökyüzü mavi görünür, çünkü hava Güneş ışığındaki mavi rengi her yöne daha çok saçar."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Ses suda, havada olduğundan yaklaşık dört kat daha hızlı yayılır."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Her şey atom denen minicik parçacıklardan oluşur; bir kum tanesinde bile milyarlarca atom vardır."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Elmas da kurşun kalemin ucu da aynı maddeden, karbondan yapılmıştır."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Gökkuşağı, güneş ışığının yağmur damlalarında kırılıp renklerine ayrılmasıyla oluşur."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Sıcak hava soğuk havadan hafiftir ve yükselir; sıcak hava balonları bu yüzden uçar."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Ay'da yerçekimi Dünya'dakinin yaklaşık altıda biridir; orada çok daha yükseğe zıplardın."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Tuzlu su, tatlı sudan daha zor donar; kışın yollara bu yüzden tuz dökülür."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Yankı, sesin bir duvara ya da dağa çarpıp geri dönmesidir."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Demir, havadaki oksijen ve suyla birleşince paslanır."
+    },
+    {
+      "konu": "Bilim",
+      "text": "Şişirdiğin balonu saçına sürtersen, statik elektrik yüzünden saçların balona doğru kalkar."
+    },
+    {
+      "konu": "Matematik",
+      "text": "9'un katlarının rakamlarını toplarsan yine 9'un bir katı bulursun: 9 × 7 = 63 ve 6 + 3 = 9."
+    },
+    {
+      "konu": "Matematik",
+      "text": "Bir üçgenin iç açılarının toplamı her zaman 180 derecedir."
+    },
+    {
+      "konu": "Matematik",
+      "text": "Arı petekleri altıgen biçimindedir; altıgenler az balmumuyla çok bal saklamaya yarar."
+    },
+    {
+      "konu": "Matematik",
+      "text": "2'ye bölünebilen sayıların son rakamı hep çifttir: 0, 2, 4, 6 ya da 8."
+    },
+    {
+      "konu": "Matematik",
+      "text": "Bir yılda 52 hafta ve 1 gün vardır; artık yıllarda 52 hafta ve 2 gün."
+    },
+    {
+      "konu": "Matematik",
+      "text": "Asal sayılar yalnız 1'e ve kendisine bölünür: 2, 3, 5, 7, 11… 2, çift olan tek asal sayıdır."
+    },
+    {
+      "konu": "Matematik",
+      "text": "Çarpmada sıra önemli değildir: 3 × 4 de 4 × 3 de 12 eder."
+    },
+    {
+      "konu": "Matematik",
+      "text": "Bir sayıyı 10 ile çarpmak için sonuna bir sıfır eklemen yeter: 7 × 10 = 70."
+    },
+    {
+      "konu": "Matematik",
+      "text": "Pi sayısı yaklaşık 3,14'tür; basamakları hiç bitmez ve hiç tekrar etmez."
+    },
+    {
+      "konu": "Matematik",
+      "text": "Romalılar sayıları harflerle yazardı: I bir, V beş, X on demektir."
+    },
+    {
+      "konu": "Matematik",
+      "text": "11 ile çarpma hilesi: 11 × 23 için 2 ile 3'ü topla (5) ve arasına yaz: 253."
+    },
+    {
+      "konu": "Matematik",
+      "text": "Bir günde 1.440 dakika vardır: 24 × 60 = 1.440."
+    },
+    {
+      "konu": "Matematik",
+      "text": "Sıfırı bir sayı olarak kullanmak, yaklaşık 1.400 yıl önce Hindistan'da yaygınlaştı."
+    },
+    {
+      "konu": "Matematik",
+      "text": "Klasik futbol topu 12 beşgen ve 20 altıgenden oluşur."
+    },
+    {
+      "konu": "Matematik",
+      "text": "A, M ve T harflerini ortadan katlarsan iki yarısı tam üst üste gelir; bunlar simetrik harflerdir."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Mısır'daki Büyük Giza Piramidi yaklaşık 4.500 yıl önce yapıldı."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Şanlıurfa'daki Göbeklitepe yaklaşık 11.000 yıllıktır; Mısır piramitlerinden çok daha eskidir."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Konya'daki Çatalhöyük'te yaklaşık 9.000 yıl önce insanlar yaşıyordu; evlere damdaki bir delikten girilirdi."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Türkiye Cumhuriyeti 29 Ekim 1923'te ilan edildi."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Atatürk, 23 Nisan'ı dünyanın bütün çocuklarına bayram olarak armağan etti."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Bugün kullandığımız Türk harfleri 1928'de kabul edildi."
+    },
+    {
+      "konu": "Tarih",
+      "text": "İstanbul'daki Ayasofya, 537 yılında, yani yaklaşık 1.500 yıl önce tamamlandı."
+    },
+    {
+      "konu": "Tarih",
+      "text": "İlk Olimpiyat Oyunları yaklaşık 2.800 yıl önce Antik Yunan'da, Olympia'da yapıldı."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Efes'teki Celsus Kütüphanesi yaklaşık 1.900 yıl önce yapıldı."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Dinozorlar insanlardan milyonlarca yıl önce yaşadı; hiçbir insan canlı bir dinozor görmedi."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Eski Mısırlılar hiyeroglif denen resimli bir yazı kullanırdı."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Sümerler yaklaşık 5.000 yıl önce ilk yazılardan biri olan çivi yazısını kullandı."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Orhun Yazıtları, Türkçe yazılmış en eski yazıtlardandır; yaklaşık 1.300 yıllıktır."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Mimar Sinan 300'den fazla yapı tasarladı; Edirne'deki Selimiye Camii en ünlülerindendir."
+    },
+    {
+      "konu": "Tarih",
+      "text": "Çin Seddi binlerce kilometre uzunluğundadır ve yapımı yüzlerce yıl sürmüştür."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Bitkiler güneş ışığını kullanarak kendi besinlerini yapar; buna fotosentez denir."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Genç ayçiçekleri gün boyunca başlarını Güneş'e doğru çevirir."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Bazı bambu türleri bir günde neredeyse 1 metre uzayabilir."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Dünyanın en uzun ağaçları sekoyalardır; bazıları 100 metreyi geçer."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Bir ağacın gövdesindeki halkaları sayarak yaşını bulabilirsin: her yıl bir halka eklenir."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Çileğin üstündeki minik noktalar onun tohumlarıdır; bir çilekte yaklaşık 200 tane olur."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Muz ağacı aslında ağaç değil, dev bir ottur; gövdesi odun değildir."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Kaktüsler gövdelerinde su biriktirir; dikenleri yapraklarının yerini tutar."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Venüs sinekkapanı, yaprağına konan böceği yaprağını hızla kapatarak yakalar."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Dünyanın en büyük çiçeği Rafflesia'dır; bir çiçeği 1 metreye yakın genişlikte olabilir."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Küstüm otunun yaprakları dokunulunca hemen kapanır."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Karahindiba tohumları minik paraşütler gibi rüzgârla çok uzaklara uçar."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Patates bir kök değil, toprağın altında büyüyen bir gövdedir."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Soluduğumuz oksijenin büyük kısmı bitkilerden ve denizdeki minicik bitkimsi canlılardan gelir."
+    },
+    {
+      "konu": "Bitkiler",
+      "text": "Dünyanın en yaşlı ağaçlarından bazıları 4.000 yaşından büyüktür."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Pasifik Okyanusu, bütün kıtaların toplamından daha büyüktür."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Okyanusun en derin yeri Mariana Çukuru'dur; Everest'i içine koysan tepesi yine suyun altında kalır."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Mavi balina yeryüzünde yaşamış en büyük hayvandır; dinozorlardan bile büyüktür."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Mavi balinanın kalbi küçük bir araba büyüklüğündedir."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Denizanalarının beyni yoktur."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Denizatlarında yavruları babalar taşır ve dünyaya getirir."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Okyanus tabanının büyük kısmını henüz hiç kimse yakından görmedi."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Deniz suyu tuzludur, çünkü nehirler kayalardaki tuzları milyonlarca yıldır denize taşıyor."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Avustralya'daki Büyük Set Resifi o kadar büyüktür ki uzaydan görülebilir."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Deniz kaplumbağaları yıllar sonra, yumurtadan çıktıkları kumsala yumurtlamaya dönebilir."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Her yunusun kendine özgü bir ıslığı vardır; arkadaşları onu bu ıslıkla çağırır."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Okyanusun derinliklerinde kendi ışığını üreten canlılar yaşar."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Dünyadaki suyun yaklaşık yüzde 97'si okyanuslardaki tuzlu sudur."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Denizyıldızı kaybettiği kolunun yerine yenisini çıkarabilir."
+    },
+    {
+      "konu": "Okyanus",
+      "text": "Gelgit, Ay'ın çekim gücünün okyanus sularını çekmesiyle olur."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "Kâğıdı ilk Çinliler yaptı, yaklaşık 2.000 yıl önce."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "Alexander Graham Bell telefonun patentini 1876'da aldı."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "Wright kardeşler 1903'te motorlu bir uçakla ilk kez uçtu; ilk uçuş yalnız 12 saniye sürdü."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "Edison ve ekibi 1879'da uzun süre yanabilen bir ampul geliştirdi."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "Gutenberg 1450 yıllarında matbaayı geliştirdi; kitaplar çok daha hızlı basılmaya başladı."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "Tekerlek yaklaşık 5.500 yıl önce Mezopotamya'da kullanılmaya başlandı."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "Pusula Çin'de icat edildi ve denizcilerin yön bulmasını kolaylaştırdı."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "İlk bilgisayarlar koca bir odayı dolduracak kadar büyüktü."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "Cırt cırt bant, bir mühendisin köpeğinin tüylerine yapışan dikenli tohumları incelemesiyle icat edildi."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "Alexander Fleming 1928'de, küflenen bir kapta mikropları yok eden penisilini fark etti."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "İlk bisikletlerin pedalı yoktu; insanlar ayaklarıyla yeri iterek ilerlerdi."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "Gözlük yaklaşık 700 yıl önce İtalya'da icat edildi."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "İlk fotoğraf yaklaşık 200 yıl önce çekildi; fotoğraf makinesinin saatlerce açık kalması gerekiyordu."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "El Cezeri yaklaşık 800 yıl önce suyla çalışan saatler ve kendi kendine hareket eden makineler tasarladı."
+    },
+    {
+      "konu": "İcatlar",
+      "text": "İlk e-posta 1971'de gönderildi."
+    }
+  ]
+}

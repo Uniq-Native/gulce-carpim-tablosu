@@ -1,4 +1,4 @@
-/* Konuşma Kapsülü: Gemini Live protokolü (çıplak WebSocket, SDK yok).
+/* Captain Nova Konuşma Atölyesi: Gemini Live protokolü (çıplak WebSocket, SDK yok).
    Tarayıcıda window.GulceCanli, Node'da module.exports (scripts/test-konusma.mjs ve gerçek bağlantı denemesi
    aynı kodu kullanır).
 
@@ -76,6 +76,9 @@
       sessionResumption: o.handle ? { handle: o.handle } : {},
       contextWindowCompression: { slidingWindow: {} }
     };
+    /* Araçlar (function calling): [{name, description, parameters?, behavior?}] → tools[0].functionDeclarations.
+       Ör. sesli okumada sonraki_sayfa: Nova sayfa doğru okununca çağırır, istemci sayfayı geçirir. */
+    if (o.araclar && o.araclar.length) s.tools = [{ functionDeclarations: o.araclar }];
     if (o.ses) s.generationConfig.speechConfig = { voiceConfig: { prebuiltVoiceConfig: { voiceName: o.ses } } };
     if (o.altyazi !== false) { s.inputAudioTranscription = {}; s.outputAudioTranscription = {}; }
     return { setup: s };
@@ -86,6 +89,12 @@
   function metinMesaji(t) { return { realtimeInput: { text: String(t) } }; }
   /* Yanıt beklemeyen bağlam notu (ör. sesli okumada yeni sayfanın metni): clientContent, turnComplete: false */
   function bilgiMesaji(t) { return { clientContent: { turns: [{ role: "user", parts: [{ text: String(t) }] }], turnComplete: false } }; }
+  /* Araç çağrısının yanıtı: toolResponse.functionResponses[{id, name, response}] */
+  function aracYanitMesaji(id, ad, yanit) {
+    var r = { name: String(ad || ""), response: yanit || { result: "ok" } };
+    if (id) r.id = id;
+    return { toolResponse: { functionResponses: [r] } };
+  }
 
   /* Sunucu mesajını sade olaylara çevirir. */
   function coz(m) {
@@ -105,6 +114,13 @@
       if (sc.inputTranscription && sc.inputTranscription.text) o.girisYazi = sc.inputTranscription.text;
       if (sc.outputTranscription && sc.outputTranscription.text) o.cikisYazi = sc.outputTranscription.text;
     }
+    /* Araç çağrısı: toolCall.functionCalls[{id, name, args}]; iptal: toolCallCancellation.ids */
+    var tc = m.toolCall;
+    if (tc && Array.isArray(tc.functionCalls) && tc.functionCalls.length) {
+      o.arac = tc.functionCalls.filter(function (f) { return f && f.name; })
+        .map(function (f) { return { id: f.id || null, ad: String(f.name), args: f.args || {} }; });
+    }
+    if (m.toolCallCancellation && Array.isArray(m.toolCallCancellation.ids)) o.aracIptal = m.toolCallCancellation.ids.slice();
     if (m.goAway) o.ayril = sureSn(m.goAway.timeLeft);
     var r = m.sessionResumptionUpdate;
     if (r) o.devam = { handle: r.newHandle || null, resumable: !!r.resumable };
@@ -139,11 +155,12 @@
   }
 
   /* ---------------- oturum ---------------- */
-  /* Oturum({ getToken: () => Promise<token>, WebSocket, setup: {talimat, model, ses, altyazi}, surum,
+  /* Oturum({ getToken: () => Promise<token>, WebSocket, setup: {talimat, model, ses, altyazi, araclar}, surum,
               olay: function(ad, veri) })
      Olaylar: "durum" (baglaniyor | hazir | yeniden | kapandi), "kapandi" (neden), "koptu" ({code, reason}: sunucu kapattı,
               yeniden bağlanma denenecek; token süresi dolunca da gelir), "ses" (base64 PCM 24k), "kesildi", "turBitti",
-              "girisYazi", "cikisYazi", "hata" ({kod, mesaj}), "ham" (her sunucu mesajı, deneme için). */
+              "girisYazi", "cikisYazi", "arac" ({id, ad, args}: model bir araç çağırdı, aracYaniti ile yanıtlanır),
+              "aracIptal" ([id]), "hata" ({kod, mesaj}), "ham" (her sunucu mesajı, deneme için). */
   function Oturum(o) {
     this.o = o;
     this.WS = o.WebSocket || (typeof WebSocket !== "undefined" ? WebSocket : null);
@@ -177,7 +194,7 @@
         acildi = true;
         ws.send(JSON.stringify(setupMesaji({
           talimat: self.o.setup.talimat, model: self.o.setup.model, ses: self.o.setup.ses,
-          altyazi: self.o.setup.altyazi, handle: yeniden ? self.handle : null
+          altyazi: self.o.setup.altyazi, araclar: self.o.setup.araclar, handle: yeniden ? self.handle : null
         })));
       };
       ws.onmessage = function (ev) {
@@ -198,6 +215,8 @@
           if (x.kesildi) self.olay("kesildi");
           if (x.girisYazi) self.olay("girisYazi", x.girisYazi);
           if (x.cikisYazi) self.olay("cikisYazi", x.cikisYazi);
+          if (x.arac) x.arac.forEach(function (a) { self.olay("arac", a); });
+          if (x.aracIptal) self.olay("aracIptal", x.aracIptal);
           if (x.turBitti) self.olay("turBitti");
           if (x.hata) self.olay("hata", { kod: "sunucu", mesaj: JSON.stringify(x.hata) });
           if (x.ayril != null && !self.bitti) self._yenidenBaglan();
@@ -246,6 +265,7 @@
   Oturum.prototype.ses = function (b64) { return this.gonder(sesMesaji(b64)); };
   Oturum.prototype.metin = function (t) { return this.gonder(metinMesaji(t)); };
   Oturum.prototype.bilgi = function (t) { return this.gonder(bilgiMesaji(t)); };
+  Oturum.prototype.aracYaniti = function (id, ad, yanit) { return this.gonder(aracYanitMesaji(id, ad, yanit)); };
   Oturum.prototype.sesBitti = function () { return this.gonder(sesBittiMesaji()); };
 
   Oturum.prototype.kapat = function (neden) {
@@ -267,7 +287,7 @@
   return {
     HOST: HOST, GIRIS_HIZI: GIRIS_HIZI, CIKIS_HIZI: CIKIS_HIZI, GIRIS_MIME: GIRIS_MIME, SURE: SURE,
     sureDurumu: sureDurumu, sureYazi: sureYazi, sessizlik: sessizlik, kapanisNedeni: kapanisNedeni, vedaMi: vedaMi, wsUrl: wsUrl, setupMesaji: setupMesaji,
-    sesMesaji: sesMesaji, sesBittiMesaji: sesBittiMesaji, metinMesaji: metinMesaji, bilgiMesaji: bilgiMesaji, coz: coz,
+    sesMesaji: sesMesaji, sesBittiMesaji: sesBittiMesaji, metinMesaji: metinMesaji, bilgiMesaji: bilgiMesaji, aracYanitMesaji: aracYanitMesaji, coz: coz,
     b64Bayt: b64Bayt, baytB64: baytB64, pcmFloat: pcmFloat, Oturum: Oturum
   };
 });

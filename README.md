@@ -1,6 +1,6 @@
 # Gülce Hub
 
-Gülce'nin bütün çalışma uygulamalarını tek yerde toplayan keşif üssü. Ana sayfa tek ekranlık bir pano: sırada olan görev ve Başla düğmesi, günün uzay bilgisi, bugünün görevleri, son 7 gün ve yan yana uygulama kutucukları. Tema gece gökyüzü: lacivert zemin, yıldız sarısı, mor ve aurora yeşili. Kurulum, sunucu veya hesap gerektirmez; ilk açılıştan sonra internetsiz de çalışır.
+Gülce'nin bütün çalışma uygulamalarını tek yerde toplayan keşif üssü. Ana sayfanın asıl öğesi yan yana uygulama kutucukları (bugün sırada olanlar "Sırada", bitenler "Bugün tamam ✓" işaretli); üstte selam ve sağ üstte "Günün bilgisi" kutusu (telefonda selamın altında). Tema gece gökyüzü: lacivert zemin, yıldız sarısı, mor ve aurora yeşili. Kurulum, sunucu veya hesap gerektirmez; ilk açılıştan sonra internetsiz de çalışır.
 
 **Yayında:** https://uniq-native.github.io/gulce-evren/
 
@@ -8,14 +8,14 @@ Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** 
 
 | Klasör | Ne |
 |---|---|
-| `/` | Ana sayfa (pano). Kutucuklar `modules.json`, uzay bilgileri `content/uzay.json` dosyasından gelir. |
+| `/` | Ana sayfa (pano). Kutucuklar `modules.json`, günün bilgisi `content/bilgi.json` dosyasından gelir. |
 | `img/moduller/` | Kutucuk görselleri (Flux), modül başına bir tane. |
 | `carpim/` | Matematik → Çarpım Makinesi (eski adres artık bu klasörde). |
 | `bolme/` | Matematik → Bölme Atölyesi (bölünen, bölen, bölüm, kalan). |
 | `ingilizce/` | İngilizce → Novakid derslerinden günlük çalışma seti. |
 | `kelime/` | İngilizce → Kelime Kâşifi: resimli kelime testi, aralıklı tekrar. |
 | `ses/` | İngilizce → Ses ve kelime oyunları: phonics (harf-ses) basamakları ve Dolch sık kelimeleri, günlük kısa set. |
-| `konusma/` | İngilizce → Konuşma Kapsülü: Gemini Live ile gerçek zamanlı sesli İngilizce sohbet (internet ve giriş gerekir). |
+| `konusma/` | İngilizce → Captain Nova Konuşma Atölyesi: Gemini Live ile gerçek zamanlı sesli İngilizce sohbet (internet ve giriş gerekir). |
 | `okuma/` | Türkçe ve okuma → Okuma köşesi: Global Storybooks İngilizce resimli hikâyeleri, sayfa sayfa sesli okuma. |
 | `bilsem/` | BİLSEM hazırlık → Deneme Uçuşu: tablet sınavına benzer süreli deneme (40 ya da 18 soru) ve 9 soru türünde çalışma. Sorular her açılışta `bilsem/logic.js` tarafından yeniden üretilir. MEB soru sayısını, süresini ve içeriğini yayımlamadığı için sayı ve süreler tahmindir. |
 | `shared/` | Ortak parçalar: `gulce.js` (isim, kayıt, gün serisi), `mic.js` (sesli giriş), `ui.css` (renkler, düğmeler). |
@@ -51,7 +51,8 @@ https://uniq-native.github.io/gulce-evren/?ad=Mira
 - `color`: `lime`, `sky`, `amber`, `coral`.
 - `image`: kutucuk görseli, `img/moduller/<id>.png`, **512×512 PNG**, kenarlara kadar dolu kare (köşeler sayfada yuvarlatılır, yazı yok). Yoksa ya da yüklenemezse `glyph` gösterilir.
 4. `sw.js` içindeki `SHELL` listesine modülün dosyalarını ekle ve `VERSION` değerini artır (yoksa tabletteki eski önbellek kalır).
-5. `node scripts/validate-modules.mjs` çalıştır.
+5. Ana sayfadaki yerini `modules.json` kökündeki `homeOrder` dizisinde belirle: kartlar konuya göre gruplanmadan bu sırayla tek liste olarak dizilir (yeni modül için id'yi istenen yere yaz; ör. sıradaki "Nova ile Dersler" `dersler` id'siyle `konusma`'nın hemen arkasına girer). Şu anki sıra: Captain Nova Konuşma Atölyesi, Kelime Kâşifi, Okuma köşesi, BİLSEM Deneme Uçuşu, Ses ve kelime oyunları, Novakid çalışması, Çarpım Makinesi, Bölme Atölyesi, sonra yakında kartları. Her modül dizide tam bir kez bulunur; "yakında" kartları en sonda durur. Konu (ders) bilgisi kartta ve veli ekranında aynen kalır.
+6. `node scripts/validate-modules.mjs` çalıştır (`homeOrder` dahil).
 
 ## Ortak sesli giriş (`shared/mic.js`)
 
@@ -107,7 +108,7 @@ Novakid derslerindeki kelimelerle resimli kelime testi; Novakid kelimeleri bitin
 - **Soru türleri yörüngeyle zorlaşır**: tanıma (dinle ve doğru resmi bul, resme bak ve kelimeyi seç; resmi olmayan kelimede dinle ve anlamını seç) → hatırlama (harfleri sıraya diz, resme bakıp sesli söyle). Sesli söylemede ipucu dinlenirse kelime yörünge atlamaz.
 - Ses tanıma yoksa "Cevabı göster" ile kendi değerlendirmesini yapar (Bildim / Bilemedim).
 - Kelime defteri: ders ders bütün kelimeler, dokununca okunur; yanındaki simge yörüngesini gösterir.
-- **Nova'dan tekrar**: Konuşma Kapsülü'ndeki sohbet analizinin tekrar kelimeleri (`tekrarKelimeleri`: Gülce'nin zorlandığı ya da sohbette yeni karşılaştığı A1-A2 kelimeler, çocuğa uygun örnek cümleyle) ayrı bir grupta, "Nova'dan tekrar" (`source: "nova"`, "Kaptan Nova ile sohbetlerden"). Bu kelimeler statik JSON'da değil, Gülce'nin `gulce.nova` kaydındadır (`shared/nova.js`); `kelime/logic.js` `novaGroup()` ile dinamik grup olarak kitaplığa katar (`flatten(bank, [novaGroup(...)])`). Sıra: Novakid → Nova'dan tekrar → Movers → Flyers; günlük sette Novakid'in yeni kelimesi çok olsa da Nova kelimelerine en çok 3 yer ayrılır. Görselleri yoktur, yazılı sorularda (dinle ve anlamını seç, Türkçesinden İngilizcesini seç) çıkar. Aynı kelime yine gelirse tek kayıtta birleşir; en çok 40 kelime tutulur, Yıldızlar'a (5. yörünge) çıkan kelime listeden düşer, fazlalıkta önce yüksek yörüngedekiler çıkar. Kimlikler `nova-<kelime>` biçimindedir; bu önek ve `source: "nova"` statik bankada kullanılamaz (`test-kelime` denetler).
+- **Nova'dan tekrar**: Captain Nova Konuşma Atölyesi'ndeki sohbet analizinin tekrar kelimeleri (`tekrarKelimeleri`: Gülce'nin zorlandığı ya da sohbette yeni karşılaştığı A1-A2 kelimeler, çocuğa uygun örnek cümleyle) ayrı bir grupta, "Nova'dan tekrar" (`source: "nova"`, "Kaptan Nova ile sohbetlerden"). Bu kelimeler statik JSON'da değil, Gülce'nin `gulce.nova` kaydındadır (`shared/nova.js`); `kelime/logic.js` `novaGroup()` ile dinamik grup olarak kitaplığa katar (`flatten(bank, [novaGroup(...)])`). Sıra: Novakid → Nova'dan tekrar → Movers → Flyers; günlük sette Novakid'in yeni kelimesi çok olsa da Nova kelimelerine en çok 3 yer ayrılır. Görselleri yoktur, yazılı sorularda (dinle ve anlamını seç, Türkçesinden İngilizcesini seç) çıkar. Aynı kelime yine gelirse tek kayıtta birleşir; en çok 40 kelime tutulur, Yıldızlar'a (5. yörünge) çıkan kelime listeden düşer, fazlalıkta önce yüksek yörüngedekiler çıkar. Kimlikler `nova-<kelime>` biçimindedir; bu önek ve `source: "nova"` statik bankada kullanılamaz (`test-kelime` denetler).
 - Kayıt `gulce.kelime` anahtarında: `words` (kelime başına yörünge, sonraki tarih, doğru/yanlış, `ilk` ilk karşılaşma günü, `ogr` 4. yörüngeye ilk çıktığı gün), `sessions`, `run` (yarım kalan set, "Ara ver").
 
 ### Kelime ekleme
@@ -171,7 +172,7 @@ Okumanın temeli için iki yol birlikte yürür: **phonics** (harfin sesi, seste
 - Dolch listesi: E. W. Dolch, "A Basic Sight Vocabulary", *The Elementary School Journal* 36(6), 1936; kamu malı. Doğrulama: Wikipedia, [Dolch word list](https://en.wikipedia.org/wiki/Dolch_word_list) (servis kelimeleri güncel sürümden, 2. sınıfa sonradan kaynaksız eklenen *left* hariç; 95 isim [22 Ekim 2021 sürümünden](https://en.wikipedia.org/w/index.php?oldid=1051238310), sonraki sürümde *good-bye* çıkarılıp *goat, woman, women* eklenmiş) ve dolchword.net'in 220 kelimelik sıklık listesi (iki kaynak 220 kelimede birebir aynı).
 - Phonics sırası: UFLI Foundations (University of Florida Literacy Institute) kapsam ve sırası esas alındı; içerik özgündür.
 
-## Konuşma Kapsülü (`konusma/`)
+## Captain Nova Konuşma Atölyesi (`konusma/`)
 
 "Kaptan Nova" adlı uzay kâşifiyle gerçek zamanlı, sesten sese İngilizce sohbet (Gemini Live, `models/gemini-4-live`). Büyük **Konuşmaya başla** düğmesi; ilk seferde tarayıcı mikrofon izni ister. Durumlar: bağlanıyor (yörünge döner), dinliyorum (yeşil gezegen sesle büyür), konuşuyor (sarı dalgalar). Gülce konuşunca model susar (sunucu tarafı ses algılama, `interrupted`). İsteğe bağlı altyazı son 3 satırı gösterir. Günlük görev değildir (`daily: false`).
 
@@ -185,39 +186,45 @@ Okumanın temeli için iki yol birlikte yürür: **phonics** (harfin sesi, seste
 - **Ses** (`konusma/ses-worklet.js`): AudioWorklet. Mikrofon 16 kHz'e indirilip 100 ms'lik parçalarla gönderilir (yankı giderme, gürültü azaltma, otomatik kazanç açık); model sesi sırayla, 100 ms tamponla çalınır, araya girmede sıra temizlenir.
 - **Talimat** (`konusma/talimat.js`, düzenlemek için tek dosya): A1-A2 kısa cümleler, her seferinde tek soru, nazik düzeltme, gerekirse çok kısa Türkçe yardım; çocuk güvenliği kuralları (kişisel bilgi yok, yaşa uygun konular, tıbbi/hukuki tavsiye yok). Konular `kelime/content/kelimeler.json`'dan: en yeni 3 Novakid dersi + rastgele 2 Cambridge grubu; kişisel bilgi çağrıştıran kelimeler (address, phone…) katılmaz.
 - Kayıt `gulce.konusma` anahtarında (`Gulce.store`): `sessions` (`date`, `time`, `secs`, `topics`, `end`: `veda`, `sure`, `sessiz`, `dugme`, `arka`, `koptu`), `altyazi`. Analizler `gulce.nova`: `oturumlar` (son 30: tarih, süre, analiz alanları, `tekrar`), `kelimeler` ("Nova'dan tekrar", en çok 40).
-- **Veli ekranı** "Konuşma Kapsülü" bölümü: günlük sınır seçimi (15/30/45/60/90 dk, yalnız veli hesabı değiştirebilir), "Bugün +15 dk", bugünkü kullanım / sınır / kalan; bugün / son 7 gün dakika ve sohbet sayısı; son 7 günde en sık zorlandıkları; her sohbetin raporu (tarih, süre, seviye, özet, zorlandıkları, hatalar söylediği → doğrusu, iyi kullandıkları, Kelime Kâşifi'ne eklenenler).
-- **Oturum motoru** (`konusma/oturum.js`, `GulceKapsul`): token, mikrofon ve ses, günlük süre, 2 dk kala veda, sessizlik, sayaç, sekme arkaya gidince kapanış ve analiz gönderimi tek yerde. Konuşma Kapsülü ve Okuma köşesindeki "Nova ile sesli oku" aynı motoru kullanır; sayfaya özgü olan yalnız talimat, açılış notu ve görünüm.
+- **Veli ekranı** "Captain Nova Konuşma Atölyesi" bölümü: günlük sınır seçimi (15/30/45/60/90 dk, yalnız veli hesabı değiştirebilir), "Bugün +15 dk", bugünkü kullanım / sınır / kalan; bugün / son 7 gün dakika ve sohbet sayısı; son 7 günde en sık zorlandıkları; her sohbetin raporu (tarih, süre, seviye, özet, zorlandıkları, hatalar söylediği → doğrusu, iyi kullandıkları, Kelime Kâşifi'ne eklenenler).
+- **Oturum motoru** (`konusma/oturum.js`, `GulceKapsul`): token, mikrofon ve ses, günlük süre, 2 dk kala veda, sessizlik, sayaç, sekme arkaya gidince kapanış ve analiz gönderimi tek yerde. Captain Nova Konuşma Atölyesi ve Okuma köşesindeki "Nova ile sesli oku" aynı motoru kullanır; sayfaya özgü olan yalnız talimat, açılış notu ve görünüm.
 - **Worker** (`konusma-worker/`, ayrıntı onun README'sinde): `POST /token`, `POST /sayac`, `GET /durum`, `POST /ayar`, `POST /analiz`; KV `GULCE_KONUSMA`.
 - Test: `node scripts/test-konusma.mjs` (talimat ve hafıza, günlük süre ve sessizlik zamanlayıcısı, `gulce.nova` kaydı, protokol mesajları, sahte WebSocket'le yeniden bağlanma, ses işçileri, sayfa düzeni) ve `node scripts/test-konusma-worker.mjs` (Worker'ın saf mantığı ve uçları: gün anahtarı, sayaç üst sınırı, kalan süre, token ömrü, yetki, analiz şeması; sahte KV ve sahte Gemini ile). Gerçek Gemini denemesi elle: `GEMINI_API_KEY=… node scripts/gercek-deneme-nova.mjs analiz|canli|okuma` (CI'da yok; `okuma` sesli okuma denemesi).
 
 ## Okuma köşesi (`okuma/`)
 
-Global Storybooks İngilizce hikâyeleri: rafta seviyelere göre kitaplar, okuyucuda büyük resim ve büyük İngilizce metin. Sayfa düğmelerle ya da sağa/sola kaydırarak çevrilir; her sayfada **Dinle** düğmesi o sayfanın kaydını çalar, **Sesli oku** açıkken her sayfa açılınca kendiliğinden okunur (ayar kayıtta kalır). Son sayfada **Bitti** ile kısa bir kutlama çıkar ve hikâye rafta "Okundu" olarak işaretlenir. Yarım bırakılan hikâye kaldığı sayfadan açılır.
+Global Storybooks İngilizce hikâyeleri: rafta seviyelere göre kitaplar, okuyucuda büyük resim ve büyük İngilizce metin. Hikâye kartına dokununca hikâye açılır ve Kaptan Nova kendiliğinden dinlemeye gelir (düğme yok; kayıtlı ses ve "Dinle" de yok). Sayfa düğmelerle, sağa/sola kaydırarak ya da Nova'nın kendiliğinden geçişiyle çevrilir. Son sayfada **Bitti** ile kısa bir kutlama çıkar ve hikâye rafta "Okundu" olarak işaretlenir. Yarım bırakılan hikâye kaldığı sayfadan açılır.
 
-- Kayıt `gulce.okuma` anahtarında (`Gulce.store`): `sessions` (bitirilen her hikâye bir oturum: `date`, `time`, `story`, `title`, `level`, `pages`, `secs`), `stories` (hikâye başına `reads`, `last`, `page`), `auto` (sesli okuma). Panoda günlük görevdir: günde bir hikâye bitirmek görevi tamamlar. Veli ekranında "Okuma köşesi" bölümü bugün/son 7 gün okunan hikâyeleri ve hikâye listesini gösterir.
-- İçerik `okuma/content/hikayeler.json` (seviye, başlık, sayfalar `[{text, img, audio}]`, `credit`) ve `okuma/content/<id>/NN.webp|NN.mp3`. Sayfa `01` kapaktır (metni başlık, sesi başlığın okunuşu).
-- **Nova ile sesli oku**: sesli okumaya uygun sayfalarda (`okuma/hizala.js` `uygun`: okunacak 1–150 kelime) bir düğme. Gülce sayfayı kendi sesiyle okur; Kaptan Nova (Gemini Live, Konuşma Kapsülü'nün oturum motoru `konusma/oturum.js`) dinler. Talimat `konusma/talimat.js` `okumaTalimati`: takıldığı, atladığı ya da yanlış okuduğu kelimeyi tek başına söyler, Gülce tekrar eder; sayfa bitince kısa övgü; sohbete dalmaz. Sayfa değişince yeni sayfanın metni modele bağlam notu olarak gider (`clientContent`, `turnComplete: false`; yanıt beklemez, bağlantı açık kalır). Oturumdayken kayıtlı ses (Dinle) kapalıdır.
+- Kayıt `gulce.okuma` anahtarında (`Gulce.store`): `sessions` (bitirilen her hikâye bir oturum: `date`, `time`, `story`, `title`, `level`, `pages`, `secs`), `stories` (hikâye başına `reads`, `last`, `page`), `trAcik`, `trNova` (Türkçe satır). Eski kayıtlardaki `auto` alanı artık okunmaz. Panoda günlük görevdir: günde bir hikâye bitirmek görevi tamamlar. Veli ekranında "Okuma köşesi" bölümü bugün/son 7 gün okunan hikâyeleri ve hikâye listesini gösterir.
+- İçerik `okuma/content/hikayeler.json` (seviye, başlık, sayfalar `[{text, tr, img}]`, `credit`) ve `okuma/content/<id>/NN.webp`. Sayfa `01` kapaktır (metni başlık).
+- **Nova ile sesli okuma**: hikâye kartına (ya da kutlamadaki "Baştan oku"ya) dokununca kendiliğinden başlar. `K.baslat()` bu dokunuşun içinde çağrılır: ses bağlamı (`AudioContext`, hemen `resume`) ve mikrofon izni kullanıcı hareketinde açılır, tarayıcı sesi engellemez. Bağlanırken üstte "Nova geliyor…" göstergesi görünür. Hikâyeden çıkınca (Raf, geri tuşu), kutlamada ya da sekme gizlenince oturum kapanır ve süre sayımı durur. Gülce sayfayı kendi sesiyle okur; Kaptan Nova (Gemini Live, Captain Nova Konuşma Atölyesi'nin oturum motoru `konusma/oturum.js`) dinler. Talimat `konusma/talimat.js` `okumaTalimati`: takıldığı, atladığı ya da yanlış okuduğu kelimeyi tek başına söyler, Gülce tekrar eder; sohbete dalmaz. Sayfa değişince yeni sayfanın metni modele bağlam notu olarak gider (`clientContent`, `turnComplete: false`; yanıt beklemez, bağlantı açık kalır).
+  - **Sayfa kendiliğinden geçer** (Gemini Live function calling): setup'ta `tools` içinde tek araç `sonraki_sayfa` (`talimat.js` `okumaAraclari`, `behavior: NON_BLOCKING`). Nova sayfa baştan sona doğru okununca (düzeltmelerden sonra) yalnız kısa bir övgü söyler ("Great! Next one.", "Well done, next page!") ve aracı çağırır; istemci (`okuma/app.js` `aracCagrisi`) `toolResponse`'u hemen yollar (`scheduling: SILENT`: model yanıta konuşmaz), Nova'nın turu bitip sesi susunca sayfa ilerler (tur sonu gelmezse 8 sn sonra). Çift tetikleme koruması: sayfa başına tek bekleyen geçiş; Gülce bu arada elle geçerse bekleyen silinir; bir sayfa iki kez geçilmez. Son sayfada araç çağrılmaz, kapanış övgüsü kalır. "Turn the page", "press next" gibi yönergeler talimatta yasak. Elle geçiş düğmeleri durur. Token `fieldMask: "model"` olduğundan setup istemciden gelir ve `tools` çalışır (12 Ara 2026 gerçek denemesi: `node scripts/gercek-deneme-nova.mjs okuma`).
+  - **Türkçesi**: okuyucuda İngilizce metnin altında Türkçesi küçük ve soluk yazar. Nova ile sesli okumada varsayılan açık, normal okumada üstteki **Türkçesi** anahtarıyla açılır (kayıtta `trNova`, `trAcik`). Türkçe metin Nova'nın talimatına ve sayfa notlarına girmez; Nova yalnız İngilizceyi dinler.
   - **Hizalama** (`okuma/hizala.js`, saf, `scripts/test-okuma.mjs`): Gülce'nin transkripsiyonu sayfa metniyle en uzun ortak alt dizi ile eşlenir; okunan kelimeler yeşil, atlanan ya da Nova'nın yardım ettiği kelimeler turuncu (dalgalı alt çizgi). ASR'ye hoşgörülü: büyük/küçük harf, noktalama, aksan yok sayılır; kısaltmalar (don't, Mr), rakamlar (3, 21) ve sondaki -s farkı eşleşir.
-  - **Süre**: Konuşma Kapsülü'yle aynı günlük Nova süresinden düşer (aynı `/token`, `/sayac`); sessizlik, 2 dk kala veda ve süre sonu aynı kurallarla.
+  - **Süre**: Captain Nova Konuşma Atölyesi'yle aynı günlük Nova süresinden düşer (aynı `/token`, `/sayac`); sessizlik, 2 dk kala veda ve süre sonu aynı kurallarla.
   - **Analiz**: en az 1 dk süren oturumun dökümü, okunan sayfaların metni ve hizalaması `POST /analiz`'e `tur: "okuma"` ile gider; çıktıya ortak alanlara ek olarak `okuma` (`akicilik`: akici/gelisiyor/zorlaniyor, `takildigi`, `veliOzeti`) eklenir. Sonuç `gulce.nova`'ya `tur: "okuma"`, `hikaye`, `okuma` alanlarıyla yazılır: veli raporunda **"Sesli okuma"** etiketiyle, tekrar kelimeleri Kelime Kâşifi'nin "Nova'dan tekrar" grubunda. Döküm saklanmaz.
-  - Giriş gerekir: girişsizken düğme pasif ve açıklamalı; günlük süre dolunca da pasif. İlk seferde mikrofon izni istenir.
-- Servis çalışanı yalnız modül dosyalarını ve `hikayeler.json`'u kurulumda indirir; resim ve sesler ilk açılışta önbelleğe girer, açılan hikâye sonra internetsiz de okunur.
+  - **Nova gelemezse** sayfalar yine okunur, yalnız Nova olmadan; sayfanın altında kısa, sıcak bir not nedenini söyler (uyarı/onay penceresi yok): girişsiz kullanım, günlük süre dolmuş, mikrofon izni reddedilmiş (izin yolu notta), internet yok. Bağlantı sırasında hata olursa da aynı not çıkar. Nova kapandıktan sonra rafa dönüp hikâyeyi yeniden açınca yine gelir.
+- Servis çalışanı yalnız modül dosyalarını ve `hikayeler.json`'u kurulumda indirir; resimler ilk açılışta önbelleğe girer, açılan hikâye sonra internetsiz de okunur (Nova internetsiz gelmez).
 
 ### Hikâye ekleme
 
 ```
-python3 scripts/okuma-indir.py 3 4 5     # Pillow gerekir; var olan hikâyeler korunur
+python3 scripts/okuma-indir.py 3 4 5     # Pillow gerekir; var olan hikâyeler korunur (Türkçesi de eklenir)
+python3 scripts/okuma-indir.py --tr      # yalnız Türkçe metinleri yenile (medya inmez)
+GEMINI_API_KEY=… python3 scripts/okuma-indir.py --tr --cevir   # Türkçesi olmayan sayfaları bir kez makineyle çevir
 node scripts/test-okuma.mjs
 ```
 
-Betik seviye listesini ve hikâye sayfalarını siteden okur, resimleri 640 px'e kadar WebP'ye çevirir, sesleri olduğu gibi indirir ve `hikayeler.json`'u yeniler. Metin, resim ve ses lisansı üçü de **CC BY** olmayan (ör. CC BY-NC) ya da lisansı bulunamayan hikâye eklenmez; nedeniyle `skipped` listesine yazılır. Yeni hikâye eklendiyse `sw.js` içindeki `VERSION` artırılır. `node scripts/test-okuma.mjs` her sayfanın metnini, resmini, sesini ve atıf/lisans alanlarını denetler.
+Betik seviye listesini ve hikâye sayfalarını siteden okur, resimleri 640 px'e kadar WebP'ye çevirir ve `hikayeler.json`'u yeniler; kayıtlı sesleri indirmez. Metin ve resim lisansı ikisi de **CC BY** olmayan (ör. CC BY-NC) ya da lisansı bulunamayan hikâye eklenmez; nedeniyle `skipped` listesine yazılır. Yeni hikâye eklendiyse `sw.js` içindeki `VERSION` artırılır. `node scripts/test-okuma.mjs` her sayfanın metnini, Türkçesini (`tr`, sayfa sayısı eşleşmesi), resmini ve atıf/lisans alanlarını denetler; kayıtlı ses (mp3, `audio`) kalmadığını da denetler.
+
+**Türkçe metinlerin kaynağı:** Global Storybooks'un Türkçe sürümü (`https://global-asp.github.io/storybooks-english/stories/tr/<id>/`, aynı sayfa düzeni, CC BY; çevirmen künyede `trTranslator`, lisans `licenses.textTr`). Şu an 15 hikâyenin 161 sayfasının hepsi bu kaynaktan; **makine çevirisi yok**. Türkçesi bulunmayan hikâye ya da sayfa eklenirse `--cevir` onu derleme zamanında bir kez `gemini-3.5-flash-lite` ile çevirir ve sayfaya `"trMakine": true` yazar; makine çevirisi olan metinler bu alandan bilinir (README'deki sayı da güncellenir). Anahtar yalnız kabuk değişkeninde tutulur.
 
 ### Kaynak ve lisans
 
 - Kaynak: [Global Storybooks: Multilingual English Storybooks](https://global-asp.github.io/storybooks-english/) (kod: [global-asp/storybooks-english](https://github.com/global-asp/storybooks-english)). Hikâyeler aslen [African Storybook](https://africanstorybook.org/) hikâyeleridir.
-- Resimler: [global-asp/gsn-imagebank](https://github.com/global-asp/gsn-imagebank), sesler (okuyan: Darshan Soni): [global-asp/gsn-audio](https://gitlab.com/global-asp/gsn-audio). İki deponun README tablosu her hikâyenin lisansını ayrı ayrı verir; ses lisansı hikâyenin lisansını izler.
-- Eklenen hikâyelerin hepsi CC BY'dir (sürüm hikâyeye göre 3.0 ya da 4.0; `credit.licenses` alanında metin, resim ve ses için ayrı ayrı yazar). Resimler WebP'ye çevrildi ve küçültüldü; metin ve sesler değiştirilmedi.
-- Atıf (yazan, çizen, seslendiren, kaynak bağlantısı, lisans) her hikâyenin son sayfasında ve rafın altındaki "Hikâyeler ve lisanslar" bölümünde görünür.
+- Resimler: [global-asp/gsn-imagebank](https://github.com/global-asp/gsn-imagebank); deponun README tablosu her hikâyenin resim lisansını ayrı ayrı verir. Kayıtlı sesler (gsn-audio) artık kullanılmıyor ve depoda yok.
+- Eklenen hikâyelerin hepsi CC BY'dir (sürüm hikâyeye göre 3.0 ya da 4.0; `credit.licenses` alanında metin ve resim için ayrı ayrı yazar). Resimler WebP'ye çevrildi ve küçültüldü; metin değiştirilmedi.
+- Atıf (yazan, çizen, çeviren, Türkçesi, kaynak bağlantısı, lisans) her hikâyenin son sayfasında ve rafın altındaki "Hikâyeler ve lisanslar" bölümünde görünür.
 - Seviye 1 ve 2'deki 26 hikâyeden 11'i (Look at the animals, School clothes, Where is my cat?, Feelings, Cooking, My body, Hair, Lazy little brother, Weather book, Two, Andiswa Soccer Star) **CC BY-NC** olduğu için eklenmedi.
 
 ## Çarpım Makinesi (`carpim/`)
@@ -288,7 +295,7 @@ Gülce'nin ilerlemesi Firebase'de (ayrı bir proje, Uniq ve Bilbil'den bağıms�
 - `modules.json`: panodaki dersler ve kartlar.
 - `ingilizce/content/*.json`: İngilizce dersleri.
 - `kelime/content/kelimeler.json`: Kelime Kâşifi kelime bankası; `img/kelime/`: kelime görselleri.
-- `content/uzay.json`: panodaki "Günün uzay bilgisi" listesi; her gün sıradaki bilgi gösterilir, "Bir tane daha" ile değişir.
+- `content/bilgi.json`: panodaki "Günün bilgisi" (şema 1: `konular` ve `facts: [{konu, text}]`; 10 konu: Uzay, Hayvanlar, İnsan vücudu, Doğa ve dünya, Bilim, Matematik, Tarih, Bitkiler, Okyanus, İcatlar; her konudan en az 15, toplam en az 150 kısa Türkçe bilgi). `shared/bilgi.js` bilgileri konulara göre karıştırır: aynı konu arka arkaya gelmez, her gün sıradaki bilgi gösterilir, "Bir tane daha" farklı konudan sonrakine geçer. Bilginin üstünde küçük konu etiketi görünür. Test: `node scripts/test-bilgi.mjs`. Eski `content/uzay.json` (yalnız uzay) korunuyor; içindeki bilgiler `bilgi.json`'da "Uzay" konusu olarak yer alıyor.
 - `manifest.webmanifest`, `sw.js`, `icons/`: uygulama gibi kurulum ve internetsiz çalışma. Simgeler `icons/icon-1024.png` ile aynı tasarım (sarı gezegen, mor halka). Dosya değişince `sw.js` içindeki `VERSION` artırılır.
 - `public/index.html`: eski Firebase Hosting kopyası, kullanılmıyor. `firebase.json`: yalnız `firestore.rules` yayını için kullanılır.
 - `shared/bulut.js`, `shared/bulut-ayar.js`, `firestore.rules`, `veli/`: bulut kaydı ve veli ekranı.
@@ -296,7 +303,7 @@ Gülce'nin ilerlemesi Firebase'de (ayrı bir proje, Uniq ve Bilbil'den bağıms�
 Derleme adımı yoktur; dosyalar olduğu gibi yayınlanır. Değişiklikten önce:
 
 ```
-node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs && node scripts/test-bolme.mjs && node scripts/test-kelime.mjs && node scripts/test-hafta.mjs && node scripts/test-bulut.mjs && node scripts/test-bilsem.mjs && node scripts/test-okuma.mjs && node scripts/test-konusma.mjs && node scripts/test-konusma-worker.mjs
+node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs && node scripts/test-bolme.mjs && node scripts/test-kelime.mjs && node scripts/test-hafta.mjs && node scripts/test-bulut.mjs && node scripts/test-bilsem.mjs && node scripts/test-bilgi.mjs && node scripts/test-okuma.mjs && node scripts/test-konusma.mjs && node scripts/test-konusma-worker.mjs
 ```
 
 ## Yayınlama

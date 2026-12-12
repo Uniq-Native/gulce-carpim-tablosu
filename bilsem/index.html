@@ -58,7 +58,7 @@
 </section>
 
 <!-- HAFIZA / SORU EKRANI -->
-<section id="quiz" class="screen">
+<section id="quiz" class="screen fit">
   <div class="qtop">
     <div class="progress"><i id="progBar"></i></div>
     <div class="qhead">
@@ -71,7 +71,7 @@
     </div>
     <div class="timebar"><i id="timeBar"></i></div>
   </div>
-  <div class="panel qcard">
+  <div class="panel qcard kay">
     <div class="ask" id="qAsk"></div>
     <div class="stem" id="qStem"></div>
     <div class="opts" id="qOpts"></div>
@@ -86,18 +86,18 @@
 </section>
 
 <!-- BİTİŞ -->
-<section id="done" class="screen">
-  <div class="panel donecard">
+<section id="done" class="screen fit">
+  <div class="panel donecard esnek">
     <div class="huge">🚀</div>
     <div class="big" id="doneTitle">Uçuş tamam!</div>
     <div class="score"><b id="doneScore"></b><span id="doneSub" class="muted"></span></div>
-    <table class="bytype" id="byType"></table>
+    <div class="bytype-kutu kay"><table class="bytype" id="byType"></table></div>
     <div class="actions">
       <button class="key" id="reviewBtn">Yanlışlarıma bak</button>
       <button class="key primary" id="backBtn">Ana ekrana dön</button>
     </div>
   </div>
-  <div id="review" class="review" hidden></div>
+  <div id="review" class="review kay" hidden></div>
 </section>
 
 <script src="app.js"></script>

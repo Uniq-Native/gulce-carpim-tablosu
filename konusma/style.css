@@ -85,3 +85,41 @@
   .yorunge, .halka, .gezegen, .partycard { animation: none !important; }
   [data-durum="dinliyorum"] .halka, [data-durum="konusuyor"] .halka { opacity: .6; }
 }
+
+/* Ekrana sığma: kapsül pencere yüksekliğinde (100dvh, yedek 100vh); gezegen yüksekliğe göre küçülür, düğmeler hep görünür,
+   altyazı yalnız kendi alanında kayar. */
+body { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column;
+  padding-top: calc(env(safe-area-inset-top) + clamp(8px, 1.6vh, 14px)); padding-bottom: calc(env(safe-area-inset-bottom) + clamp(8px, 1.6vh, 16px)); }
+body > * { flex: none; }
+body > .bar { margin-bottom: clamp(6px, 1.4vh, 18px); }
+body > .kapsul { flex: 1 1 auto; min-height: 0; width: 100%; gap: clamp(6px, 1.6vh, 18px); overflow-y: auto; overscroll-behavior: contain; }
+.kapsul > * { flex: none; }
+.sahne { width: min(300px, 70vw, 26vh); margin-top: 0; }
+.durum { min-height: 0; gap: 4px; }
+.kapsul .big { font-size: clamp(19px, min(3.2vw, 3.6vh), 30px); }
+.ipucu { font-size: 13px; }
+.key.basla { padding: clamp(12px, 2.4vh, 20px) 34px; }
+.key.bitir { padding: clamp(10px, 2vh, 16px) 30px; }
+.panel.altyazi { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.panel.altyazi .satirlar { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.panel.sinir, .panel.giris, .panel.konular { padding-top: clamp(10px, 2vh, 22px); padding-bottom: clamp(10px, 2vh, 22px); }
+.panel.sinir .huge { font-size: clamp(28px, 6vh, 64px); }
+.panel.sinir .big, .panel.giris .big { font-size: clamp(18px, 2.8vh, 22px); }
+/* Alçak yatay ekran (telefon yatay): gezegen solda, durum ve düğmeler sağda */
+@media (orientation: landscape) and (max-height: 520px) {
+  body > .kapsul { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-auto-rows: min-content; align-content: start;
+    column-gap: 18px; row-gap: 8px; text-align: left; max-width: 900px; }
+  .kapsul .sahne { grid-row: 1 / span 4; width: min(180px, 40vh); align-self: start; }
+  .kapsul .big { font-size: 18px; }
+  .kapsul .durum .muted { font-size: 14px; }
+  .panel.sinir, .panel.giris { padding: 8px 12px; gap: 4px; }
+  .panel.sinir .huge { display: none; }
+  .key.basla { font-size: 18px; padding: 10px 24px; }
+  .kapsul > :not(.sahne) { grid-column: 2; }
+  .durum { align-items: flex-start; }
+  .dugmeler { justify-content: flex-start; }
+  .panel.altyazi { max-height: 40vh; }
+}
+/* Ad uzun ("Gülce'nin Captain Nova Konuşma Atölyesi"): sığmazsa kesilmeden iki satıra kırılır */
+.bar h1 { white-space: normal; line-height: 1.2; }
+@media (max-width: 640px), (max-height: 500px) { .bar h1 { font-size: 16px; } }

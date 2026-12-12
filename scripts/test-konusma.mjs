@@ -1,4 +1,4 @@
-// Konuşma Kapsülü denetimi: talimat oluşturucu, süre sınırları, protokol mesajları, oturum akışı (sahte WebSocket),
+// Captain Nova Konuşma Atölyesi denetimi: talimat oluşturucu, süre sınırları, protokol mesajları, oturum akışı (sahte WebSocket),
 // kayıt biçimi ve sayfa düzeni. Kullanım: node scripts/test-konusma.mjs
 import { createRequire } from "node:module";
 import { readFileSync, existsSync } from "node:fs";
@@ -56,10 +56,24 @@ ok(/last chat/.test(T.basNotu("Gülce", true)) && !/last chat/.test(T.basNotu("G
 /* ---------------- sesli okuma talimatı (Okuma köşesi) ---------------- */
 {
   const ot = T.okumaTalimati({ ad: "Gülce", hikaye: "What are you doing?", sayfaNo: 2, sayfaSayisi: 9, metin: "I am singing." });
-  for (const p of ["Gülce", "8-9", "Turkey", "A1-A2", "reads a picture-book page aloud", "Listen", "skips a word", "misreads", "say JUST that word", "let her repeat", "praise her in one short sentence", "very short", "Do not chat", "What are you doing?", "page 2 of 9", "\"I am singing.\"", "SAFETY", "personal information", "Gemini", "goodbye", "Are you still there?"])
+  for (const p of ["Gülce", "8-9", "Turkey", "A1-A2", "reads a picture-book page aloud", "Listen", "skips a word", "misreads", "say JUST that word", "let her repeat", "Great! Next one.", "Well done, next page!", "sonraki_sayfa", "only once per page", "On the last page do not call", "very short", "Do not chat", "What are you doing?", "page 2 of 9", "\"I am singing.\"", "SAFETY", "personal information", "Gemini", "goodbye", "Are you still there?"])
     ok(ot.includes(p), "okuma talimatında geçmeli: " + p);
   ok(!/How was your day/.test(ot) && !/WORDS TO PRACTISE/.test(ot) && !/LAST TIME/.test(ot), "okuma talimatı sohbete dalmaz (gün sorusu, kelime listesi, hafıza yok)");
   ok(!/pronounc|Gül-jeh|telaffuz/i.test(ot), "isim telaffuzu tarifi yok");
+  ok(!/turn the page|press next|tap next|turn to the next page/i.test(ot), "okuma talimatında sayfa çevirme yönergesi (turn the page, press next) yok");
+  ok(!/turn the page|press next/i.test(T.sayfaNotu({ sayfaNo: 3, sayfaSayisi: 9, metin: "x" })) && !/turn the page|press next/i.test(T.okumaBasNotu("Gülce", 2)), "notlarda da sayfa çevirme yönergesi yok");
+  // Araç: sonraki_sayfa (Gemini Live function calling)
+  const ar = T.okumaAraclari();
+  ok(Array.isArray(ar) && ar.length === 1 && ar[0].name === T.SONRAKI_SAYFA && T.SONRAKI_SAYFA === "sonraki_sayfa", "okuma aracı: sonraki_sayfa");
+  ok(ar[0].description.length > 40 && ar[0].parameters && ar[0].parameters.type === "OBJECT" && ar[0].behavior === "NON_BLOCKING", "araç tanımı: açıklama, boş parametre, NON_BLOCKING");
+  const sa = C.setupMesaji({ talimat: "x", araclar: ar }).setup;
+  ok(sa.tools && sa.tools[0].functionDeclarations[0].name === "sonraki_sayfa", "setup: tools.functionDeclarations");
+  ok(!C.setupMesaji({ talimat: "x" }).setup.tools && !C.setupMesaji({ talimat: "x", araclar: [] }).setup.tools, "araç yoksa tools alanı yok (sohbet aynı)");
+  const tc = C.coz({ toolCall: { functionCalls: [{ id: "f1", name: "sonraki_sayfa", args: {} }] } });
+  ok(tc.arac && tc.arac.length === 1 && tc.arac[0].id === "f1" && tc.arac[0].ad === "sonraki_sayfa", "toolCall çözülür");
+  ok(C.coz({ toolCallCancellation: { ids: ["f1"] } }).aracIptal[0] === "f1" && !C.coz({ serverContent: {} }).arac, "toolCallCancellation");
+  const tr_ = C.aracYanitMesaji("f1", "sonraki_sayfa", { result: "ok", scheduling: "SILENT" });
+  ok(tr_.toolResponse.functionResponses[0].id === "f1" && tr_.toolResponse.functionResponses[0].name === "sonraki_sayfa" && tr_.toolResponse.functionResponses[0].response.scheduling === "SILENT", "toolResponse biçimi");
   ok(T.okumaTalimati({ ad: "Mira", metin: "x" }).includes("Mira"), "okuma talimatı çocuğun adını kullanır");
   ok(T.okumaTalimati({ metin: "a".repeat(5000) }).length < 6000, "uzun sayfa metni kısaltılır");
   const guv = (t) => t.slice(t.indexOf("SAFETY"), t.indexOf("SESSION"));
@@ -262,7 +276,7 @@ const tick = () => new Promise((r) => setTimeout(r, 5));
 const app = read("konusma/app.js");
 ok(!/localStorage/.test(app), "konusma/app.js localStorage'a doğrudan dokunmamalı (Gulce.store)");
 ok(app.includes('"gulce.konusma"') && /G\.store\.set\(KEY/.test(app), "kayıt Gulce.store ile gulce.konusma'ya");
-// Oturum motoru (konusma/oturum.js): Konuşma Kapsülü ve Okuma köşesindeki sesli okuma ortak kullanır
+// Oturum motoru (konusma/oturum.js): Captain Nova Konuşma Atölyesi ve Okuma köşesindeki sesli okuma ortak kullanır
 const motor = read("konusma/oturum.js");
 ok(/date: G\.today\(\), time: /.test(motor) && /sessions\.push\(\{ date: meta\.date, time: meta\.time,\s*secs: secs/.test(app), "oturum kaydı {date, time, secs, ...}");
 ok(/echoCancellation: true/.test(motor) && /noiseSuppression: true/.test(motor) && /autoGainControl: true/.test(motor), "mikrofon: yankı/gürültü/kazanç açık");
@@ -274,7 +288,7 @@ ok(/hafiza: s\.hafiza/.test(app) && /N\.hafiza\(/.test(app), "talimata hafıza e
 ok(/kapanisNedeni/.test(motor), "Gemini'nin kesmesi süre doldu olarak ele alınır");
 ok(/keepalive/.test(motor), "son sayaç sayfa kapanırken de gider (keepalive)");
 ok(/visibilitychange/.test(motor) && /bitir\("arka"\)/.test(motor), "sekme arkaya gidince oturum kapanır");
-ok(/GulceKapsul\.olustur\(/.test(app) && !/new C\.Oturum/.test(app) && !/getUserMedia/.test(app), "Konuşma Kapsülü oturum motorunu kullanır (kopya yok)");
+ok(/GulceKapsul\.olustur\(/.test(app) && !/new C\.Oturum/.test(app) && !/getUserMedia/.test(app), "Captain Nova Konuşma Atölyesi oturum motorunu kullanır (kopya yok)");
 ok(!/localStorage/.test(motor), "oturum.js localStorage'a doğrudan dokunmamalı");
 const reg = JSON.parse(read("modules.json"));
 const mod = reg.subjects.flatMap((s) => s.modules.map((m) => ({ ...m, subject: s.id }))).find((m) => m.id === "konusma");

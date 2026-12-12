@@ -3,12 +3,13 @@
    - İçerik (modules.json, <modül>/content/<ad>.json, shared/bulut-ayar.js): önce ağ, olmazsa önbellek (yeni dersler hemen görünsün).
    Dosya eklenince/değişince VERSION artırılır. Kurulum ve arka plan tazeleme tarayıcı HTTP önbelleğini atlar,
    yoksa yeni sürüm eski dosyayı önbelleğe alabilir.
-   Konuşma Kapsülü: Worker (workers.dev: token, süre sayacı, durum, ayar, sohbet analizi) ve Gemini Live (WebSocket)
+   Captain Nova Konuşma Atölyesi: Worker (workers.dev: token, süre sayacı, durum, ayar, sohbet analizi) ve Gemini Live (WebSocket)
    başka kökendir; aşağıdaki fetch dinleyicisi başka kökenli ve GET olmayan istekleri hiç ele almaz, önbelleğe asla girmezler.
-   Okuma köşesindeki "Nova ile sesli oku" aynı konusma/ dosyalarını (canli.js, talimat.js, oturum.js, ses-worklet.js) kullanır. */
-var VERSION = "gulce-v29";
+   Okuma köşesinde hikâye açılınca başlayan Nova ile sesli okuma aynı konusma/ dosyalarını (canli.js, talimat.js, oturum.js, ses-worklet.js) kullanır.
+   Ana sayfanın "Günün bilgisi" kutusu content/bilgi.json ve shared/bilgi.js ile çalışır (eski content/uzay.json artık okunmuyor). */
+var VERSION = "gulce-v30";
 var SHELL = [
-  "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css", "shared/bulut.js", "shared/bulut-ayar.js", "shared/guncelle.js", "shared/nova.js",
+  "./", "index.html", "modules.json", "content/bilgi.json", "shared/bilgi.js", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css", "shared/bulut.js", "shared/bulut-ayar.js", "shared/guncelle.js", "shared/nova.js",
   "icons/icon-192.png", "icons/icon-512.png",
   "img/moduller/carpim.webp", "img/moduller/bolme.webp", "img/moduller/ingilizce.webp", "img/moduller/okuma.webp", "img/moduller/hikaye.webp", "img/moduller/fen.webp", "img/moduller/ses.svg",
   "carpim/", "carpim/index.html",
@@ -30,18 +31,6 @@ self.addEventListener("activate", function (e) {
     return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
-/* Ses öğesi "Range" ister (Safari 206 bekler): önbellekteki tam dosyadan istenen parçayı ver. */
-function partial(res, range) {
-  return res.arrayBuffer().then(function (buf) {
-    var m = /bytes=(\d*)-(\d*)/.exec(range) || [], size = buf.byteLength;
-    var start = m[1] ? +m[1] : (m[2] ? Math.max(0, size - m[2]) : 0);
-    var end = m[1] && m[2] ? Math.min(+m[2], size - 1) : size - 1;
-    if (start >= size) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + size } });
-    return new Response(buf.slice(start, end + 1), { status: 206, headers: {
-      "Content-Type": res.headers.get("Content-Type") || "audio/mpeg", "Content-Range": "bytes " + start + "-" + end + "/" + size,
-      "Content-Length": String(end - start + 1), "Accept-Ranges": "bytes" } });
-  });
-}
 self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
@@ -55,17 +44,16 @@ self.addEventListener("fetch", function (e) {
     }).catch(function () { return caches.match(req, { ignoreSearch: true }); }));
     return;
   }
-  /* Okuma köşesi resim ve sesleri değişmez ve kurulumda indirilmez (SHELL'de yok, yalnız hikayeler.json var):
-     önbellekte varsa ağa hiç gidilmez, yoksa ilk açılışta tam dosya (206 değil) önbelleğe girer.
-     Böylece bir kez açılan hikâye internetsiz de okunur. */
-  if (/\/okuma\/content\/.+\.(webp|mp3)$/.test(path)) {
-    var range = req.headers.get("range");
+  /* Okuma köşesi resimleri değişmez ve kurulumda indirilmez (SHELL'de yok, yalnız hikayeler.json var):
+     önbellekte varsa ağa hiç gidilmez, yoksa ilk açılışta önbelleğe girer. Böylece bir kez açılan hikâye internetsiz de okunur
+     (Nova internetsiz gelmez). Kayıtlı sesler artık yok. */
+  if (/\/okuma\/content\/.+\.webp$/.test(path)) {
     e.respondWith(caches.match(req.url).then(function (hit) {
       return hit || fetch(req.url).then(function (res) {
         if (res.status === 200) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(req.url, copy); }); }
         return res;
       });
-    }).then(function (res) { return range && res.status === 200 ? partial(res, range) : res; }));
+    }));
     return;
   }
   e.respondWith(caches.match(req, { ignoreSearch: true }).then(function (hit) {

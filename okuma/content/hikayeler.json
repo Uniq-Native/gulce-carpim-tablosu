@@ -5,8 +5,9 @@
   "url": "https://global-asp.github.io/storybooks-english/",
   "repo": "https://github.com/global-asp/storybooks-english",
   "images": "https://github.com/global-asp/gsn-imagebank",
-  "audio": "https://gitlab.com/global-asp/gsn-audio",
-  "note": "Stories from the African Storybook (africanstorybook.org). Images converted to WebP; text and audio unchanged."
+  "note": "Stories from the African Storybook (africanstorybook.org). Images converted to WebP; text unchanged. The recorded audio is not used.",
+  "turkish": "https://global-asp.github.io/storybooks-english/stories/tr/",
+  "turkishNote": "Turkish text ('tr') from the Global Storybooks Turkish edition (CC BY, translator in credit.trTranslator). Pages marked trMakine were machine-translated with gemini-3.5-flash-lite."
  },
  "stories": [
   {
@@ -17,54 +18,53 @@
     {
      "text": "What are you doing?",
      "img": "0008/01.webp",
-     "audio": "0008/01.mp3"
+     "tr": "Ne yapıyorsun?"
     },
     {
      "text": "I am singing.",
      "img": "0008/02.webp",
-     "audio": "0008/02.mp3"
+     "tr": "Ben şarkı söylüyorum."
     },
     {
      "text": "She is waving.",
      "img": "0008/03.webp",
-     "audio": "0008/03.mp3"
+     "tr": "O sallanıyor."
     },
     {
      "text": "I am clapping.",
      "img": "0008/04.webp",
-     "audio": "0008/04.mp3"
+     "tr": "Ben el çırpıyorum."
     },
     {
      "text": "She is stretching.",
      "img": "0008/05.webp",
-     "audio": "0008/05.mp3"
+     "tr": "O geriniyor."
     },
     {
      "text": "He is calling.",
      "img": "0008/06.webp",
-     "audio": "0008/06.mp3"
+     "tr": "O sesleniyor."
     },
     {
      "text": "I am answering.",
      "img": "0008/07.webp",
-     "audio": "0008/07.mp3"
+     "tr": "Ben karşılık veriyorum."
     },
     {
      "text": "She is listening.",
      "img": "0008/08.webp",
-     "audio": "0008/08.mp3"
+     "tr": "O dinliyor."
     },
     {
      "text": "What are you doing?",
      "img": "0008/09.webp",
-     "audio": "0008/09.mp3"
+     "tr": "Sen ne yapıyorsun?"
     }
    ],
    "credit": {
     "author": "Nina Orange",
     "illustrator": "Wiehan de Jager",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "What are you doing?",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=7292",
@@ -79,11 +79,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Nahide Büşra Ertekin",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0008/"
    }
   },
   {
@@ -94,54 +96,53 @@
     {
      "text": "I like to read!",
      "img": "0087/01.webp",
-     "audio": "0087/01.mp3"
+     "tr": "Okumayı seviyorum!"
     },
     {
      "text": "I like to read.",
      "img": "0087/02.webp",
-     "audio": "0087/02.mp3"
+     "tr": "Okumayı seviyorum."
     },
     {
      "text": "Who can I read to?",
      "img": "0087/03.webp",
-     "audio": "0087/03.mp3"
+     "tr": "Kime okuyabilirim?"
     },
     {
      "text": "My sister is asleep.",
      "img": "0087/04.webp",
-     "audio": "0087/04.mp3"
+     "tr": "Kız kardeşim uyuyor."
     },
     {
      "text": "Who can I read to?",
      "img": "0087/05.webp",
-     "audio": "0087/05.mp3"
+     "tr": "Kime okuyabilirim?"
     },
     {
      "text": "My mother and grandmother are busy.",
      "img": "0087/06.webp",
-     "audio": "0087/06.mp3"
+     "tr": "Annem ve büyükannem meşguller."
     },
     {
      "text": "Who can I read to?",
      "img": "0087/07.webp",
-     "audio": "0087/07.mp3"
+     "tr": "Kime okuyabilirim?"
     },
     {
      "text": "My father and grandfather are busy.",
      "img": "0087/08.webp",
-     "audio": "0087/08.mp3"
+     "tr": "Babam ve büyükbabam meşguller."
     },
     {
      "text": "Who can I read to? I can read to myself!",
      "img": "0087/09.webp",
-     "audio": "0087/09.mp3"
+     "tr": "Kime okuyabilirim? Kendime okuyabilirim!"
     }
    ],
    "credit": {
     "author": "Letta Machoga",
     "illustrator": "Wiehan de Jager",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "I like to read",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=10547",
@@ -156,11 +157,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Nahide Büşra Ertekin",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0087/"
    }
   },
   {
@@ -171,39 +174,38 @@
     {
      "text": "The hungry crocodile",
      "img": "0156/01.webp",
-     "audio": "0156/01.mp3"
+     "tr": "Aç timsah"
     },
     {
      "text": "Once there was a very hungry crocodile.",
      "img": "0156/02.webp",
-     "audio": "0156/02.mp3"
+     "tr": "Bir zamanlar karnı çok aç bir timsah varmış."
     },
     {
      "text": "He searched for food slowly and quietly. And then…",
      "img": "0156/03.webp",
-     "audio": "0156/03.mp3"
+     "tr": "Sessizce ve yavaşça yiyecek av aramış. Ve sonra aniden…"
     },
     {
      "text": "POW!!! The crocodile strikes!",
      "img": "0156/04.webp",
-     "audio": "0156/04.mp3"
+     "tr": "Hooopp!!! Timsah saldırısı!"
     },
     {
      "text": "After that he is no longer hungry, and he is happy.",
      "img": "0156/05.webp",
-     "audio": "0156/05.mp3"
+     "tr": "Ve böylece o artık aç değil ve çok mutlu."
     },
     {
      "text": "Until he gets hungry again.",
      "img": "0156/06.webp",
-     "audio": "0156/06.mp3"
+     "tr": "Tabii karnı tekrar acıkana kadar."
     }
    ],
    "credit": {
     "author": "Christian G.",
     "illustrator": "Wiehan de Jager",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "The hungry crocodile",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=7043",
@@ -218,11 +220,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Leyla Tekül",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0156/"
    }
   },
   {
@@ -233,54 +237,53 @@
     {
      "text": "Fire",
      "img": "0302/01.webp",
-     "audio": "0302/01.mp3"
+     "tr": "Ateş"
     },
     {
      "text": "Look, fire!",
      "img": "0302/02.webp",
-     "audio": "0302/02.mp3"
+     "tr": "Bak, ateş!"
     },
     {
      "text": "Fire burns.",
      "img": "0302/03.webp",
-     "audio": "0302/03.mp3"
+     "tr": "Ateş yakar."
     },
     {
      "text": "Fire cooks.",
      "img": "0302/04.webp",
-     "audio": "0302/04.mp3"
+     "tr": "Ateş pişirir."
     },
     {
      "text": "Fire gives warmth.",
      "img": "0302/05.webp",
-     "audio": "0302/05.mp3"
+     "tr": "Ateş sıcaklık verir."
     },
     {
      "text": "Fire gives light.",
      "img": "0302/06.webp",
-     "audio": "0302/06.mp3"
+     "tr": "Ateş ışık verir."
     },
     {
      "text": "Look, fire!",
      "img": "0302/07.webp",
-     "audio": "0302/07.mp3"
+     "tr": "Bak, ateş!"
     },
     {
      "text": "Fire is wonderful.",
      "img": "0302/08.webp",
-     "audio": "0302/08.mp3"
+     "tr": "Ateş harika bir şeydir."
     },
     {
      "text": "And it is powerful.",
      "img": "0302/09.webp",
-     "audio": "0302/09.mp3"
+     "tr": "Ve ateş güçlüdür."
     }
    ],
    "credit": {
     "author": "Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano",
     "illustrator": "Rob Owen",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "Fire",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=8565",
@@ -295,11 +298,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Leyla Tekül",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0302/"
    }
   },
   {
@@ -310,54 +315,53 @@
     {
      "text": "Counting animals",
      "img": "0327/01.webp",
-     "audio": "0327/01.mp3"
+     "tr": "Hayvan sayımı"
     },
     {
      "text": "One elephant is going to drink water.",
      "img": "0327/02.webp",
-     "audio": "0327/02.mp3"
+     "tr": "Bir fil su içecek."
     },
     {
      "text": "Two giraffes are going to drink water.",
      "img": "0327/03.webp",
-     "audio": "0327/03.mp3"
+     "tr": "İki zürafa su içecek."
     },
     {
      "text": "Three buffaloes and four birds are also going to drink water.",
      "img": "0327/04.webp",
-     "audio": "0327/04.mp3"
+     "tr": "Üç bizon ve dört kuş da su içecek."
     },
     {
      "text": "Five impalas and six warthogs are walking to the water.",
      "img": "0327/05.webp",
-     "audio": "0327/05.mp3"
+     "tr": "Beş impala ve altı yaban domuzu da suya doğru yürüyorlar."
     },
     {
      "text": "Seven zebras are running to the water.",
      "img": "0327/06.webp",
-     "audio": "0327/06.mp3"
+     "tr": "Yedi zebra suya doğru koşuyor."
     },
     {
      "text": "Eight frogs and nine fish are swimming in the water.",
      "img": "0327/07.webp",
-     "audio": "0327/07.mp3"
+     "tr": "Sekiz kurbağa ve dokuz balık suda yüzüyorlar."
     },
     {
      "text": "One lion roars. He also wants to drink. Who is afraid of the lion?",
      "img": "0327/08.webp",
-     "audio": "0327/08.mp3"
+     "tr": "Bir aslan kükrüyor. O da su içmek istiyor. Kim korkuyor aslandan?"
     },
     {
      "text": "One elephant is drinking water with the lion.",
      "img": "0327/09.webp",
-     "audio": "0327/09.mp3"
+     "tr": "Bir fil, aslanla beraber su içiyor."
     }
    ],
    "credit": {
     "author": "Zanele Buthelezi, Thembani Dladla, Clare Verbeek",
     "illustrator": "Rob Owen",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "Counting animals",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=9671",
@@ -372,11 +376,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Leyla Tekül",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0327/"
    }
   },
   {
@@ -387,69 +393,68 @@
     {
      "text": "A very tall man",
      "img": "0001/01.webp",
-     "audio": "0001/01.mp3"
+     "tr": "Çok uzun bir adam"
     },
     {
      "text": "His hoe was too short.",
      "img": "0001/02.webp",
-     "audio": "0001/02.mp3"
+     "tr": "Onun çapası çok kısaydı."
     },
     {
      "text": "His doorway was too low.",
      "img": "0001/03.webp",
-     "audio": "0001/03.mp3"
+     "tr": "Onun kapı girişi çok alçaktı."
     },
     {
      "text": "His bed was too short.",
      "img": "0001/04.webp",
-     "audio": "0001/04.mp3"
+     "tr": "Onun yatağı çok kısaydı."
     },
     {
      "text": "His bicycle was too short.",
      "img": "0001/05.webp",
-     "audio": "0001/05.mp3"
+     "tr": "Onun bisikleti çok küçüktü."
     },
     {
      "text": "This man was too tall!",
      "img": "0001/06.webp",
-     "audio": "0001/06.mp3"
+     "tr": "Bu adam çok uzundu!"
     },
     {
      "text": "He made a very long hoe handle.",
      "img": "0001/07.webp",
-     "audio": "0001/07.mp3"
+     "tr": "Çok uzun bir çapa sapı yaptı."
     },
     {
      "text": "He made very high door frames.",
      "img": "0001/08.webp",
-     "audio": "0001/08.mp3"
+     "tr": "Çok uzun bir kapı çerçevesi yaptı."
     },
     {
      "text": "He made a very long bed.",
      "img": "0001/09.webp",
-     "audio": "0001/09.mp3"
+     "tr": "Çok uzun bir yatak yaptı."
     },
     {
      "text": "He bought a very high bicycle.",
      "img": "0001/10.webp",
-     "audio": "0001/10.mp3"
+     "tr": "Çok yüksek bir bisiklet aldı."
     },
     {
      "text": "He sat on a very high chair. He ate with a very long fork.",
      "img": "0001/11.webp",
-     "audio": "0001/11.mp3"
+     "tr": "Çok yüksek bir sandalyede oturdu. Çok uzun bir çatalla yemek yedi."
     },
     {
      "text": "He left his house and lived in a big forest. He lived for many years.",
      "img": "0001/12.webp",
-     "audio": "0001/12.mp3"
+     "tr": "Evini terk etti, ve büyük bir ormanda yaşadı. Çok uzun yıllar yaşadı."
     }
    ],
    "credit": {
     "author": "Cornelius Gulere",
     "illustrator": "Catherine Groenewald",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "A very tall man",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=918",
@@ -464,11 +469,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Nahide Büşra Ertekin",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0001/"
    }
   },
   {
@@ -479,54 +486,53 @@
     {
      "text": "Goat, Dog, and Cow",
      "img": "0004/01.webp",
-     "audio": "0004/01.mp3"
+     "tr": "Keçi, Köpek ve İnek"
     },
     {
      "text": "Goat, Dog, and Cow were great friends. One day they went on a journey in a taxi.",
      "img": "0004/02.webp",
-     "audio": "0004/02.mp3"
+     "tr": "Keçi, Köpek ve İnek çok iyi arkadaşlarmış. Bir gün, taksi ile bir yolculuğa çıkmışlar."
     },
     {
      "text": "When they reached the end of their journey, the driver asked them to pay their fares. Cow paid her fare.",
      "img": "0004/03.webp",
-     "audio": "0004/03.mp3"
+     "tr": "Yolculuğun sonuna geldiklerinde, taksici onlardan yol ücretini ödemelerini istemiş. İnek kendi parasını ödemiş."
     },
     {
      "text": "Dog paid a bit extra, because he did not have the correct money.",
      "img": "0004/04.webp",
-     "audio": "0004/04.mp3"
+     "tr": "Köpek kendi parasından biraz fazlasını ödemiş, çünkü bozuk parası yokmuş."
     },
     {
      "text": "The driver was about to give Dog his change when Goat ran away without paying anything.",
      "img": "0004/05.webp",
-     "audio": "0004/05.mp3"
+     "tr": "Keçi hiçbir para ödemeden uzaklaşırken, Taksici tam Köpek’in para üstünü vermek üzereymiş."
     },
     {
      "text": "The driver was very annoyed. He drove away without giving Dog his change.",
      "img": "0004/06.webp",
-     "audio": "0004/06.mp3"
+     "tr": "Taksici, bu durumdan çok rahatsız olmuş. Köpek’in parasının üstünü vermeden oradan uzaklaşmış."
     },
     {
      "text": "That is why, even today, Dog runs towards a car to peep inside and find the driver who owes him his change.",
      "img": "0004/07.webp",
-     "audio": "0004/07.mp3"
+     "tr": "Bu yüzden, bugün bile, Köpek, arabaların içine bakmak ve kendisine borçlu olan taksiciyi bulmak için arabaların peşinden koşar."
     },
     {
      "text": "Goat runs away from the sound of a car. She is afraid she will be arrested for not paying her fare.",
      "img": "0004/08.webp",
-     "audio": "0004/08.mp3"
+     "tr": "Keçi araba sesinden kaçar. Ücretini ödemediği için tutuklanmaktan korkar."
     },
     {
      "text": "And Cow is not bothered when a car is coming. Cow takes her time crossing the road because she knows she paid her fare in full.",
      "img": "0004/09.webp",
-     "audio": "0004/09.mp3"
+     "tr": "Ve İnek arabanın geldiğini görünce hiç rahatsız olmaz. Karşıdan karşıya geçmek için hiç acele etmez. Çünkü o bilir ki, ücretini tam olarak ödemiştir."
     }
    ],
    "credit": {
     "author": "Fabian Wakholi",
     "illustrator": "Marleen Visser, Ingrid Schechter",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "Goat, Dog and Cow",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=6380",
@@ -541,11 +547,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Nahide Büşra Ertekin",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0004/"
    }
   },
   {
@@ -556,94 +564,93 @@
     {
      "text": "Decision",
      "img": "0027/01.webp",
-     "audio": "0027/01.mp3"
+     "tr": "Karar"
     },
     {
      "text": "My village had many problems.\n\nWe made a long line to fetch water from one tap.",
      "img": "0027/02.webp",
-     "audio": "0027/02.mp3"
+     "tr": "Benim köyümün bir sürü problemi vardı. Bir musluktan su doldurmak için uzun bir kuyruk oluştururduk."
     },
     {
      "text": "We waited for food donated by others.",
      "img": "0027/03.webp",
-     "audio": "0027/03.mp3"
+     "tr": "Diğerleri tarafından bağışlanan yiyecek için beklerdik."
     },
     {
      "text": "We locked our houses early because of thieves.",
      "img": "0027/04.webp",
-     "audio": "0027/04.mp3"
+     "tr": "Hırsızlardan dolayı evlerimizi erkenden kilitlerdik."
     },
     {
      "text": "Many children dropped out of school.",
      "img": "0027/05.webp",
-     "audio": "0027/05.mp3"
+     "tr": "Bir sürü çocuk okuldan ayrılırdı."
     },
     {
      "text": "Young girls worked as maids in other villages.",
      "img": "0027/06.webp",
-     "audio": "0027/06.mp3"
+     "tr": "Genç kızlar diğer köylerde hizmetçi olarak çalışırdı."
     },
     {
      "text": "Young boys roamed around the village while others worked on people’s farms.",
      "img": "0027/07.webp",
-     "audio": "0027/07.mp3"
+     "tr": "Diğerleri, insanların çiftliklerinde çalışırlarken, genç oğlanlar köyde aylak aylak dolaşırlardı."
     },
     {
      "text": "When the wind blew, waste paper hung on trees and fences.",
      "img": "0027/08.webp",
-     "audio": "0027/08.mp3"
+     "tr": "Rüzgar estiğinde atık kağıtlar ağaçlara ve çitlere takılırdı."
     },
     {
      "text": "People were cut by broken glass that was thrown carelessly.",
      "img": "0027/09.webp",
-     "audio": "0027/09.mp3"
+     "tr": "İnsanlar dikkatsizce atılan kırık camlar yüzünden bir yerlerini keserlerdi."
     },
     {
      "text": "Then one day, the tap dried up and our containers were empty.",
      "img": "0027/10.webp",
-     "audio": "0027/10.mp3"
+     "tr": "Ardından bir gün, musluk kurudu ve bizim kaplarımız boştu."
     },
     {
      "text": "My father walked from house to house asking people to attend a village meeting.",
      "img": "0027/11.webp",
-     "audio": "0027/11.mp3"
+     "tr": "Babam evden eve dolaşarak insanları köy toplantısına katılmaları için çağırdı."
     },
     {
      "text": "People gathered under a big tree and listened.",
      "img": "0027/12.webp",
-     "audio": "0027/12.mp3"
+     "tr": "İnsanlar büyük bir ağacın altında toplandılar ve dinlediler."
     },
     {
      "text": "My father stood up and said, “We need to work together to solve our problems.”",
      "img": "0027/13.webp",
-     "audio": "0027/13.mp3"
+     "tr": "Babam ayağa kalktı ve dedi ki “Problemlerimizi çözmek için birlikte çalışmalıyız.”"
     },
     {
      "text": "Eight-year-old Juma, sitting on a tree trunk shouted, “I can help with cleaning up.”",
      "img": "0027/14.webp",
-     "audio": "0027/14.mp3"
+     "tr": "Sekiz yaşındaki Juma, bir ağacın dalında oturarak bağırdı, “Ben temizleme de yardım edebilirim.”"
     },
     {
      "text": "One woman said, “The women can join me to grow food.”",
      "img": "0027/15.webp",
-     "audio": "0027/15.mp3"
+     "tr": "Bir kadın dedi ki “Kadınlar yiyecek yetiştirme de bana katılabilirler.”"
     },
     {
      "text": "Another man stood up and said, “The men will dig a well.”",
      "img": "0027/16.webp",
-     "audio": "0027/16.mp3"
+     "tr": "Başka bir adam kalktı ve dedi ki, “Erkekler kuyu açacaklar.”"
     },
     {
      "text": "We all shouted with one voice, “We must change our lives.”\n\nFrom that day we worked together to solve our problems.",
      "img": "0027/17.webp",
-     "audio": "0027/17.mp3"
+     "tr": "Hepimiz bir ağızdan bağırdık, “Hayatlarımızı değiştirmek zorundayız.” O günden itibaren problemlerimizi çözmek için hep birlikte çalıştık."
     }
    ],
    "credit": {
     "author": "Ursula Nafula",
     "illustrator": "Vusi Malindi",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "Decision",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=13304",
@@ -658,11 +665,13 @@
       "name": "CC BY 4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/"
      }
-    }
+    },
+    "trTranslator": "Nahide Büşra Ertekin",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0027/"
    }
   },
   {
@@ -673,54 +682,53 @@
     {
      "text": "Khalai talks to plants",
      "img": "0089/01.webp",
-     "audio": "0089/01.mp3"
+     "tr": "Khalai bitkilerle konuşuyor"
     },
     {
      "text": "This is Khalai. She is seven years old. Her name means ‘the good one’ in her language, Lubukusu.",
      "img": "0089/02.webp",
-     "audio": "0089/02.mp3"
+     "tr": "Adı Khalai, yedi yaşında. Adının anlamı Lubukusu dilinde “iyi biri”."
     },
     {
      "text": "Khalai wakes up and talks to the orange tree. “Please orange tree, grow big and give us lots of ripe oranges.”",
      "img": "0089/03.webp",
-     "audio": "0089/03.mp3"
+     "tr": "Khalai uyanıyor ve portakal ağacına sesleniyor. “Lütfen portakal ağacı, iyice büyü ve bize bir çok olgun portakallar ver.”"
     },
     {
      "text": "Khalai walks to school. On the way she talks to the grass. “Please grass, grow greener and don’t dry up.”",
      "img": "0089/04.webp",
-     "audio": "0089/04.mp3"
+     "tr": "Khalai okula yürüyerek gidiyor. Yolda otlara sesleniyor. “Lütfen otlar, daha da yeşerin, sakın kurumayın.”"
     },
     {
      "text": "Khalai passes wild flowers. “Please flowers, keep blooming so I can put you in my hair.”",
      "img": "0089/05.webp",
-     "audio": "0089/05.mp3"
+     "tr": "Khalai kır çiçeklerinin önünden geçiyor. “Çiçekler, lütfen açmaya devam edin ki sizi saçıma takabileyim.”"
     },
     {
      "text": "At school, Khalai talks to the tree in the middle of the compound. “Please tree, put out big branches so we can read under your shade.”",
      "img": "0089/06.webp",
-     "audio": "0089/06.mp3"
+     "tr": "Okulda Khalai bahçenin ortasındaki ağaca sesleniyor. “Lütfen, ağaç uzun ve büyük dalların olsun ki altında, gölgende kitap okuyabilelim.”"
     },
     {
      "text": "Khalai talks to the hedge around her school. “Please grow strong and stop bad people from coming in.”",
      "img": "0089/07.webp",
-     "audio": "0089/07.mp3"
+     "tr": "Khalai okulu çevreleyen çalılıklara sesleniyor. “Lütfen büyüyüp çok kuvvetli olun ki kötü kişiler içeri giremesin.”"
     },
     {
      "text": "When Khalai returns home from school, she visits the orange tree. “Are your oranges ripe yet?” asks Khalai.",
      "img": "0089/08.webp",
-     "audio": "0089/08.mp3"
+     "tr": "Khalai okuldan evine döndüğünde, portakal ağacını ziyaret ediyor. “Portakalların olgunlaştı mı?” diye soruyor."
     },
     {
      "text": "“The oranges are still green,” sighs Khalai. “I will see you tomorrow orange tree,” says Khalai. “Perhaps then you will have a ripe orange for me!”",
      "img": "0089/09.webp",
-     "audio": "0089/09.mp3"
+     "tr": "“Portakallar hala yeşil,” diye iç geçiriyor Khalai. “Yarın gene görüşürüz portakal ağacı” diyor ve ekliyor. “Belki yarın bana olgun bir portakal verebilirsin!”"
     }
    ],
    "credit": {
     "author": "Ursula Nafula",
     "illustrator": "Jesse Pietersen",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "Khalai talks to plants",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=13545",
@@ -735,11 +743,13 @@
       "name": "CC BY 4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/"
      }
-    }
+    },
+    "trTranslator": "Leyla Tekül",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0089/"
    }
   },
   {
@@ -750,74 +760,73 @@
     {
      "text": "Zama is great!",
      "img": "0095/01.webp",
-     "audio": "0095/01.mp3"
+     "tr": "Zama harika bir çocuk"
     },
     {
      "text": "My little brother sleeps very late. I wake early, because I am great!",
      "img": "0095/02.webp",
-     "audio": "0095/02.mp3"
+     "tr": "Küçük erkek kardeşim geç saatlere kadar uyuyor. Ben erken kalkıyorum çünkü ben harika bir çocuğum."
     },
     {
      "text": "I am the one who lets in the sun.",
      "img": "0095/03.webp",
-     "audio": "0095/03.mp3"
+     "tr": "Güneşi içeri alan benim."
     },
     {
      "text": "“You’re my morning star,” says Ma.",
      "img": "0095/04.webp",
-     "audio": "0095/04.mp3"
+     "tr": "Annem hep, “Sen benim sabah yıldızımsın,” diyor."
     },
     {
      "text": "I wash myself, I don’t need any help.",
      "img": "0095/05.webp",
-     "audio": "0095/05.mp3"
+     "tr": "Kendim yıkanıyorum, hiç yardıma ihtiyacım yok."
     },
     {
      "text": "I can cope with cold water and blue smelly soap.",
      "img": "0095/06.webp",
-     "audio": "0095/06.mp3"
+     "tr": "Soğuk su ve kötü kokulu sabunla pekala işimi görebiliyorum."
     },
     {
      "text": "Ma reminds, “Don’t forget teeth.” I reply, “Never, not me!”",
      "img": "0095/07.webp",
-     "audio": "0095/07.mp3"
+     "tr": "Annem hatırlatıyor, “Aman dişlerini unutma.” Ben de, “Ben mi? Ben hiç bir zaman unutmam!” diye cevap veriyorum."
     },
     {
      "text": "After washing, I greet Grandpa and Auntie, and wish them a good day.",
      "img": "0095/08.webp",
-     "audio": "0095/08.mp3"
+     "tr": "Yıkandıktan sonra büyükbabamı ve teyzemi selamlıyorum ve onlara iyi günler diliyorum."
     },
     {
      "text": "Then I dress myself, “I’m big now Ma,” I say.",
      "img": "0095/09.webp",
-     "audio": "0095/09.mp3"
+     "tr": "Sonra kendi kendime giyiniyorum, “Anne bak, ben büyüdüm artık,” diyorum."
     },
     {
      "text": "I can close my buttons and buckle my shoes.",
      "img": "0095/10.webp",
-     "audio": "0095/10.mp3"
+     "tr": "Düğmelerimi ilikliyorum ve ayakkabılarımı bağlıyorum."
     },
     {
      "text": "And I make sure little brother knows all the school news.",
      "img": "0095/11.webp",
-     "audio": "0095/11.mp3"
+     "tr": "Ve küçük erkek kardeşimin mutlaka okulla ilgili haberleri öğrenmesini sağlıyorum."
     },
     {
      "text": "In class I do my best in every way.",
      "img": "0095/12.webp",
-     "audio": "0095/12.mp3"
+     "tr": "Sınıfta her gün elimden gelenin en iyisini yapmaya gayret ediyorum."
     },
     {
      "text": "I do all these good things every day. But the thing I like most, is to play and play!",
      "img": "0095/13.webp",
-     "audio": "0095/13.mp3"
+     "tr": "Her gün bütün bu iyi şeyleri yapıyorum. Ama tabii en çok sevdiğim şey bir sürü oyunlar oynamak!"
     }
    ],
    "credit": {
     "author": "Michael Oguttu",
     "illustrator": "Vusi Malindi",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "Zama is great!",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=9984",
@@ -832,11 +841,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Leyla Tekül",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0095/"
    }
   },
   {
@@ -847,54 +858,53 @@
     {
      "text": "Why hippos have no hair",
      "img": "0111/01.webp",
-     "audio": "0111/01.mp3"
+     "tr": "Neden su aygırlarının tüyleri yok"
     },
     {
      "text": "One day, Rabbit was walking by the riverside.",
      "img": "0111/02.webp",
-     "audio": "0111/02.mp3"
+     "tr": "Bir gün, Tavşan nehir kenarında yürüyordu."
     },
     {
      "text": "Hippo was there too, going for a stroll and eating some nice green grass.",
      "img": "0111/03.webp",
-     "audio": "0111/03.mp3"
+     "tr": "Gezip dolaşmak ve güzel yeşil otlardan yemek için Su Aygırı da orada idi."
     },
     {
      "text": "Hippo didn’t see that Rabbit was there and she accidentally stepped on Rabbit’s foot.\n\nRabbit started screaming at Hippo, “You Hippo! Can’t you see that you’re stepping on my foot?”",
      "img": "0111/04.webp",
-     "audio": "0111/04.mp3"
+     "tr": "Su Aygırı, Tavşan’ın orada olduğunu görmedi, ve yanlışlıkla Tavşan’ın ayağına bastı. Tavşan Su Aygırına bağırmaya başladı. “Sen, Su Aygırı! Ayağıma bastığını göremiyor musun?”"
     },
     {
      "text": "Hippo apologised to Rabbit, “I’m so sorry. I didn’t see you. Please forgive me!”\n\nBut Rabbit wouldn’t listen and he shouted at Hippo, “You did that on purpose! Someday, you’ll see! You’re going to pay!”",
      "img": "0111/05.webp",
-     "audio": "0111/05.mp3"
+     "tr": "Su Aygırı, Tavşandan özür diledi, “Çok özür dilerim. Seni görmedim. Lütfen beni affet!” Ama Tavşan Su Aygırını dinlemedi ve Su Aygırının yüzüne karşı bağırmaya devam etti, “Sen bunu bilerek yaptın! Gün gelecek göreceksin! Sen bunu ödeyeceksin!”"
     },
     {
      "text": "Rabbit went to find Fire and said, “Go, burn Hippo when she comes out of the water to eat grass. She stepped on me!”\n\nFire answered, “No problem, Rabbit, my friend. I’ll do just what you ask.”",
      "img": "0111/06.webp",
-     "audio": "0111/06.mp3"
+     "tr": "Tavşan Ateş’ı bulmaya gitti, ve dedi ki “Git, ve ot yemek için sudan çıktığında Su Aygırı’nı yak. O benim üzerime bastı”. Ateş cevapladı, “Problem değil Tavşan, arkadaşım benim. Ne istiyorsan yapacağım.”"
     },
     {
      "text": "Later, Hippo was eating grass far from the river when, “Whoosh!” Fire burst into flame. The flames began to burn Hippo’s hair.",
      "img": "0111/07.webp",
-     "audio": "0111/07.mp3"
+     "tr": "Ardından, Su Aygırı nehirden uzakta ot yediği bir zaman “Harr” diye Ateş birden alev aldı. Alevler Su Aygırı’nın tüylerini yakmaya başladı."
     },
     {
      "text": "Hippo started to cry and ran for the water. All her hair was burned off by the fire.\n\nHippo kept crying, “My hair has burned in the fire! My hair is all gone! My beautiful hair!”",
      "img": "0111/08.webp",
-     "audio": "0111/08.mp3"
+     "tr": "Su Aygırı ağlamaya başladı ve suya doğru koştu. Tüm tüyleri ateş tarafından yanmıştı. Su aygırı ağlamaya devam etti, “Tüylerim ateşte yandı! Tüylerimin hepsi gitti! Benim güzel tüylerim!”"
     },
     {
      "text": "Rabbit was happy that Hippo’s hair was burned.\n\nAnd to this day, for fear of fire, the hippo never goes far from the water.",
      "img": "0111/09.webp",
-     "audio": "0111/09.mp3"
+     "tr": "Tavşan, Su aygırı’nın tüyleri yandığı için mutluydu. Ve bugün bile, su aygırı, ateşten korkusu yüzünden, asla su kenarından uzağa gitmiyor."
     }
    ],
    "credit": {
     "author": "Basilio Gimo, David Ker",
     "illustrator": "Carol Liddiment",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "Why hippos have no hair",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=6160",
@@ -909,11 +919,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Nahide Büşra Ertekin",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0111/"
    }
   },
   {
@@ -924,69 +936,68 @@
     {
      "text": "Tingi and the cows",
      "img": "0210/01.webp",
-     "audio": "0210/01.mp3"
+     "tr": "Tingi ve inekler"
     },
     {
      "text": "Tingi lived with his grandmother.",
      "img": "0210/02.webp",
-     "audio": "0210/02.mp3"
+     "tr": "Tingi büyükannesiyle yaşıyormuş."
     },
     {
      "text": "He used to look after the cows with her.",
      "img": "0210/03.webp",
-     "audio": "0210/03.mp3"
+     "tr": "Onunla beraber ineklere bakıyor, onlara göz kulak oluyormuş."
     },
     {
      "text": "One day the soldiers came.",
      "img": "0210/04.webp",
-     "audio": "0210/04.mp3"
+     "tr": "Bir gün askerler gelmiş."
     },
     {
      "text": "They took the cows away.",
      "img": "0210/05.webp",
-     "audio": "0210/05.mp3"
+     "tr": "İnekleri alıp götürmüşler."
     },
     {
      "text": "Tingi and his grandmother ran away and hid.",
      "img": "0210/06.webp",
-     "audio": "0210/06.mp3"
+     "tr": "Tingi ve büyükannesi kaçıp saklanmışlar."
     },
     {
      "text": "They hid in the bush until night.",
      "img": "0210/07.webp",
-     "audio": "0210/07.mp3"
+     "tr": "Geceye kadar ormanda saklanmışlar."
     },
     {
      "text": "Then the soldiers came back.",
      "img": "0210/08.webp",
-     "audio": "0210/08.mp3"
+     "tr": "Sonra askerler geri gelmiş."
     },
     {
      "text": "Grandmother hid Tingi under the leaves.",
      "img": "0210/09.webp",
-     "audio": "0210/09.mp3"
+     "tr": "Büyükannesi Tingi’yi yaprakların altına saklamış."
     },
     {
      "text": "One of the soldiers put his foot right on him, but he kept quiet.",
      "img": "0210/10.webp",
-     "audio": "0210/10.mp3"
+     "tr": "Askerlerden biri ayağını tam onun üstüne basmış, ama o hiç kımıldamamış."
     },
     {
      "text": "When it was safe, Tingi and his grandmother came out.",
      "img": "0210/11.webp",
-     "audio": "0210/11.mp3"
+     "tr": "Tehlike geçtiğinde, Tingi ve büyükannesi tekrar ortaya çıkmışlar."
     },
     {
      "text": "They crept home very quietly.",
      "img": "0210/12.webp",
-     "audio": "0210/12.mp3"
+     "tr": "Yavaşça, dikkatle ve sessizce evlerine doğru hareket etmişler."
     }
    ],
    "credit": {
     "author": "Ingrid Schechter",
     "illustrator": "Ingrid Schechter",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "Tingi and the Cows",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=7441",
@@ -1001,11 +1012,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Leyla Tekül",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0210/"
    }
   },
   {
@@ -1016,74 +1029,73 @@
     {
      "text": "Tom the banana seller",
      "img": "0296/01.webp",
-     "audio": "0296/01.mp3"
+     "tr": "Muz satıcısı Tom"
     },
     {
      "text": "Tom carries a tray of ripe bananas.",
      "img": "0296/02.webp",
-     "audio": "0296/02.mp3"
+     "tr": "Tom bir tepsi dolusu olgun muz taşıyor."
     },
     {
      "text": "Tom goes to the market to sell bananas.",
      "img": "0296/03.webp",
-     "audio": "0296/03.mp3"
+     "tr": "Tom muzları satmak için pazara gidiyor."
     },
     {
      "text": "People at the market are buying fruit.",
      "img": "0296/04.webp",
-     "audio": "0296/04.mp3"
+     "tr": "Pazardaki insanlar meyve alıyorlar."
     },
     {
      "text": "But no one is buying\n\nTom’s bananas.\n\nThey prefer to buy fruit from women.",
      "img": "0296/05.webp",
-     "audio": "0296/05.mp3"
+     "tr": "Ama hiç kimse Tom’un muzlarını almıyor."
     },
     {
      "text": "“In our community, only women sell fruit,” people say. “What kind of a man is this?” people ask.",
      "img": "0296/06.webp",
-     "audio": "0296/06.mp3"
+     "tr": "“Bizim mahallede muzu sadece kadınlar satar,” diyor müşteriler. “Bu ne biçim bir adam?” diye soruyorlar."
     },
     {
      "text": "But Tom does not give up.\n\nHe calls, “Buy my bananas!\n\nBuy my sweet ripe bananas!”",
      "img": "0296/07.webp",
-     "audio": "0296/07.mp3"
+     "tr": "Ama Tom yılmıyor ve sesleniyor “Muzlarımdan alın, muzlarım tatlı ve olgun!”"
     },
     {
      "text": "One woman picks up a bunch of bananas from the tray.\n\nShe looks at the bananas carefully.",
      "img": "0296/08.webp",
-     "audio": "0296/08.mp3"
+     "tr": "Bir kadın bir hevenk muz seçiyor tepsiden. Muzlara dikkatlice bakıyor."
     },
     {
      "text": "The woman buys the bananas.",
      "img": "0296/09.webp",
-     "audio": "0296/09.mp3"
+     "tr": "Ve kadın muzları alıyor."
     },
     {
      "text": "More people come to the stall.\n\nThey buy Tom’s bananas and eat them.",
      "img": "0296/10.webp",
-     "audio": "0296/10.mp3"
+     "tr": "Başkaları da gelmeye başlıyor. Onlar da Tom’un muzlarını alıp yiyorlar."
     },
     {
      "text": "Soon, the tray is empty.\n\nTom counts the money he earned.",
      "img": "0296/11.webp",
-     "audio": "0296/11.mp3"
+     "tr": "Az sonra tepsi boşalıyor. Tom kazandığı paraları sayıyor."
     },
     {
      "text": "Then Tom buys soap, sugar, and bread.\n\nHe puts the things in his tray.",
      "img": "0296/12.webp",
-     "audio": "0296/12.mp3"
+     "tr": "Sonra Tom sabun, şeker ve ekmek alıyor. Ve aldıklarını tepsiye koyuyor."
     },
     {
      "text": "Tom balances the tray on his head and goes home.",
      "img": "0296/13.webp",
-     "audio": "0296/13.mp3"
+     "tr": "Tom tepsiyi başının üstünde dengeliyor ve evine gidiyor."
     }
    ],
    "credit": {
     "author": "Humphreys Odunga",
     "illustrator": "Zablon Alex Nguku",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "Tom the banana seller",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=13627",
@@ -1098,11 +1110,13 @@
       "name": "CC BY 4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/"
      }
-    }
+    },
+    "trTranslator": "Leyla Tekül",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0296/"
    }
   },
   {
@@ -1113,69 +1127,68 @@
     {
      "text": "Children of wax",
      "img": "0337/01.webp",
-     "audio": "0337/01.mp3"
+     "tr": "Mum çocuklar"
     },
     {
      "text": "Once upon a time, there lived a happy family.",
      "img": "0337/02.webp",
-     "audio": "0337/02.mp3"
+     "tr": "Bir zamanlar çok mutlu bir aile varmış."
     },
     {
      "text": "They never fought with each other. They helped their parents at home and in the fields.",
      "img": "0337/03.webp",
-     "audio": "0337/03.mp3"
+     "tr": "Çocuklar hiç kavga etmezler anne babalarına evde ve tarlada yardım ederlermiş."
     },
     {
      "text": "But they were not allowed to go near a fire.",
      "img": "0337/04.webp",
-     "audio": "0337/04.mp3"
+     "tr": "Ama ateşe yaklaşmaları yasakmış."
     },
     {
      "text": "They had to do all their work during the night.\n\nBecause they were made of wax!",
      "img": "0337/05.webp",
-     "audio": "0337/05.mp3"
+     "tr": "Bütün işleri gece yapmak zorundaymışlar. Çünkü hepsi mumdan yapılmışmış."
     },
     {
      "text": "But one of the boys longed to go out in the sunlight.",
      "img": "0337/06.webp",
-     "audio": "0337/06.mp3"
+     "tr": "Ancak çocuklardan biri hep güneşe çıkmayı hayal edermiş."
     },
     {
      "text": "One day the longing was too strong. His brothers warned him…",
      "img": "0337/07.webp",
-     "audio": "0337/07.mp3"
+     "tr": "Nitekim sonunda bir gün dayanamamış. Kardeşleri onu uyarmışlar."
     },
     {
      "text": "But it was too late! He melted in the hot sun.",
      "img": "0337/08.webp",
-     "audio": "0337/08.mp3"
+     "tr": "Ama artık çok geçmiş. Çocuk sıcak güneşin altında eriyivermiş."
     },
     {
      "text": "The wax children were so sad to see their brother melting away.",
      "img": "0337/09.webp",
-     "audio": "0337/09.mp3"
+     "tr": "Diğer mum çocuklar kardeşleri eriyip yok olduğu için çok üzülmüşler."
     },
     {
      "text": "But they made a plan. They shaped the lump of melted wax into a bird.",
      "img": "0337/10.webp",
-     "audio": "0337/10.mp3"
+     "tr": "Ama bir plan yapmışlar. Eriyen mumu bir kuş biçimine sokmuşlar."
     },
     {
      "text": "They took their bird brother up to a high mountain.",
      "img": "0337/11.webp",
-     "audio": "0337/11.mp3"
+     "tr": "Kuş biçimindeki kardeşlerini alıp yüksek bir dağa çıkarmışlar."
     },
     {
      "text": "And as the sun rose, he flew away singing into the morning light.",
      "img": "0337/12.webp",
-     "audio": "0337/12.mp3"
+     "tr": "Ve güneş yükselmeye başladığında kuş sabah ışığında güzel güzel öterek uzaklara doğru uçmuş."
     }
    ],
    "credit": {
     "author": "Southern African Folktale",
     "illustrator": "Wiehan de Jager",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "Children of wax",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=2181",
@@ -1190,11 +1203,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Leyla Tekül",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0337/"
    }
   },
   {
@@ -1205,74 +1220,73 @@
     {
      "text": "Punishment",
      "img": "0342/01.webp",
-     "audio": "0342/01.mp3"
+     "tr": "Ceza"
     },
     {
      "text": "One day, mama got a lot of fruit.",
      "img": "0342/02.webp",
-     "audio": "0342/02.mp3"
+     "tr": "Bir gün annemiz bir dolu meyveyle geliyor."
     },
     {
      "text": "“When can we have some fruit?” we ask.\n\n“We will have the fruit tonight,” says mama.",
      "img": "0342/03.webp",
-     "audio": "0342/03.mp3"
+     "tr": "“Ne zaman meyve yiyeceğiz?” diye soruyoruz. “Meyveleri bu gece yiyeceğiz,” diyor annemiz."
     },
     {
      "text": "My brother Rahim is greedy. He tastes all the fruit. He eats a lot of it.",
      "img": "0342/04.webp",
-     "audio": "0342/04.mp3"
+     "tr": "Erkek kardeşim Rahim oldukça aç gözlüdür. Hemen bütün meyvelerin tadına bakıyor. Ve bir çoğunu yiyor."
     },
     {
      "text": "“Look at what Rahim did!” shouts my little brother.\n\n“Rahim is naughty and selfish,” I say.",
      "img": "0342/05.webp",
-     "audio": "0342/05.mp3"
+     "tr": "“Bak Rahim ne yaptı!” diye bağırıyor küçük erkek kardeşim. “Rahim terbiyesiz ve bencil,” diyorum ben de."
     },
     {
      "text": "Mother is angry with Rahim.",
      "img": "0342/06.webp",
-     "audio": "0342/06.mp3"
+     "tr": "Annemiz Rahim’e kızıyor."
     },
     {
      "text": "We are also angry with Rahim. But Rahim is not sorry.",
      "img": "0342/07.webp",
-     "audio": "0342/07.mp3"
+     "tr": "Biz de Rahim’e kızıyoruz. Ama Rahim hiç aldırmıyor."
     },
     {
      "text": "“Aren’t you going to punish Rahim?” asks little brother.",
      "img": "0342/08.webp",
-     "audio": "0342/08.mp3"
+     "tr": "“Rahim’e ceza verecek misin?” diye soruyor küçük erkek kardeş."
     },
     {
      "text": "“Rahim, soon you will be sorry,” warns mama.",
      "img": "0342/09.webp",
-     "audio": "0342/09.mp3"
+     "tr": "“Rahim, yakında çok pişman olacaksın,” diye uyarıyor annemiz."
     },
     {
      "text": "Rahim starts to feel sick.",
      "img": "0342/10.webp",
-     "audio": "0342/10.mp3"
+     "tr": "Rahim hastalanmaya başlıyor."
     },
     {
      "text": "“My tummy is so sore,” whispers Rahim.",
      "img": "0342/11.webp",
-     "audio": "0342/11.mp3"
+     "tr": "“Karnım çok ağrıyor,” diye inlemeye başlıyor."
     },
     {
      "text": "Mama knew this would happen. The fruit is punishing Rahim!",
      "img": "0342/12.webp",
-     "audio": "0342/12.mp3"
+     "tr": "Annemiz bunun böyle olacağını biliyordu. Rahim’in cezasını meyveler veriyor."
     },
     {
      "text": "Later, Rahim says sorry to us. “I will never be so greedy again,” he promises.\n\nAnd we all believe him.",
      "img": "0342/13.webp",
-     "audio": "0342/13.mp3"
+     "tr": "Daha sonra, Rahim bizlerden özür diliyor. “Bir daha böyle açgözlülük yapmayacağım,” diye söz veriyor. Ve biz ona inanıyoruz."
     }
    ],
    "credit": {
     "author": "Adelheid Marie Bwire",
     "illustrator": "Melany Pietersen",
     "translator": null,
-    "narrator": "Darshan Soni",
     "source": "African Storybook",
     "sourceTitle": "Punishment",
     "sourceUrl": "https://africanstorybook.org/reader.php?id=11989",
@@ -1287,11 +1301,13 @@
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      },
-     "audio": {
+     "textTr": {
       "name": "CC BY 3.0",
       "url": "https://creativecommons.org/licenses/by/3.0/"
      }
-    }
+    },
+    "trTranslator": "Leyla Tekül",
+    "trUrl": "https://global-asp.github.io/storybooks-english/stories/tr/0342/"
    }
   }
  ],
@@ -1300,67 +1316,67 @@
    "id": "0002",
    "level": 1,
    "title": "Look at the animals",
-   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/; ses lisansı https://creativecommons.org/licenses/by-nc/3.0/"
+   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
    "id": "0003",
    "level": 1,
    "title": "School clothes",
-   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/; ses lisansı https://creativecommons.org/licenses/by-nc/3.0/"
+   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
    "id": "0009",
    "level": 1,
    "title": "Where is my cat?",
-   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/; ses lisansı https://creativecommons.org/licenses/by-nc/3.0/"
+   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
    "id": "0030",
    "level": 1,
    "title": "Feelings",
-   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/; ses lisansı https://creativecommons.org/licenses/by-nc/3.0/"
+   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
    "id": "0067",
    "level": 1,
    "title": "Cooking",
-   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/; ses lisansı https://creativecommons.org/licenses/by-nc/3.0/"
+   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
    "id": "0112",
    "level": 1,
    "title": "My body",
-   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/; ses lisansı https://creativecommons.org/licenses/by-nc/3.0/"
+   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
    "id": "0120",
    "level": 1,
    "title": "Hair",
-   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/; ses lisansı https://creativecommons.org/licenses/by-nc/3.0/"
+   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
    "id": "0129",
    "level": 1,
    "title": "Lazy little brother",
-   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/; ses lisansı https://creativecommons.org/licenses/by-nc/3.0/"
+   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
    "id": "0231",
    "level": 1,
    "title": "Weather book",
-   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/; ses lisansı https://creativecommons.org/licenses/by-nc/3.0/"
+   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
    "id": "0271",
    "level": 1,
    "title": "Two",
-   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/; ses lisansı https://creativecommons.org/licenses/by-nc/3.0/"
+   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/"
   },
   {
    "id": "0234",
    "level": 2,
    "title": "Andiswa Soccer Star",
-   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/; ses lisansı https://creativecommons.org/licenses/by-nc/3.0/"
+   "reason": "metin lisansı https://creativecommons.org/licenses/by-nc/3.0/; resim lisansı https://creativecommons.org/licenses/by-nc/3.0/"
   }
  ]
 }

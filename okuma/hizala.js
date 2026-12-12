@@ -15,7 +15,6 @@
 
   var TRANSKRIPT_UST = 800;   /* hizalamaya giren en çok anahtar (son okunanlar) */
   var NOVA_TUR_UST = 10;      /* yardım sayılan Nova turu en çok bu kadar kelime */
-  var UYGUN_EN_COK = 150;     /* sesli okumaya uygun sayfa en çok bu kadar kelime */
 
   var KISALTMA = { mr: "mister", mrs: "missus", ms: "miss", dr: "doctor", ok: "okay", mom: "mum", mommy: "mummy",
     color: "colour", favorite: "favourite", gray: "grey", til: "until", cos: "because", cuz: "because" };
@@ -76,11 +75,6 @@
   }
 
   function kelimeSayisi(metin) { return parcala(metin).filter(function (p) { return !p.ayrac && anahtarlar(p.yazi).length; }).length; }
-  /* Sesli okumaya uygun sayfa: okunacak kelimesi olan, çok uzun olmayan */
-  function uygun(sayfa) {
-    var n = kelimeSayisi(sayfa && sayfa.text);
-    return n > 0 && n <= UYGUN_EN_COK;
-  }
 
   /* LCS: a ve b anahtar dizileri; dönüş a'nın her öğesi eşleşti mi */
   function lcs(a, b) {
@@ -150,6 +144,6 @@
     return sonuc;
   }
 
-  return { anahtarlar: anahtarlar, parcala: parcala, kelimeSayisi: kelimeSayisi, uygun: uygun, hizala: hizala,
-    yardimKelimeleri: yardimKelimeleri, sayiYazi: sayiYazi, UYGUN_EN_COK: UYGUN_EN_COK };
+  return { anahtarlar: anahtarlar, parcala: parcala, kelimeSayisi: kelimeSayisi, hizala: hizala,
+    yardimKelimeleri: yardimKelimeleri, sayiYazi: sayiYazi };
 });

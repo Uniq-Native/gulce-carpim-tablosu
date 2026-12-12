@@ -103,3 +103,18 @@ details.group .wordgrid { padding: 0 12px 12px; }
 /* ARASAAC lisans atfı */
 .credit { text-align: center; font-size: 11px; opacity: .45; margin: 18px 16px 12px; }
 .credit a { color: inherit; }
+
+/* Ekrana sığma (shared/ui.css .screen.fit): resimler, harfler ve dinle düğmesi pencere yüksekliğine göre küçülür */
+#quiz .prompt { font-size: clamp(22px, min(4vw, 4.6vh), 38px); }
+#quiz .ask-en { font-size: clamp(18px, min(2.6vw, 3vh), 26px); }
+#quiz .bigpic { width: clamp(90px, min(26vw, 24vh), 230px); height: clamp(90px, min(26vw, 24vh), 230px); font-size: clamp(56px, min(15vw, 15vh), 140px); }
+#quiz .picopts { width: min(100%, 4 * 24vh + 42px); margin-inline: auto; }
+#quiz .picopt { font-size: clamp(40px, min(9vw, 10vh), 92px); }
+#quiz .listenbig { width: clamp(60px, 10vh, 96px); height: clamp(60px, 10vh, 96px); font-size: clamp(26px, 4.4vh, 40px); }
+#quiz .opt { padding: clamp(10px, 2vh, 18px); font-size: clamp(18px, 2.8vh, 22px); }
+#quiz .letter { width: clamp(44px, 7vh, 62px); height: clamp(44px, 7vh, 62px); }
+#quiz .slot { height: clamp(44px, 7vh, 64px); }
+#quiz .reveal { font-size: clamp(24px, min(5vw, 5.4vh), 44px); }
+@media (max-width: 700px) {
+  #quiz .picopts { width: min(100%, 2 * 26vh + 14px); }
+}

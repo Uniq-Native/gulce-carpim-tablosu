@@ -1,4 +1,4 @@
-/* Kaptan Nova canlı oturum motoru: Konuşma Kapsülü (konusma/app.js) ve Okuma köşesindeki "Nova ile sesli oku"
+/* Kaptan Nova canlı oturum motoru: Captain Nova Konuşma Atölyesi (konusma/app.js) ve Okuma köşesindeki "Nova ile sesli oku"
    (okuma/app.js) aynı kodu kullanır. Sayfaya özgü olan yalnız talimat, açılış notu ve görünümdür (ui geri çağrıları).
    - Token: konusma-worker (POST /token, Firebase ID token ile). API anahtarı sayfaya gelmez.
    - Protokol: canli.js (çıplak WebSocket), ses: ses-worklet.js (AudioWorklet).
@@ -10,8 +10,9 @@
    - Analiz: analizGonder dökümü (yalnız altyazı metni) POST /analiz ile Worker'a yollar; dönen analiz shared/nova.js ile
      "gulce.nova"ya yazılır (veli raporu, Kelime Kâşifi "Nova'dan tekrar", Nova'nın hafızası). Döküm saklanmaz.
    - Sekme arkaya giderse oturum kapanır (mikrofon arka planda açık kalmasın).
-   Kullanım: GulceKapsul.olustur({ worklet, notlar: {veda, sessiz}, kur(s) → Promise<{talimat, acilis}>, ui: {...} })
+   Kullanım: GulceKapsul.olustur({ worklet, notlar: {veda, sessiz}, kur(s) → Promise<{talimat, acilis, araclar?}>, ui: {...} })
    ui: basliyor(s), durum(d: izin|baglaniyor|dinliyorum|konusuyor|yeniden), yazi(kim: "ben"|"nova", parca), turKapat(),
+       arac({id, ad, args}, s) → toolResponse içeriği (araç çağrısı; yanıt istemciden hemen gider),
        kalan(sn, az), duzey(0-1), basladi(s), kalanDegisti(sn, aktif), bitti(neden, s, meta), hata(mesaj) */
 (function (root, factory) {
   var api = factory();
@@ -88,6 +89,9 @@
       try { ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" }); }
       catch (e) { hata("Ses açılamadı. Sayfayı yenileyip tekrar dene."); return; }
       s.ctx = ctx;
+      /* baslat() bir dokunuşun içinde çağrılır (Atölye'de düğme, Okuma köşesinde hikâye kartı): ses bağlamı hemen o
+         kullanıcı hareketinde açılsın, yoksa tarayıcı sesi engelleyebilir */
+      try { var acil = ctx.resume(); if (acil && acil.catch) acil.catch(function () {}); } catch (e) {}
       /* Mikrofon: yankı giderme, gürültü azaltma, otomatik kazanç açık */
       navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } })
         .then(function (stream) {
@@ -107,7 +111,7 @@
           sesKur(s);
           s.o = new C.Oturum({
             getToken: function () { return tokenAl(s); },
-            setup: { talimat: s.kurulum.talimat },
+            setup: { talimat: s.kurulum.talimat, araclar: s.kurulum.araclar },
             olay: function (ad, v) { olay(s, ad, v); }
           });
           return s.o.baslat();
@@ -126,7 +130,7 @@
           if (e && e.uyari) { hata(e.message); return; }
           if (e && e.status === 429) { hata(""); kalanAyarla(0); return; }
           if (e && e.status === 401) hata("Giriş süresi dolmuş olabilir. Ana sayfayı açıp tekrar dene.");
-          else if (e && e.status) hata("Kapsül şu an açılamadı (" + e.status + "). Biraz sonra tekrar dene.");
+          else if (e && e.status) hata("Kaptan Nova şu an açılamadı (" + e.status + "). Biraz sonra tekrar dene.");
           else if (e && /baglanti/.test(e.message || "")) hata("Kaptan Nova'ya bağlanılamadı. Biraz sonra tekrar dene.");
           else hata("İnternete bağlanıp tekrar dene.");
         });
@@ -173,6 +177,10 @@
         /* Veda notundan sonra model vedalaştıysa (goodbye/bye) ses bitince kapanır */
         if (s.veda && s.vedaSes && C.vedaMi(s.turMetni)) { s.vedaTur = true; if (!s.caliyor) bitir("veda"); }
         s.turMetni = "";
+      } else if (ad === "arac") {
+        /* Model bir araç çağırdı (ör. sesli okumada sonraki_sayfa): sayfa karar verir, yanıt hemen gider (model beklemesin) */
+        var yanit = cagir("arac", v, s);
+        if (s.o) s.o.aracYaniti(v.id, v.ad, yanit || { result: "ok" });
       } else if (ad === "girisYazi") { cagir("yazi", "ben", v); dokumEkle(s, "cocuk", v); etkinlik(s); }
       else if (ad === "cikisYazi") { cagir("yazi", "nova", v); dokumEkle(s, "nova", v); s.turMetni += v; }
       else if (ad === "durum") {
@@ -274,6 +282,8 @@
     return {
       baslat: baslat, bitir: bitir, girisVar: girisVar, durumYukle: durumYukle, analizGonder: analizGonder, izinDurumu: izinDurumu,
       aktif: function () { return S; },
+      /* Nova'nın sesi şu an çalıyor mu (sayfa geçişi sözü bitince yapılsın) */
+      caliyor: function () { return !!(S && S.caliyor); },
       kalan: function () { return kalanSn; },
       /* Modele not: metin (realtimeInput.text, yanıt bekler) ya da bilgi (clientContent, sessiz bağlam) */
       metin: function (t) { return !!(S && S.o && S.o.metin(t)); },

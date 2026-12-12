@@ -3,7 +3,7 @@
    bu cihazdaki Gülce kaydı gösterilir. Gülce kaydına hiçbir şey yazmaz; veli cihazında
    "Uygulamayı dene" panoya götürür, "Deneme kayıtlarımı sil" yalnız gulce.*.veli anahtarlarını siler.
    "Bu hafta" kartı ve Kelime Kâşifi seviye ilerlemesi veli/hafta.js'te hesaplanır (pazartesi başlar, Europe/Istanbul).
-   Konuşma Kapsülü: günlük süre sınırı ve "Bugün +15 dk" konusma-worker'da (GET /durum, POST /ayar; ayarı yalnız
+   Captain Nova Konuşma Atölyesi: günlük süre sınırı ve "Bugün +15 dk" konusma-worker'da (GET /durum, POST /ayar; ayarı yalnız
    veli hesabı değiştirebilir), sohbet raporları "gulce.nova" kaydından (shared/nova.js). */
 (function () {
   "use strict";
@@ -14,7 +14,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   var KEYS = ["gulce.stats", "gulce.bolme", "gulce.en", "gulce.kelime", "gulce.ses", "gulce.bilsem", "gulce.okuma", "gulce.konusma"];
-  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi", "gulce.ses": "Ses ve kelime oyunları", "gulce.bilsem": "BİLSEM denemesi", "gulce.okuma": "Okuma köşesi", "gulce.konusma": "Konuşma Kapsülü" };
+  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi", "gulce.ses": "Ses ve kelime oyunları", "gulce.bilsem": "BİLSEM denemesi", "gulce.okuma": "Okuma köşesi", "gulce.konusma": "Captain Nova Konuşma Atölyesi" };
 
   function localData() {
     var out = {};
@@ -253,7 +253,7 @@
     }).catch(function () { box.appendChild(el("p", "empty", "Özet yüklenemedi. İnternete bağlanıp sayfayı yenile.")); });
   }
 
-  /* Konuşma Kapsülü: bugün / son 7 gün konuşulan dakika ve sohbet sayısı, süre ayarı, sohbet raporları */
+  /* Captain Nova Konuşma Atölyesi: bugün / son 7 gün konuşulan dakika ve sohbet sayısı, süre ayarı, sohbet raporları */
   function renderKonusma(d, nova) {
     var box = $("konusma"); box.textContent = "";
     var ses = ((d && d.sessions) || []).filter(function (s) { return s && s.date; });
