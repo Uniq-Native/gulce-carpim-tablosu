@@ -3,8 +3,8 @@
 // öteki gruplara dokunmaz. Ders bitince grup Kelime Kâşifi'nde açılır (dersler/logic.js kelimeKilidi).
 // Kelime bankasında zaten olan terim (aynı İngilizce ya da BENZER listesindeki tekil/çoğul) gruba girmez; o kelime
 // Kelime Kâşifi'nde zaten var. Birden çok derste geçen terim (ör. quarter) yalnız ilk dersin grubuna girer.
-// Görsel: Flux yok ("flux": false); emoji yalnız dersler.json'da terim birebir aynı şeyi gösteriyorsa yazılır,
-// soyut terimler görselsizdir (Kelime Kâşifi onları yazılı/sesli soruda kullanır). CEFR seviyesi korunur;
+// Görsel: kelime satırında görsel alanı yok (emoji/flux yazılmaz); kart görseli öteki kelimeler gibi
+// kelime/content/gorsel-secim.json'da gözle seçilir (scripts/kelime-gorsel.py), soyut terimler görselsiz kalır. CEFR seviyesi korunur;
 // yeni terimler için ardından `python3 scripts/cefr-ekle.py`.
 // Kullanım: node scripts/dersler-kelime.mjs           (yazar)
 //           node scripts/dersler-kelime.mjs --check   (dosya güncel mi; CI ve test-dersler)
@@ -37,9 +37,7 @@ export function dersGruplari(bank, dersler) {
       const en = String(t.en), k = en.toLowerCase(), id = slug(en);
       if (varEn.has(k) || (BENZER[k] && varEn.has(BENZER[k])) || varId.has(id) || kullanilan.has(id)) continue;
       kullanilan.add(id);
-      const w = { id, en, tr: t.tr };
-      if (t.emoji) w.emoji = t.emoji;
-      w.ex = t.ex; w.flux = false;
+      const w = { id, en, tr: t.tr, ex: t.ex };
       if (eski[id] && eski[id].cefr) w.cefr = eski[id].cefr;
       words.push(w);
     }

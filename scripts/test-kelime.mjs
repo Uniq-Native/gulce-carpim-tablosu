@@ -32,8 +32,7 @@ for (const g of bank.groups || []) {
   if (g.source != null && !["yle-movers", "yle-flyers", "nova-ders"].includes(g.source)) err(gw, "source yalnız yle-movers, yle-flyers ya da nova-ders olabilir (Novakid gruplarında yok; \"nova\" yalnız dinamik grupta)");
   if (g.source === "nova-ders") {
     if (!dersIds.has(g.ders) || g.id !== "ders-" + g.ders) err(gw, "nova-ders grubu dersler.json'daki bir derse bağlı olmalı (ders alanı, id ders-<ders>)");
-    // Görsel kuralı (kurucu): Flux yok; emoji yalnız terim birebir aynı şeyi gösteriyorsa, soyut terim görselsiz kalır
-    for (const w of g.words || []) if (w.flux !== false) err(gw + "/" + w.id, "ders kelimesinde flux: false olmalı (Flux görseli kullanılmaz)");
+    // Görsel kuralı (kurucu): ders terimleri de öteki kelimeler gibi gorsel-secim.json'dan; soyut terim görselsiz kalır
   } else if (g.ders != null) err(gw, "ders alanı yalnız nova-ders grubunda olur");
   if (/^nova-/.test(g.id || "") || g.id === K.NOVA_GROUP) err(gw, "nova- kimlikleri dinamik Nova grubuna ayrılmıştır");
   if (g.source) { if (g.lesson || g.period) err(gw, "Cambridge ve ders gruplarında lesson/period olmaz"); }
@@ -186,7 +185,7 @@ ok(lib.groups[0].lesson >= (lib.groups[1].lesson || lib.groups[1].period), "en y
   const libA = K.flatten(bir);
   ok(libA.byId.product && libA.byId.factor && !libA.byId.root, "biten dersin terimleri kitaplıkta, ötekiler yok");
   ok(K.tier(dersG[0]) === 0 && libA.groups.findIndex((g) => g.source === "nova-ders") > libA.groups.findLastIndex((g) => g.lesson), "ders grubu Novakid derslerinden sonra, Cambridge'den önce");
-  ok(!libA.byId.product.emoji && !K.hasPic(libA.byId.product, images), "soyut terim (product) görselsiz: yazılı/sesli soruda");
+  ok(secim.product && secim.product.karar === "yok" && !K.hasPic(libA.byId.product, images), "soyut terim (product) görselsiz: yazılı/sesli soruda");
   for (let i = 0; i < 20; i++) ok(["listenTr", "trWord"].includes(K.pickType(libA.byId.product, null, images, rng(i + 1))), "görselsiz terim yazılı soruda");
   const ka2 = readFileSync(join(root, "kelime", "app.js"), "utf8"), kh2 = readFileSync(join(root, "kelime", "index.html"), "utf8");
   ok(/kelimeKilidi\(/.test(ka2) && /gulce\.dersler/.test(ka2) && kh2.indexOf("../dersler/logic.js") > 0 && kh2.indexOf("../dersler/logic.js") < kh2.indexOf('src="app.js"'), "Kelime Kâşifi ders kilidini uygular (gulce.dersler)");
