@@ -73,6 +73,17 @@
           "daily": true
         },
         {
+          "id": "ses",
+          "href": "ses/",
+          "title": "Ses ve kelime oyunları",
+          "text": "Harf sesleri ve sık kelimeler: sesi duy, kelimeyi kur, hızlı bak.",
+          "glyph": "🔤",
+          "color": "sky",
+          "image": "img/moduller/ses.svg",
+          "progressKey": "gulce.ses",
+          "daily": true
+        },
+        {
           "id": "konusma",
           "href": "konusma/",
           "title": "Konuşma Kapsülü",

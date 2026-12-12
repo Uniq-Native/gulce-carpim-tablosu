@@ -17,6 +17,7 @@
     { key: "gulce.bolme", ad: "Bölme Atölyesi", birim: "soru" },
     { key: "gulce.en", ad: "Novakid çalışması", birim: "soru" },
     { key: "gulce.kelime", ad: "Kelime Kâşifi", birim: "soru" },
+    { key: "gulce.ses", ad: "Ses ve kelime oyunları", birim: "soru" },
     { key: "gulce.bilsem", ad: "BİLSEM denemesi", birim: "soru" },
     { key: "gulce.okuma", ad: "Okuma köşesi", birim: "hikâye" },
     { key: "gulce.konusma", ad: "Konuşma Kapsülü", birim: "sohbet" }

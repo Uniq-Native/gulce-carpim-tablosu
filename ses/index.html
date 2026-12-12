@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0F24">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Gülce'nin Ses ve Kelime Oyunları</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/bulut-ayar.js"></script>
+<script src="../shared/bulut.js"></script>
+<script src="../shared/gulce.js"></script>
+<script src="logic.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="home" id="homeLink" href="../" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.2V20h4.9v-5.6h3V20h4.9v-9.8L12 5.2z" fill="currentColor"/></svg><span>Ana sayfa</span></a>
+  <h1 id="title">Gülce'nin Ses ve Kelime Oyunları</h1>
+  <span class="badge" id="todayBadge">Bugün yapılmadı</span>
+</header>
+
+<!-- ANA EKRAN -->
+<section id="home" class="screen on">
+  <div class="hero panel">
+    <div>
+      <div class="big" id="heroLine">Bugünün ses görevi hazır</div>
+      <div class="muted" id="heroSub">12 soru, yaklaşık 4 dakika</div>
+    </div>
+    <button class="key primary" id="startBtn">Başla</button>
+  </div>
+
+  <div class="prog">
+    <div class="panel pcard">
+      <div class="k">Harf sesleri (phonics)</div>
+      <div class="v" id="stepLine"></div>
+      <div class="bar2"><i id="stepBar"></i></div>
+      <div class="muted small" id="stepSub"></div>
+    </div>
+    <div class="panel pcard">
+      <div class="k">Sık kelimeler (Dolch)</div>
+      <div class="v" id="dolchLine"></div>
+      <div class="bar2"><i id="dolchBar"></i></div>
+      <div class="muted small" id="dolchSub"></div>
+    </div>
+  </div>
+
+  <h2>Ses yolculuğu</h2>
+  <ol class="path" id="path"></ol>
+
+  <h2>Bugünkü görevde üç oyun</h2>
+  <div class="games">
+    <div class="game"><span class="gi">👂</span><b>Sesi duy, harfi seç</b><small>Kelimeyi dinle, boşluğa gelen harfi bul.</small></div>
+    <div class="game"><span class="gi">🧩</span><b>Kelimeyi kur</b><small>Duyduğun kelimeyi ses kartlarıyla diz.</small></div>
+    <div class="game"><span class="gi">⚡</span><b>Hızlı bakış</b><small>Kelime bir an görünür; duyduğunu seç.</small></div>
+  </div>
+
+  <h2>Zorlandıkların</h2>
+  <div id="hardList" class="wordgrid"></div>
+</section>
+
+<!-- SORU EKRANI -->
+<section id="quiz" class="screen">
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="qhead">
+    <span class="chip" id="qTopic"></span>
+    <span class="muted" id="qCount"></span>
+    <button class="key small" id="pauseBtn">Ara ver</button>
+  </div>
+  <div class="panel qcard" id="qCard"></div>
+  <div class="feedback" id="feedback" hidden>
+    <div class="fbword" id="fbWord"></div>
+    <button class="key primary" id="nextBtn">Devam</button>
+  </div>
+</section>
+
+<!-- BİTİŞ -->
+<section id="done" class="screen">
+  <div class="panel donecard">
+    <div class="huge">🚀</div>
+    <div class="big" id="doneTitle">Görev tamam!</div>
+    <div class="muted" id="doneSub"></div>
+    <div id="doneUp" class="doneup"></div>
+    <div id="doneHard" class="wordgrid"></div>
+    <button class="key primary" id="backBtn">Kâşif üssüne dön</button>
+  </div>
+</section>
+
+<div class="loading" id="loading">Yükleniyor…</div>
+<script src="app.js"></script>
+</body>
+</html>
