@@ -3,7 +3,7 @@
    - İçerik (modules.json, <modül>/content/<ad>.json, shared/bulut-ayar.js): önce ağ, olmazsa önbellek (yeni dersler hemen görünsün).
    Dosya eklenince/değişince VERSION artırılır. Kurulum ve arka plan tazeleme tarayıcı HTTP önbelleğini atlar,
    yoksa yeni sürüm eski dosyayı önbelleğe alabilir.
-   Konuşma Kapsülü: Worker (workers.dev: token, süre sayacı, durum, ayar, sohbet analizi) ve Gemini Live (WebSocket)
+   Captain Nova Konuşma Atölyesi: Worker (workers.dev: token, süre sayacı, durum, ayar, sohbet analizi) ve Gemini Live (WebSocket)
    başka kökendir; aşağıdaki fetch dinleyicisi başka kökenli ve GET olmayan istekleri hiç ele almaz, önbelleğe asla girmezler.
    Okuma köşesinde hikâye açılınca başlayan Nova ile sesli okuma aynı konusma/ dosyalarını (canli.js, talimat.js, oturum.js, ses-worklet.js) kullanır.
    Ana sayfanın "Günün bilgisi" kutusu content/bilgi.json ve shared/bilgi.js ile çalışır (eski content/uzay.json artık okunmuyor). */

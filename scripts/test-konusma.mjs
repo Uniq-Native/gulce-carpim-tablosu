@@ -1,4 +1,4 @@
-// Konuşma Kapsülü denetimi: talimat oluşturucu, süre sınırları, protokol mesajları, oturum akışı (sahte WebSocket),
+// Captain Nova Konuşma Atölyesi denetimi: talimat oluşturucu, süre sınırları, protokol mesajları, oturum akışı (sahte WebSocket),
 // kayıt biçimi ve sayfa düzeni. Kullanım: node scripts/test-konusma.mjs
 import { createRequire } from "node:module";
 import { readFileSync, existsSync } from "node:fs";
@@ -276,7 +276,7 @@ const tick = () => new Promise((r) => setTimeout(r, 5));
 const app = read("konusma/app.js");
 ok(!/localStorage/.test(app), "konusma/app.js localStorage'a doğrudan dokunmamalı (Gulce.store)");
 ok(app.includes('"gulce.konusma"') && /G\.store\.set\(KEY/.test(app), "kayıt Gulce.store ile gulce.konusma'ya");
-// Oturum motoru (konusma/oturum.js): Konuşma Kapsülü ve Okuma köşesindeki sesli okuma ortak kullanır
+// Oturum motoru (konusma/oturum.js): Captain Nova Konuşma Atölyesi ve Okuma köşesindeki sesli okuma ortak kullanır
 const motor = read("konusma/oturum.js");
 ok(/date: G\.today\(\), time: /.test(motor) && /sessions\.push\(\{ date: meta\.date, time: meta\.time,\s*secs: secs/.test(app), "oturum kaydı {date, time, secs, ...}");
 ok(/echoCancellation: true/.test(motor) && /noiseSuppression: true/.test(motor) && /autoGainControl: true/.test(motor), "mikrofon: yankı/gürültü/kazanç açık");
@@ -288,7 +288,7 @@ ok(/hafiza: s\.hafiza/.test(app) && /N\.hafiza\(/.test(app), "talimata hafıza e
 ok(/kapanisNedeni/.test(motor), "Gemini'nin kesmesi süre doldu olarak ele alınır");
 ok(/keepalive/.test(motor), "son sayaç sayfa kapanırken de gider (keepalive)");
 ok(/visibilitychange/.test(motor) && /bitir\("arka"\)/.test(motor), "sekme arkaya gidince oturum kapanır");
-ok(/GulceKapsul\.olustur\(/.test(app) && !/new C\.Oturum/.test(app) && !/getUserMedia/.test(app), "Konuşma Kapsülü oturum motorunu kullanır (kopya yok)");
+ok(/GulceKapsul\.olustur\(/.test(app) && !/new C\.Oturum/.test(app) && !/getUserMedia/.test(app), "Captain Nova Konuşma Atölyesi oturum motorunu kullanır (kopya yok)");
 ok(!/localStorage/.test(motor), "oturum.js localStorage'a doğrudan dokunmamalı");
 const reg = JSON.parse(read("modules.json"));
 const mod = reg.subjects.flatMap((s) => s.modules.map((m) => ({ ...m, subject: s.id }))).find((m) => m.id === "konusma");

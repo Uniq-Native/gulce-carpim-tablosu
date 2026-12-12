@@ -1,4 +1,4 @@
-/* Kaptan Nova canlı oturum motoru: Konuşma Kapsülü (konusma/app.js) ve Okuma köşesindeki "Nova ile sesli oku"
+/* Kaptan Nova canlı oturum motoru: Captain Nova Konuşma Atölyesi (konusma/app.js) ve Okuma köşesindeki "Nova ile sesli oku"
    (okuma/app.js) aynı kodu kullanır. Sayfaya özgü olan yalnız talimat, açılış notu ve görünümdür (ui geri çağrıları).
    - Token: konusma-worker (POST /token, Firebase ID token ile). API anahtarı sayfaya gelmez.
    - Protokol: canli.js (çıplak WebSocket), ses: ses-worklet.js (AudioWorklet).
@@ -89,7 +89,7 @@
       try { ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" }); }
       catch (e) { hata("Ses açılamadı. Sayfayı yenileyip tekrar dene."); return; }
       s.ctx = ctx;
-      /* baslat() bir dokunuşun içinde çağrılır (Kapsül'de düğme, Okuma köşesinde hikâye kartı): ses bağlamı hemen o
+      /* baslat() bir dokunuşun içinde çağrılır (Atölye'de düğme, Okuma köşesinde hikâye kartı): ses bağlamı hemen o
          kullanıcı hareketinde açılsın, yoksa tarayıcı sesi engelleyebilir */
       try { var acil = ctx.resume(); if (acil && acil.catch) acil.catch(function () {}); } catch (e) {}
       /* Mikrofon: yankı giderme, gürültü azaltma, otomatik kazanç açık */
@@ -130,7 +130,7 @@
           if (e && e.uyari) { hata(e.message); return; }
           if (e && e.status === 429) { hata(""); kalanAyarla(0); return; }
           if (e && e.status === 401) hata("Giriş süresi dolmuş olabilir. Ana sayfayı açıp tekrar dene.");
-          else if (e && e.status) hata("Kapsül şu an açılamadı (" + e.status + "). Biraz sonra tekrar dene.");
+          else if (e && e.status) hata("Kaptan Nova şu an açılamadı (" + e.status + "). Biraz sonra tekrar dene.");
           else if (e && /baglanti/.test(e.message || "")) hata("Kaptan Nova'ya bağlanılamadı. Biraz sonra tekrar dene.");
           else hata("İnternete bağlanıp tekrar dene.");
         });

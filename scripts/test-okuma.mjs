@@ -140,7 +140,7 @@ for (const id of ["novaNot", "novaBar", "novaBitir", "novaKalan", "lejant", "par
 for (const id of ["novaBtn", "listenBtn", "autoBtn", "audio"]) if (html.includes('id="' + id + '"')) err("okuma/index.html", "#" + id + " kaldırılmalı");
 if (/<audio|\.mp3/.test(html + app)) err("okuma", "kayıtlı ses oynatma kalmamalı");
 if (/mp3/.test(sw)) err("sw.js", "mp3 önbellek kuralı kalmamalı");
-if (!/GulceKapsul\.olustur\(/.test(app) || /new C\.Oturum|getUserMedia|\/sayac/.test(app)) err("okuma/app.js", "Konuşma Kapsülü oturum motoru (konusma/oturum.js) kullanılmalı, kopyalanmamalı");
+if (!/GulceKapsul\.olustur\(/.test(app) || /new C\.Oturum|getUserMedia|\/sayac/.test(app)) err("okuma/app.js", "Captain Nova Konuşma Atölyesi oturum motoru (konusma/oturum.js) kullanılmalı, kopyalanmamalı");
 if (!/T\.okumaTalimati\(/.test(app) || !/T\.sayfaNotu\(/.test(app) || !/K\.bilgi\(/.test(app)) err("okuma/app.js", "okuma talimatı ve sayfa notu (clientContent) gitmeli");
 if (!/notlar: \{ veda: T\.NOT\.okumaVeda, sessiz: T\.NOT\.sessiz \}/.test(app)) err("okuma/app.js", "veda ve sessizlik notları");
 if (!/worklet: "\.\.\/konusma\/ses-worklet\.js"/.test(app)) err("okuma/app.js", "ses işçisi konusma/ses-worklet.js");

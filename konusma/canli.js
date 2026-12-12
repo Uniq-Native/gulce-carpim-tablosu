@@ -1,4 +1,4 @@
-/* Konuşma Kapsülü: Gemini Live protokolü (çıplak WebSocket, SDK yok).
+/* Captain Nova Konuşma Atölyesi: Gemini Live protokolü (çıplak WebSocket, SDK yok).
    Tarayıcıda window.GulceCanli, Node'da module.exports (scripts/test-konusma.mjs ve gerçek bağlantı denemesi
    aynı kodu kullanır).
 

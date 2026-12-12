@@ -1,4 +1,4 @@
-/* Konuşma Kapsülü: Gemini Live ile gerçek zamanlı sesten sese İngilizce sohbet.
+/* Captain Nova Konuşma Atölyesi: Gemini Live ile gerçek zamanlı sesten sese İngilizce sohbet.
    - Oturumun kendisi (token, mikrofon/ses, günlük süre, veda, sessizlik, sayaç, analiz) konusma/oturum.js'te
      (GulceKapsul); Okuma köşesindeki "Nova ile sesli oku" da aynı motoru kullanır. Burada yalnız talimat, konular ve görünüm var.
    - Protokol: canli.js (çıplak WebSocket), talimat: talimat.js, ses: ses-worklet.js (AudioWorklet).
@@ -21,8 +21,8 @@
   function save() { G.store.set(KEY, data); }
 
   if (G.KID !== G.DEFAULT_KID) {
-    document.title = G.KIDS + " Konuşma Kapsülü";
-    $("title").textContent = G.KIDS + " Konuşma Kapsülü";
+    document.title = G.KIDS + " Captain Nova Konuşma Atölyesi";
+    $("title").textContent = G.KIDS + " Captain Nova Konuşma Atölyesi";
     $("homeLink").href = G.withKid("../");
     $("evBtn").href = G.withKid("../");
   }
@@ -40,7 +40,7 @@
   var YAZI = {
     hazir: ["Kaptan Nova seni bekliyor", "İngilizce sohbet: sen konuş, o dinlesin."],
     izin: ["Mikrofon açılıyor…", "Tarayıcı sorarsa Allow (İzin ver) düğmesine dokun."],
-    baglaniyor: ["Kapsüle bağlanıyor…", "Birkaç saniye sürebilir."],
+    baglaniyor: ["Atölyeye bağlanıyor…", "Birkaç saniye sürebilir."],
     dinliyorum: ["Dinliyorum, konuş!", "İngilizce cevap ver. Takılırsan ipucu iste: \"Can you help me?\""],
     konusuyor: ["Kaptan Nova konuşuyor", "Sözünü kesebilirsin: konuşunca o susar."],
     yeniden: ["Bağlantı tazeleniyor…", "Bir saniye, kaldığınız yerden devam ediyor."]
@@ -85,7 +85,7 @@
     $("girisKutu").hidden = var_;
     $("baslaBtn").disabled = !var_;
     $("ipucu").hidden = !var_;
-    if (!var_ && !(B && B.enabled)) $("girisAlt").textContent = "Bu cihazda Gülce Hub girişi kapalı. Konuşma Kapsülü giriş yapılmış bir hesapla çalışır.";
+    if (!var_ && !(B && B.enabled)) $("girisAlt").textContent = "Bu cihazda Gülce Hub girişi kapalı. Captain Nova Konuşma Atölyesi giriş yapılmış bir hesapla çalışır.";
   }
   function sinirGoster() {
     $("sinirKutu").hidden = false;

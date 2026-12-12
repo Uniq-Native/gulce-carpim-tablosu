@@ -1,4 +1,4 @@
-/* Konuşma Kapsülü: modele verilen sistem talimatı. Düzenlemek için bu dosya yeter.
+/* Captain Nova Konuşma Atölyesi: modele verilen sistem talimatı. Düzenlemek için bu dosya yeter.
    Hafıza: son 2-3 sohbet analizinin (shared/nova.js hafiza) Nova'ya notları ve zorlandığı kelimeler talimata eklenir;
    Nova bunları doğal sohbette yeniden kullanır, sınav yapmaz.
    Kelimeler kelime/content/kelimeler.json'dan: en yeni 3 Novakid dersi (lesson tarihine göre) ve rastgele

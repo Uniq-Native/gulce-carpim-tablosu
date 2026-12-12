@@ -5,7 +5,7 @@
    Nova ile sesli okuma hikâye kartına dokununca kendiliğinden başlar (ses ve mikrofon bu dokunuşun içinde açılır;
    düğme yok). Hikâyeden çıkınca, rafa dönünce ya da sekme gizlenince oturum kapanır, süre sayımı durur. Nova gelemezse
    (girişsiz, günlük süre dolmuş, mikrofon izni yok, internet yok) sayfalar yine okunur; kısa bir not nedenini söyler.
-   Gülce sayfayı kendi sesiyle okur, Kaptan Nova (Gemini Live; Konuşma Kapsülü'nün oturum motoru
+   Gülce sayfayı kendi sesiyle okur, Kaptan Nova (Gemini Live; Captain Nova Konuşma Atölyesi'nin oturum motoru
    konusma/oturum.js) dinler, takıldığı kelimeyi söyler, sayfa sonunda kısa över. Talimat konusma/talimat.js okumaTalimati;
    sayfa değişince yeni metin modele bağlam notu olarak gider (clientContent). Sayfa doğru okununca Nova kısa över ve
    sonraki_sayfa aracını çağırır (Gemini Live function calling); sözü bitince sayfa kendiliğinden geçer (aracCagrisi).
