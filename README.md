@@ -14,6 +14,7 @@ Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** 
 | `bolme/` | Matematik → Bölme Atölyesi (bölünen, bölen, bölüm, kalan). |
 | `ingilizce/` | İngilizce → Novakid derslerinden günlük çalışma seti. |
 | `kelime/` | İngilizce → Kelime Kâşifi: resimli kelime testi, aralıklı tekrar. |
+| `ses/` | İngilizce → Ses ve kelime oyunları: phonics (harf-ses) basamakları ve Dolch sık kelimeleri, günlük kısa set. |
 | `konusma/` | İngilizce → Konuşma Kapsülü: Gemini Live ile gerçek zamanlı sesli İngilizce sohbet (internet ve giriş gerekir). |
 | `okuma/` | Türkçe ve okuma → Okuma köşesi: Global Storybooks İngilizce resimli hikâyeleri, sayfa sayfa sesli okuma. |
 | `bilsem/` | BİLSEM hazırlık → Deneme Uçuşu: tablet sınavına benzer süreli deneme (40 ya da 18 soru) ve 9 soru türünde çalışma. Sorular her açılışta `bilsem/logic.js` tarafından yeniden üretilir. MEB soru sayısını, süresini ve içeriğini yayımlamadığı için sayı ve süreler tahmindir. |
@@ -150,6 +151,25 @@ Flux görselleri `img/kelime/<id>.webp` (384×384) olarak eklenir ve `img/kelime
 Flux'la üretilmeyen ya da Flux görseli kelimeyi anlatmayan kelimelerde hazır **ARASAAC** piktogramı kullanılır: seçim `flux-paketi/arasaac-secim.json` (kelime → piktogram no), kurulum `python3 flux-paketi/arasaac.py` (indirir, beyaz zeminli 384 webp yazar, `index.json`'u yeniler). Yeni ders gelince önce ARASAAC'ta bakılır (`https://api.arasaac.org/api/pictograms/en/search/<kelime>`), yanlış anlam çıkarsa (ör. *lens* → göz merceği) emoji kalır ya da Flux üretilir.
 
 > Piktogramlar: Sergio Palao. Kaynak: ARASAAC (https://arasaac.org). Lisans: CC BY-NC-SA 4.0. Sahibi: Gobierno de Aragón (İspanya). Ticari olmayan kullanım içindir.
+
+## Ses ve kelime oyunları (`ses/`)
+
+Okumanın temeli için iki yol birlikte yürür: **phonics** (harfin sesi, sesten kelime) ve **Dolch sık kelimeleri** (sight words). Günlük set **12 soru** (6 phonics + 6 Dolch), 3–5 dakika. Ses tarayıcının `speechSynthesis`'iyle, Amerikan İngilizcesi (en-US).
+
+- **Sesi duy, harfi seç**: kelime okunur, ekranda boşluklu yazılır (`_un`, `c_t`, `__ip`); boşluğa gelen harf ya da harf grubu 4 şıktan seçilir. Tek harf sesi yalnız okunmaz, kelimenin içinde duyulur ("the first sound in sun"). Sesi aynı olan birimler (c/k/ck/q) aynı soruda şık olmaz.
+- **Kelimeyi kur**: CVC, digraph, karışım, sessiz e ve ünlü takımı kelimeleri; söylenen kelime ses kartlarıyla (sh, ck, ai tek kart) sırayla dizilir, bir şaşırtma kartı vardır. En çok bir yanlış doğru sayılır; üç yanlıştan sonra doğru kart parlar.
+- **Hızlı bakış (sight word flash)**: Dolch kelimesi kısa süre görünür (0,9–1,8 sn, yörünge yükseldikçe kısalır), sonra okunur ve 4 şıktan seçilir. Şıklar önce aynı seviyeden, baş harfi ya da boyu benzeyenlerden; okunuşu aynı kelimeler (to/two/too, there/their, I/eye…) şık olmaz. Yanlışta örnek cümle okunur.
+- **Aralıklı tekrar**: Kelime Kâşifi'yle aynı yörüngeler (1, 2, 4, 7, 14 gün). Yanlış öğe setin sonunda bir kez daha ve ertesi gün yine gelir.
+- **Phonics basamakları** (`content/phonics.json`, 11 basamak, basamak başına 10–20 kelime): Harf sesleri 1 (a m s t p f i n o d c u g) → bu harflerle CVC → Harf sesleri 2 → bütün kısa ünlülerle CVC → sh, ch → th, ck → başta karışım (fl, st…) → sonda karışım (nd, mp…) → sessiz e (a_e, i_e / o_e, u_e) → ünlü takımları (ai, ee, oa). Bir basamağın %80'i Ay yörüngesine çıkınca (iki ayrı günde doğru) sonraki açılır; harf basamağındayken o harflerle kurulan kelime basamağı da açıktır. Sıra UFLI Foundations'ın kapsam ve sırasını genel hatlarıyla izler; kelimeler, Türkçe karşılıklar ve basamaklar bu proje için yazıldı, UFLI materyali kopyalanmadı.
+- **Dolch** (`content/dolch.json`): 220 servis kelimesi (Pre-primer 40, Primer 52, 1st grade 41, 2nd grade 46, 3rd grade 41) ve 95 isim, her kelimede Türkçe karşılık ve A1 örnek cümle. Yeni kelimeler seviye sırasıyla gelir; her 4 yeni kelimeden biri isimdir.
+- Kayıt `gulce.ses` anahtarında (`Gulce.store`; buluta eşitlenir, veli cihazında `.veli` ekiyle ayrı): `items` (`p:<id>` / `d:<id>` başına yörünge, sonraki tarih, doğru/yanlış), `sessions`, `run` (yarım kalan set).
+- Veli ekranında: Dolch seviyesi, öğrenilen Dolch kelime sayısı (4. yörünge ve üstü), phonics basamağı ve zorlandıkları.
+- `node scripts/test-ses.mjs` içeriği (Dolch 220+95, tekrar yok, her kelimede örnek cümle; phonics birimleri) ve mantığı (şık üretimi, Leitner, günlük set, basamak ilerlemesi) denetler.
+
+### Kaynak
+
+- Dolch listesi: E. W. Dolch, "A Basic Sight Vocabulary", *The Elementary School Journal* 36(6), 1936; kamu malı. Doğrulama: Wikipedia, [Dolch word list](https://en.wikipedia.org/wiki/Dolch_word_list) (servis kelimeleri güncel sürümden, 2. sınıfa sonradan kaynaksız eklenen *left* hariç; 95 isim [22 Ekim 2021 sürümünden](https://en.wikipedia.org/w/index.php?oldid=1051238310), sonraki sürümde *good-bye* çıkarılıp *goat, woman, women* eklenmiş) ve dolchword.net'in 220 kelimelik sıklık listesi (iki kaynak 220 kelimede birebir aynı).
+- Phonics sırası: UFLI Foundations (University of Florida Literacy Institute) kapsam ve sırası esas alındı; içerik özgündür.
 
 ## Konuşma Kapsülü (`konusma/`)
 

@@ -7,14 +7,14 @@
    veli hesabı değiştirebilir), sohbet raporları "gulce.nova" kaydından (shared/nova.js). */
 (function () {
   "use strict";
-  var G = window.Gulce, B = window.GulceBulut, N = window.GulceNova;
+  var G = window.Gulce, B = window.GulceBulut, N = window.GulceNova, SL = window.SesLogic;
   var WORKER = "https://gulce-konusma.erkayaemre.workers.dev";
   var SINIRLAR = [15, 30, 45, 60, 90];
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  var KEYS = ["gulce.stats", "gulce.bolme", "gulce.en", "gulce.kelime", "gulce.bilsem", "gulce.okuma", "gulce.konusma"];
-  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi", "gulce.bilsem": "BİLSEM denemesi", "gulce.okuma": "Okuma köşesi", "gulce.konusma": "Konuşma Kapsülü" };
+  var KEYS = ["gulce.stats", "gulce.bolme", "gulce.en", "gulce.kelime", "gulce.ses", "gulce.bilsem", "gulce.okuma", "gulce.konusma"];
+  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi", "gulce.ses": "Ses ve kelime oyunları", "gulce.bilsem": "BİLSEM denemesi", "gulce.okuma": "Okuma köşesi", "gulce.konusma": "Konuşma Kapsülü" };
 
   function localData() {
     var out = {};
@@ -231,6 +231,26 @@
       tb.appendChild(tr);
     });
     box.appendChild(tb);
+  }
+
+  /* Ses ve kelime oyunları: phonics basamağı, Dolch seviyesi, öğrenilen Dolch kelime sayısı, zorlandıkları */
+  function renderSes(d) {
+    var box = $("ses"); box.textContent = "";
+    if (!SL) { box.appendChild(el("p", "empty", "Özet yüklenemedi.")); return; }
+    Promise.all([getJSON("../ses/content/dolch.json"), getJSON("../ses/content/phonics.json")]).then(function (r) {
+      var sm = SL.summary(SL.build(r[0], r[1]), d);
+      var stats = el("div", "okustat");
+      [[sm.levelTitle, "Dolch seviyesi · " + sm.levelTitleTr], [sm.dolchLearned + "/" + sm.dolchTotal, "Öğrenilen Dolch kelime"], [(sm.step + 1) + "/" + sm.steps, "Phonics basamağı"]].forEach(function (x) {
+        var c = el("div"); c.appendChild(el("b", null, x[0])); c.appendChild(el("span", null, x[1])); stats.appendChild(c);
+      });
+      box.appendChild(stats);
+      box.appendChild(el("p", "small", "Phonics: " + sm.stepTitle + " (" + sm.stepDone + "/" + sm.stepTotal + " ses oturdu) · Dolch: " + sm.dolchSeen + " kelime görüldü, " + sm.levelSeen + "/" + sm.levelTotal + " " + sm.levelTitle + " kelimesi başladı."));
+      if (sm.hard.length) {
+        var p = el("p", "small"); p.appendChild(el("b", null, "Zorlandıkları: "));
+        p.appendChild(document.createTextNode(sm.hard.slice(0, 12).map(function (h) { return h.word + " (" + h.tr + ")"; }).join(", ")));
+        box.appendChild(p);
+      }
+    }).catch(function () { box.appendChild(el("p", "empty", "Özet yüklenemedi. İnternete bağlanıp sayfayı yenile.")); });
   }
 
   /* Konuşma Kapsülü: bugün / son 7 gün konuşulan dakika ve sohbet sayısı, süre ayarı, sohbet raporları */
@@ -453,6 +473,7 @@
     renderHafta(data);
     renderSeviye(data);
     renderOkuma(data["gulce.okuma"]);
+    renderSes(data["gulce.ses"]);
     renderKonusma(data["gulce.konusma"], data["gulce.nova"]);
     var all = [];
     KEYS.forEach(function (k) { all = all.concat(sessionsOf(k, data[k])); });

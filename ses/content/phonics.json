@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "about": "Phonics basamakları: harf sesleri → üç harfli (CVC) kelimeler → iki harf tek ses (sh, ch, th, ck) → ünsüz karışımları → sessiz e → ünlü takımları. Sıra UFLI Foundations'ın kapsam ve sırasını genel hatlarıyla izler; kelimeler, Türkçe karşılıklar ve basamak düzeni Gülce Hub için yazıldı (UFLI materyali kopyalanmadı). g: kelimenin ses birimleri (kelimeyi kur kartları), f: 'Sesi duy, harfi seç'te sorulan birimin sırası.",
+  "steps": [
+    {
+      "id": "harf-1", "title": "Letter sounds 1", "titleTr": "Harf sesleri 1", "kind": "harf", "note": "Kelimenin ilk sesini veren harf.", "opts": ["a", "m", "s", "t", "p", "f", "i", "n", "o", "d", "c", "u", "g"],
+      "items": [
+        {"id": "harf-a", "word": "apple", "tr": "elma", "g": ["a", "pple"], "f": 0},
+        {"id": "harf-m", "word": "moon", "tr": "ay (gökteki)", "g": ["m", "oon"], "f": 0},
+        {"id": "harf-s", "word": "sun", "tr": "güneş", "g": ["s", "un"], "f": 0},
+        {"id": "harf-t", "word": "ten", "tr": "on", "g": ["t", "en"], "f": 0},
+        {"id": "harf-p", "word": "pig", "tr": "domuz", "g": ["p", "ig"], "f": 0},
+        {"id": "harf-f", "word": "fish", "tr": "balık", "g": ["f", "ish"], "f": 0},
+        {"id": "harf-i", "word": "insect", "tr": "böcek", "g": ["i", "nsect"], "f": 0},
+        {"id": "harf-n", "word": "nest", "tr": "kuş yuvası", "g": ["n", "est"], "f": 0},
+        {"id": "harf-o", "word": "octopus", "tr": "ahtapot", "g": ["o", "ctopus"], "f": 0},
+        {"id": "harf-d", "word": "dog", "tr": "köpek", "g": ["d", "og"], "f": 0},
+        {"id": "harf-c", "word": "cat", "tr": "kedi", "g": ["c", "at"], "f": 0},
+        {"id": "harf-u", "word": "umbrella", "tr": "şemsiye", "g": ["u", "mbrella"], "f": 0},
+        {"id": "harf-g", "word": "gum", "tr": "sakız", "g": ["g", "um"], "f": 0}
+      ]
+    },
+    {
+      "id": "cvc-1", "title": "Short vowels: CVC 1", "titleTr": "Kısa ünlüler: üç harfli kelimeler 1", "kind": "kelime", "note": "Yalnız Harf sesleri 1'deki harflerle; ortadaki kısa ünlü sesi.", "opts": ["a", "i", "o", "u"],
+      "items": [
+        {"id": "cat", "word": "cat", "tr": "kedi", "g": ["c", "a", "t"], "f": 1},
+        {"id": "map", "word": "map", "tr": "harita", "g": ["m", "a", "p"], "f": 1},
+        {"id": "pan", "word": "pan", "tr": "tava", "g": ["p", "a", "n"], "f": 1},
+        {"id": "fan", "word": "fan", "tr": "vantilatör", "g": ["f", "a", "n"], "f": 1},
+        {"id": "mat", "word": "mat", "tr": "paspas", "g": ["m", "a", "t"], "f": 1},
+        {"id": "tap", "word": "tap", "tr": "musluk", "g": ["t", "a", "p"], "f": 1},
+        {"id": "sit", "word": "sit", "tr": "oturmak", "g": ["s", "i", "t"], "f": 1},
+        {"id": "pig", "word": "pig", "tr": "domuz", "g": ["p", "i", "g"], "f": 1},
+        {"id": "pin", "word": "pin", "tr": "toplu iğne", "g": ["p", "i", "n"], "f": 1},
+        {"id": "dig", "word": "dig", "tr": "kazmak", "g": ["d", "i", "g"], "f": 1},
+        {"id": "dog", "word": "dog", "tr": "köpek", "g": ["d", "o", "g"], "f": 1},
+        {"id": "pot", "word": "pot", "tr": "tencere", "g": ["p", "o", "t"], "f": 1},
+        {"id": "top", "word": "top", "tr": "tepe, üst", "g": ["t", "o", "p"], "f": 1},
+        {"id": "sun", "word": "sun", "tr": "güneş", "g": ["s", "u", "n"], "f": 1},
+        {"id": "cup", "word": "cup", "tr": "fincan", "g": ["c", "u", "p"], "f": 1},
+        {"id": "nut", "word": "nut", "tr": "fındık, ceviz", "g": ["n", "u", "t"], "f": 1},
+        {"id": "mud", "word": "mud", "tr": "çamur", "g": ["m", "u", "d"], "f": 1}
+      ]
+    },
+    {
+      "id": "harf-2", "title": "Letter sounds 2", "titleTr": "Harf sesleri 2", "kind": "harf", "note": "x kelimenin sonunda (box); diğerleri ilk ses.", "opts": ["a", "m", "s", "t", "p", "f", "i", "n", "o", "d", "c", "u", "g", "b", "e", "k", "h", "r", "l", "w", "j", "y", "x", "q", "v", "z"],
+      "items": [
+        {"id": "harf-b", "word": "bed", "tr": "yatak", "g": ["b", "ed"], "f": 0},
+        {"id": "harf-e", "word": "egg", "tr": "yumurta", "g": ["e", "gg"], "f": 0},
+        {"id": "harf-k", "word": "kite", "tr": "uçurtma", "g": ["k", "ite"], "f": 0},
+        {"id": "harf-h", "word": "hat", "tr": "şapka", "g": ["h", "at"], "f": 0},
+        {"id": "harf-r", "word": "red", "tr": "kırmızı", "g": ["r", "ed"], "f": 0},
+        {"id": "harf-l", "word": "leg", "tr": "bacak", "g": ["l", "eg"], "f": 0},
+        {"id": "harf-w", "word": "web", "tr": "örümcek ağı", "g": ["w", "eb"], "f": 0},
+        {"id": "harf-j", "word": "jam", "tr": "reçel", "g": ["j", "am"], "f": 0},
+        {"id": "harf-y", "word": "yellow", "tr": "sarı", "g": ["y", "ellow"], "f": 0},
+        {"id": "harf-x", "word": "box", "tr": "kutu", "g": ["bo", "x"], "f": 1},
+        {"id": "harf-q", "word": "queen", "tr": "kraliçe", "g": ["q", "ueen"], "f": 0},
+        {"id": "harf-v", "word": "van", "tr": "minibüs", "g": ["v", "an"], "f": 0},
+        {"id": "harf-z", "word": "zebra", "tr": "zebra", "g": ["z", "ebra"], "f": 0}
+      ]
+    },
+    {
+      "id": "cvc-2", "title": "Short vowels: CVC 2", "titleTr": "Kısa ünlüler: üç harfli kelimeler 2", "kind": "kelime", "note": "Beş kısa ünlü: a, e, i, o, u.", "opts": ["a", "e", "i", "o", "u"],
+      "items": [
+        {"id": "bed", "word": "bed", "tr": "yatak", "g": ["b", "e", "d"], "f": 1},
+        {"id": "pen", "word": "pen", "tr": "kalem", "g": ["p", "e", "n"], "f": 1},
+        {"id": "hen", "word": "hen", "tr": "tavuk", "g": ["h", "e", "n"], "f": 1},
+        {"id": "web", "word": "web", "tr": "örümcek ağı", "g": ["w", "e", "b"], "f": 1},
+        {"id": "jet", "word": "jet", "tr": "jet uçağı", "g": ["j", "e", "t"], "f": 1},
+        {"id": "box", "word": "box", "tr": "kutu", "g": ["b", "o", "x"], "f": 1},
+        {"id": "fox", "word": "fox", "tr": "tilki", "g": ["f", "o", "x"], "f": 1},
+        {"id": "bus", "word": "bus", "tr": "otobüs", "g": ["b", "u", "s"], "f": 1},
+        {"id": "rug", "word": "rug", "tr": "kilim, halı", "g": ["r", "u", "g"], "f": 1},
+        {"id": "van", "word": "van", "tr": "minibüs", "g": ["v", "a", "n"], "f": 1},
+        {"id": "zip", "word": "zip", "tr": "fermuar", "g": ["z", "i", "p"], "f": 1},
+        {"id": "kid", "word": "kid", "tr": "çocuk", "g": ["k", "i", "d"], "f": 1},
+        {"id": "leg", "word": "leg", "tr": "bacak", "g": ["l", "e", "g"], "f": 1},
+        {"id": "wet", "word": "wet", "tr": "ıslak", "g": ["w", "e", "t"], "f": 1},
+        {"id": "yes", "word": "yes", "tr": "evet", "g": ["y", "e", "s"], "f": 1}
+      ]
+    },
+    {
+      "id": "sh-ch", "title": "Digraphs: sh, ch", "titleTr": "İki harf tek ses: sh, ch", "kind": "kelime", "note": "sh: gemi sesi, ch: çene sesi.", "opts": ["sh", "ch", "th", "s", "h"],
+      "items": [
+        {"id": "ship", "word": "ship", "tr": "gemi", "g": ["sh", "i", "p"], "f": 0},
+        {"id": "shop", "word": "shop", "tr": "dükkân", "g": ["sh", "o", "p"], "f": 0},
+        {"id": "shell", "word": "shell", "tr": "deniz kabuğu", "g": ["sh", "e", "ll"], "f": 0},
+        {"id": "shut", "word": "shut", "tr": "kapatmak", "g": ["sh", "u", "t"], "f": 0},
+        {"id": "fish", "word": "fish", "tr": "balık", "g": ["f", "i", "sh"], "f": 2},
+        {"id": "dish", "word": "dish", "tr": "tabak", "g": ["d", "i", "sh"], "f": 2},
+        {"id": "chin", "word": "chin", "tr": "çene", "g": ["ch", "i", "n"], "f": 0},
+        {"id": "chip", "word": "chip", "tr": "cips", "g": ["ch", "i", "p"], "f": 0},
+        {"id": "chop", "word": "chop", "tr": "doğramak", "g": ["ch", "o", "p"], "f": 0},
+        {"id": "chess", "word": "chess", "tr": "satranç", "g": ["ch", "e", "ss"], "f": 0},
+        {"id": "rich", "word": "rich", "tr": "zengin", "g": ["r", "i", "ch"], "f": 2},
+        {"id": "much", "word": "much", "tr": "çok", "g": ["m", "u", "ch"], "f": 2}
+      ]
+    },
+    {
+      "id": "th-ck", "title": "Digraphs: th, ck", "titleTr": "İki harf tek ses: th, ck", "kind": "kelime", "note": "th dili dişlerin arasına koyarak; ck kısa ünlüden sonra k sesi.", "opts": ["th", "ck", "sh", "ch", "t", "f"],
+      "items": [
+        {"id": "thin", "word": "thin", "tr": "ince", "g": ["th", "i", "n"], "f": 0},
+        {"id": "then", "word": "then", "tr": "sonra", "g": ["th", "e", "n"], "f": 0},
+        {"id": "math", "word": "math", "tr": "matematik", "g": ["m", "a", "th"], "f": 2},
+        {"id": "bath", "word": "bath", "tr": "banyo, küvet", "g": ["b", "a", "th"], "f": 2},
+        {"id": "moth", "word": "moth", "tr": "güve", "g": ["m", "o", "th"], "f": 2},
+        {"id": "with", "word": "with", "tr": "ile", "g": ["w", "i", "th"], "f": 2},
+        {"id": "duck", "word": "duck", "tr": "ördek", "g": ["d", "u", "ck"], "f": 2},
+        {"id": "sock", "word": "sock", "tr": "çorap", "g": ["s", "o", "ck"], "f": 2},
+        {"id": "back", "word": "back", "tr": "sırt, arka", "g": ["b", "a", "ck"], "f": 2},
+        {"id": "neck", "word": "neck", "tr": "boyun", "g": ["n", "e", "ck"], "f": 2},
+        {"id": "kick", "word": "kick", "tr": "tekmelemek", "g": ["k", "i", "ck"], "f": 2},
+        {"id": "rock", "word": "rock", "tr": "kaya", "g": ["r", "o", "ck"], "f": 2}
+      ]
+    },
+    {
+      "id": "blend-1", "title": "Blends at the start", "titleTr": "Başta iki ünsüz", "kind": "kelime", "note": "İki ünsüz yan yana, iki ses de duyulur.", "opts": ["fl", "fr", "cr", "dr", "cl", "pl", "sw", "sp", "st", "gr", "sl", "tr", "gl"],
+      "items": [
+        {"id": "flag", "word": "flag", "tr": "bayrak", "g": ["fl", "a", "g"], "f": 0},
+        {"id": "frog", "word": "frog", "tr": "kurbağa", "g": ["fr", "o", "g"], "f": 0},
+        {"id": "crab", "word": "crab", "tr": "yengeç", "g": ["cr", "a", "b"], "f": 0},
+        {"id": "drum", "word": "drum", "tr": "davul", "g": ["dr", "u", "m"], "f": 0},
+        {"id": "clap", "word": "clap", "tr": "alkışlamak", "g": ["cl", "a", "p"], "f": 0},
+        {"id": "plum", "word": "plum", "tr": "erik", "g": ["pl", "u", "m"], "f": 0},
+        {"id": "swim", "word": "swim", "tr": "yüzmek", "g": ["sw", "i", "m"], "f": 0},
+        {"id": "spin", "word": "spin", "tr": "dönmek", "g": ["sp", "i", "n"], "f": 0},
+        {"id": "stop", "word": "stop", "tr": "durmak", "g": ["st", "o", "p"], "f": 0},
+        {"id": "grin", "word": "grin", "tr": "sırıtmak", "g": ["gr", "i", "n"], "f": 0},
+        {"id": "sled", "word": "sled", "tr": "kızak", "g": ["sl", "e", "d"], "f": 0},
+        {"id": "trip", "word": "trip", "tr": "gezi", "g": ["tr", "i", "p"], "f": 0},
+        {"id": "glad", "word": "glad", "tr": "memnun", "g": ["gl", "a", "d"], "f": 0}
+      ]
+    },
+    {
+      "id": "blend-2", "title": "Blends at the end", "titleTr": "Sonda iki ünsüz", "kind": "kelime", "note": "Kelimenin sonunda iki ünsüz.", "opts": ["nd", "mp", "st", "lk", "nt", "lt", "sk", "ft"],
+      "items": [
+        {"id": "hand", "word": "hand", "tr": "el", "g": ["h", "a", "nd"], "f": 2},
+        {"id": "pond", "word": "pond", "tr": "gölet", "g": ["p", "o", "nd"], "f": 2},
+        {"id": "lamp", "word": "lamp", "tr": "lamba", "g": ["l", "a", "mp"], "f": 2},
+        {"id": "jump", "word": "jump", "tr": "zıplamak", "g": ["j", "u", "mp"], "f": 2},
+        {"id": "nest", "word": "nest", "tr": "kuş yuvası", "g": ["n", "e", "st"], "f": 2},
+        {"id": "list", "word": "list", "tr": "liste", "g": ["l", "i", "st"], "f": 2},
+        {"id": "milk", "word": "milk", "tr": "süt", "g": ["m", "i", "lk"], "f": 2},
+        {"id": "tent", "word": "tent", "tr": "çadır", "g": ["t", "e", "nt"], "f": 2},
+        {"id": "belt", "word": "belt", "tr": "kemer", "g": ["b", "e", "lt"], "f": 2},
+        {"id": "desk", "word": "desk", "tr": "okul sırası", "g": ["d", "e", "sk"], "f": 2},
+        {"id": "mask", "word": "mask", "tr": "maske", "g": ["m", "a", "sk"], "f": 2},
+        {"id": "gift", "word": "gift", "tr": "hediye", "g": ["g", "i", "ft"], "f": 2}
+      ]
+    },
+    {
+      "id": "sessiz-e-1", "title": "Silent e: a_e, i_e", "titleTr": "Sessiz e: a_e, i_e", "kind": "kelime", "note": "Sondaki e okunmaz, ortadaki ünlüyü uzun okutur (cap → cape).", "opts": ["a", "i", "o", "u"],
+      "items": [
+        {"id": "cake", "word": "cake", "tr": "pasta", "g": ["c", "a", "k", "e"], "f": 1},
+        {"id": "game", "word": "game", "tr": "oyun", "g": ["g", "a", "m", "e"], "f": 1},
+        {"id": "lake", "word": "lake", "tr": "göl", "g": ["l", "a", "k", "e"], "f": 1},
+        {"id": "name", "word": "name", "tr": "isim", "g": ["n", "a", "m", "e"], "f": 1},
+        {"id": "gate", "word": "gate", "tr": "bahçe kapısı", "g": ["g", "a", "t", "e"], "f": 1},
+        {"id": "tape", "word": "tape", "tr": "bant", "g": ["t", "a", "p", "e"], "f": 1},
+        {"id": "bike", "word": "bike", "tr": "bisiklet", "g": ["b", "i", "k", "e"], "f": 1},
+        {"id": "kite", "word": "kite", "tr": "uçurtma", "g": ["k", "i", "t", "e"], "f": 1},
+        {"id": "five", "word": "five", "tr": "beş", "g": ["f", "i", "v", "e"], "f": 1},
+        {"id": "time", "word": "time", "tr": "zaman", "g": ["t", "i", "m", "e"], "f": 1},
+        {"id": "line", "word": "line", "tr": "çizgi", "g": ["l", "i", "n", "e"], "f": 1},
+        {"id": "ride", "word": "ride", "tr": "binmek", "g": ["r", "i", "d", "e"], "f": 1}
+      ]
+    },
+    {
+      "id": "sessiz-e-2", "title": "Silent e: o_e, u_e", "titleTr": "Sessiz e: o_e, u_e", "kind": "kelime", "note": "o_e ve u_e: sondaki e ünlüyü uzatır.", "opts": ["a", "i", "o", "u"],
+      "items": [
+        {"id": "rope", "word": "rope", "tr": "ip", "g": ["r", "o", "p", "e"], "f": 1},
+        {"id": "bone", "word": "bone", "tr": "kemik", "g": ["b", "o", "n", "e"], "f": 1},
+        {"id": "home", "word": "home", "tr": "ev", "g": ["h", "o", "m", "e"], "f": 1},
+        {"id": "nose", "word": "nose", "tr": "burun", "g": ["n", "o", "s", "e"], "f": 1},
+        {"id": "hole", "word": "hole", "tr": "delik", "g": ["h", "o", "l", "e"], "f": 1},
+        {"id": "stone", "word": "stone", "tr": "taş", "g": ["s", "t", "o", "n", "e"], "f": 2},
+        {"id": "cube", "word": "cube", "tr": "küp", "g": ["c", "u", "b", "e"], "f": 1},
+        {"id": "tube", "word": "tube", "tr": "tüp", "g": ["t", "u", "b", "e"], "f": 1},
+        {"id": "cute", "word": "cute", "tr": "sevimli", "g": ["c", "u", "t", "e"], "f": 1},
+        {"id": "mule", "word": "mule", "tr": "katır", "g": ["m", "u", "l", "e"], "f": 1},
+        {"id": "flute", "word": "flute", "tr": "flüt", "g": ["f", "l", "u", "t", "e"], "f": 2}
+      ]
+    },
+    {
+      "id": "unlu-takimi", "title": "Vowel teams: ai, ee, oa", "titleTr": "Ünlü takımları: ai, ee, oa", "kind": "kelime", "note": "İki ünlü birlikte tek uzun ses verir.", "opts": ["ai", "ee", "oa", "a", "e", "o"],
+      "items": [
+        {"id": "rain", "word": "rain", "tr": "yağmur", "g": ["r", "ai", "n"], "f": 1},
+        {"id": "tail", "word": "tail", "tr": "kuyruk", "g": ["t", "ai", "l"], "f": 1},
+        {"id": "paint", "word": "paint", "tr": "boya", "g": ["p", "ai", "n", "t"], "f": 1},
+        {"id": "train", "word": "train", "tr": "tren", "g": ["t", "r", "ai", "n"], "f": 2},
+        {"id": "snail", "word": "snail", "tr": "salyangoz", "g": ["s", "n", "ai", "l"], "f": 2},
+        {"id": "bee", "word": "bee", "tr": "arı", "g": ["b", "ee"], "f": 1},
+        {"id": "tree", "word": "tree", "tr": "ağaç", "g": ["t", "r", "ee"], "f": 2},
+        {"id": "feet", "word": "feet", "tr": "ayaklar", "g": ["f", "ee", "t"], "f": 1},
+        {"id": "green", "word": "green", "tr": "yeşil", "g": ["g", "r", "ee", "n"], "f": 2},
+        {"id": "sheep", "word": "sheep", "tr": "koyun", "g": ["sh", "ee", "p"], "f": 1},
+        {"id": "seed", "word": "seed", "tr": "tohum", "g": ["s", "ee", "d"], "f": 1},
+        {"id": "boat", "word": "boat", "tr": "tekne", "g": ["b", "oa", "t"], "f": 1},
+        {"id": "coat", "word": "coat", "tr": "mont", "g": ["c", "oa", "t"], "f": 1},
+        {"id": "goat", "word": "goat", "tr": "keçi", "g": ["g", "oa", "t"], "f": 1},
+        {"id": "road", "word": "road", "tr": "yol", "g": ["r", "oa", "d"], "f": 1},
+        {"id": "soap", "word": "soap", "tr": "sabun", "g": ["s", "oa", "p"], "f": 1},
+        {"id": "toad", "word": "toad", "tr": "kara kurbağası", "g": ["t", "oa", "d"], "f": 1}
+      ]
+    }
+  ]
+}
