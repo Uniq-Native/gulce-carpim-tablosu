@@ -21,7 +21,8 @@
     { key: "gulce.bilsem", ad: "BİLSEM denemesi", birim: "soru" },
     { key: "gulce.okuma", ad: "Okuma köşesi", birim: "hikâye" },
     { key: "gulce.konusma", ad: "Captain Nova Konuşma Atölyesi", birim: "sohbet" },
-    { key: "gulce.dersler", ad: "Nova ile Dersler", birim: "ders" }
+    { key: "gulce.dersler", ad: "Nova ile Dersler", birim: "ders" },
+    { key: "gulce.rover", ad: "Rover Görevleri", birim: "görev" }
   ];
   var SEVIYELER = ["A1", "A2", "B1"];
   var OGRENILDI_KUTU = 4;   // kelime/logic.js LEARNED_BOX ile aynı

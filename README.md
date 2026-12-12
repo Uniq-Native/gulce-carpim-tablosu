@@ -19,6 +19,7 @@ Tablette Chrome'da açıp menüden **"Ana ekrana ekle" / "Uygulamayı yükle"** 
 | `okuma/` | Türkçe ve okuma → Okuma köşesi: Global Storybooks İngilizce resimli hikâyeleri, sayfa sayfa sesli okuma. |
 | `hikaye/` | Türkçe ve okuma → Hikâye atölyesi: Captain Nova ile sesli konuşarak Türkçe kendi hikâyesini kurar, resimlerini çizer ya da seçer; bitenler kitap rafına girer. |
 | `bilsem/` | BİLSEM hazırlık → Deneme Uçuşu: tablet sınavına benzer süreli deneme (40 ya da 18 soru) ve 9 soru türünde çalışma. Sorular her açılışta `bilsem/logic.js` tarafından yeniden üretilir. MEB soru sayısını, süresini ve içeriğini yayımlamadığı için sayı ve süreler tahmindir. |
+| `rover/` | Kodlama → Rover Görevleri: Blockly ile blokla kodlama, Mars aracı ızgara haritada yürür (25 görev: sıralama, döngü, koşul, iç içe, fonksiyon). |
 | `yolculuk/` | Uzay Yolculuğu: bütün modüllerin ortak ilerleme ve ödül döngüsü (kutucuk değil; ana sayfada selamın altındaki gemi şeridinden açılır). |
 | `shared/` | Ortak parçalar: `gulce.js` (isim, kayıt, gün serisi), `mic.js` (sesli giriş), `ui.css` (renkler, düğmeler). |
 
@@ -53,7 +54,7 @@ https://uniq-native.github.io/gulce-evren/?ad=Mira
 - `color`: `lime`, `sky`, `amber`, `coral`.
 - `image`: kutucuk görseli, `img/moduller/<id>.png`, **512×512 PNG**, kenarlara kadar dolu kare (köşeler sayfada yuvarlatılır, yazı yok). Yoksa ya da yüklenemezse `glyph` gösterilir.
 4. `sw.js` içindeki `SHELL` listesine modülün dosyalarını ekle ve `VERSION` değerini artır (yoksa tabletteki eski önbellek kalır).
-5. Ana sayfadaki yerini `modules.json` kökündeki `homeOrder` dizisinde belirle: kartlar konuya göre gruplanmadan bu sırayla tek liste olarak dizilir (yeni modül için id'yi istenen yere yaz). Şu anki sıra: Captain Nova Konuşma Atölyesi, Nova ile Dersler, Kelime Kâşifi, Okuma köşesi, BİLSEM Deneme Uçuşu, Ses ve kelime oyunları, Novakid çalışması, Çarpım Makinesi, Bölme Atölyesi, Hikâye atölyesi, sonra yakında kartları. Her modül dizide tam bir kez bulunur; "yakında" kartları en sonda durur. Konu (ders) bilgisi kartta ve veli ekranında aynen kalır.
+5. Ana sayfadaki yerini `modules.json` kökündeki `homeOrder` dizisinde belirle: kartlar konuya göre gruplanmadan bu sırayla tek liste olarak dizilir (yeni modül için id'yi istenen yere yaz). Şu anki sıra: Captain Nova Konuşma Atölyesi, Nova ile Dersler, Kelime Kâşifi, Okuma köşesi, BİLSEM Deneme Uçuşu, Rover Görevleri, Ses ve kelime oyunları, Novakid çalışması, Çarpım Makinesi, Bölme Atölyesi, Hikâye atölyesi, sonra yakında kartları. Her modül dizide tam bir kez bulunur; "yakında" kartları en sonda durur. Konu (ders) bilgisi kartta ve veli ekranında aynen kalır.
 6. `node scripts/validate-modules.mjs` çalıştır (`homeOrder` dahil).
 
 ## Ortak sesli giriş (`shared/mic.js`)
@@ -340,6 +341,21 @@ MEB 3. sınıf bölme kazanımları (MAT.3.2.3, MAT.3.2.4): bölünen en çok 10
 - Sesli okuma düğmesi Çarpım Makinesi ile aynı ayarı paylaşır. Dokunarak istenen okumalar ayar kapalıyken de çalışır.
 - Kayıt `gulce.bolme` anahtarında: `items` (soru başına doğru/yanlış/seri), `sessions` (yalnız günlük setler), `run` (yarım kalan set).
 - Soru üretimi ve sesli sayı çözümü `bolme/logic.js`'te; `node scripts/test-bolme.mjs` binlerce rastgele soruyu sınırlara ve cevaplara karşı denetler.
+
+## Rover Görevleri (`rover/`)
+
+Blokla kodlama: Gülce blokları sürükleyip birleştirir, Mars aracı (rover) ızgara haritada yürür, numune toplar, üsse varır. Günlük görevdir (`daily: true`); çözülen her görev bir oturumdur, Uzay Yolculuğu'na yakıt verir.
+
+- **Blockly** 13.5.1 ([github.com/RaspberryPiFoundation/blockly](https://github.com/RaspberryPiFoundation/blockly), eski adı google/blockly), **Apache 2.0**. `rover/lib/blockly/` altında yalnız gerekenler: `blockly_compressed.js` (~650 KB), `msg/tr.js`, `media/` (ses dosyaları yok) ve `LICENSE`. CDN'e gidilmez, kurulumda önbelleğe girer, internetsiz çalışır. Görünüm `zelos` (büyük, dokunmaya uygun bloklar), sürükle, iki parmakla yakınlaştır.
+- **Bloklar** (`rover/bloklar.js`): Türkçe etiket, altında küçük İngilizce adı: ileri git (move forward), sola/sağa dön (turn left/right), numune al (collect sample), tekrarla N kez (repeat), üsse varana kadar tekrarla (repeat until base), eğer … (if) ve eğer … değilse (if / else; koşullar: önü/solu/sağı açık, önde kaya var, burada numune var), A görevi ve A görevini yap (function). Her seviyenin araç kutusunda yalnız o seviyenin blokları; blok sınırı Blockly `maxBlocks` ile.
+- **Seviyeler** `rover/content/seviyeler.json`: 25 görev, beş kademe (sıralama 5, döngü 5, koşul 6, iç içe 4, fonksiyon 5). Harita satırları (`.` zemin, `K` kaya, `N` numune, `U` üs), başlangıç yeri ve yönü, bloklar, `sinir` (en çok blok), `enAz` (3 yıldız için en çok blok), hedef, ipucu, yeni bloğun tanıtımı. Bir görev, öncekisi çözülünce açılır. Çizimler kendi SVG'miz (rover, kaya, numune, üs; telifli karakter yok).
+- **Yorumlayıcı** `rover/logic.js` (`GulceRover`, Node'da da çalışır): program bütünüyle önceden yorumlanır, adımlar sırayla canlandırılır; çalışan blok vurgulanır, koşulun cevabı rover'ın üstünde ✓/✗ görünür. Hız üç kademe (kayıtta), **Baştan** rover'ı başa alır. Kayaya çarpma, harita kenarı, numunesiz yerde "al", numune bırakıp üsse varma, varamama, bitmeyen döngü ve tanımsız fonksiyonda nazik Türkçe ipucu; ikinci hatadan sonra seviyenin kendi ipucu da eklenir. Rover üsteyken bütün numuneler alınmışsa program orada başarıyla biter.
+- **Yıldız**: çözünce 1; `enAz` ya da daha az blok 3; `enAz`+2'ye kadar 2. Başla bloğu sayılmaz; A tanımı 1 blok sayılır.
+- **Captain Nova** ("Nova'ya anlat", isteğe bağlı): takılınca kısa sesli oturum (`konusma/oturum.js`, aynı günlük Nova süresi). Talimat `konusma/talimat.js` `roverTalimati`: seviyenin haritası metin olarak (satır satır, rover'ın yeri ve yönü), hedef, kullanılabilen blokların İngilizce adları, son denemenin sonucu. Nova "What's your plan?" diye sorar, tek tek küçük ipucu verir, çözümü ve blok sırasını asla söylemez, kodlama sözcüklerini İngilizce söyletir. Oturum sırasında program çalıştırılırsa sonuç Nova'ya sessiz not olarak gider; çözülünce Nova över ve vedalaşır. 3 dk'da toparlama notu, 4 dk'da kapanır. Analiz gönderilmez. Nova gelemezse (giriş yok, süre dolmuş, internet yok, izin yok) kısa not çıkar, modül olduğu gibi çalışır.
+- **Kayıt** `gulce.rover` (`Gulce.store`, bulut eşitlemesi kapsar): `levels` (görev başına `stars`, `blocks`, `date`, `ilk`, `sayi`; en iyisi kalır), `sessions` (`date`, `time`, `level`, `stars`, `blocks`, `secs`, `nova`; son 200), `taslak` (görev başına son program, id'siz), `hiz`.
+- **Ekran**: 1280×800 yatay tablette solda harita ve düğmeler, sağda bloklar; dikeyde ve telefonda harita üstte, bloklar altta. Oyun ekranı kaydırmadan sığar.
+- **Veli ekranı** "Rover Görevleri" kartı: çözülen görev ve yıldız halkası, kademe başına ilerleme, sıradaki görev, Nova'dan ipucu alınan görev sayısı; modül kartı ve haftalık özet de sayar.
+- Test: `node scripts/test-rover.mjs` (şema; her seviyenin örnek çözümü yorumlayıcıda üsse varır ve blok sayısı `enAz`'a eşittir; döngü seviyelerinde düz sıra sınıra sığmaz; yorumlayıcının hata durumları ve koşulları; yıldız; kayıt; Nova talimatı; modules.json, sw.js, sayfa bağlantıları). Seviye eklerken örnek çözümünü de bu dosyadaki `COZUM` listesine yaz.
 
 ## Uzay Yolculuğu (`yolculuk/`)
 

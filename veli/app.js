@@ -7,7 +7,8 @@
    yalnız gulce.*.veli anahtarlarını siler (iki dokunuşla onay).
    Captain Nova Konuşma Atölyesi: günlük süre sınırı ve "Bugün +15 dk" konusma-worker'da (GET /durum, POST /ayar; ayarı yalnız
    veli hesabı değiştirebilir), sohbet, sesli okuma ve ders raporları "gulce.nova" kaydından (shared/nova.js).
-   Nova ile Dersler: "gulce.dersler" (dersler/logic.js); ders raporları (tur "ders") Nova kartında "Ders" etiketiyle. */
+   Nova ile Dersler: "gulce.dersler" (dersler/logic.js); ders raporları (tur "ders") Nova kartında "Ders" etiketiyle.
+   Rover Görevleri: "gulce.rover" (rover/logic.js özet): çözülen görev, yıldız, kademe ilerlemesi. */
 (function () {
   "use strict";
   var G = window.Gulce, B = window.GulceBulut, N = window.GulceNova, SL = window.SesLogic, GR = window.GulceGrafik;
@@ -18,12 +19,12 @@
   /* grafik.js'in döndürdüğü SVG metni (içindeki bütün metinler kaçışlı) */
   function grafik(svg, cls) { var d = el("div", cls); d.innerHTML = svg; return d; }
 
-  var KEYS = ["gulce.stats", "gulce.bolme", "gulce.en", "gulce.kelime", "gulce.ses", "gulce.bilsem", "gulce.okuma", "gulce.konusma", "gulce.dersler"];
-  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi", "gulce.ses": "Ses ve kelime oyunları", "gulce.bilsem": "BİLSEM denemesi", "gulce.okuma": "Okuma köşesi", "gulce.konusma": "Captain Nova Konuşma Atölyesi", "gulce.dersler": "Nova ile Dersler" };
+  var KEYS = ["gulce.stats", "gulce.bolme", "gulce.en", "gulce.kelime", "gulce.ses", "gulce.bilsem", "gulce.okuma", "gulce.konusma", "gulce.dersler", "gulce.rover"];
+  var NAMES = { "gulce.stats": "Çarpım Makinesi", "gulce.bolme": "Bölme Atölyesi", "gulce.en": "Novakid çalışması", "gulce.kelime": "Kelime Kâşifi", "gulce.ses": "Ses ve kelime oyunları", "gulce.bilsem": "BİLSEM denemesi", "gulce.okuma": "Okuma köşesi", "gulce.konusma": "Captain Nova Konuşma Atölyesi", "gulce.dersler": "Nova ile Dersler", "gulce.rover": "Rover Görevleri" };
   /* Modül görselleri (modules.json image, sw.js SHELL'de); görseli olmayanda simge */
-  var GORSEL = { "gulce.stats": "carpim.webp", "gulce.bolme": "bolme.webp", "gulce.en": "ingilizce.webp", "gulce.ses": "ses.svg", "gulce.okuma": "okuma.webp", "gulce.dersler": "dersler.svg" };
+  var GORSEL = { "gulce.stats": "carpim.webp", "gulce.bolme": "bolme.webp", "gulce.en": "ingilizce.webp", "gulce.ses": "ses.svg", "gulce.okuma": "okuma.webp", "gulce.dersler": "dersler.svg", "gulce.rover": "rover.svg" };
   var GLIF = { "gulce.kelime": "Aa", "gulce.bilsem": "◈", "gulce.konusma": "N" };
-  var BIRIM = { "gulce.okuma": "hikâye", "gulce.konusma": "sohbet", "gulce.dersler": "ders" };
+  var BIRIM = { "gulce.okuma": "hikâye", "gulce.konusma": "sohbet", "gulce.dersler": "ders", "gulce.rover": "görev" };
   var GUN_KISA = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
   var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
@@ -34,6 +35,7 @@
   }
   function sessionsOf(key, d) {
     return ((d && d.sessions) || []).filter(function (s) { return s && s.date; }).map(function (s) {
+      if (key === "gulce.rover") return { key: key, date: s.date, time: s.time || "", total: 0, correct: 0, secs: Number(s.secs) || 0, title: roverAdi(s.level) };
       if (key === "gulce.dersler") return { key: key, date: s.date, time: s.time || "", total: Number(s.soru) || 0, correct: Number(s.dogru) || 0, secs: Number(s.secs) || 0, title: dersAdi(s.ders) };
       return { key: key, date: s.date, time: s.time || "", total: Number(key === "gulce.stats" ? s.asked : s.total) || 0, correct: Number(s.correct) || 0, secs: Number(s.secs) || 0, title: s.title || "" };
     });
@@ -406,6 +408,33 @@
     });
   }
 
+  /* Rover Görevleri: çözülen görev ve yıldız, kademe ilerlemesi (rover/logic.js; seviyeler rover/content/seviyeler.json) */
+  var roverP = null, roverAd = {};
+  function loadRover() {
+    return roverP || (roverP = getJSON("../rover/content/seviyeler.json").then(function (j) {
+      (j.seviyeler || []).forEach(function (x, i) { roverAd[x.id] = (i + 1) + ". " + x.ad; });
+      return j;
+    }).catch(function () { roverP = null; return null; }));
+  }
+  function roverAdi(id) { return roverAd[id] ? "Görev " + roverAd[id] : ""; }
+  function renderRover(d) {
+    var RV = window.GulceRover, box = $("rover"); if (!RV || !box) return;
+    loadRover().then(function (ic) {
+      box.textContent = "";
+      if (!ic) { box.appendChild(el("p", "empty", "Özet yüklenemedi.")); return; }
+      var oz = RV.ozet(ic, d), k = RV.oku(d);
+      var hal = el("div", "halkalar");
+      hal.appendChild(halkaFig(GR.dolum(oz.cozulen, oz.toplam, { alt: "/ " + oz.toplam, renk: GR.renk("gulce.rover"), baslik: "Çözülen görev" }), "Görev", "çözüldü"));
+      hal.appendChild(halkaFig(GR.dolum(oz.yildiz, oz.enCok, { alt: "/ " + oz.enCok, renk: "#FFD166", baslik: "Toplanan yıldız" }), "Yıldız", "toplanan"));
+      box.appendChild(hal);
+      if (!oz.cozulen) { box.appendChild(el("p", "empty", "Henüz görev çözülmedi.")); return; }
+      box.appendChild(cipler(oz.kademeler.map(function (x) { return x.ad + " " + x.cozulen + "/" + x.toplam; }), "ok"));
+      var bugun = k.sessions.filter(function (s) { return s.date === G.today(); }).length, nova = k.sessions.filter(function (s) { return s.nova; }).length;
+      box.appendChild(el("p", "not", (oz.siradaki ? "Sıradaki: " + roverAd[oz.siradaki.id] + ". " : "Bütün görevler bitti. ") +
+        (bugun ? "Bugün " + bugun + " görev çözdü. " : "") + (nova ? nova + " görevde Captain Nova'dan ipucu aldı." : "")));
+    });
+  }
+
   /* Günlük süre sınırı (Worker). Ayarı yalnız veli hesabı değiştirebilir; Gülce hesabında yalnız okunur. */
   function istek(yol, govde) {
     return B.idToken().then(function (id) {
@@ -650,12 +679,13 @@
     renderHikaye(data["gulce.hikaye"]);
     renderKonusma(data["gulce.konusma"], data["gulce.nova"]);
     renderDersler(data["gulce.dersler"]);
+    renderRover(data["gulce.rover"]);
     var all = [];
     KEYS.forEach(function (k) { all = all.concat(sessionsOf(k, data[k])); });
     renderModuller(all);
     renderRecent(all);
     /* ders adları dersler.json'dan gelince son çalışmalar ve raporlar yeniden (ders kimliği yerine başlık) */
-    loadDersler().then(function () {
+    Promise.all([loadDersler(), loadRover()]).then(function () {
       var all2 = []; KEYS.forEach(function (k) { all2 = all2.concat(sessionsOf(k, data[k])); }); renderRecent(all2);
       renderNova(data["gulce.nova"]);
     });
