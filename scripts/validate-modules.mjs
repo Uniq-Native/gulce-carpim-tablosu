@@ -40,5 +40,18 @@ for (const [i, s] of (reg.subjects || []).entries()) {
     else if (keys.has(m.progressKey)) err(mw, "progressKey başka modülde de var"); else keys.add(m.progressKey);
   }
 }
+// Ana sayfa sırası: homeOrder her modülü tam bir kez içerir, "yakında" kartları en sonda
+const all = (reg.subjects || []).flatMap((s) => s.modules || []);
+if (!Array.isArray(reg.homeOrder)) err("modules.json", "homeOrder dizisi gerekli (ana sayfadaki kart sırası)");
+else {
+  const seen = new Set();
+  for (const id of reg.homeOrder) {
+    if (!ids.has(id)) err("homeOrder", "bilinmeyen modül: " + id);
+    if (seen.has(id)) err("homeOrder", "tekrar ediyor: " + id); seen.add(id);
+  }
+  for (const m of all) if (!seen.has(m.id)) err("homeOrder", "eksik modül: " + m.id);
+  const soon = reg.homeOrder.map((id) => all.find((m) => m.id === id)).map((m) => !!(m && m.soon));
+  if (soon.some((v, i) => !v && soon.slice(0, i).some(Boolean))) err("homeOrder", "\"yakında\" kartları en sonda olmalı");
+}
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("modules.json geçerli: " + ids.size + " modül");

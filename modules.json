@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "homeOrder": ["kelime", "konusma", "okuma", "bilsem", "ses", "ingilizce", "carpim", "bolme", "hikaye", "fen"],
   "subjects": [
     {
       "id": "matematik",
@@ -104,7 +105,7 @@
           "id": "okuma",
           "href": "okuma/",
           "title": "Okuma köşesi",
-          "text": "İngilizce resimli hikâyeler: oku, dinle, bitir.",
+          "text": "İngilizce resimli hikâyeler: sen sesli oku, Kaptan Nova dinlesin.",
           "glyph": "📖",
           "color": "amber",
           "image": "img/moduller/okuma.webp",

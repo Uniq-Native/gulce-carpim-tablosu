@@ -22,6 +22,7 @@ jobs:
       - run: node scripts/test-ses.mjs
       - run: node scripts/test-bulut.mjs
       - run: node scripts/test-bilsem.mjs
+      - run: node scripts/test-bilgi.mjs
       - run: node scripts/test-okuma.mjs
       - run: node scripts/test-konusma.mjs
       - run: node scripts/test-konusma-worker.mjs
