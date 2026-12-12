@@ -1,0 +1,701 @@
+{
+ "schema": 1,
+ "not": "Bilgiler NASA Science sayfalarından (kaynaklar) Aralık 2026'da doğrulandı. Görseller images.nasa.gov'dan indirilip küçültüldü (webp).",
+ "duraklar": [
+  {
+   "id": "ay",
+   "en": "Moon",
+   "gorsel": "img/yolculuk/ay.webp",
+   "bilgiler": [
+    {
+     "tr": "Ay, Dünya'dan ortalama 384.400 km uzaktadır.",
+     "en": "The Moon is about 384,400 kilometers from Earth."
+    },
+    {
+     "tr": "Ay hep aynı yüzünü bize döner. Arka yüzünü Dünya'dan göremeyiz.",
+     "en": "We always see the same side of the Moon."
+    },
+    {
+     "tr": "Ay'da nefes alınacak hava yoktur.",
+     "en": "There is no air to breathe on the Moon."
+    },
+    {
+     "tr": "Dünya dışında insanların gidip yürüdüğü tek yer Ay'dır.",
+     "en": "The Moon is the only place beyond Earth where people have walked."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/moon/facts/"
+   ],
+   "kunye": {
+    "nasa_id": "GSFC_20171208_Archive_e001861",
+    "baslik": "Full Moon",
+    "kredi": "NASA",
+    "sayfa": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001861",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "venus",
+   "en": "Venus",
+   "gorsel": "img/yolculuk/venus.webp",
+   "bilgiler": [
+    {
+     "tr": "Venüs en sıcak gezegendir. Yüzeyi yaklaşık 467 °C'dir.",
+     "en": "Venus is the hottest planet. Its surface is about 467 degrees Celsius."
+    },
+    {
+     "tr": "Venüs ters yöne döner. Orada Güneş batıdan doğar.",
+     "en": "Venus spins the other way. The Sun rises in the west there."
+    },
+    {
+     "tr": "Venüs'te bir gün 243 Dünya günü, bir yıl 225 Dünya günü sürer. Günü yılından uzundur!",
+     "en": "A day on Venus is longer than a year on Venus."
+    },
+    {
+     "tr": "Venüs'ün hiç uydusu yoktur.",
+     "en": "Venus has no moons."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/venus/facts/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA23791",
+    "baslik": "Venus from Mariner 10",
+    "kredi": "NASA/JPL-Caltech",
+    "sayfa": "https://images.nasa.gov/details/PIA23791",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "merkur",
+   "en": "Mercury",
+   "gorsel": "img/yolculuk/merkur.webp",
+   "bilgiler": [
+    {
+     "tr": "Merkür en küçük gezegendir ve Güneş'e en yakın olanıdır.",
+     "en": "Mercury is the smallest planet. It is the closest planet to the Sun."
+    },
+    {
+     "tr": "Merkür, Güneş'in çevresini 88 günde dolanır.",
+     "en": "Mercury goes around the Sun in 88 days."
+    },
+    {
+     "tr": "Gündüz 430 °C'ye kadar ısınır, gece −180 °C'ye kadar soğur.",
+     "en": "It is very hot in the day and very cold at night."
+    },
+    {
+     "tr": "Merkür'ün uydusu yoktur.",
+     "en": "Mercury has no moons."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/mercury/facts/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA15160",
+    "baslik": "Mercury Globe: 0°N, 0°E",
+    "kredi": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+    "sayfa": "https://images.nasa.gov/details/PIA15160",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "gunes",
+   "en": "Sun",
+   "gorsel": "img/yolculuk/gunes.webp",
+   "bilgiler": [
+    {
+     "tr": "Güneş bir yıldızdır. Yaklaşık 4,5 milyar yaşındadır.",
+     "en": "The Sun is a star. It is about 4.5 billion years old."
+    },
+    {
+     "tr": "Güneş'in içine yaklaşık 1,3 milyon Dünya sığar.",
+     "en": "About 1.3 million Earths can fit inside the Sun."
+    },
+    {
+     "tr": "Güneş, Dünya'dan yaklaşık 150 milyon km uzaktadır.",
+     "en": "The Sun is about 150 million kilometers from Earth."
+    },
+    {
+     "tr": "Güneş'in görünen yüzeyi yaklaşık 5.500 °C'dir.",
+     "en": "The surface of the Sun is about 5,500 degrees Celsius."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/sun/facts/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA26681",
+    "baslik": "Image of Sun From NASA's Solar Dynamics Observatory",
+    "kredi": "NASA/GSFC/Solar Dynamics Observatory",
+    "sayfa": "https://images.nasa.gov/details/PIA26681",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "mars",
+   "en": "Mars",
+   "gorsel": "img/yolculuk/mars.webp",
+   "bilgiler": [
+    {
+     "tr": "Mars'ın toprağındaki demir paslanır. Bu yüzden Mars kırmızı görünür.",
+     "en": "Mars looks red because the iron in its dirt is rusty."
+    },
+    {
+     "tr": "Güneş Sistemi'nin en büyük yanardağı Olympus Mons, Mars'tadır.",
+     "en": "The biggest volcano in the solar system, Olympus Mons, is on Mars."
+    },
+    {
+     "tr": "Mars'ın Phobos ve Deimos adında iki küçük uydusu vardır.",
+     "en": "Mars has two small moons, Phobos and Deimos."
+    },
+    {
+     "tr": "Mars'ta bir gün 24,6 saat sürer. Dünya'daki güne çok yakın!",
+     "en": "A day on Mars is 24.6 hours long. It is close to a day on Earth."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/mars/facts/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA00407",
+    "baslik": "Global Color Views of Mars",
+    "kredi": "NASA/JPL/USGS",
+    "sayfa": "https://images.nasa.gov/details/PIA00407",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "jupiter",
+   "en": "Jupiter",
+   "gorsel": "img/yolculuk/jupiter.webp",
+   "bilgiler": [
+    {
+     "tr": "Jüpiter en büyük gezegendir. İçi boş olsa 1.000 Dünya sığardı.",
+     "en": "Jupiter is the biggest planet. If it was empty, 1,000 Earths could fit inside."
+    },
+    {
+     "tr": "Büyük Kırmızı Leke, Dünya'dan büyük dev bir fırtınadır.",
+     "en": "The Great Red Spot is a giant storm. It is bigger than Earth."
+    },
+    {
+     "tr": "Jüpiter'de bir gün sadece 9,9 saat sürer.",
+     "en": "A day on Jupiter is only 9.9 hours long."
+    },
+    {
+     "tr": "Jüpiter, Güneş'in çevresini yaklaşık 12 Dünya yılında dolanır.",
+     "en": "A year on Jupiter is about 12 Earth years."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/jupiter/facts/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA02873",
+    "baslik": "High Resolution Globe of Jupiter",
+    "kredi": "NASA/JPL/University of Arizona",
+    "sayfa": "https://images.nasa.gov/details/PIA02873",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "io",
+   "en": "Io",
+   "gorsel": "img/yolculuk/io.webp",
+   "bilgiler": [
+    {
+     "tr": "Io, Güneş Sistemi'nde yanardağların en çok püskürdüğü yerdir. Yüzlerce yanardağı var.",
+     "en": "Io has hundreds of volcanoes. It is the most volcanic world in the solar system."
+    },
+    {
+     "tr": "Io, bizim Ay'ımızdan biraz büyüktür.",
+     "en": "Io is a little bigger than our Moon."
+    },
+    {
+     "tr": "Io'nun yüzeyinde erimiş lav gölleri vardır.",
+     "en": "Io has lakes of hot lava."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/jupiter/moons/io/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA02308",
+    "baslik": "Global image of Io true color",
+    "kredi": "NASA/JPL/University of Arizona",
+    "sayfa": "https://images.nasa.gov/details/PIA02308",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "europa",
+   "en": "Europa",
+   "gorsel": "img/yolculuk/europa.webp",
+   "bilgiler": [
+    {
+     "tr": "Europa'nın buz kabuğunun altında tuzlu bir okyanus olduğuna dair güçlü kanıtlar var.",
+     "en": "Europa probably has a salty ocean under its ice."
+    },
+    {
+     "tr": "Europa, Jüpiter'in en büyük dördüncü uydusudur.",
+     "en": "Europa is the fourth biggest moon of Jupiter."
+    },
+    {
+     "tr": "Europa Clipper uzay aracı, Europa'yı incelemek için 14 Ekim 2024'te yola çıktı.",
+     "en": "The Europa Clipper spacecraft left Earth in 2024 to study Europa."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/jupiter/moons/europa/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA19048",
+    "baslik": "Europa Stunning Surface",
+    "kredi": "NASA/JPL-Caltech/SETI Institute",
+    "sayfa": "https://images.nasa.gov/details/PIA19048",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "ganymede",
+   "en": "Ganymede",
+   "gorsel": "img/yolculuk/ganymede.webp",
+   "bilgiler": [
+    {
+     "tr": "Ganymede, Güneş Sistemi'nin en büyük uydusudur. Merkür'den bile büyüktür.",
+     "en": "Ganymede is the biggest moon in the solar system. It is bigger than Mercury."
+    },
+    {
+     "tr": "Kendi manyetik alanı olduğu bilinen tek uydudur.",
+     "en": "It is the only moon with its own magnetic field."
+    },
+    {
+     "tr": "Yerin altında tuzlu bir okyanus olduğuna dair güçlü kanıtlar var.",
+     "en": "It probably has a salty ocean under the ground."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/jupiter/moons/ganymede/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA00716",
+    "baslik": "Ganymede Color Global",
+    "kredi": "NASA/JPL",
+    "sayfa": "https://images.nasa.gov/details/PIA00716",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "kallisto",
+   "en": "Callisto",
+   "gorsel": "img/yolculuk/kallisto.webp",
+   "bilgiler": [
+    {
+     "tr": "Kallisto, Güneş Sistemi'nde en çok kraterle kaplı gök cismidir.",
+     "en": "Callisto has more craters than any other world in the solar system."
+    },
+    {
+     "tr": "Kallisto, Güneş Sistemi'nin üçüncü büyük uydusudur.",
+     "en": "Callisto is the third biggest moon in the solar system."
+    },
+    {
+     "tr": "Yüzeyinin altında tuzlu bir okyanus olabilir.",
+     "en": "There may be a salty ocean under its surface."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/jupiter/moons/callisto/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA01298",
+    "baslik": "Global Color Variations on Callisto",
+    "kredi": "NASA/JPL/University of Arizona",
+    "sayfa": "https://images.nasa.gov/details/PIA01298",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "saturn",
+   "en": "Saturn",
+   "gorsel": "img/yolculuk/saturn.webp",
+   "bilgiler": [
+    {
+     "tr": "Satürn'ün halkaları milyarlarca buz ve kaya parçasından oluşur.",
+     "en": "Saturn's rings are made of billions of pieces of ice and rock."
+    },
+    {
+     "tr": "Ortalama yoğunluğu sudan az olan tek gezegen Satürn'dür.",
+     "en": "Saturn is the only planet that is less dense than water."
+    },
+    {
+     "tr": "Satürn, Dünya'dan 9 kat daha geniştir.",
+     "en": "Saturn is 9 times wider than Earth."
+    },
+    {
+     "tr": "Satürn'de bir gün 10,7 saat sürer.",
+     "en": "A day on Saturn is 10.7 hours long."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/saturn/facts/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA06193",
+    "baslik": "The Greatest Saturn Portrait ...Yet",
+    "kredi": "NASA/JPL/Space Science Institute",
+    "sayfa": "https://images.nasa.gov/details/PIA06193",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "titan",
+   "en": "Titan",
+   "gorsel": "img/yolculuk/titan.webp",
+   "bilgiler": [
+    {
+     "tr": "Titan, kalın bir atmosferi olan tek uydudur.",
+     "en": "Titan is the only moon with a thick atmosphere."
+    },
+    {
+     "tr": "Titan'da yağmur, nehir ve göller var. Ama su değil: metan ve etan gibi sıvılar.",
+     "en": "Titan has rain, rivers and lakes. They are not water. They are liquids like methane."
+    },
+    {
+     "tr": "Dragonfly adlı uçan bir robot, Titan'da birçok yeri gezecek.",
+     "en": "A flying robot called Dragonfly will explore many places on Titan."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/saturn/moons/titan/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA14909",
+    "baslik": "Titan Up Front",
+    "kredi": "NASA/JPL-Caltech/Space Science Institute",
+    "sayfa": "https://images.nasa.gov/details/PIA14909",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "enceladus",
+   "en": "Enceladus",
+   "gorsel": "img/yolculuk/enceladus.webp",
+   "bilgiler": [
+    {
+     "tr": "Enceladus'un güney kutbundaki çatlaklardan uzaya su fışkırır.",
+     "en": "Water shoots into space from cracks near the south pole of Enceladus."
+    },
+    {
+     "tr": "Güneş Sistemi'nin en beyaz, en parlak yüzeyi Enceladus'tadır.",
+     "en": "Enceladus has the whitest, brightest surface in the solar system."
+    },
+    {
+     "tr": "Enceladus yalnızca yaklaşık 500 km genişliğindedir.",
+     "en": "Enceladus is only about 500 kilometers wide."
+    },
+    {
+     "tr": "Buzun altında bütün uyduyu saran bir okyanus vardır.",
+     "en": "There is an ocean under its ice."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/saturn/moons/enceladus/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA14858",
+    "baslik": "Saturn Geyser Moon Enceladus Shows off for NASA Cassini",
+    "kredi": "NASA/JPL-Caltech/Space Science Institute",
+    "sayfa": "https://images.nasa.gov/details/PIA14858",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "uranus",
+   "en": "Uranus",
+   "gorsel": "img/yolculuk/uranus.webp",
+   "bilgiler": [
+    {
+     "tr": "Uranüs yan yatmış gibi döner.",
+     "en": "Uranus spins on its side."
+    },
+    {
+     "tr": "Uranüs bir buz devidir. Öbür buz devi Neptün'dür.",
+     "en": "Uranus is an ice giant. Neptune is the other ice giant."
+    },
+    {
+     "tr": "Uranüs, Güneş'in çevresini yaklaşık 84 Dünya yılında dolanır.",
+     "en": "A year on Uranus is about 84 Earth years."
+    },
+    {
+     "tr": "Mavi-yeşil rengini metan gazından alır.",
+     "en": "Methane gas makes Uranus blue-green."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/uranus/facts/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA18182",
+    "baslik": "Uranus as seen by NASA Voyager 2",
+    "kredi": "NASA/JPL-Caltech",
+    "sayfa": "https://images.nasa.gov/details/PIA18182",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "neptun",
+   "en": "Neptune",
+   "gorsel": "img/yolculuk/neptun.webp",
+   "bilgiler": [
+    {
+     "tr": "Neptün, Güneş'e en uzak gezegendir.",
+     "en": "Neptune is the farthest planet from the Sun."
+    },
+    {
+     "tr": "Güneş Sistemi'nin en rüzgârlı gezegenidir. Rüzgârları saatte 2.000 km'yi geçer.",
+     "en": "Neptune is the windiest planet. Its winds are very, very fast."
+    },
+    {
+     "tr": "Neptün'de bir yıl yaklaşık 165 Dünya yılı sürer.",
+     "en": "A year on Neptune is about 165 Earth years."
+    },
+    {
+     "tr": "Voyager 2, 1989'da Neptün'ün yanından geçen ilk uzay aracı oldu.",
+     "en": "In 1989, Voyager 2 was the first spacecraft to fly by Neptune."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/neptune/facts/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA01492",
+    "baslik": "PIA01492",
+    "kredi": "NASA/JPL",
+    "sayfa": "https://images.nasa.gov/details/PIA01492",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "triton",
+   "en": "Triton",
+   "gorsel": "img/yolculuk/triton.webp",
+   "bilgiler": [
+    {
+     "tr": "Triton, gezegeninin dönüşüne ters yönde dolanan tek büyük uydudur.",
+     "en": "Triton goes around Neptune the opposite way."
+    },
+    {
+     "tr": "Triton'da fışkıran gayzerler vardır.",
+     "en": "Triton has geysers."
+    },
+    {
+     "tr": "Yüzeyi −235 °C kadar soğuktur.",
+     "en": "Its surface is very cold: minus 235 degrees Celsius."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/neptune/moons/triton/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA02246",
+    "baslik": "Voyager Color Image of Triton",
+    "kredi": "NASA/JPL",
+    "sayfa": "https://images.nasa.gov/details/PIA02246",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "pluton",
+   "en": "Pluto",
+   "gorsel": "img/yolculuk/pluton.webp",
+   "bilgiler": [
+    {
+     "tr": "Plüton bir cüce gezegendir. Uzaktaki Kuiper Kuşağı'ndadır.",
+     "en": "Pluto is a dwarf planet. It is in the far Kuiper Belt."
+    },
+    {
+     "tr": "Plüton'un yüzeyinde kalp şeklinde açık renkli bir bölge vardır.",
+     "en": "Pluto has a light area shaped like a heart."
+    },
+    {
+     "tr": "New Horizons uzay aracı 2015'te Plüton'un yanından geçti.",
+     "en": "The New Horizons spacecraft flew by Pluto in 2015."
+    },
+    {
+     "tr": "Plüton, bizim Ay'ımızdan küçüktür.",
+     "en": "Pluto is smaller than our Moon."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA19952",
+    "baslik": "The Rich Color Variations of Pluto",
+    "kredi": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+    "sayfa": "https://images.nasa.gov/details/PIA19952",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "voyager",
+   "en": "Interstellar space",
+   "gorsel": "img/yolculuk/voyager.webp",
+   "bilgiler": [
+    {
+     "tr": "Voyager 1 uzay aracı 5 Eylül 1977'de fırlatıldı.",
+     "en": "The Voyager 1 spacecraft left Earth in 1977."
+    },
+    {
+     "tr": "Ağustos 2012'de yıldızların arasındaki boşluğa, yıldızlararası uzaya geçti.",
+     "en": "In 2012, it went into interstellar space, the space between the stars."
+    },
+    {
+     "tr": "Hiçbir uzay aracı Voyager 1'den daha uzağa gitmedi.",
+     "en": "No spacecraft has gone farther than Voyager 1."
+    },
+    {
+     "tr": "İki Voyager'da da uzaylılara mesaj taşıyan altın kaplı bir plak var.",
+     "en": "Each Voyager carries a golden record with a message."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/mission/voyager/voyager-1/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA17462",
+    "baslik": "Voyager 1 Entering Interstellar Space Artist Concept",
+    "kredi": "NASA/JPL-Caltech",
+    "sayfa": "https://images.nasa.gov/details/PIA17462",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "ulker",
+   "en": "Pleiades",
+   "gorsel": "img/yolculuk/ulker.webp",
+   "bilgiler": [
+    {
+     "tr": "Ülker, Dünya'dan yaklaşık 445 ışık yılı uzaktaki bir yıldız kümesidir.",
+     "en": "The Pleiades is a group of stars about 445 light-years away."
+    },
+    {
+     "tr": "Karanlık bir yerden çıplak gözle görülebilir.",
+     "en": "You can see it with your eyes on a dark night."
+    },
+    {
+     "tr": "Boğa takımyıldızındadır ve binden fazla yıldızı vardır.",
+     "en": "It has more than a thousand stars."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA09263",
+    "baslik": "The Seven Sisters Pose for Spitzer",
+    "kredi": "NASA/JPL-Caltech",
+    "sayfa": "https://images.nasa.gov/details/PIA09263",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "orion",
+   "en": "Orion Nebula",
+   "gorsel": "img/yolculuk/orion.webp",
+   "bilgiler": [
+    {
+     "tr": "Orion Bulutsusu, yeni yıldızların doğduğu dev bir gaz ve toz bulutudur.",
+     "en": "The Orion Nebula is a giant cloud where new stars are born."
+    },
+    {
+     "tr": "Yaklaşık 1.500 ışık yılı uzaktadır. Dünya'ya en yakın büyük yıldız doğum yeridir.",
+     "en": "It is about 1,500 light-years away."
+    },
+    {
+     "tr": "Avcı takımyıldızının kemerinin hemen altında, çıplak gözle görülebilir.",
+     "en": "You can see it below Orion's belt with no telescope."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA04227",
+    "baslik": "Orion Nebula and Bow Shock",
+    "kredi": "NASA and the Hubble Heritage Team STScI/AURA",
+    "sayfa": "https://images.nasa.gov/details/PIA04227",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "samanyolu",
+   "en": "Center of the Milky Way",
+   "gorsel": "img/yolculuk/samanyolu.webp",
+   "bilgiler": [
+    {
+     "tr": "Samanyolu bizim galaksimizdir ve sarmal kolları vardır.",
+     "en": "The Milky Way is our galaxy. It has spiral arms."
+    },
+    {
+     "tr": "Merkezinde Sagittarius A* adlı süper kütleli bir kara delik vardır.",
+     "en": "There is a giant black hole in the center. Its name is Sagittarius A star."
+    },
+    {
+     "tr": "Bu kara deliğin kütlesi Güneş'in 4 milyon katıdır.",
+     "en": "It is 4 million times heavier than the Sun."
+    },
+    {
+     "tr": "Güneş'imiz, Orion Kolu adlı küçük bir kolun yakınındadır.",
+     "en": "Our Sun is near a small arm called the Orion Arm."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/universe/black-holes/",
+    "https://science.nasa.gov/resource/the-milky-way-galaxy/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA13932",
+    "baslik": "Stars Gather in Downtown Milky Way",
+    "kredi": "NASA/JPL-Caltech",
+    "sayfa": "https://images.nasa.gov/details/PIA13932",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  },
+  {
+   "id": "andromeda",
+   "en": "Andromeda Galaxy",
+   "gorsel": "img/yolculuk/andromeda.webp",
+   "bilgiler": [
+    {
+     "tr": "Andromeda, Samanyolu'na en yakın büyük galaksidir.",
+     "en": "Andromeda is the closest big galaxy to the Milky Way."
+    },
+    {
+     "tr": "Dünya'dan 2,5 milyon ışık yılı uzaktadır.",
+     "en": "It is 2.5 million light-years away."
+    },
+    {
+     "tr": "Çıplak gözle bile görülebilir.",
+     "en": "You can see it with your eyes."
+    },
+    {
+     "tr": "Andromeda da Samanyolu gibi sarmal bir galaksidir.",
+     "en": "Like the Milky Way, it is a spiral galaxy."
+    }
+   ],
+   "kaynaklar": [
+    "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/"
+   ],
+   "kunye": {
+    "nasa_id": "PIA15416",
+    "baslik": "Andromeda",
+    "kredi": "NASA/JPL-Caltech",
+    "sayfa": "https://images.nasa.gov/details/PIA15416",
+    "lisans": "NASA görseli, ABD'de kamu malı (logosuz)"
+   }
+  }
+ ]
+}

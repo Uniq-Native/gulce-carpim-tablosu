@@ -7,8 +7,9 @@
    başka kökendir; aşağıdaki fetch dinleyicisi başka kökenli ve GET olmayan istekleri hiç ele almaz, önbelleğe asla girmezler.
    Okuma köşesinde hikâye açılınca başlayan Nova ile sesli okuma aynı konusma/ dosyalarını (canli.js, talimat.js, oturum.js, ses-worklet.js) kullanır.
    Nova ile Dersler (dersler/) aynı oturum motorunu kullanır; Kelime Kâşifi ve veli ekranı dersler/logic.js'i de yükler.
-   Ana sayfanın "Günün bilgisi" kutusu content/bilgi.json ve shared/bilgi.js ile çalışır (eski content/uzay.json artık okunmuyor). */
-var VERSION = "gulce-v37";
+   Ana sayfanın "Günün bilgisi" kutusu content/bilgi.json ve shared/bilgi.js ile çalışır (eski content/uzay.json artık okunmuyor).
+   Uzay Yolculuğu (yolculuk/): ana sayfa şeridi ve veli kartı yolculuk/logic.js'i yükler; durak görselleri img/yolculuk/ kurulumda iner. */
+var VERSION = "gulce-v38";
 var SHELL = [
   "./", "index.html", "modules.json", "content/bilgi.json", "shared/bilgi.js", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css", "shared/bulut.js", "shared/bulut-ayar.js", "shared/guncelle.js", "shared/nova.js",
   "icons/icon-192.png", "icons/icon-512.png",
@@ -22,7 +23,9 @@ var SHELL = [
   "bilsem/", "bilsem/index.html", "bilsem/app.js", "bilsem/logic.js", "bilsem/style.css",
   "okuma/", "okuma/index.html", "okuma/app.js", "okuma/hizala.js", "okuma/style.css", "okuma/content/hikayeler.json",
   "konusma/", "konusma/index.html", "konusma/app.js", "konusma/canli.js", "konusma/talimat.js", "konusma/oturum.js", "konusma/ses-worklet.js", "konusma/style.css",
-  "dersler/", "dersler/index.html", "dersler/app.js", "dersler/logic.js", "dersler/style.css", "dersler/content/dersler.json"
+  "dersler/", "dersler/index.html", "dersler/app.js", "dersler/logic.js", "dersler/style.css", "dersler/content/dersler.json",
+  "yolculuk/", "yolculuk/index.html", "yolculuk/app.js", "yolculuk/logic.js", "yolculuk/style.css", "yolculuk/content/duraklar.json",
+  "img/yolculuk/ay.webp", "img/yolculuk/venus.webp", "img/yolculuk/merkur.webp", "img/yolculuk/gunes.webp", "img/yolculuk/mars.webp", "img/yolculuk/jupiter.webp", "img/yolculuk/io.webp", "img/yolculuk/europa.webp", "img/yolculuk/ganymede.webp", "img/yolculuk/kallisto.webp", "img/yolculuk/saturn.webp", "img/yolculuk/titan.webp", "img/yolculuk/enceladus.webp", "img/yolculuk/uranus.webp", "img/yolculuk/neptun.webp", "img/yolculuk/triton.webp", "img/yolculuk/pluton.webp", "img/yolculuk/voyager.webp", "img/yolculuk/ulker.webp", "img/yolculuk/orion.webp", "img/yolculuk/samanyolu.webp", "img/yolculuk/andromeda.webp"
 ];
 
 self.addEventListener("install", function (e) {

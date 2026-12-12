@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0F24">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Uzay Yolculuğu</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/bulut-ayar.js"></script>
+<script src="../shared/bulut.js"></script>
+<script src="../shared/gulce.js"></script>
+<script src="logic.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="home" id="homeLink" href="../" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.2V20h4.9v-5.6h3V20h4.9v-9.8L12 5.2z" fill="currentColor"/></svg><span>Ana sayfa</span></a>
+  <h1 id="title">Uzay Yolculuğu</h1>
+  <span class="badge" id="bugun">Bugün 0 yakıt</span>
+</header>
+
+<main class="yerlesim">
+  <section class="panel harita" id="harita" aria-label="Yolculuk haritası"></section>
+  <aside class="yan">
+    <section class="panel hedef">
+      <div class="etiket">Sıradaki durak</div>
+      <div class="hedef-ad" id="hedefAd">Ay</div>
+      <div class="hucreler" id="hucreler" aria-hidden="true"></div>
+      <div class="hedef-alt" id="hedefAlt"></div>
+      <p class="kural">Her uygulamada günün işini bitir: gemiye 1 yakıt. Yakıt dolunca gemi yeni durağa uçar.</p>
+    </section>
+    <section class="panel raf">
+      <div class="etiket">Rozet rafı <small id="rafSayi"></small></div>
+      <div class="rozetler" id="rozetler"></div>
+      <div class="madalyalar" id="madalyalar"></div>
+    </section>
+  </aside>
+</main>
+
+<div class="perde" id="perde" hidden>
+  <article class="kart panel" role="dialog" aria-modal="true" aria-labelledby="kartAd">
+    <div class="kart-resim"><img id="kartResim" alt=""></div>
+    <div class="kart-icerik">
+      <div class="yeni" id="kartYeni" hidden>Yeni durak!</div>
+      <h2 id="kartAd"></h2>
+      <div class="kart-en" id="kartEn"></div>
+      <ul class="bilgiler" id="kartBilgi"></ul>
+      <div class="kart-alt">
+        <button class="key" id="kartDinle" type="button">Hepsini dinle</button>
+        <button class="key primary" id="kartKapat" type="button">Tamam</button>
+      </div>
+      <p class="kunye" id="kartKunye"></p>
+    </div>
+  </article>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

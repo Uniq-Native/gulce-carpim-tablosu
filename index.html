@@ -53,6 +53,7 @@ body {
 /* Üst şerit: marka + selam solda, günün bilgisi sağda (dar ekranda altta) */
 header { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
 .brand { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 18px); flex: 1 1 0; min-width: 0; }
+.brand > div:last-child { min-width: 0; }
 .logo { position: relative; flex: none; width: clamp(56px, 7vw, 82px); height: clamp(56px, 7vw, 82px); border-radius: 50%;
   display: grid; place-items: center; color: #2A1E00; font-family: var(--num); font-weight: 800; font-size: clamp(28px, 3.8vw, 40px);
   background: radial-gradient(circle at 35% 30%, #FFF1C2 0%, var(--star) 45%, var(--star-deep) 100%);
@@ -62,6 +63,19 @@ header { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
 .hub { font-size: 13px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--star); }
 h1 { margin: 2px 0 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.02em; line-height: 1.1; }
 .date { color: var(--muted); font-size: clamp(14px, 1.6vw, 17px); margin-top: 4px; }
+
+/* Uzay yolculuğu şeridi: selamın altında ince gemi + yakıt satırı, dokununca yolculuk/ açılır */
+.yol { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin-top: 8px; padding: 5px 14px 5px 8px; border-radius: 999px;
+  text-decoration: none; color: var(--text); background: rgba(22,29,61,.85); border: 1px solid var(--line); font-size: clamp(13px, 1.4vw, 15px); font-weight: 800; }
+.yol svg { width: 30px; height: 20px; flex: none; }
+.yol .hc { display: inline-flex; gap: 3px; flex: none; }
+.yol .hc i { width: 8px; height: 12px; border-radius: 3px; border: 1.5px solid rgba(255,209,102,.5); }
+.yol .hc i.d { background: var(--star); border-color: var(--star); }
+.yol .yt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.yol.yeni { border-color: var(--star); box-shadow: 0 0 0 3px rgba(255,209,102,.18); }
+.yol.yeni .yt { color: var(--star); }
+.yol:active { transform: translateY(2px); }
+.yol[hidden] { display: none; }
 
 /* Günün bilgisi: konu etiketi, bilgi, "Bir tane daha" */
 .fact { flex: 0 1 min(440px, 42vw); min-width: 0; padding: clamp(12px, 1.8vh, 18px) clamp(14px, 1.8vw, 20px); border-radius: 24px;
@@ -95,6 +109,7 @@ h1 { margin: 2px 0 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.02em;
   .logo { width: 48px; height: 48px; font-size: 24px; }
   h1 { font-size: 24px; }
   .date { display: none; }
+  .yol { margin-top: 4px; padding: 3px 12px 3px 6px; }
   .fact { padding: 8px 14px; }
   .fact p { font-size: 14px; margin-top: 2px; }
   .fact .more { padding: 2px 0; }
@@ -131,6 +146,7 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
 <script src="shared/bulut.js"></script>
 <script src="shared/gulce.js"></script>
 <script src="shared/bilgi.js"></script>
+<script src="yolculuk/logic.js"></script>
 </head>
 <body>
 <header>
@@ -140,6 +156,7 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
       <div class="hub" id="hubName">Gülce Hub</div>
       <h1 id="hello">Merhaba Gülce!</h1>
       <div class="date" id="date"></div>
+      <a class="yol" id="yol" href="yolculuk/" hidden><svg viewBox="-24 -14 48 28" aria-hidden="true"><path d="M-22 0 L-13 -4 L-13 4Z" fill="#FFD166"/><path d="M-9 -5 L-14 -12 L-2 -5Z M-9 5 L-14 12 L-2 5Z" fill="#FF8A6B"/><path d="M-13 -6 L7 -6 Q19 0 7 6 L-13 6Z" fill="#EEF1FF"/><circle cx="2" cy="0" r="3" fill="#6FC8FF"/></svg><span class="hc" id="yolHc"></span><span class="yt" id="yolYazi"></span></a>
     </div>
   </div>
   <div class="fact" id="fact" aria-live="polite" hidden><div class="fk"><span class="k">Günün bilgisi</span><span class="konu" id="factKonu"></span></div><p id="factText"></p><button class="more" id="factMore" type="button">Bir tane daha</button></div>
@@ -209,6 +226,28 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
       }
     });
     if (firstTodo) firstTodo.classList.add("next");
+    yolculuk(reg);
+  }
+
+  /* Uzay yolculuğu şeridi (yolculuk/logic.js): modüllerin bugünkü işleri gemiye yakıt olur */
+  function yolculuk(reg) {
+    var Y = window.GulceYolculuk, a = document.getElementById("yol");
+    if (!Y || !a) return;
+    try {
+      var keys = [], kayitlar = {};
+      (reg.subjects || []).forEach(function (s) { (s.modules || []).forEach(function (m) { if (!m.soon && m.progressKey) keys.push(m.progressKey); }); });
+      keys.forEach(function (k) { kayitlar[k] = G.store.get(k, null); });
+      var r = Y.hesapla(G.store.get(Y.ANAHTAR, null), keys, kayitlar, G.today());
+      if (r.degisti) G.store.set(Y.ANAHTAR, r.kayit);
+      var k = r.konum, hc = document.getElementById("yolHc"); hc.textContent = "";
+      if (!k.bitti) for (var i = 0; i < k.bacak; i++) hc.appendChild(el("i", i < k.dolu ? "d" : null));
+      var yeni = r.gorulmemis.length ? Y.DURAKLAR[Y.durakIndex(r.gorulmemis[r.gorulmemis.length - 1])] : null;
+      document.getElementById("yolYazi").textContent = yeni ? "Yeni durak: " + yeni.ad + "!" : Y.serit(k);
+      a.classList.toggle("yeni", !!yeni);
+      a.href = G.withKid("yolculuk/");
+      a.setAttribute("aria-label", "Uzay yolculuğu: " + document.getElementById("yolYazi").textContent);
+      a.hidden = false;
+    } catch (e) {}
   }
 
   function makeArt(m) {

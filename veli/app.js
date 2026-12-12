@@ -29,7 +29,7 @@
 
   function localData() {
     var out = {};
-    KEYS.concat(["gulce.nova"]).forEach(function (k) { try { var v = localStorage.getItem(k); if (v) out[k] = JSON.parse(v); } catch (e) {} });
+    KEYS.concat(["gulce.nova", "gulce.yolculuk"]).forEach(function (k) { try { var v = localStorage.getItem(k); if (v) out[k] = JSON.parse(v); } catch (e) {} });
     return out;
   }
   function sessionsOf(key, d) {
@@ -593,7 +593,31 @@
     });
   }
 
+  /* Uzay yolculuğu: şu anki durak, sıradaki hedef, rozetler (hesap yolculuk/logic.js; buradan kayda yazılmaz) */
+  function renderYolculuk(data) {
+    var Y = window.GulceYolculuk, box = $("yolculuk");
+    if (!Y || !box) return;
+    var r = Y.hesapla(data["gulce.yolculuk"], KEYS, data, G.today()), k = r.konum;
+    box.textContent = "";
+    if (!r.toplam) { $("yolKart").hidden = true; return; }
+    $("yolKart").hidden = false;
+    var son = k.ulasilan ? Y.DURAKLAR[k.ulasilan - 1] : null;
+    var ust = el("div", "yol-ust");
+    if (son) { var im = new Image(); im.alt = ""; im.src = "../img/yolculuk/" + son.id + ".webp"; ust.appendChild(im); }
+    else ust.appendChild(el("div", "bos", "Dünya"));
+    var t = el("div");
+    t.appendChild(el("b", null, son ? "Şu an: " + son.ad : "Henüz Dünya'da"));
+    t.appendChild(el("span", null, k.bitti ? "Bütün rota tamam" : Y.serit(k)));
+    ust.appendChild(t);
+    box.appendChild(ust);
+    if (!k.bitti) { var bar = el("div", "yol-bar"), i = el("i"); i.style.width = Math.round(100 * k.dolu / k.bacak) + "%"; bar.appendChild(i); box.appendChild(bar); }
+    var rz = r.kayit.rozetler, ad = Y.ROZETLER.filter(function (x) { return rz[x.id]; }).map(function (x) { return x.ad; });
+    box.appendChild(cipler(ad.length ? ad : ["Henüz seri rozeti yok"], "ok"));
+    $("yolOzet").textContent = k.ulasilan + "/" + Y.DURAKLAR.length + " durak · toplam " + r.toplam + " yakıt · seri " + r.seri.simdi + " gün";
+  }
+
   function render(data) {
+    renderYolculuk(data);
     renderHafta(data);
     renderSeviye(data);
     renderOkuma(data["gulce.okuma"]);
