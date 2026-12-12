@@ -2,6 +2,7 @@
    Veri buluttan okunur (shared/bulut.js). Bulut kapalıysa ya da internet yoksa
    bu cihazdaki Gülce kaydı gösterilir. Gülce kaydına hiçbir şey yazmaz; veli cihazında
    "Uygulamayı dene" panoya götürür, "Deneme kayıtlarımı sil" yalnız gulce.*.veli anahtarlarını siler.
+   "Bu hafta" kartı ve Kelime Kâşifi seviye ilerlemesi veli/hafta.js'te hesaplanır (pazartesi başlar, Europe/Istanbul).
    Konuşma Kapsülü: günlük süre sınırı ve "Bugün +15 dk" konusma-worker'da (GET /durum, POST /ayar; ayarı yalnız
    veli hesabı değiştirebilir), sohbet raporları "gulce.nova" kaydından (shared/nova.js). */
 (function () {
@@ -166,12 +167,15 @@
     }).then(function (parts) { return parts.reduce(function (a, p) { for (var k in p) a[k] = p[k]; return a; }, {}); })
       .catch(function () { return {}; });
   }
+  var bankP = null;
+  function loadBank() { return bankP || (bankP = getJSON("../kelime/content/kelimeler.json").catch(function () { bankP = null; return null; })); }
   function loadWords() {
-    return getJSON("../kelime/content/kelimeler.json").then(function (bank) {
+    return loadBank().then(function (bank) {
+      if (!bank) return {};
       var out = {};
       (bank.groups || []).forEach(function (g) { (g.words || []).forEach(function (w) { out[w.id] = w; }); });
       return out;
-    }).catch(function () { return {}; });
+    });
   }
 
   function renderHard(data) {
@@ -345,7 +349,109 @@
     });
   }
 
+  /* ---------------- Bu hafta (veli/hafta.js) ---------------- */
+  var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+  function gunAy(g) { return (+g.slice(8)) + " " + AYLAR[+g.slice(5, 7) - 1]; }
+  function aralik(bas, son) {
+    return bas.slice(5, 7) === son.slice(5, 7) ? (+bas.slice(8)) + "–" + gunAy(son) : gunAy(bas) + " – " + gunAy(son);
+  }
+  var haftaGeri = 0, haftaData = {};
+  function renderHafta(data) {
+    if (data) haftaData = data;
+    var H = window.GulceHafta, box = $("hafta"); if (!H || !box) return;
+    var o;
+    try { o = H.ozet(haftaData, Date.now(), haftaGeri); } catch (e) { $("haftaKart").hidden = true; return; }
+    $("haftaKart").hidden = false;
+    $("haftaBaslik").textContent = o.buHafta ? "Bu hafta" : "Geçen hafta";
+    $("haftaAralik").textContent = aralik(o.bas, o.son);
+    $("haftaBu").setAttribute("aria-pressed", String(o.buHafta));
+    $("haftaGecen").setAttribute("aria-pressed", String(!o.buHafta));
+    box.textContent = "";
+    if (o.bos) { box.appendChild(el("p", "empty", o.buHafta ? "Bu hafta henüz çalışma yok." : "Geçen hafta çalışma yok.")); return; }
+
+    var tiles = [];
+    if (o.aktifGun) tiles.push([o.aktifGun + "/7", "çalıştığı gün"]);
+    if (o.sn) tiles.push([mins(o.sn), "toplam süre"]);
+    if (o.soru) tiles.push([String(o.soru), "çözdüğü soru"]);
+    if (o.kelime.yeni) tiles.push([String(o.kelime.yeni), "yeni kelime"]);
+    if (o.konusma.sn) tiles.push([mins(o.konusma.sn), "Nova ile konuşma"]);
+    if (o.okuma.sn || o.okuma.sayi) tiles.push([o.okuma.sn ? mins(o.okuma.sn) : String(o.okuma.sayi), o.okuma.sn ? "okuma · " + o.okuma.sayi + " hikâye" : "hikâye okudu"]);
+    if (tiles.length) {
+      var t = el("div", "htiles");
+      tiles.forEach(function (x) { var c = el("div"); c.appendChild(el("b", null, x[0])); c.appendChild(el("span", null, x[1])); t.appendChild(c); });
+      box.appendChild(t);
+    }
+
+    if (o.moduller.length) {
+      var tb = el("table", "hmod"), h = el("tr");
+      ["Uygulama", "Gün", "Yaptığı", "Süre"].forEach(function (x, i) { h.appendChild(el("th", i ? "n" : null, x)); });
+      tb.appendChild(h);
+      o.moduller.forEach(function (m) {
+        var tr = el("tr");
+        tr.appendChild(el("td", null, m.ad));
+        tr.appendChild(el("td", "n", String(m.gun)));
+        tr.appendChild(el("td", "n", m.birim === "soru" ? (m.soru ? m.soru + " soru" : m.oturum + " set") : m.oturum + " " + m.birim));
+        tr.appendChild(el("td", "n", m.sn ? mins(m.sn) : "-"));
+        tb.appendChild(tr);
+      });
+      box.appendChild(tb);
+    }
+
+    var k = o.kelime, kp = [];
+    if (k.yeni) kp.push(k.yeni + " yeni kelimeyle tanıştı");
+    if (k.ogrenilen) kp.push(k.ogrenilen + " kelimeyi öğrendi (Jüpiter yörüngesi)");
+    if (k.novaEklenen) kp.push("Nova'dan tekrara " + k.novaEklenen + " kelime eklendi");
+    if (kp.length) { var kpp = el("p", "hsatir"); kpp.appendChild(el("b", null, "Kelime Kâşifi: ")); kpp.appendChild(document.createTextNode(kp.join(" · "))); box.appendChild(kpp); }
+
+    if (o.zorlanan.length) {
+      box.appendChild(el("h3", "hbas", "En sık zorlandıkları (Nova analizleri)"));
+      var cp = el("div", "cipler");
+      o.zorlanan.forEach(function (x) { cp.appendChild(el("span", "cip", x.metin + (x.sayi > 1 ? " ×" + x.sayi : ""))); });
+      box.appendChild(cp);
+    }
+
+    if (o.kiyas.length) {
+      box.appendChild(el("h3", "hbas", o.buHafta ? "Geçen haftayla" : "Bir önceki haftayla"));
+      var ul = el("ul", "hkiyas");
+      o.kiyas.forEach(function (x) {
+        var li = el("li"), fark = x.bu - x.onceki;
+        li.appendChild(el("span", null, x.ad));
+        var v = el("b", null, x.bu + " " + x.birim);
+        li.appendChild(v);
+        li.appendChild(el("small", fark > 0 ? "up" : fark < 0 ? "down" : "same", (fark > 0 ? "▲ " : fark < 0 ? "▼ " : "= ") + "önce " + x.onceki));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      if (o.buHafta) box.appendChild(el("p", "muted small", "Hafta sürüyor; kıyas geçen haftanın tamamıyla."));
+    }
+  }
+  $("haftaBu").addEventListener("click", function () { haftaGeri = 0; renderHafta(); });
+  $("haftaGecen").addEventListener("click", function () { haftaGeri = 1; renderHafta(); });
+
+  /* Kelime Kâşifi seviye ilerlemesi (CEFR-J): A1, A2, B1 için öğrenilen / toplam */
+  function renderSeviye(data) {
+    var H = window.GulceHafta, sec = $("seviyeKart");
+    loadBank().then(function (bank) {
+      var list = bank && H ? H.seviyeIlerlemesi(bank, ((data["gulce.kelime"] || {}).words)) : [];
+      var box = $("seviye"); box.textContent = "";
+      sec.hidden = !list.length;
+      list.forEach(function (x) {
+        var row = el("div", "lvl"), p = x.toplam ? Math.round(100 * x.ogrenilen / x.toplam) : 0;
+        row.appendChild(el("b", null, x.seviye));
+        var bar = el("div", "lbar"); bar.setAttribute("role", "progressbar");
+        bar.setAttribute("aria-label", x.seviye + " öğrenilen kelime"); bar.setAttribute("aria-valuemin", "0");
+        bar.setAttribute("aria-valuemax", String(x.toplam)); bar.setAttribute("aria-valuenow", String(x.ogrenilen));
+        var fill = el("i"); fill.style.width = p + "%"; bar.appendChild(fill);
+        row.appendChild(bar);
+        row.appendChild(el("span", null, x.ogrenilen + " / " + x.toplam));
+        box.appendChild(row);
+      });
+    });
+  }
+
   function render(data) {
+    renderHafta(data);
+    renderSeviye(data);
     renderOkuma(data["gulce.okuma"]);
     renderKonusma(data["gulce.konusma"], data["gulce.nova"]);
     var all = [];

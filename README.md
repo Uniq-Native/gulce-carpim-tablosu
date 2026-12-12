@@ -107,7 +107,7 @@ Novakid derslerindeki kelimelerle resimli kelime testi; Novakid kelimeleri bitin
 - Ses tanıma yoksa "Cevabı göster" ile kendi değerlendirmesini yapar (Bildim / Bilemedim).
 - Kelime defteri: ders ders bütün kelimeler, dokununca okunur; yanındaki simge yörüngesini gösterir.
 - **Nova'dan tekrar**: Konuşma Kapsülü'ndeki sohbet analizinin tekrar kelimeleri (`tekrarKelimeleri`: Gülce'nin zorlandığı ya da sohbette yeni karşılaştığı A1-A2 kelimeler, çocuğa uygun örnek cümleyle) ayrı bir grupta, "Nova'dan tekrar" (`source: "nova"`, "Kaptan Nova ile sohbetlerden"). Bu kelimeler statik JSON'da değil, Gülce'nin `gulce.nova` kaydındadır (`shared/nova.js`); `kelime/logic.js` `novaGroup()` ile dinamik grup olarak kitaplığa katar (`flatten(bank, [novaGroup(...)])`). Sıra: Novakid → Nova'dan tekrar → Movers → Flyers; günlük sette Novakid'in yeni kelimesi çok olsa da Nova kelimelerine en çok 3 yer ayrılır. Görselleri yoktur, yazılı sorularda (dinle ve anlamını seç, Türkçesinden İngilizcesini seç) çıkar. Aynı kelime yine gelirse tek kayıtta birleşir; en çok 40 kelime tutulur, Yıldızlar'a (5. yörünge) çıkan kelime listeden düşer, fazlalıkta önce yüksek yörüngedekiler çıkar. Kimlikler `nova-<kelime>` biçimindedir; bu önek ve `source: "nova"` statik bankada kullanılamaz (`test-kelime` denetler).
-- Kayıt `gulce.kelime` anahtarında: `words` (kelime başına yörünge, sonraki tarih, doğru/yanlış), `sessions`, `run` (yarım kalan set, "Ara ver").
+- Kayıt `gulce.kelime` anahtarında: `words` (kelime başına yörünge, sonraki tarih, doğru/yanlış, `ilk` ilk karşılaşma günü, `ogr` 4. yörüngeye ilk çıktığı gün), `sessions`, `run` (yarım kalan set, "Ara ver").
 
 ### Kelime ekleme
 
@@ -122,6 +122,24 @@ Novakid derslerindeki kelimelerle resimli kelime testi; Novakid kelimeleri bitin
 - `emoji` görsel gelene kadar resim yerine geçer; emojisi de görseli de olmayan kelime yalnız yazılı sorularda çıkar.
 - `flux: false`: soyut kelime (duygu, sıfat, fiil), Flux görseli istenmez.
 - `ex`: kelimeyi içeren en çok 14 kelimelik örnek cümle; doğru/yanlış sonrası gösterilir ve okunur.
+- `cefr`: CEFR-J seviyesi (`"A1"`, `"A2"` ya da `"B1"`); elle yazılmaz, `scripts/cefr-ekle.py` yazar (aşağıda). Seviyesi bulunamayan ya da B2 olan kelimede alan yoktur.
+
+### CEFR-J seviyeleri
+
+Her kelimenin `cefr` alanı **CEFR-J Wordlist Version 1.6**'dan (Tono Laboratuvarı, Tokyo Yabancı Diller Üniversitesi) türetilir. Veli ekranındaki "Kelime Kâşifi: seviyeler" bölümü A1, A2 ve B1 için öğrenilen (4. yörünge ve üstü) / toplam kelimeyi gösterir.
+
+```
+python3 scripts/cefr-ekle.py          # kelimeler.json'daki bütün kelimeleri etiketler
+python3 scripts/cefr-ekle.py --kuru   # yalnız sayar
+```
+
+- Betik listeyi resmî adresten (`https://www.cefr-j.org/data/CEFRJ_wordlist_ver1.6.zip`) indirip `~/.cache/gulce-evren/` altında saklar; elle indirilmiş dosya `--kaynak <xlsx ya da zip>` ile verilebilir. **Liste depoya kopyalanmaz**; yalnız bizim kelimelerimize düşen seviye `kelimeler.json`'a yazılır.
+- Yeniden çalıştırılabilir: her seferinde bütün kelimeler baştan hesaplanır, değişmeyen satıra dokunulmaz. Kelime satırı tek satırda kalmalıdır (bugünkü biçim).
+- **Yeni Novakid kelimeleri**: her akşam 20:41'de Novakid'den kelime ekleyen rutin, kelimeleri ekledikten sonra `python3 scripts/cefr-ekle.py` çalıştırmalı; yeni kelimeler de böylece etiketlenir. Unutulursa kelime yalnız seviye ilerlemesinde sayılmaz, başka bir şey bozulmaz.
+- Eşleme: küçük harf; tam eşleşme yoksa tire/boşluk değişkeni ve çoğul eki atılmış hâl (`noodles` → `noodle`). Bir başlık birden çok sözcük türünde geçiyorsa en düşük seviye alınır. Listede olmayan çok kelimeli ifadeler (`bumper cars`, `life jacket`…) ve listede bulunmayan kelimeler etiketsiz kalır.
+- `node scripts/test-kelime.mjs`, `cefr` alanının yalnız `A1`, `A2`, `B1` alabildiğini denetler.
+
+> Kaynak: The CEFR-J Wordlist Version 1.6. Compiled by Yukio Tono, Tokyo University of Foreign Studies. https://www.cefr-j.org/download.html (erişim: 12 Aralık 2026). Lisans: telif hakkı Tokyo Yabancı Diller Üniversitesi Tono Laboratuvarı'na aittir; uygun kaynak gösterilerek araştırma, eğitim ve ticari amaçla ücretsiz kullanılabilir, kaynak gösterilerek değiştirilip başka bir kelime listesi türetilebilir. Liste hata içerebilir; laboratuvar kullanımından doğan zarardan sorumlu değildir. Dosyanın kendisinin yeniden dağıtımı açıkça izinli olmadığı için depoya konmaz.
 
 **Cambridge paketleri** (`source: "yle-movers"` ya da `"yle-flyers"`): Cambridge'in *Pre A1 Starters, A1 Movers and A2 Flyers Wordlists* belgesindeki konu listesinden (thematic vocabulary list) konu başına 6–14 kelimelik gruplar. Bu gruplarda `lesson`/`period` yoktur; `source` alanı yalnız bu iki değeri alabilir, Novakid gruplarında hiç yazılmaz. Novakid'de zaten olan kelimeler, dilbilgisi kelimeleri (edat, zarf, sayı), özel adlar ve eş anlamlı tekrarlar alınmadı. Yeni Novakid dersi her zamanki gibi `lesson` tarihiyle eklenir; Cambridge gruplarına dokunmak gerekmez.
 
@@ -237,6 +255,7 @@ Gülce'nin ilerlemesi Firebase'de (ayrı bir proje, Uniq ve Bilbil'den bağıms�
 - **İki şifre, iki panel**: şifre ekranında seçim yok; girilen şifre kiminse o açılır. Gülce'nin şifresi Gülce'nin panosunu, velinin şifresi doğrudan veli ekranını açar. Şifreler repoda yazmaz: her biri ilk kez iki kez yazılıp "Bu şifre kimin?" sorusuna Gülce ya da Veli denince kaydedilir (iki hesap açıldıktan sonra bu soru bir daha çıkmaz).
 - **Cihaz profili**: girişteki şifreden gelir. Veli cihazında modüller ayrı anahtarlara (`.veli` eki) yazar ve buluta bir şey göndermez; denemeler Gülce'nin kaydına karışmaz. Panonun altında **Veli ekranı** bağlantısı çıkar.
 - **Eşitleme** (`shared/bulut.js`, Firebase SDK'sız REST): yalnız Gülce profilinde ve `gulce.<ad>` anahtarlarında (`gulce.stats`, `gulce.bolme`, `gulce.en`, `gulce.kelime`, `gulce.bilsem`, `gulce.okuma`, `gulce.konusma`, `gulce.nova`, ayarlar). Her değişiklik 2 sn içinde, sayfa kapanırken de Firestore'a yazılır (`kullanicilar/{uid}/gulce/{anahtar}`: `json`, `guncel`, `cihaz`). Açılışta buluttaki kayıtla karşılaştırılır, yeni olan kazanır; internet yoksa sayfa yerel kayıtla çalışır, bekleyen değişiklikler bağlantı gelince gider. Eşitleme açılmadan önceki yerel kayıt ilk girişte buluta taşınır; bulutta da kayıt varsa uzun olan (daha çok ilerleme) kalır, diğeri `gulce.yedek.<ad>` olarak cihazda saklanır.
+- **Bu hafta kartı** (veli ekranının en üstü, `veli/hafta.js`): pazartesiden pazara (saat dilimi Europe/Istanbul) modül modül çalıştığı gün, soru/hikâye/sohbet sayısı ve süre; toplam süre, çözdüğü soru, Kelime Kâşifi'nde yeni tanıştığı (`ilk`) ve öğrendiği (4. yörüngeye çıktığı gün, `ogr`) kelimeler, Nova'dan tekrara eklenenler, Nova ile konuşma ve okuma dakikaları, Nova analizlerinde (sohbet ve sesli okuma) en sık zorlandıkları ve geçen haftayla kıyas. "Geçen hafta" düğmesi bir önceki haftayı gösterir. Mevcut kayıtlardan hesaplanır, sunucu gerekmez; verisi olmayan satır görünmez. `ilk`/`ogr` alanları bu sürümle yazılmaya başladı: daha önce görülen kelimelerde "yeni kelime" yalnız bir kez görülmüşse sayılır, "öğrendi" eski kelimeler için sayılmaz. Bildirim gönderilmez. Test: `node scripts/test-hafta.mjs` (hafta sınırı, saat dilimi, boş veri, kıyas).
 - **Veli ekranı** (`veli/`): bulut kaydından son 7 gün, bugün ve bu hafta uygulama başına set, doğru/soru, başarı, süre; tekrar listesi (çarpım: en çok yanlış yapılanlar; bölme, İngilizce: iki kez üst üste doğru bilinene kadar; kelime: 1. yörüngedeki yanlışlar) ve son çalışmalar. Sadece okur.
 - **Güvenlik**: `firestore.rules` yalnız hesabın kendi `kullanicilar/{uid}` ağacına ve yalnız ayardaki e-postaya izin verir. `apiKey` gizli değildir.
 - **Kurulum**: `bash scripts/firebase-kurulum.sh [proje-id]` (firebase CLI'ın giriş yapılmış olduğu makinede) projeyi, web uygulamasını, Firestore'u (europe-west1), e-posta/parola girişini ve kuralları kurar, `shared/bulut-ayar.js`'i doldurur. Ayar `null` iken her şey eskisi gibi çalışır, şifre ekranı çıkmaz.
@@ -257,7 +276,7 @@ Gülce'nin ilerlemesi Firebase'de (ayrı bir proje, Uniq ve Bilbil'den bağıms�
 Derleme adımı yoktur; dosyalar olduğu gibi yayınlanır. Değişiklikten önce:
 
 ```
-node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs && node scripts/test-bolme.mjs && node scripts/test-kelime.mjs && node scripts/test-bulut.mjs && node scripts/test-bilsem.mjs && node scripts/test-okuma.mjs && node scripts/test-konusma.mjs && node scripts/test-konusma-worker.mjs
+node scripts/build-carpim.mjs && node scripts/validate-modules.mjs && node scripts/validate-content.mjs && node scripts/test-bolme.mjs && node scripts/test-kelime.mjs && node scripts/test-hafta.mjs && node scripts/test-bulut.mjs && node scripts/test-bilsem.mjs && node scripts/test-okuma.mjs && node scripts/test-konusma.mjs && node scripts/test-konusma-worker.mjs
 ```
 
 ## Yayınlama

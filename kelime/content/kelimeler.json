@@ -5,16 +5,16 @@
     {
       "id": "creative-tech", "title": "Creative technology", "titleTr": "Yaratıcı teknoloji", "lesson": "2026-12-10",
       "words": [
-        { "id": "printer", "en": "printer", "tr": "yazıcı (3D yazıcı)", "emoji": "🖨️", "ex": "The 3D printer makes a small toy." },
-        { "id": "camera", "en": "camera", "tr": "kamera, fotoğraf makinesi", "emoji": "📷", "ex": "I take photos with my camera." },
-        { "id": "tablet", "en": "tablet", "tr": "tablet", "emoji": "📱", "ex": "I draw pictures on my tablet." },
-        { "id": "photo", "en": "photo", "tr": "fotoğraf", "emoji": "🖼️", "ex": "This photo of the sea is beautiful." },
+        { "id": "printer", "en": "printer", "tr": "yazıcı (3D yazıcı)", "emoji": "🖨️", "ex": "The 3D printer makes a small toy.", "cefr": "A2" },
+        { "id": "camera", "en": "camera", "tr": "kamera, fotoğraf makinesi", "emoji": "📷", "ex": "I take photos with my camera.", "cefr": "A1" },
+        { "id": "tablet", "en": "tablet", "tr": "tablet", "emoji": "📱", "ex": "I draw pictures on my tablet.", "cefr": "B1" },
+        { "id": "photo", "en": "photo", "tr": "fotoğraf", "emoji": "🖼️", "ex": "This photo of the sea is beautiful.", "cefr": "A1" },
         { "id": "lens", "en": "lens", "tr": "objektif, mercek", "emoji": "🔍", "ex": "Clean the lens before you take a photo." },
-        { "id": "video", "en": "video", "tr": "video", "emoji": "🎬", "ex": "We made a short video about space." },
-        { "id": "tool", "en": "tool", "tr": "alet", "emoji": "🛠️", "ex": "A hammer is a useful tool." },
-        { "id": "settings", "en": "settings", "tr": "ayarlar", "emoji": "⚙️", "flux": false, "ex": "Change the settings on your camera." },
-        { "id": "invent", "en": "invent", "tr": "icat etmek", "emoji": "💡", "flux": false, "ex": "I want to invent a flying car." },
-        { "id": "creative", "en": "creative", "tr": "yaratıcı", "emoji": "🎨", "flux": false, "ex": "Artists are very creative people." }
+        { "id": "video", "en": "video", "tr": "video", "emoji": "🎬", "ex": "We made a short video about space.", "cefr": "A1" },
+        { "id": "tool", "en": "tool", "tr": "alet", "emoji": "🛠️", "ex": "A hammer is a useful tool.", "cefr": "A1" },
+        { "id": "settings", "en": "settings", "tr": "ayarlar", "emoji": "⚙️", "flux": false, "ex": "Change the settings on your camera.", "cefr": "B1" },
+        { "id": "invent", "en": "invent", "tr": "icat etmek", "emoji": "💡", "flux": false, "ex": "I want to invent a flying car.", "cefr": "A2" },
+        { "id": "creative", "en": "creative", "tr": "yaratıcı", "emoji": "🎨", "flux": false, "ex": "Artists are very creative people.", "cefr": "A2" }
       ]
     },
     {
@@ -24,55 +24,55 @@
         { "id": "ferris-wheel", "en": "Ferris wheel", "tr": "dönme dolap", "emoji": "🎡", "ex": "We can see the city from the Ferris wheel." },
         { "id": "carousel", "en": "carousel", "tr": "atlıkarınca", "emoji": "🎠", "ex": "I sat on a white horse on the carousel." },
         { "id": "waterslide", "en": "waterslide", "tr": "su kaydırağı", "emoji": "🛝", "ex": "We went down the waterslide and got wet." },
-        { "id": "tower", "en": "tower", "tr": "kule", "emoji": "🗼", "ex": "You go up the tower and then you drop down." },
+        { "id": "tower", "en": "tower", "tr": "kule", "emoji": "🗼", "ex": "You go up the tower and then you drop down.", "cefr": "A1" },
         { "id": "bumper-cars", "en": "bumper cars", "tr": "çarpışan arabalar", "emoji": "🚗", "ex": "I love driving the bumper cars." },
-        { "id": "ticket", "en": "ticket", "tr": "bilet", "emoji": "🎟️", "ex": "Here is my ticket for the ride." },
+        { "id": "ticket", "en": "ticket", "tr": "bilet", "emoji": "🎟️", "ex": "Here is my ticket for the ride.", "cefr": "A1" },
         { "id": "candy-floss", "en": "candy floss", "tr": "pamuk şeker", "emoji": "🍭", "ex": "Candy floss is pink and very sweet." }
       ]
     },
     {
       "id": "animals", "title": "The animal kingdom", "titleTr": "Hayvanlar alemi", "lesson": "2026-12-05",
       "words": [
-        { "id": "museum", "en": "museum", "tr": "müze", "emoji": "🏛️", "ex": "We saw old bones at the museum." },
-        { "id": "dinosaur", "en": "dinosaur", "tr": "dinozor", "emoji": "🦖", "ex": "The dinosaur skeleton is very big." },
-        { "id": "bone", "en": "bone", "tr": "kemik", "emoji": "🦴", "ex": "This bone is millions of years old." },
-        { "id": "wing", "en": "wing", "tr": "kanat", "emoji": "🪽", "ex": "A bird has two wings." },
-        { "id": "feather", "en": "feather", "tr": "kuş tüyü", "emoji": "🪶", "ex": "The feather is light and soft." },
-        { "id": "shell", "en": "shell", "tr": "kabuk", "emoji": "🐚", "ex": "The turtle hides in its shell." },
+        { "id": "museum", "en": "museum", "tr": "müze", "emoji": "🏛️", "ex": "We saw old bones at the museum.", "cefr": "A2" },
+        { "id": "dinosaur", "en": "dinosaur", "tr": "dinozor", "emoji": "🦖", "ex": "The dinosaur skeleton is very big.", "cefr": "A2" },
+        { "id": "bone", "en": "bone", "tr": "kemik", "emoji": "🦴", "ex": "This bone is millions of years old.", "cefr": "A1" },
+        { "id": "wing", "en": "wing", "tr": "kanat", "emoji": "🪽", "ex": "A bird has two wings.", "cefr": "B1" },
+        { "id": "feather", "en": "feather", "tr": "kuş tüyü", "emoji": "🪶", "ex": "The feather is light and soft.", "cefr": "A2" },
+        { "id": "shell", "en": "shell", "tr": "kabuk", "emoji": "🐚", "ex": "The turtle hides in its shell.", "cefr": "A2" },
         { "id": "eagle", "en": "eagle", "tr": "kartal", "emoji": "🦅", "ex": "An eagle can fly very high." },
         { "id": "cheetah", "en": "cheetah", "tr": "çita", "emoji": "🐆", "ex": "A cheetah can run very fast." },
-        { "id": "dolphin", "en": "dolphin", "tr": "yunus", "emoji": "🐬", "ex": "Dolphins can swim and jump." },
+        { "id": "dolphin", "en": "dolphin", "tr": "yunus", "emoji": "🐬", "ex": "Dolphins can swim and jump.", "cefr": "B1" },
         { "id": "owl", "en": "owl", "tr": "baykuş", "emoji": "🦉", "ex": "An owl can see at night." },
-        { "id": "like", "en": "like", "tr": "sevmek", "emoji": "👍", "flux": false, "ex": "I like dolphins." },
-        { "id": "dislike", "en": "dislike", "tr": "sevmemek", "emoji": "👎", "flux": false, "ex": "I dislike spiders." }
+        { "id": "like", "en": "like", "tr": "sevmek", "emoji": "👍", "flux": false, "ex": "I like dolphins.", "cefr": "A1" },
+        { "id": "dislike", "en": "dislike", "tr": "sevmemek", "emoji": "👎", "flux": false, "ex": "I dislike spiders.", "cefr": "A2" }
       ]
     },
     {
       "id": "restaurant", "title": "Unusual restaurants", "titleTr": "Restoranlar", "lesson": "2026-12-03",
       "words": [
-        { "id": "menu", "en": "menu", "tr": "menü", "emoji": "📖", "ex": "Can I see the menu, please?" },
-        { "id": "chef", "en": "chef", "tr": "aşçı", "emoji": "🧑‍🍳", "ex": "The chef makes delicious pizza." },
-        { "id": "waiter", "en": "waiter", "tr": "garson", "emoji": "🤵", "ex": "The waiter brings our food." },
-        { "id": "bill", "en": "bill", "tr": "hesap", "emoji": "🧾", "ex": "Can we have the bill, please?" },
-        { "id": "price", "en": "price", "tr": "fiyat", "emoji": "🏷️", "ex": "What is the price of the cake?" },
-        { "id": "dessert", "en": "dessert", "tr": "tatlı", "emoji": "🍰", "ex": "I want ice cream for dessert." },
-        { "id": "plate", "en": "plate", "tr": "tabak", "emoji": "🍽️", "ex": "My plate is empty." },
-        { "id": "delicious", "en": "delicious", "tr": "çok lezzetli", "emoji": "😋", "flux": false, "ex": "This soup is delicious!" },
-        { "id": "expensive", "en": "expensive", "tr": "pahalı", "emoji": "💰", "flux": false, "ex": "This restaurant is very expensive." },
-        { "id": "cheap", "en": "cheap", "tr": "ucuz", "flux": false, "ex": "The pizza was cheap." }
+        { "id": "menu", "en": "menu", "tr": "menü", "emoji": "📖", "ex": "Can I see the menu, please?", "cefr": "A2" },
+        { "id": "chef", "en": "chef", "tr": "aşçı", "emoji": "🧑‍🍳", "ex": "The chef makes delicious pizza.", "cefr": "A2" },
+        { "id": "waiter", "en": "waiter", "tr": "garson", "emoji": "🤵", "ex": "The waiter brings our food.", "cefr": "A1" },
+        { "id": "bill", "en": "bill", "tr": "hesap", "emoji": "🧾", "ex": "Can we have the bill, please?", "cefr": "A2" },
+        { "id": "price", "en": "price", "tr": "fiyat", "emoji": "🏷️", "ex": "What is the price of the cake?", "cefr": "A1" },
+        { "id": "dessert", "en": "dessert", "tr": "tatlı", "emoji": "🍰", "ex": "I want ice cream for dessert.", "cefr": "A2" },
+        { "id": "plate", "en": "plate", "tr": "tabak", "emoji": "🍽️", "ex": "My plate is empty.", "cefr": "A2" },
+        { "id": "delicious", "en": "delicious", "tr": "çok lezzetli", "emoji": "😋", "flux": false, "ex": "This soup is delicious!", "cefr": "A1" },
+        { "id": "expensive", "en": "expensive", "tr": "pahalı", "emoji": "💰", "flux": false, "ex": "This restaurant is very expensive.", "cefr": "A1" },
+        { "id": "cheap", "en": "cheap", "tr": "ucuz", "flux": false, "ex": "The pizza was cheap.", "cefr": "A2" }
       ]
     },
     {
       "id": "water-sports", "title": "Water sports", "titleTr": "Su sporları", "lesson": "2026-11-26",
       "words": [
-        { "id": "surfing", "en": "surfing", "tr": "sörf", "emoji": "🏄", "ex": "We went surfing on big waves." },
-        { "id": "sailing", "en": "sailing", "tr": "yelken", "emoji": "⛵", "ex": "Sailing is fun on a windy day." },
+        { "id": "surfing", "en": "surfing", "tr": "sörf", "emoji": "🏄", "ex": "We went surfing on big waves.", "cefr": "A2" },
+        { "id": "sailing", "en": "sailing", "tr": "yelken", "emoji": "⛵", "ex": "Sailing is fun on a windy day.", "cefr": "A2" },
         { "id": "kayak", "en": "kayak", "tr": "kano", "emoji": "🛶", "ex": "I paddled a yellow kayak." },
-        { "id": "diving", "en": "diving", "tr": "dalış", "emoji": "🤿", "ex": "We saw fish when we went diving." },
+        { "id": "diving", "en": "diving", "tr": "dalış", "emoji": "🤿", "ex": "We saw fish when we went diving.", "cefr": "B1" },
         { "id": "life-jacket", "en": "life jacket", "tr": "can yeleği", "emoji": "🦺", "ex": "Always wear a life jacket on a boat." },
-        { "id": "wave", "en": "wave", "tr": "dalga", "emoji": "🌊", "ex": "That wave is very big!" },
-        { "id": "swimming", "en": "swimming", "tr": "yüzme", "emoji": "🏊", "ex": "I went swimming in the sea." },
-        { "id": "beach", "en": "beach", "tr": "plaj", "emoji": "🏖️", "ex": "We played on the beach all day." }
+        { "id": "wave", "en": "wave", "tr": "dalga", "emoji": "🌊", "ex": "That wave is very big!", "cefr": "A2" },
+        { "id": "swimming", "en": "swimming", "tr": "yüzme", "emoji": "🏊", "ex": "I went swimming in the sea.", "cefr": "A1" },
+        { "id": "beach", "en": "beach", "tr": "plaj", "emoji": "🏖️", "ex": "We played on the beach all day.", "cefr": "A1" }
       ]
     },
     {
@@ -81,24 +81,24 @@
         { "id": "pyramid", "en": "pyramid", "tr": "piramit", "emoji": "🔺", "ex": "The pyramids in Egypt are very old." },
         { "id": "mummy", "en": "mummy", "tr": "mumya", "emoji": "🏺", "ex": "We saw a mummy in the museum." },
         { "id": "pharaoh", "en": "pharaoh", "tr": "firavun", "emoji": "👑", "ex": "The pharaoh lived in a big palace." },
-        { "id": "desert", "en": "desert", "tr": "çöl", "emoji": "🏜️", "ex": "It is very hot in the desert." },
-        { "id": "river", "en": "river", "tr": "nehir", "emoji": "🏞️", "ex": "The Nile is a very long river." },
-        { "id": "camel", "en": "camel", "tr": "deve", "emoji": "🐪", "ex": "The camel walks across the desert." },
+        { "id": "desert", "en": "desert", "tr": "çöl", "emoji": "🏜️", "ex": "It is very hot in the desert.", "cefr": "A2" },
+        { "id": "river", "en": "river", "tr": "nehir", "emoji": "🏞️", "ex": "The Nile is a very long river.", "cefr": "A1" },
+        { "id": "camel", "en": "camel", "tr": "deve", "emoji": "🐪", "ex": "The camel walks across the desert.", "cefr": "B1" },
         { "id": "hieroglyphs", "en": "hieroglyphs", "tr": "hiyeroglif (resimli yazı)", "emoji": "📜", "ex": "Hieroglyphs are pictures for words." },
-        { "id": "ancient", "en": "ancient", "tr": "antik, çok eski", "emoji": "🏛️", "flux": false, "ex": "Egypt has many ancient buildings." }
+        { "id": "ancient", "en": "ancient", "tr": "antik, çok eski", "emoji": "🏛️", "flux": false, "ex": "Egypt has many ancient buildings.", "cefr": "A2" }
       ]
     },
     {
       "id": "films", "title": "Films", "titleTr": "Filmler", "lesson": "2026-11-17",
       "words": [
-        { "id": "comedy", "en": "comedy", "tr": "komedi", "emoji": "😂", "ex": "A comedy makes me laugh." },
-        { "id": "fantasy", "en": "fantasy", "tr": "fantastik (film)", "emoji": "🧚", "ex": "Harry Potter films are fantasy films." },
-        { "id": "action", "en": "action", "tr": "aksiyon", "emoji": "💥", "ex": "I like action films with fast cars." },
-        { "id": "cartoon", "en": "cartoon", "tr": "çizgi film", "emoji": "📺", "ex": "We watched a funny cartoon." },
-        { "id": "actor", "en": "actor", "tr": "oyuncu", "emoji": "🎭", "ex": "The actor is on the big screen." },
-        { "id": "boring", "en": "boring", "tr": "sıkıcı", "emoji": "😴", "flux": false, "ex": "This film is boring." },
-        { "id": "interesting", "en": "interesting", "tr": "ilginç", "emoji": "🤔", "flux": false, "ex": "Space is very interesting." },
-        { "id": "confused", "en": "confused", "tr": "kafası karışık", "emoji": "😕", "flux": false, "ex": "I was confused at the end of the film." }
+        { "id": "comedy", "en": "comedy", "tr": "komedi", "emoji": "😂", "ex": "A comedy makes me laugh.", "cefr": "B1" },
+        { "id": "fantasy", "en": "fantasy", "tr": "fantastik (film)", "emoji": "🧚", "ex": "Harry Potter films are fantasy films.", "cefr": "B1" },
+        { "id": "action", "en": "action", "tr": "aksiyon", "emoji": "💥", "ex": "I like action films with fast cars.", "cefr": "A1" },
+        { "id": "cartoon", "en": "cartoon", "tr": "çizgi film", "emoji": "📺", "ex": "We watched a funny cartoon.", "cefr": "A1" },
+        { "id": "actor", "en": "actor", "tr": "oyuncu", "emoji": "🎭", "ex": "The actor is on the big screen.", "cefr": "A1" },
+        { "id": "boring", "en": "boring", "tr": "sıkıcı", "emoji": "😴", "flux": false, "ex": "This film is boring.", "cefr": "A1" },
+        { "id": "interesting", "en": "interesting", "tr": "ilginç", "emoji": "🤔", "flux": false, "ex": "Space is very interesting.", "cefr": "A1" },
+        { "id": "confused", "en": "confused", "tr": "kafası karışık", "emoji": "😕", "flux": false, "ex": "I was confused at the end of the film.", "cefr": "A2" }
       ]
     },
     {
@@ -106,708 +106,708 @@
       "words": [
         { "id": "console", "en": "console", "tr": "oyun konsolu", "emoji": "🎮", "ex": "I play games on my console." },
         { "id": "arcade", "en": "arcade", "tr": "oyun salonu", "emoji": "🕹️", "ex": "In the 1980s, children played in an arcade." },
-        { "id": "screen", "en": "screen", "tr": "ekran", "emoji": "🖥️", "ex": "The screen is very bright." },
+        { "id": "screen", "en": "screen", "tr": "ekran", "emoji": "🖥️", "ex": "The screen is very bright.", "cefr": "A2" },
         { "id": "trophy", "en": "trophy", "tr": "kupa", "emoji": "🏆", "ex": "I won a trophy in the game." },
-        { "id": "score", "en": "score", "tr": "puan", "flux": false, "ex": "I got a high score!" },
-        { "id": "level", "en": "level", "tr": "bölüm", "flux": false, "ex": "I finished level five!" },
-        { "id": "player", "en": "player", "tr": "oyuncu", "flux": false, "ex": "Player one, start!" }
+        { "id": "score", "en": "score", "tr": "puan", "flux": false, "ex": "I got a high score!", "cefr": "B1" },
+        { "id": "level", "en": "level", "tr": "bölüm", "flux": false, "ex": "I finished level five!", "cefr": "A2" },
+        { "id": "player", "en": "player", "tr": "oyuncu", "flux": false, "ex": "Player one, start!", "cefr": "A1" }
       ]
     },
     {
       "id": "mystery", "title": "Myths and legends", "titleTr": "Efsaneler ve gizemler", "lesson": "2026-10-27",
       "words": [
-        { "id": "monster", "en": "monster", "tr": "canavar", "emoji": "🐉", "ex": "People say a monster lives in the lake." },
-        { "id": "lake", "en": "lake", "tr": "göl", "emoji": "🌊", "ex": "Loch Ness is a big lake in Scotland." },
+        { "id": "monster", "en": "monster", "tr": "canavar", "emoji": "🐉", "ex": "People say a monster lives in the lake.", "cefr": "B1" },
+        { "id": "lake", "en": "lake", "tr": "göl", "emoji": "🌊", "ex": "Loch Ness is a big lake in Scotland.", "cefr": "A2" },
         { "id": "ufo", "en": "UFO", "tr": "UFO (tanımlanamayan uçan cisim)", "emoji": "🛸", "ex": "A UFO is a flying object we do not know." },
         { "id": "alien", "en": "alien", "tr": "uzaylı", "emoji": "👽", "ex": "The alien came from another planet." },
         { "id": "legend", "en": "legend", "tr": "efsane", "emoji": "📖", "flux": false, "ex": "There is an old legend about a dragon." },
-        { "id": "mystery", "en": "mystery", "tr": "gizem", "emoji": "❓", "flux": false, "ex": "Nobody can solve this mystery." },
-        { "id": "exist", "en": "exist", "tr": "var olmak", "emoji": "🤷", "flux": false, "ex": "Do you think aliens exist?" }
+        { "id": "mystery", "en": "mystery", "tr": "gizem", "emoji": "❓", "flux": false, "ex": "Nobody can solve this mystery.", "cefr": "A2" },
+        { "id": "exist", "en": "exist", "tr": "var olmak", "emoji": "🤷", "flux": false, "ex": "Do you think aliens exist?", "cefr": "A2" }
       ]
     },
     {
       "id": "sounds", "title": "Sounds: aw and silent b", "titleTr": "Sesler: aw ve sessiz b", "lesson": "2026-10-24",
       "words": [
-        { "id": "straw", "en": "straw", "tr": "pipet", "emoji": "🥤", "ex": "I drink juice with a straw." },
+        { "id": "straw", "en": "straw", "tr": "pipet", "emoji": "🥤", "ex": "I drink juice with a straw.", "cefr": "B1" },
         { "id": "paw", "en": "paw", "tr": "pati", "emoji": "🐾", "ex": "My dog has a soft paw." },
-        { "id": "saw", "en": "saw", "tr": "testere", "emoji": "🪚", "ex": "Dad cuts wood with a saw." },
+        { "id": "saw", "en": "saw", "tr": "testere", "emoji": "🪚", "ex": "Dad cuts wood with a saw.", "cefr": "A1" },
         { "id": "yawn", "en": "yawn", "tr": "esnemek", "emoji": "🥱", "flux": false, "ex": "I yawn when I am tired." },
-        { "id": "draw", "en": "draw", "tr": "çizmek", "emoji": "✏️", "flux": false, "ex": "I can draw a rocket." },
-        { "id": "thumb", "en": "thumb", "tr": "başparmak", "emoji": "👍", "ex": "In thumb, the b is silent." },
-        { "id": "lamb", "en": "lamb", "tr": "kuzu", "emoji": "🐑", "ex": "The little lamb is white." },
-        { "id": "comb", "en": "comb", "tr": "tarak", "emoji": "🪮", "ex": "I comb my hair with a comb." },
-        { "id": "climb", "en": "climb", "tr": "tırmanmak", "emoji": "🧗", "flux": false, "ex": "I can climb a tree." }
+        { "id": "draw", "en": "draw", "tr": "çizmek", "emoji": "✏️", "flux": false, "ex": "I can draw a rocket.", "cefr": "A1" },
+        { "id": "thumb", "en": "thumb", "tr": "başparmak", "emoji": "👍", "ex": "In thumb, the b is silent.", "cefr": "B1" },
+        { "id": "lamb", "en": "lamb", "tr": "kuzu", "emoji": "🐑", "ex": "The little lamb is white.", "cefr": "B1" },
+        { "id": "comb", "en": "comb", "tr": "tarak", "emoji": "🪮", "ex": "I comb my hair with a comb.", "cefr": "A2" },
+        { "id": "climb", "en": "climb", "tr": "tırmanmak", "emoji": "🧗", "flux": false, "ex": "I can climb a tree.", "cefr": "A1" }
       ]
     },
     {
       "id": "camping", "title": "Camping", "titleTr": "Kamp", "period": "2026-10",
       "words": [
-        { "id": "tent", "en": "tent", "tr": "çadır", "emoji": "⛺", "ex": "We slept in a tent in the forest." },
+        { "id": "tent", "en": "tent", "tr": "çadır", "emoji": "⛺", "ex": "We slept in a tent in the forest.", "cefr": "B1" },
         { "id": "sleeping-bag", "en": "sleeping bag", "tr": "uyku tulumu", "emoji": "🛌", "ex": "My sleeping bag is warm." },
-        { "id": "backpack", "en": "backpack", "tr": "sırt çantası", "emoji": "🎒", "ex": "My backpack is heavy." },
+        { "id": "backpack", "en": "backpack", "tr": "sırt çantası", "emoji": "🎒", "ex": "My backpack is heavy.", "cefr": "B1" },
         { "id": "binoculars", "en": "binoculars", "tr": "dürbün", "ex": "I can see birds with binoculars." },
         { "id": "compass", "en": "compass", "tr": "pusula", "emoji": "🧭", "ex": "The compass shows north." },
-        { "id": "fire", "en": "fire", "tr": "ateş", "emoji": "🔥", "ex": "We sat around the fire." },
+        { "id": "fire", "en": "fire", "tr": "ateş", "emoji": "🔥", "ex": "We sat around the fire.", "cefr": "A1" },
         { "id": "torch", "en": "torch", "tr": "el feneri", "emoji": "🔦", "ex": "It's dark. Where is my torch?" },
-        { "id": "map", "en": "map", "tr": "harita", "emoji": "🗺️", "ex": "Let's look at the map." }
+        { "id": "map", "en": "map", "tr": "harita", "emoji": "🗺️", "ex": "Let's look at the map.", "cefr": "A1" }
       ]
     },
     {
       "id": "festival", "title": "Festivals and films", "titleTr": "Festival ve filmler", "period": "2026-10",
       "words": [
         { "id": "mask", "en": "mask", "tr": "maske", "emoji": "🎭", "ex": "I wore a mask at the festival." },
-        { "id": "fireworks", "en": "fireworks", "tr": "havai fişek", "emoji": "🎆", "ex": "We watched the fireworks at New Year." },
+        { "id": "fireworks", "en": "fireworks", "tr": "havai fişek", "emoji": "🎆", "ex": "We watched the fireworks at New Year.", "cefr": "B1" },
         { "id": "dragon", "en": "dragon", "tr": "ejderha", "emoji": "🐉", "ex": "Dragons and magic! It's a fantasy film." },
-        { "id": "popcorn", "en": "popcorn", "tr": "patlamış mısır", "emoji": "🍿", "ex": "We ate popcorn at the cinema." },
-        { "id": "cinema", "en": "cinema", "tr": "sinema", "emoji": "🎬", "ex": "We are going to the cinema on Friday." },
-        { "id": "celebrate", "en": "celebrate", "tr": "kutlamak", "emoji": "🎉", "flux": false, "ex": "We celebrate New Year with fireworks." }
+        { "id": "popcorn", "en": "popcorn", "tr": "patlamış mısır", "emoji": "🍿", "ex": "We ate popcorn at the cinema.", "cefr": "B1" },
+        { "id": "cinema", "en": "cinema", "tr": "sinema", "emoji": "🎬", "ex": "We are going to the cinema on Friday.", "cefr": "A1" },
+        { "id": "celebrate", "en": "celebrate", "tr": "kutlamak", "emoji": "🎉", "flux": false, "ex": "We celebrate New Year with fireworks.", "cefr": "A1" }
       ]
     },
     {
       "id": "feelings", "title": "Feelings: -ed words", "titleTr": "Duygular", "period": "2026-10",
       "words": [
-        { "id": "excited", "en": "excited", "tr": "heyecanlı", "emoji": "🤩", "flux": false, "ex": "I'm so excited about my birthday party!" },
-        { "id": "bored", "en": "bored", "tr": "sıkılmış", "emoji": "😑", "flux": false, "ex": "I was bored, so I fell asleep." },
-        { "id": "tired", "en": "tired", "tr": "yorgun", "emoji": "😴", "flux": false, "ex": "After the long walk, I was very tired." },
-        { "id": "frightened", "en": "frightened", "tr": "korkmuş", "emoji": "😨", "flux": false, "ex": "I was frightened in the dark forest." },
-        { "id": "surprised", "en": "surprised", "tr": "şaşırmış", "emoji": "😲", "flux": false, "ex": "I was surprised by the big cake." }
+        { "id": "excited", "en": "excited", "tr": "heyecanlı", "emoji": "🤩", "flux": false, "ex": "I'm so excited about my birthday party!", "cefr": "A1" },
+        { "id": "bored", "en": "bored", "tr": "sıkılmış", "emoji": "😑", "flux": false, "ex": "I was bored, so I fell asleep.", "cefr": "A2" },
+        { "id": "tired", "en": "tired", "tr": "yorgun", "emoji": "😴", "flux": false, "ex": "After the long walk, I was very tired.", "cefr": "A1" },
+        { "id": "frightened", "en": "frightened", "tr": "korkmuş", "emoji": "😨", "flux": false, "ex": "I was frightened in the dark forest.", "cefr": "A2" },
+        { "id": "surprised", "en": "surprised", "tr": "şaşırmış", "emoji": "😲", "flux": false, "ex": "I was surprised by the big cake.", "cefr": "A2" }
       ]
     },
     {
       "id": "movers-animals", "title": "Movers · Animals", "titleTr": "Hayvanlar", "source": "yle-movers",
       "words": [
-        { "id": "bat", "en": "bat", "tr": "yarasa", "emoji": "🦇", "ex": "A bat sleeps in the day and flies at night." },
-        { "id": "cage", "en": "cage", "tr": "kafes", "ex": "The bird is in a big cage." },
-        { "id": "fly", "en": "fly", "tr": "sinek", "emoji": "🪰", "ex": "There is a fly on my sandwich!" },
+        { "id": "bat", "en": "bat", "tr": "yarasa", "emoji": "🦇", "ex": "A bat sleeps in the day and flies at night.", "cefr": "A1" },
+        { "id": "cage", "en": "cage", "tr": "kafes", "ex": "The bird is in a big cage.", "cefr": "B1" },
+        { "id": "fly", "en": "fly", "tr": "sinek", "emoji": "🪰", "ex": "There is a fly on my sandwich!", "cefr": "A1" },
         { "id": "kangaroo", "en": "kangaroo", "tr": "kanguru", "emoji": "🦘", "ex": "A baby kangaroo lives in its mum's pocket." },
-        { "id": "kitten", "en": "kitten", "tr": "yavru kedi", "emoji": "🐱", "ex": "The little kitten is playing with a ball." },
-        { "id": "lion", "en": "lion", "tr": "aslan", "emoji": "🦁", "ex": "The lion has a big, loud roar." },
+        { "id": "kitten", "en": "kitten", "tr": "yavru kedi", "emoji": "🐱", "ex": "The little kitten is playing with a ball.", "cefr": "B1" },
+        { "id": "lion", "en": "lion", "tr": "aslan", "emoji": "🦁", "ex": "The lion has a big, loud roar.", "cefr": "A1" },
         { "id": "panda", "en": "panda", "tr": "panda", "emoji": "🐼", "ex": "The panda is eating green leaves." },
-        { "id": "parrot", "en": "parrot", "tr": "papağan", "emoji": "🦜", "ex": "My uncle's parrot can say hello." },
+        { "id": "parrot", "en": "parrot", "tr": "papağan", "emoji": "🦜", "ex": "My uncle's parrot can say hello.", "cefr": "B1" },
         { "id": "penguin", "en": "penguin", "tr": "penguen", "emoji": "🐧", "ex": "Penguins can swim, but they can't fly." },
-        { "id": "puppy", "en": "puppy", "tr": "yavru köpek", "emoji": "🐶", "ex": "Our new puppy loves my shoes." },
-        { "id": "rabbit", "en": "rabbit", "tr": "tavşan", "emoji": "🐰", "ex": "The rabbit is eating a carrot." },
+        { "id": "puppy", "en": "puppy", "tr": "yavru köpek", "emoji": "🐶", "ex": "Our new puppy loves my shoes.", "cefr": "B1" },
+        { "id": "rabbit", "en": "rabbit", "tr": "tavşan", "emoji": "🐰", "ex": "The rabbit is eating a carrot.", "cefr": "A1" },
         { "id": "shark", "en": "shark", "tr": "köpekbalığı", "emoji": "🦈", "ex": "A shark has lots of sharp teeth." },
         { "id": "snail", "en": "snail", "tr": "salyangoz", "emoji": "🐌", "ex": "The snail is very, very slow." },
-        { "id": "whale", "en": "whale", "tr": "balina", "emoji": "🐳", "ex": "A whale is bigger than a bus." }
+        { "id": "whale", "en": "whale", "tr": "balina", "emoji": "🐳", "ex": "A whale is bigger than a bus.", "cefr": "B1" }
       ]
     },
     {
       "id": "movers-body", "title": "Movers · The body and the face", "titleTr": "Vücut ve yüz", "source": "yle-movers",
       "words": [
-        { "id": "back", "en": "back", "tr": "sırt", "ex": "My back hurts after a long walk." },
-        { "id": "beard", "en": "beard", "tr": "sakal", "emoji": "🧔", "ex": "Grandpa has a long white beard." },
+        { "id": "back", "en": "back", "tr": "sırt", "ex": "My back hurts after a long walk.", "cefr": "A1" },
+        { "id": "beard", "en": "beard", "tr": "sakal", "emoji": "🧔", "ex": "Grandpa has a long white beard.", "cefr": "B1" },
         { "id": "blond", "en": "blond", "tr": "sarı (saç), sarışın", "emoji": "👱", "flux": false, "ex": "My cousin has long blond hair." },
-        { "id": "curly", "en": "curly", "tr": "kıvırcık", "flux": false, "ex": "She has short, curly hair." },
+        { "id": "curly", "en": "curly", "tr": "kıvırcık", "flux": false, "ex": "She has short, curly hair.", "cefr": "B1" },
         { "id": "moustache", "en": "moustache", "tr": "bıyık", "ex": "The pirate has a black moustache." },
-        { "id": "neck", "en": "neck", "tr": "boyun", "ex": "A giraffe has a very long neck." },
-        { "id": "shoulder", "en": "shoulder", "tr": "omuz", "ex": "The parrot is sitting on his shoulder." },
-        { "id": "stomach", "en": "stomach", "tr": "mide, karın", "ex": "I ate too much and my stomach hurts." },
-        { "id": "thin", "en": "thin", "tr": "ince", "flux": false, "ex": "This book is very thin." },
-        { "id": "tooth", "en": "tooth", "tr": "diş", "emoji": "🦷", "ex": "I have a wobbly tooth!" },
-        { "id": "fair", "en": "fair", "tr": "açık renk (saç)", "flux": false, "ex": "My brother has fair hair and blue eyes." }
+        { "id": "neck", "en": "neck", "tr": "boyun", "ex": "A giraffe has a very long neck.", "cefr": "A1" },
+        { "id": "shoulder", "en": "shoulder", "tr": "omuz", "ex": "The parrot is sitting on his shoulder.", "cefr": "A1" },
+        { "id": "stomach", "en": "stomach", "tr": "mide, karın", "ex": "I ate too much and my stomach hurts.", "cefr": "A2" },
+        { "id": "thin", "en": "thin", "tr": "ince", "flux": false, "ex": "This book is very thin.", "cefr": "A1" },
+        { "id": "tooth", "en": "tooth", "tr": "diş", "emoji": "🦷", "ex": "I have a wobbly tooth!", "cefr": "A1" },
+        { "id": "fair", "en": "fair", "tr": "açık renk (saç)", "flux": false, "ex": "My brother has fair hair and blue eyes.", "cefr": "A1" }
       ]
     },
     {
       "id": "movers-clothes-weather", "title": "Movers · Clothes and weather", "titleTr": "Giysiler ve hava", "source": "yle-movers",
       "words": [
-        { "id": "coat", "en": "coat", "tr": "palto, mont", "emoji": "🧥", "ex": "Put on your coat, it's cold outside." },
-        { "id": "helmet", "en": "helmet", "tr": "kask", "emoji": "⛑️", "ex": "Always wear a helmet on your bike." },
-        { "id": "scarf", "en": "scarf", "tr": "atkı", "emoji": "🧣", "ex": "My grandma made me a red scarf." },
-        { "id": "sweater", "en": "sweater", "tr": "kazak", "ex": "This sweater is warm and soft." },
-        { "id": "swimsuit", "en": "swimsuit", "tr": "mayo", "emoji": "🩱", "ex": "Don't forget your swimsuit for the pool!" },
-        { "id": "cloud", "en": "cloud", "tr": "bulut", "emoji": "☁️", "ex": "That cloud looks like a rabbit." },
-        { "id": "cloudy", "en": "cloudy", "tr": "bulutlu", "emoji": "🌥️", "flux": false, "ex": "It's cloudy today, so we can't see the sun." },
-        { "id": "rain", "en": "rain", "tr": "yağmur", "emoji": "🌧️", "ex": "We stayed at home because of the rain." },
+        { "id": "coat", "en": "coat", "tr": "palto, mont", "emoji": "🧥", "ex": "Put on your coat, it's cold outside.", "cefr": "A1" },
+        { "id": "helmet", "en": "helmet", "tr": "kask", "emoji": "⛑️", "ex": "Always wear a helmet on your bike.", "cefr": "B1" },
+        { "id": "scarf", "en": "scarf", "tr": "atkı", "emoji": "🧣", "ex": "My grandma made me a red scarf.", "cefr": "A2" },
+        { "id": "sweater", "en": "sweater", "tr": "kazak", "ex": "This sweater is warm and soft.", "cefr": "A2" },
+        { "id": "swimsuit", "en": "swimsuit", "tr": "mayo", "emoji": "🩱", "ex": "Don't forget your swimsuit for the pool!", "cefr": "A2" },
+        { "id": "cloud", "en": "cloud", "tr": "bulut", "emoji": "☁️", "ex": "That cloud looks like a rabbit.", "cefr": "A1" },
+        { "id": "cloudy", "en": "cloudy", "tr": "bulutlu", "emoji": "🌥️", "flux": false, "ex": "It's cloudy today, so we can't see the sun.", "cefr": "A1" },
+        { "id": "rain", "en": "rain", "tr": "yağmur", "emoji": "🌧️", "ex": "We stayed at home because of the rain.", "cefr": "A1" },
         { "id": "rainbow", "en": "rainbow", "tr": "gökkuşağı", "emoji": "🌈", "ex": "Look, there's a rainbow in the sky!" },
-        { "id": "snow", "en": "snow", "tr": "kar", "emoji": "❄️", "ex": "We made a snowman in the snow." },
-        { "id": "sunny", "en": "sunny", "tr": "güneşli", "emoji": "☀️", "flux": false, "ex": "It's sunny, let's go to the park!" },
-        { "id": "weather", "en": "weather", "tr": "hava (durumu)", "ex": "What's the weather like today?" },
-        { "id": "wind", "en": "wind", "tr": "rüzgâr", "emoji": "🌬️", "ex": "The wind is blowing my hat away!" },
-        { "id": "windy", "en": "windy", "tr": "rüzgârlı", "emoji": "🪁", "flux": false, "ex": "It's windy, so let's fly a kite." }
+        { "id": "snow", "en": "snow", "tr": "kar", "emoji": "❄️", "ex": "We made a snowman in the snow.", "cefr": "A1" },
+        { "id": "sunny", "en": "sunny", "tr": "güneşli", "emoji": "☀️", "flux": false, "ex": "It's sunny, let's go to the park!", "cefr": "A1" },
+        { "id": "weather", "en": "weather", "tr": "hava (durumu)", "ex": "What's the weather like today?", "cefr": "A1" },
+        { "id": "wind", "en": "wind", "tr": "rüzgâr", "emoji": "🌬️", "ex": "The wind is blowing my hat away!", "cefr": "A1" },
+        { "id": "windy", "en": "windy", "tr": "rüzgârlı", "emoji": "🪁", "flux": false, "ex": "It's windy, so let's fly a kite.", "cefr": "A2" }
       ]
     },
     {
       "id": "movers-family", "title": "Movers · Family", "titleTr": "Aile", "source": "yle-movers",
       "words": [
-        { "id": "aunt", "en": "aunt", "tr": "teyze, hala", "ex": "My aunt lives in a big city." },
-        { "id": "uncle", "en": "uncle", "tr": "dayı, amca", "ex": "My uncle makes the best pancakes." },
-        { "id": "daughter", "en": "daughter", "tr": "kız evlat", "ex": "The queen has one daughter." },
-        { "id": "son", "en": "son", "tr": "oğul", "ex": "Mr Brown's son is in my class." },
-        { "id": "granddaughter", "en": "granddaughter", "tr": "kız torun", "ex": "Grandma says I'm her favourite granddaughter." },
-        { "id": "grandson", "en": "grandson", "tr": "erkek torun", "ex": "Their grandson visits them every Sunday." },
-        { "id": "grandparent", "en": "grandparent", "tr": "büyükanne ya da büyükbaba", "emoji": "👵", "ex": "I stay with my grandparents in summer." },
-        { "id": "parent", "en": "parent", "tr": "anne ya da baba (ebeveyn)", "ex": "My parents are at work today." },
+        { "id": "aunt", "en": "aunt", "tr": "teyze, hala", "ex": "My aunt lives in a big city.", "cefr": "A1" },
+        { "id": "uncle", "en": "uncle", "tr": "dayı, amca", "ex": "My uncle makes the best pancakes.", "cefr": "A1" },
+        { "id": "daughter", "en": "daughter", "tr": "kız evlat", "ex": "The queen has one daughter.", "cefr": "A1" },
+        { "id": "son", "en": "son", "tr": "oğul", "ex": "Mr Brown's son is in my class.", "cefr": "A1" },
+        { "id": "granddaughter", "en": "granddaughter", "tr": "kız torun", "ex": "Grandma says I'm her favourite granddaughter.", "cefr": "A2" },
+        { "id": "grandson", "en": "grandson", "tr": "erkek torun", "ex": "Their grandson visits them every Sunday.", "cefr": "A2" },
+        { "id": "grandparent", "en": "grandparent", "tr": "büyükanne ya da büyükbaba", "emoji": "👵", "ex": "I stay with my grandparents in summer.", "cefr": "A1" },
+        { "id": "parent", "en": "parent", "tr": "anne ya da baba (ebeveyn)", "ex": "My parents are at work today.", "cefr": "A1" },
         { "id": "grown-up", "en": "grown-up", "tr": "yetişkin, büyük", "ex": "Ask a grown-up to help you." }
       ]
     },
     {
       "id": "movers-food", "title": "Movers · Food", "titleTr": "Yiyecekler", "source": "yle-movers",
       "words": [
-        { "id": "cheese", "en": "cheese", "tr": "peynir", "emoji": "🧀", "ex": "I like cheese in my sandwich." },
+        { "id": "cheese", "en": "cheese", "tr": "peynir", "emoji": "🧀", "ex": "I like cheese in my sandwich.", "cefr": "A1" },
         { "id": "milkshake", "en": "milkshake", "tr": "milkshake", "emoji": "🥤", "ex": "Can I have a chocolate milkshake, please?" },
         { "id": "noodles", "en": "noodles", "tr": "erişte, noodle", "emoji": "🍜", "ex": "We eat noodles with chopsticks." },
         { "id": "pancake", "en": "pancake", "tr": "krep, pankek", "emoji": "🥞", "ex": "I want a pancake with honey." },
-        { "id": "pasta", "en": "pasta", "tr": "makarna", "emoji": "🍝", "ex": "We have pasta with tomato sauce." },
-        { "id": "salad", "en": "salad", "tr": "salata", "emoji": "🥗", "ex": "Mum makes a big green salad." },
-        { "id": "sandwich", "en": "sandwich", "tr": "sandviç", "emoji": "🥪", "ex": "I have a cheese sandwich for lunch." },
-        { "id": "sauce", "en": "sauce", "tr": "sos", "ex": "Do you want some sauce on your pasta?" },
-        { "id": "soup", "en": "soup", "tr": "çorba", "emoji": "🍲", "ex": "Hot soup is nice on a cold day." },
-        { "id": "vegetable", "en": "vegetable", "tr": "sebze", "emoji": "🥦", "ex": "Carrots are my favourite vegetable." }
+        { "id": "pasta", "en": "pasta", "tr": "makarna", "emoji": "🍝", "ex": "We have pasta with tomato sauce.", "cefr": "A2" },
+        { "id": "salad", "en": "salad", "tr": "salata", "emoji": "🥗", "ex": "Mum makes a big green salad.", "cefr": "A1" },
+        { "id": "sandwich", "en": "sandwich", "tr": "sandviç", "emoji": "🥪", "ex": "I have a cheese sandwich for lunch.", "cefr": "A1" },
+        { "id": "sauce", "en": "sauce", "tr": "sos", "ex": "Do you want some sauce on your pasta?", "cefr": "A2" },
+        { "id": "soup", "en": "soup", "tr": "çorba", "emoji": "🍲", "ex": "Hot soup is nice on a cold day.", "cefr": "A1" },
+        { "id": "vegetable", "en": "vegetable", "tr": "sebze", "emoji": "🥦", "ex": "Carrots are my favourite vegetable.", "cefr": "A1" }
       ]
     },
     {
       "id": "movers-table", "title": "Movers · At the table", "titleTr": "Sofrada", "source": "yle-movers",
       "words": [
-        { "id": "bottle", "en": "bottle", "tr": "şişe", "emoji": "🍾", "ex": "There is water in the bottle." },
-        { "id": "bowl", "en": "bowl", "tr": "kâse, kase", "emoji": "🥣", "ex": "I eat my cereal from a blue bowl." },
-        { "id": "cup", "en": "cup", "tr": "fincan", "emoji": "☕", "ex": "Grandma drinks a cup of tea every morning." },
-        { "id": "glass", "en": "glass", "tr": "bardak", "emoji": "🥛", "ex": "Can I have a glass of milk?" },
-        { "id": "coffee", "en": "coffee", "tr": "kahve", "ex": "My dad drinks coffee at breakfast." },
-        { "id": "tea", "en": "tea", "tr": "çay", "emoji": "🍵", "ex": "Would you like some tea?" },
-        { "id": "picnic", "en": "picnic", "tr": "piknik", "emoji": "🧺", "ex": "We had a picnic in the park." },
-        { "id": "hungry", "en": "hungry", "tr": "aç", "emoji": "😋", "flux": false, "ex": "I'm hungry! What's for dinner?" },
-        { "id": "thirsty", "en": "thirsty", "tr": "susamış", "flux": false, "ex": "I'm thirsty, can I have some water?" }
+        { "id": "bottle", "en": "bottle", "tr": "şişe", "emoji": "🍾", "ex": "There is water in the bottle.", "cefr": "A1" },
+        { "id": "bowl", "en": "bowl", "tr": "kâse, kase", "emoji": "🥣", "ex": "I eat my cereal from a blue bowl.", "cefr": "A1" },
+        { "id": "cup", "en": "cup", "tr": "fincan", "emoji": "☕", "ex": "Grandma drinks a cup of tea every morning.", "cefr": "A1" },
+        { "id": "glass", "en": "glass", "tr": "bardak", "emoji": "🥛", "ex": "Can I have a glass of milk?", "cefr": "A1" },
+        { "id": "coffee", "en": "coffee", "tr": "kahve", "ex": "My dad drinks coffee at breakfast.", "cefr": "A1" },
+        { "id": "tea", "en": "tea", "tr": "çay", "emoji": "🍵", "ex": "Would you like some tea?", "cefr": "A1" },
+        { "id": "picnic", "en": "picnic", "tr": "piknik", "emoji": "🧺", "ex": "We had a picnic in the park.", "cefr": "A1" },
+        { "id": "hungry", "en": "hungry", "tr": "aç", "emoji": "😋", "flux": false, "ex": "I'm hungry! What's for dinner?", "cefr": "A1" },
+        { "id": "thirsty", "en": "thirsty", "tr": "susamış", "flux": false, "ex": "I'm thirsty, can I have some water?", "cefr": "A2" }
       ]
     },
     {
       "id": "movers-health", "title": "Movers · Health", "titleTr": "Sağlık", "source": "yle-movers",
       "words": [
-        { "id": "cold", "en": "cold", "tr": "soğuk algınlığı", "emoji": "🤧", "ex": "I have a cold, so I'm staying at home." },
-        { "id": "cough", "en": "cough", "tr": "öksürük", "ex": "He has a bad cough." },
-        { "id": "cry", "en": "cry", "tr": "ağlamak", "emoji": "😢", "flux": false, "ex": "Babies cry when they are hungry." },
-        { "id": "dentist", "en": "dentist", "tr": "diş hekimi", "ex": "I go to the dentist twice a year." },
-        { "id": "doctor", "en": "doctor", "tr": "doktor", "emoji": "🧑‍⚕️", "ex": "The doctor says I can go to school tomorrow." },
-        { "id": "earache", "en": "earache", "tr": "kulak ağrısı", "ex": "I have an earache after swimming." },
-        { "id": "fall", "en": "fall", "tr": "düşmek", "flux": false, "ex": "Be careful, don't fall off the wall!" },
-        { "id": "headache", "en": "headache", "tr": "baş ağrısı", "emoji": "🤕", "ex": "Too much noise gives me a headache." },
-        { "id": "hospital", "en": "hospital", "tr": "hastane", "emoji": "🏥", "ex": "My grandpa is in hospital." },
-        { "id": "ill", "en": "ill", "tr": "hasta", "emoji": "🤒", "flux": false, "ex": "I was ill, so I didn't go to school." },
-        { "id": "nurse", "en": "nurse", "tr": "hemşire", "ex": "The nurse gave me a sticker." },
+        { "id": "cold", "en": "cold", "tr": "soğuk algınlığı", "emoji": "🤧", "ex": "I have a cold, so I'm staying at home.", "cefr": "A1" },
+        { "id": "cough", "en": "cough", "tr": "öksürük", "ex": "He has a bad cough.", "cefr": "B1" },
+        { "id": "cry", "en": "cry", "tr": "ağlamak", "emoji": "😢", "flux": false, "ex": "Babies cry when they are hungry.", "cefr": "A1" },
+        { "id": "dentist", "en": "dentist", "tr": "diş hekimi", "ex": "I go to the dentist twice a year.", "cefr": "A2" },
+        { "id": "doctor", "en": "doctor", "tr": "doktor", "emoji": "🧑‍⚕️", "ex": "The doctor says I can go to school tomorrow.", "cefr": "A1" },
+        { "id": "earache", "en": "earache", "tr": "kulak ağrısı", "ex": "I have an earache after swimming.", "cefr": "B1" },
+        { "id": "fall", "en": "fall", "tr": "düşmek", "flux": false, "ex": "Be careful, don't fall off the wall!", "cefr": "A2" },
+        { "id": "headache", "en": "headache", "tr": "baş ağrısı", "emoji": "🤕", "ex": "Too much noise gives me a headache.", "cefr": "A1" },
+        { "id": "hospital", "en": "hospital", "tr": "hastane", "emoji": "🏥", "ex": "My grandpa is in hospital.", "cefr": "A1" },
+        { "id": "ill", "en": "ill", "tr": "hasta", "emoji": "🤒", "flux": false, "ex": "I was ill, so I didn't go to school.", "cefr": "A2" },
+        { "id": "nurse", "en": "nurse", "tr": "hemşire", "ex": "The nurse gave me a sticker.", "cefr": "A1" },
         { "id": "stomach-ache", "en": "stomach-ache", "tr": "karın ağrısı", "ex": "I ate too much cake and have a stomach-ache." },
-        { "id": "temperature", "en": "temperature", "tr": "ateş (vücut ısısı)", "emoji": "🌡️", "ex": "You're hot. Do you have a temperature?" },
-        { "id": "toothache", "en": "toothache", "tr": "diş ağrısı", "ex": "Too many sweets can give you toothache." }
+        { "id": "temperature", "en": "temperature", "tr": "ateş (vücut ısısı)", "emoji": "🌡️", "ex": "You're hot. Do you have a temperature?", "cefr": "A2" },
+        { "id": "toothache", "en": "toothache", "tr": "diş ağrısı", "ex": "Too many sweets can give you toothache.", "cefr": "A2" }
       ]
     },
     {
       "id": "movers-home", "title": "Movers · The home", "titleTr": "Ev", "source": "yle-movers",
       "words": [
-        { "id": "address", "en": "address", "tr": "adres", "ex": "What's your address?" },
-        { "id": "balcony", "en": "balcony", "tr": "balkon", "ex": "We have flowers on our balcony." },
-        { "id": "basement", "en": "basement", "tr": "bodrum katı", "ex": "Our bikes are in the basement." },
-        { "id": "downstairs", "en": "downstairs", "tr": "alt katta, aşağıda", "flux": false, "ex": "Breakfast is ready, come downstairs!" },
-        { "id": "upstairs", "en": "upstairs", "tr": "üst katta, yukarıda", "flux": false, "ex": "My bedroom is upstairs." },
-        { "id": "floor", "en": "floor", "tr": "kat", "ex": "We live on the third floor." },
-        { "id": "lift", "en": "lift", "tr": "asansör", "ex": "Let's take the lift to the tenth floor." },
-        { "id": "roof", "en": "roof", "tr": "çatı", "ex": "There's a cat on the roof!" },
-        { "id": "stairs", "en": "stairs", "tr": "merdiven", "ex": "Walk up the stairs slowly." },
-        { "id": "seat", "en": "seat", "tr": "koltuk, oturacak yer", "emoji": "💺", "ex": "Please sit in your seat." }
+        { "id": "address", "en": "address", "tr": "adres", "ex": "What's your address?", "cefr": "A1" },
+        { "id": "balcony", "en": "balcony", "tr": "balkon", "ex": "We have flowers on our balcony.", "cefr": "A2" },
+        { "id": "basement", "en": "basement", "tr": "bodrum katı", "ex": "Our bikes are in the basement.", "cefr": "B1" },
+        { "id": "downstairs", "en": "downstairs", "tr": "alt katta, aşağıda", "flux": false, "ex": "Breakfast is ready, come downstairs!", "cefr": "A2" },
+        { "id": "upstairs", "en": "upstairs", "tr": "üst katta, yukarıda", "flux": false, "ex": "My bedroom is upstairs.", "cefr": "A2" },
+        { "id": "floor", "en": "floor", "tr": "kat", "ex": "We live on the third floor.", "cefr": "A1" },
+        { "id": "lift", "en": "lift", "tr": "asansör", "ex": "Let's take the lift to the tenth floor.", "cefr": "B1" },
+        { "id": "roof", "en": "roof", "tr": "çatı", "ex": "There's a cat on the roof!", "cefr": "A2" },
+        { "id": "stairs", "en": "stairs", "tr": "merdiven", "ex": "Walk up the stairs slowly.", "cefr": "A2" },
+        { "id": "seat", "en": "seat", "tr": "koltuk, oturacak yer", "emoji": "💺", "ex": "Please sit in your seat.", "cefr": "A1" }
       ]
     },
     {
       "id": "movers-bathroom", "title": "Movers · Bathroom and bedtime", "titleTr": "Banyo ve yatma vakti", "source": "yle-movers",
       "words": [
-        { "id": "blanket", "en": "blanket", "tr": "battaniye", "ex": "I have a soft blanket on my bed." },
-        { "id": "dream", "en": "dream", "tr": "rüya", "emoji": "💭", "ex": "I had a funny dream about a dragon." },
-        { "id": "shower", "en": "shower", "tr": "duş", "emoji": "🚿", "ex": "I have a shower every evening." },
-        { "id": "toothbrush", "en": "toothbrush", "tr": "diş fırçası", "emoji": "🪥", "ex": "My toothbrush is green." },
-        { "id": "toothpaste", "en": "toothpaste", "tr": "diş macunu", "ex": "Put some toothpaste on your toothbrush." },
-        { "id": "towel", "en": "towel", "tr": "havlu", "ex": "Dry your hands with the towel." },
-        { "id": "wash", "en": "wash", "tr": "yıkamak", "emoji": "🫧", "flux": false, "ex": "Wash your hands before dinner." }
+        { "id": "blanket", "en": "blanket", "tr": "battaniye", "ex": "I have a soft blanket on my bed.", "cefr": "A2" },
+        { "id": "dream", "en": "dream", "tr": "rüya", "emoji": "💭", "ex": "I had a funny dream about a dragon.", "cefr": "A1" },
+        { "id": "shower", "en": "shower", "tr": "duş", "emoji": "🚿", "ex": "I have a shower every evening.", "cefr": "A1" },
+        { "id": "toothbrush", "en": "toothbrush", "tr": "diş fırçası", "emoji": "🪥", "ex": "My toothbrush is green.", "cefr": "A2" },
+        { "id": "toothpaste", "en": "toothpaste", "tr": "diş macunu", "ex": "Put some toothpaste on your toothbrush.", "cefr": "B1" },
+        { "id": "towel", "en": "towel", "tr": "havlu", "ex": "Dry your hands with the towel.", "cefr": "A1" },
+        { "id": "wash", "en": "wash", "tr": "yıkamak", "emoji": "🫧", "flux": false, "ex": "Wash your hands before dinner.", "cefr": "A1" }
       ]
     },
     {
       "id": "movers-places", "title": "Movers · Places in town", "titleTr": "Şehirde yerler", "source": "yle-movers",
       "words": [
-        { "id": "building", "en": "building", "tr": "bina", "emoji": "🏢", "ex": "That building has fifty floors." },
-        { "id": "cafe", "en": "cafe", "tr": "kafe", "ex": "Let's have a hot chocolate at the cafe." },
-        { "id": "circus", "en": "circus", "tr": "sirk", "emoji": "🎪", "ex": "We saw clowns at the circus." },
-        { "id": "farm", "en": "farm", "tr": "çiftlik", "emoji": "🐄", "ex": "There are cows and sheep on the farm." },
+        { "id": "building", "en": "building", "tr": "bina", "emoji": "🏢", "ex": "That building has fifty floors.", "cefr": "A1" },
+        { "id": "cafe", "en": "cafe", "tr": "kafe", "ex": "Let's have a hot chocolate at the cafe.", "cefr": "A1" },
+        { "id": "circus", "en": "circus", "tr": "sirk", "emoji": "🎪", "ex": "We saw clowns at the circus.", "cefr": "B1" },
+        { "id": "farm", "en": "farm", "tr": "çiftlik", "emoji": "🐄", "ex": "There are cows and sheep on the farm.", "cefr": "A1" },
         { "id": "funfair", "en": "funfair", "tr": "lunapark, panayır", "emoji": "🎡", "ex": "We went on a big wheel at the funfair." },
-        { "id": "library", "en": "library", "tr": "kütüphane", "ex": "I borrow books from the library." },
-        { "id": "market", "en": "market", "tr": "pazar", "ex": "We buy fruit at the market." },
+        { "id": "library", "en": "library", "tr": "kütüphane", "ex": "I borrow books from the library.", "cefr": "A1" },
+        { "id": "market", "en": "market", "tr": "pazar", "ex": "We buy fruit at the market.", "cefr": "A2" },
         { "id": "shopping-centre", "en": "shopping centre", "tr": "alışveriş merkezi", "emoji": "🛍️", "ex": "The shopping centre has lots of shops." },
-        { "id": "sports-centre", "en": "sports centre", "tr": "spor merkezi", "ex": "I go swimming at the sports centre." },
-        { "id": "square", "en": "square", "tr": "meydan", "ex": "There is a big tree in the town square." },
-        { "id": "supermarket", "en": "supermarket", "tr": "süpermarket", "emoji": "🛒", "ex": "We buy milk at the supermarket." },
-        { "id": "swimming-pool", "en": "swimming pool", "tr": "yüzme havuzu", "emoji": "🏊", "ex": "The swimming pool is very big." },
+        { "id": "sports-centre", "en": "sports centre", "tr": "spor merkezi", "ex": "I go swimming at the sports centre.", "cefr": "A2" },
+        { "id": "square", "en": "square", "tr": "meydan", "ex": "There is a big tree in the town square.", "cefr": "A2" },
+        { "id": "supermarket", "en": "supermarket", "tr": "süpermarket", "emoji": "🛒", "ex": "We buy milk at the supermarket.", "cefr": "A1" },
+        { "id": "swimming-pool", "en": "swimming pool", "tr": "yüzme havuzu", "emoji": "🏊", "ex": "The swimming pool is very big.", "cefr": "A1" },
         { "id": "town-centre", "en": "town centre", "tr": "şehir merkezi", "ex": "We go to the town centre by bus." }
       ]
     },
     {
       "id": "movers-transport", "title": "Movers · Transport", "titleTr": "Ulaşım", "source": "yle-movers",
       "words": [
-        { "id": "bus-station", "en": "bus station", "tr": "otogar", "ex": "Our bus leaves from the bus station." },
-        { "id": "bus-stop", "en": "bus stop", "tr": "otobüs durağı", "emoji": "🚏", "ex": "We wait at the bus stop." },
-        { "id": "car-park", "en": "car park", "tr": "otopark", "emoji": "🅿️", "ex": "Dad left the car in the car park." },
-        { "id": "station", "en": "station", "tr": "istasyon", "emoji": "🚉", "ex": "The train is at the station." },
-        { "id": "driver", "en": "driver", "tr": "sürücü, şoför", "ex": "The bus driver says good morning." },
+        { "id": "bus-station", "en": "bus station", "tr": "otogar", "ex": "Our bus leaves from the bus station.", "cefr": "A2" },
+        { "id": "bus-stop", "en": "bus stop", "tr": "otobüs durağı", "emoji": "🚏", "ex": "We wait at the bus stop.", "cefr": "A2" },
+        { "id": "car-park", "en": "car park", "tr": "otopark", "emoji": "🅿️", "ex": "Dad left the car in the car park.", "cefr": "A2" },
+        { "id": "station", "en": "station", "tr": "istasyon", "emoji": "🚉", "ex": "The train is at the station.", "cefr": "A1" },
+        { "id": "driver", "en": "driver", "tr": "sürücü, şoför", "ex": "The bus driver says good morning.", "cefr": "A1" },
         { "id": "tractor", "en": "tractor", "tr": "traktör", "emoji": "🚜", "ex": "The farmer drives a red tractor." },
-        { "id": "trip", "en": "trip", "tr": "gezi, yolculuk", "ex": "Our class went on a trip to the zoo." },
-        { "id": "drive", "en": "drive", "tr": "(araba) sürmek", "emoji": "🚗", "flux": false, "ex": "My mum drives me to school." },
-        { "id": "ride", "en": "ride", "tr": "(bisiklet, at) sürmek, binmek", "emoji": "🚴", "flux": false, "ex": "I can ride a bike without help." }
+        { "id": "trip", "en": "trip", "tr": "gezi, yolculuk", "ex": "Our class went on a trip to the zoo.", "cefr": "A1" },
+        { "id": "drive", "en": "drive", "tr": "(araba) sürmek", "emoji": "🚗", "flux": false, "ex": "My mum drives me to school.", "cefr": "A1" },
+        { "id": "ride", "en": "ride", "tr": "(bisiklet, at) sürmek, binmek", "emoji": "🚴", "flux": false, "ex": "I can ride a bike without help.", "cefr": "A1" }
       ]
     },
     {
       "id": "movers-school", "title": "Movers · School and computers", "titleTr": "Okul ve bilgisayar", "source": "yle-movers",
       "words": [
-        { "id": "break", "en": "break", "tr": "teneffüs", "ex": "We play football at break." },
-        { "id": "homework", "en": "homework", "tr": "ev ödevi", "emoji": "📝", "ex": "I do my homework after school." },
-        { "id": "mistake", "en": "mistake", "tr": "hata, yanlış", "ex": "It's okay to make a mistake." },
-        { "id": "teach", "en": "teach", "tr": "öğretmek", "emoji": "🧑‍🏫", "flux": false, "ex": "Can you teach me to swim?" },
-        { "id": "website", "en": "website", "tr": "web sitesi", "ex": "This website has fun games." },
-        { "id": "email", "en": "email", "tr": "e-posta", "emoji": "📧", "ex": "I sent an email to my cousin." },
-        { "id": "text", "en": "text", "tr": "mesaj atmak", "flux": false, "ex": "I text my friend after school." },
-        { "id": "internet", "en": "internet", "tr": "internet", "emoji": "🌐", "ex": "We find answers on the internet." },
-        { "id": "message", "en": "message", "tr": "mesaj", "emoji": "💬", "ex": "Mum sent me a message." }
+        { "id": "break", "en": "break", "tr": "teneffüs", "ex": "We play football at break.", "cefr": "A1" },
+        { "id": "homework", "en": "homework", "tr": "ev ödevi", "emoji": "📝", "ex": "I do my homework after school.", "cefr": "A1" },
+        { "id": "mistake", "en": "mistake", "tr": "hata, yanlış", "ex": "It's okay to make a mistake.", "cefr": "A2" },
+        { "id": "teach", "en": "teach", "tr": "öğretmek", "emoji": "🧑‍🏫", "flux": false, "ex": "Can you teach me to swim?", "cefr": "A1" },
+        { "id": "website", "en": "website", "tr": "web sitesi", "ex": "This website has fun games.", "cefr": "A2" },
+        { "id": "email", "en": "email", "tr": "e-posta", "emoji": "📧", "ex": "I sent an email to my cousin.", "cefr": "A1" },
+        { "id": "text", "en": "text", "tr": "mesaj atmak", "flux": false, "ex": "I text my friend after school.", "cefr": "A2" },
+        { "id": "internet", "en": "internet", "tr": "internet", "emoji": "🌐", "ex": "We find answers on the internet.", "cefr": "A1" },
+        { "id": "message", "en": "message", "tr": "mesaj", "emoji": "💬", "ex": "Mum sent me a message.", "cefr": "A1" }
       ]
     },
     {
       "id": "movers-sports", "title": "Movers · Sports", "titleTr": "Sporlar", "source": "yle-movers",
       "words": [
-        { "id": "goal", "en": "goal", "tr": "gol", "emoji": "🥅", "ex": "He kicked the ball and scored a goal!" },
-        { "id": "hop", "en": "hop", "tr": "tek ayak üstünde zıplamak", "flux": false, "ex": "Can you hop on one leg?" },
+        { "id": "goal", "en": "goal", "tr": "gol", "emoji": "🥅", "ex": "He kicked the ball and scored a goal!", "cefr": "A1" },
+        { "id": "hop", "en": "hop", "tr": "tek ayak üstünde zıplamak", "flux": false, "ex": "Can you hop on one leg?", "cefr": "B1" },
         { "id": "ice-skates", "en": "ice skates", "tr": "buz pateni (ayakkabısı)", "emoji": "⛸️", "ex": "My new ice skates are white." },
-        { "id": "ice-skating", "en": "ice skating", "tr": "buz pateni yapmak", "ex": "We go ice skating in winter." },
-        { "id": "net", "en": "net", "tr": "ağ, file", "ex": "The ball went into the net." },
+        { "id": "ice-skating", "en": "ice skating", "tr": "buz pateni yapmak", "ex": "We go ice skating in winter.", "cefr": "B1" },
+        { "id": "net", "en": "net", "tr": "ağ, file", "ex": "The ball went into the net.", "cefr": "A2" },
         { "id": "roller-skates", "en": "roller skates", "tr": "tekerlekli paten", "emoji": "🛼", "ex": "I got roller skates for my birthday." },
         { "id": "roller-skating", "en": "roller skating", "tr": "paten kaymak", "ex": "Roller skating in the park is fun." },
         { "id": "sail", "en": "sail", "tr": "yelkenliyle gitmek", "emoji": "⛵", "flux": false, "ex": "We sail on the lake in summer." },
-        { "id": "skate", "en": "skate", "tr": "paten kaymak (fiil)", "flux": false, "ex": "Can you skate backwards?" },
+        { "id": "skate", "en": "skate", "tr": "paten kaymak (fiil)", "flux": false, "ex": "Can you skate backwards?", "cefr": "A2" },
         { "id": "skip", "en": "skip", "tr": "ip atlamak", "flux": false, "ex": "The girls skip with a long rope." },
-        { "id": "kick", "en": "kick", "tr": "tekme atmak, vurmak", "flux": false, "ex": "Kick the ball to me!" }
+        { "id": "kick", "en": "kick", "tr": "tekme atmak, vurmak", "flux": false, "ex": "Kick the ball to me!", "cefr": "A1" }
       ]
     },
     {
       "id": "movers-freetime", "title": "Movers · Free time", "titleTr": "Boş zaman", "source": "yle-movers",
       "words": [
-        { "id": "band", "en": "band", "tr": "müzik grubu", "emoji": "🎸", "ex": "My brother plays the drums in a band." },
-        { "id": "comic", "en": "comic", "tr": "çizgi roman", "ex": "I read a funny comic before bed." },
-        { "id": "dance", "en": "dance", "tr": "dans etmek", "emoji": "💃", "flux": false, "ex": "We dance to our favourite song." },
-        { "id": "film", "en": "film", "tr": "film", "emoji": "🎬", "ex": "We watched a film about a dragon." },
+        { "id": "band", "en": "band", "tr": "müzik grubu", "emoji": "🎸", "ex": "My brother plays the drums in a band.", "cefr": "A1" },
+        { "id": "comic", "en": "comic", "tr": "çizgi roman", "ex": "I read a funny comic before bed.", "cefr": "A2" },
+        { "id": "dance", "en": "dance", "tr": "dans etmek", "emoji": "💃", "flux": false, "ex": "We dance to our favourite song.", "cefr": "A1" },
+        { "id": "film", "en": "film", "tr": "film", "emoji": "🎬", "ex": "We watched a film about a dragon.", "cefr": "A2" },
         { "id": "go-shopping", "en": "go shopping", "tr": "alışverişe gitmek", "flux": false, "ex": "We go shopping on Saturdays." },
-        { "id": "holiday", "en": "holiday", "tr": "tatil", "emoji": "🏖️", "ex": "We went to the sea on holiday." },
-        { "id": "party", "en": "party", "tr": "parti", "emoji": "🎉", "ex": "Are you coming to my birthday party?" },
-        { "id": "present", "en": "present", "tr": "hediye", "emoji": "🎁", "ex": "I got a present from my aunt." }
+        { "id": "holiday", "en": "holiday", "tr": "tatil", "emoji": "🏖️", "ex": "We went to the sea on holiday.", "cefr": "A1" },
+        { "id": "party", "en": "party", "tr": "parti", "emoji": "🎉", "ex": "Are you coming to my birthday party?", "cefr": "A1" },
+        { "id": "present", "en": "present", "tr": "hediye", "emoji": "🎁", "ex": "I got a present from my aunt.", "cefr": "A1" }
       ]
     },
     {
       "id": "movers-days", "title": "Movers · Days and time", "titleTr": "Günler ve zaman", "source": "yle-movers",
       "words": [
-        { "id": "monday", "en": "Monday", "tr": "Pazartesi", "ex": "On Monday I have English." },
-        { "id": "tuesday", "en": "Tuesday", "tr": "Salı", "ex": "We go swimming on Tuesday." },
-        { "id": "wednesday", "en": "Wednesday", "tr": "Çarşamba", "ex": "Wednesday is in the middle of the week." },
-        { "id": "thursday", "en": "Thursday", "tr": "Perşembe", "ex": "On Thursday we have art." },
-        { "id": "friday", "en": "Friday", "tr": "Cuma", "ex": "Friday is pizza night!" },
-        { "id": "saturday", "en": "Saturday", "tr": "Cumartesi", "ex": "On Saturday I play in the park." },
-        { "id": "sunday", "en": "Sunday", "tr": "Pazar", "ex": "We visit Grandma on Sunday." },
-        { "id": "week", "en": "week", "tr": "hafta", "ex": "There are seven days in a week." },
-        { "id": "weekend", "en": "weekend", "tr": "hafta sonu", "ex": "What are you doing at the weekend?" },
-        { "id": "yesterday", "en": "yesterday", "tr": "dün", "flux": false, "ex": "Yesterday it was sunny." }
+        { "id": "monday", "en": "Monday", "tr": "Pazartesi", "ex": "On Monday I have English.", "cefr": "A1" },
+        { "id": "tuesday", "en": "Tuesday", "tr": "Salı", "ex": "We go swimming on Tuesday.", "cefr": "A1" },
+        { "id": "wednesday", "en": "Wednesday", "tr": "Çarşamba", "ex": "Wednesday is in the middle of the week.", "cefr": "A1" },
+        { "id": "thursday", "en": "Thursday", "tr": "Perşembe", "ex": "On Thursday we have art.", "cefr": "A1" },
+        { "id": "friday", "en": "Friday", "tr": "Cuma", "ex": "Friday is pizza night!", "cefr": "A1" },
+        { "id": "saturday", "en": "Saturday", "tr": "Cumartesi", "ex": "On Saturday I play in the park.", "cefr": "A1" },
+        { "id": "sunday", "en": "Sunday", "tr": "Pazar", "ex": "We visit Grandma on Sunday.", "cefr": "A1" },
+        { "id": "week", "en": "week", "tr": "hafta", "ex": "There are seven days in a week.", "cefr": "A1" },
+        { "id": "weekend", "en": "weekend", "tr": "hafta sonu", "ex": "What are you doing at the weekend?", "cefr": "A1" },
+        { "id": "yesterday", "en": "yesterday", "tr": "dün", "flux": false, "ex": "Yesterday it was sunny.", "cefr": "A1" }
       ]
     },
     {
       "id": "movers-work", "title": "Movers · Work", "titleTr": "Meslekler", "source": "yle-movers",
       "words": [
-        { "id": "clown", "en": "clown", "tr": "palyaço", "emoji": "🤡", "ex": "The clown has a big red nose." },
-        { "id": "farmer", "en": "farmer", "tr": "çiftçi", "emoji": "🧑‍🌾", "ex": "The farmer gets up very early." },
+        { "id": "clown", "en": "clown", "tr": "palyaço", "emoji": "🤡", "ex": "The clown has a big red nose.", "cefr": "A2" },
+        { "id": "farmer", "en": "farmer", "tr": "çiftçi", "emoji": "🧑‍🌾", "ex": "The farmer gets up very early.", "cefr": "A1" },
         { "id": "film-star", "en": "film star", "tr": "film yıldızı", "emoji": "🌟", "ex": "She wants to be a film star." },
         { "id": "pirate", "en": "pirate", "tr": "korsan", "emoji": "🏴‍☠️", "ex": "The pirate has a treasure map." },
         { "id": "pop-star", "en": "pop star", "tr": "pop yıldızı", "emoji": "🎤", "ex": "The pop star sings on a big stage." },
-        { "id": "work", "en": "work", "tr": "çalışmak, iş", "emoji": "💼", "flux": false, "ex": "My dad works in a hospital." }
+        { "id": "work", "en": "work", "tr": "çalışmak, iş", "emoji": "💼", "flux": false, "ex": "My dad works in a hospital.", "cefr": "A1" }
       ]
     },
     {
       "id": "movers-nature", "title": "Movers · Nature", "titleTr": "Doğa", "source": "yle-movers",
       "words": [
-        { "id": "field", "en": "field", "tr": "tarla, çayır", "ex": "Cows are eating grass in the field." },
-        { "id": "forest", "en": "forest", "tr": "orman", "emoji": "🌲", "ex": "There are lots of trees in the forest." },
-        { "id": "grass", "en": "grass", "tr": "çimen", "emoji": "🌱", "ex": "We sit on the grass in the park." },
-        { "id": "ground", "en": "ground", "tr": "yer, zemin", "ex": "My ice cream fell on the ground." },
-        { "id": "island", "en": "island", "tr": "ada", "emoji": "🏝️", "ex": "We took a boat to the island." },
-        { "id": "leaf", "en": "leaf", "tr": "yaprak", "emoji": "🍃", "ex": "A yellow leaf fell from the tree." },
-        { "id": "mountain", "en": "mountain", "tr": "dağ", "emoji": "⛰️", "ex": "There's snow on the mountain." },
-        { "id": "plant", "en": "plant", "tr": "bitki", "emoji": "🪴", "ex": "Water the plant every day." },
-        { "id": "rock", "en": "rock", "tr": "kaya", "emoji": "🪨", "ex": "A crab is hiding under the rock." },
-        { "id": "waterfall", "en": "waterfall", "tr": "şelale", "ex": "The waterfall is very loud." },
-        { "id": "ice", "en": "ice", "tr": "buz", "emoji": "🧊", "ex": "The lake is covered in ice." }
+        { "id": "field", "en": "field", "tr": "tarla, çayır", "ex": "Cows are eating grass in the field.", "cefr": "A1" },
+        { "id": "forest", "en": "forest", "tr": "orman", "emoji": "🌲", "ex": "There are lots of trees in the forest.", "cefr": "A2" },
+        { "id": "grass", "en": "grass", "tr": "çimen", "emoji": "🌱", "ex": "We sit on the grass in the park.", "cefr": "A1" },
+        { "id": "ground", "en": "ground", "tr": "yer, zemin", "ex": "My ice cream fell on the ground.", "cefr": "A1" },
+        { "id": "island", "en": "island", "tr": "ada", "emoji": "🏝️", "ex": "We took a boat to the island.", "cefr": "A1" },
+        { "id": "leaf", "en": "leaf", "tr": "yaprak", "emoji": "🍃", "ex": "A yellow leaf fell from the tree.", "cefr": "A1" },
+        { "id": "mountain", "en": "mountain", "tr": "dağ", "emoji": "⛰️", "ex": "There's snow on the mountain.", "cefr": "A1" },
+        { "id": "plant", "en": "plant", "tr": "bitki", "emoji": "🪴", "ex": "Water the plant every day.", "cefr": "A2" },
+        { "id": "rock", "en": "rock", "tr": "kaya", "emoji": "🪨", "ex": "A crab is hiding under the rock.", "cefr": "A2" },
+        { "id": "waterfall", "en": "waterfall", "tr": "şelale", "ex": "The waterfall is very loud.", "cefr": "B1" },
+        { "id": "ice", "en": "ice", "tr": "buz", "emoji": "🧊", "ex": "The lake is covered in ice.", "cefr": "A1" }
       ]
     },
     {
       "id": "movers-world", "title": "Movers · The world around us", "titleTr": "Çevremizdeki dünya", "source": "yle-movers",
       "words": [
-        { "id": "city", "en": "city", "tr": "şehir", "emoji": "🏙️", "ex": "London is a very big city." },
-        { "id": "country", "en": "country", "tr": "ülke", "ex": "Turkey is a beautiful country." },
-        { "id": "countryside", "en": "countryside", "tr": "kır, kırsal", "ex": "We walked in the countryside." },
-        { "id": "moon", "en": "moon", "tr": "ay (gökyüzündeki)", "emoji": "🌙", "ex": "The moon is bright tonight." },
-        { "id": "road", "en": "road", "tr": "yol", "emoji": "🛣️", "ex": "Look both ways before you cross the road." },
-        { "id": "sky", "en": "sky", "tr": "gökyüzü", "ex": "The sky is blue today." },
-        { "id": "star", "en": "star", "tr": "yıldız", "emoji": "⭐", "ex": "I can see a star in the sky." },
-        { "id": "town", "en": "town", "tr": "kasaba", "ex": "My grandma lives in a small town." },
-        { "id": "village", "en": "village", "tr": "köy", "emoji": "🏘️", "ex": "There are only twenty houses in the village." },
-        { "id": "world", "en": "world", "tr": "dünya", "emoji": "🌍", "ex": "I want to travel around the world." }
+        { "id": "city", "en": "city", "tr": "şehir", "emoji": "🏙️", "ex": "London is a very big city.", "cefr": "A1" },
+        { "id": "country", "en": "country", "tr": "ülke", "ex": "Turkey is a beautiful country.", "cefr": "A2" },
+        { "id": "countryside", "en": "countryside", "tr": "kır, kırsal", "ex": "We walked in the countryside.", "cefr": "A2" },
+        { "id": "moon", "en": "moon", "tr": "ay (gökyüzündeki)", "emoji": "🌙", "ex": "The moon is bright tonight.", "cefr": "A1" },
+        { "id": "road", "en": "road", "tr": "yol", "emoji": "🛣️", "ex": "Look both ways before you cross the road.", "cefr": "A2" },
+        { "id": "sky", "en": "sky", "tr": "gökyüzü", "ex": "The sky is blue today.", "cefr": "A1" },
+        { "id": "star", "en": "star", "tr": "yıldız", "emoji": "⭐", "ex": "I can see a star in the sky.", "cefr": "A1" },
+        { "id": "town", "en": "town", "tr": "kasaba", "ex": "My grandma lives in a small town.", "cefr": "A1" },
+        { "id": "village", "en": "village", "tr": "köy", "emoji": "🏘️", "ex": "There are only twenty houses in the village.", "cefr": "A2" },
+        { "id": "world", "en": "world", "tr": "dünya", "emoji": "🌍", "ex": "I want to travel around the world.", "cefr": "A1" }
       ]
     },
     {
       "id": "flyers-animals", "title": "Flyers · Animals", "titleTr": "Hayvanlar", "source": "yle-flyers",
       "words": [
         { "id": "beetle", "en": "beetle", "tr": "böcek (kın kanatlı)", "emoji": "🪲", "ex": "A black beetle is walking on the leaf." },
-        { "id": "butterfly", "en": "butterfly", "tr": "kelebek", "emoji": "🦋", "ex": "A butterfly has beautiful wings." },
-        { "id": "creature", "en": "creature", "tr": "canlı, yaratık", "ex": "The sea is full of strange creatures." },
-        { "id": "extinct", "en": "extinct", "tr": "soyu tükenmiş", "flux": false, "ex": "Dinosaurs are extinct." },
-        { "id": "fur", "en": "fur", "tr": "kürk, post", "ex": "My cat has soft, white fur." },
-        { "id": "insect", "en": "insect", "tr": "böcek", "emoji": "🐞", "ex": "An ant is a small insect." },
+        { "id": "butterfly", "en": "butterfly", "tr": "kelebek", "emoji": "🦋", "ex": "A butterfly has beautiful wings.", "cefr": "A1" },
+        { "id": "creature", "en": "creature", "tr": "canlı, yaratık", "ex": "The sea is full of strange creatures.", "cefr": "A2" },
+        { "id": "extinct", "en": "extinct", "tr": "soyu tükenmiş", "flux": false, "ex": "Dinosaurs are extinct.", "cefr": "B1" },
+        { "id": "fur", "en": "fur", "tr": "kürk, post", "ex": "My cat has soft, white fur.", "cefr": "B1" },
+        { "id": "insect", "en": "insect", "tr": "böcek", "emoji": "🐞", "ex": "An ant is a small insect.", "cefr": "A2" },
         { "id": "nest", "en": "nest", "tr": "yuva (kuş yuvası)", "emoji": "🪺", "ex": "There are three eggs in the nest." },
         { "id": "octopus", "en": "octopus", "tr": "ahtapot", "emoji": "🐙", "ex": "An octopus has eight arms." },
         { "id": "swan", "en": "swan", "tr": "kuğu", "emoji": "🦢", "ex": "A white swan is swimming on the lake." },
         { "id": "tortoise", "en": "tortoise", "tr": "kaplumbağa", "emoji": "🐢", "ex": "Our tortoise is fifty years old!" },
-        { "id": "wild", "en": "wild", "tr": "vahşi, yabani", "flux": false, "ex": "Wild animals live in the jungle." }
+        { "id": "wild", "en": "wild", "tr": "vahşi, yabani", "flux": false, "ex": "Wild animals live in the jungle.", "cefr": "A2" }
       ]
     },
     {
       "id": "flyers-body-health", "title": "Flyers · Body and health", "titleTr": "Vücut ve sağlık", "source": "yle-flyers",
       "words": [
-        { "id": "elbow", "en": "elbow", "tr": "dirsek", "ex": "I hurt my elbow when I fell." },
-        { "id": "finger", "en": "finger", "tr": "parmak", "emoji": "☝️", "ex": "I have five fingers on each hand." },
-        { "id": "knee", "en": "knee", "tr": "diz", "emoji": "🦵", "ex": "She has a plaster on her knee." },
-        { "id": "toe", "en": "toe", "tr": "ayak parmağı", "emoji": "🦶", "ex": "I can touch my toes." },
-        { "id": "bandage", "en": "bandage", "tr": "sargı bezi", "ex": "The nurse put a bandage on my arm." },
-        { "id": "chemist", "en": "chemist", "tr": "eczane", "ex": "Mum bought medicine at the chemist." },
-        { "id": "cut", "en": "cut", "tr": "kesik", "emoji": "🩹", "ex": "I have a small cut on my finger." },
-        { "id": "medicine", "en": "medicine", "tr": "ilaç", "emoji": "💊", "ex": "Take this medicine after dinner." },
+        { "id": "elbow", "en": "elbow", "tr": "dirsek", "ex": "I hurt my elbow when I fell.", "cefr": "B1" },
+        { "id": "finger", "en": "finger", "tr": "parmak", "emoji": "☝️", "ex": "I have five fingers on each hand.", "cefr": "B1" },
+        { "id": "knee", "en": "knee", "tr": "diz", "emoji": "🦵", "ex": "She has a plaster on her knee.", "cefr": "A1" },
+        { "id": "toe", "en": "toe", "tr": "ayak parmağı", "emoji": "🦶", "ex": "I can touch my toes.", "cefr": "A2" },
+        { "id": "bandage", "en": "bandage", "tr": "sargı bezi", "ex": "The nurse put a bandage on my arm.", "cefr": "B1" },
+        { "id": "chemist", "en": "chemist", "tr": "eczane", "ex": "Mum bought medicine at the chemist.", "cefr": "B1" },
+        { "id": "cut", "en": "cut", "tr": "kesik", "emoji": "🩹", "ex": "I have a small cut on my finger.", "cefr": "A1" },
+        { "id": "medicine", "en": "medicine", "tr": "ilaç", "emoji": "💊", "ex": "Take this medicine after dinner.", "cefr": "A1" },
         { "id": "x-ray", "en": "x-ray", "tr": "röntgen", "emoji": "🩻", "ex": "The doctor looked at the x-ray of my arm." }
       ]
     },
     {
       "id": "flyers-clothes", "title": "Flyers · Clothes", "titleTr": "Giysiler", "source": "yle-flyers",
       "words": [
-        { "id": "belt", "en": "belt", "tr": "kemer", "ex": "Dad has a brown leather belt." },
-        { "id": "bracelet", "en": "bracelet", "tr": "bilezik", "ex": "My friend made me a bracelet." },
+        { "id": "belt", "en": "belt", "tr": "kemer", "ex": "Dad has a brown leather belt.", "cefr": "A2" },
+        { "id": "bracelet", "en": "bracelet", "tr": "bilezik", "ex": "My friend made me a bracelet.", "cefr": "B1" },
         { "id": "costume", "en": "costume", "tr": "kostüm", "ex": "I wore a pirate costume to the party." },
-        { "id": "crown", "en": "crown", "tr": "taç", "emoji": "👑", "ex": "The king has a gold crown." },
-        { "id": "glove", "en": "glove", "tr": "eldiven", "emoji": "🧤", "ex": "I lost one glove in the snow." },
-        { "id": "necklace", "en": "necklace", "tr": "kolye", "emoji": "📿", "ex": "Grandma has a beautiful necklace." },
+        { "id": "crown", "en": "crown", "tr": "taç", "emoji": "👑", "ex": "The king has a gold crown.", "cefr": "A2" },
+        { "id": "glove", "en": "glove", "tr": "eldiven", "emoji": "🧤", "ex": "I lost one glove in the snow.", "cefr": "A2" },
+        { "id": "necklace", "en": "necklace", "tr": "kolye", "emoji": "📿", "ex": "Grandma has a beautiful necklace.", "cefr": "B1" },
         { "id": "pyjamas", "en": "pyjamas", "tr": "pijama", "ex": "Put on your pyjamas, it's bedtime." },
-        { "id": "pocket", "en": "pocket", "tr": "cep", "ex": "I have a coin in my pocket." },
-        { "id": "ring", "en": "ring", "tr": "yüzük", "emoji": "💍", "ex": "Mum has a silver ring." },
-        { "id": "sunglasses", "en": "sunglasses", "tr": "güneş gözlüğü", "emoji": "🕶️", "ex": "Wear your sunglasses at the beach." },
+        { "id": "pocket", "en": "pocket", "tr": "cep", "ex": "I have a coin in my pocket.", "cefr": "A1" },
+        { "id": "ring", "en": "ring", "tr": "yüzük", "emoji": "💍", "ex": "Mum has a silver ring.", "cefr": "A1" },
+        { "id": "sunglasses", "en": "sunglasses", "tr": "güneş gözlüğü", "emoji": "🕶️", "ex": "Wear your sunglasses at the beach.", "cefr": "A2" },
         { "id": "trainers", "en": "trainers", "tr": "spor ayakkabısı", "emoji": "👟", "ex": "My new trainers are very fast!" },
-        { "id": "umbrella", "en": "umbrella", "tr": "şemsiye", "emoji": "☂️", "ex": "Take an umbrella, it's raining." },
-        { "id": "uniform", "en": "uniform", "tr": "okul forması, üniforma", "ex": "We wear a blue uniform at school." }
+        { "id": "umbrella", "en": "umbrella", "tr": "şemsiye", "emoji": "☂️", "ex": "Take an umbrella, it's raining.", "cefr": "A1" },
+        { "id": "uniform", "en": "uniform", "tr": "okul forması, üniforma", "ex": "We wear a blue uniform at school.", "cefr": "A2" }
       ]
     },
     {
       "id": "flyers-patterns", "title": "Flyers · Patterns and materials", "titleTr": "Desenler ve malzemeler", "source": "yle-flyers",
       "words": [
-        { "id": "spot", "en": "spot", "tr": "benek, puan", "ex": "My dress has red spots." },
+        { "id": "spot", "en": "spot", "tr": "benek, puan", "ex": "My dress has red spots.", "cefr": "A1" },
         { "id": "spotted", "en": "spotted", "tr": "benekli", "flux": false, "ex": "A leopard has a spotted coat." },
-        { "id": "stripe", "en": "stripe", "tr": "çizgi, şerit", "ex": "A zebra has black and white stripes." },
+        { "id": "stripe", "en": "stripe", "tr": "çizgi, şerit", "ex": "A zebra has black and white stripes.", "cefr": "B1" },
         { "id": "striped", "en": "striped", "tr": "çizgili", "flux": false, "ex": "I'm wearing a striped T-shirt." },
-        { "id": "gold", "en": "gold", "tr": "altın", "emoji": "🥇", "ex": "The queen has a gold crown." },
-        { "id": "silver", "en": "silver", "tr": "gümüş", "emoji": "🥈", "ex": "He won a silver medal." },
-        { "id": "metal", "en": "metal", "tr": "metal", "ex": "This spoon is made of metal." },
-        { "id": "plastic", "en": "plastic", "tr": "plastik", "ex": "Put plastic bottles in this bin." },
-        { "id": "wood", "en": "wood", "tr": "tahta, odun", "emoji": "🪵", "ex": "This table is made of wood." },
-        { "id": "wool", "en": "wool", "tr": "yün", "emoji": "🧶", "ex": "My hat is made of wool." },
-        { "id": "card", "en": "card", "tr": "karton", "ex": "We made a birthday card with card and glue." }
+        { "id": "gold", "en": "gold", "tr": "altın", "emoji": "🥇", "ex": "The queen has a gold crown.", "cefr": "A1" },
+        { "id": "silver", "en": "silver", "tr": "gümüş", "emoji": "🥈", "ex": "He won a silver medal.", "cefr": "A2" },
+        { "id": "metal", "en": "metal", "tr": "metal", "ex": "This spoon is made of metal.", "cefr": "A2" },
+        { "id": "plastic", "en": "plastic", "tr": "plastik", "ex": "Put plastic bottles in this bin.", "cefr": "A2" },
+        { "id": "wood", "en": "wood", "tr": "tahta, odun", "emoji": "🪵", "ex": "This table is made of wood.", "cefr": "A2" },
+        { "id": "wool", "en": "wool", "tr": "yün", "emoji": "🧶", "ex": "My hat is made of wool.", "cefr": "A2" },
+        { "id": "card", "en": "card", "tr": "karton", "ex": "We made a birthday card with card and glue.", "cefr": "A1" }
       ]
     },
     {
       "id": "flyers-food", "title": "Flyers · Food", "titleTr": "Yiyecekler", "source": "yle-flyers",
       "words": [
-        { "id": "biscuit", "en": "biscuit", "tr": "bisküvi", "emoji": "🍪", "ex": "Can I have a biscuit with my milk?" },
-        { "id": "butter", "en": "butter", "tr": "tereyağı", "emoji": "🧈", "ex": "I put butter on my toast." },
-        { "id": "cereal", "en": "cereal", "tr": "kahvaltılık gevrek", "ex": "I have cereal and milk for breakfast." },
-        { "id": "flour", "en": "flour", "tr": "un", "ex": "We need flour to make a cake." },
-        { "id": "honey", "en": "honey", "tr": "bal", "emoji": "🍯", "ex": "Bees make honey." },
-        { "id": "jam", "en": "jam", "tr": "reçel", "ex": "I like strawberry jam on bread." },
+        { "id": "biscuit", "en": "biscuit", "tr": "bisküvi", "emoji": "🍪", "ex": "Can I have a biscuit with my milk?", "cefr": "A1" },
+        { "id": "butter", "en": "butter", "tr": "tereyağı", "emoji": "🧈", "ex": "I put butter on my toast.", "cefr": "A1" },
+        { "id": "cereal", "en": "cereal", "tr": "kahvaltılık gevrek", "ex": "I have cereal and milk for breakfast.", "cefr": "A2" },
+        { "id": "flour", "en": "flour", "tr": "un", "ex": "We need flour to make a cake.", "cefr": "A2" },
+        { "id": "honey", "en": "honey", "tr": "bal", "emoji": "🍯", "ex": "Bees make honey.", "cefr": "A2" },
+        { "id": "jam", "en": "jam", "tr": "reçel", "ex": "I like strawberry jam on bread.", "cefr": "A2" },
         { "id": "olives", "en": "olives", "tr": "zeytin", "emoji": "🫒", "ex": "Grandpa eats olives every morning." },
-        { "id": "pepper", "en": "pepper", "tr": "biber, karabiber", "emoji": "🫑", "ex": "Add some salt and pepper to the soup." },
-        { "id": "pizza", "en": "pizza", "tr": "pizza", "emoji": "🍕", "ex": "Let's make pizza on Friday!" },
-        { "id": "salt", "en": "salt", "tr": "tuz", "emoji": "🧂", "ex": "Don't put too much salt on your food." },
-        { "id": "snack", "en": "snack", "tr": "atıştırmalık", "ex": "An apple is a good snack." },
-        { "id": "strawberry", "en": "strawberry", "tr": "çilek", "emoji": "🍓", "ex": "This strawberry is big and sweet." },
-        { "id": "sugar", "en": "sugar", "tr": "şeker (toz şeker)", "ex": "Do you want sugar in your tea?" },
-        { "id": "yoghurt", "en": "yoghurt", "tr": "yoğurt", "ex": "I eat yoghurt with honey." }
+        { "id": "pepper", "en": "pepper", "tr": "biber, karabiber", "emoji": "🫑", "ex": "Add some salt and pepper to the soup.", "cefr": "A2" },
+        { "id": "pizza", "en": "pizza", "tr": "pizza", "emoji": "🍕", "ex": "Let's make pizza on Friday!", "cefr": "A1" },
+        { "id": "salt", "en": "salt", "tr": "tuz", "emoji": "🧂", "ex": "Don't put too much salt on your food.", "cefr": "A2" },
+        { "id": "snack", "en": "snack", "tr": "atıştırmalık", "ex": "An apple is a good snack.", "cefr": "A2" },
+        { "id": "strawberry", "en": "strawberry", "tr": "çilek", "emoji": "🍓", "ex": "This strawberry is big and sweet.", "cefr": "B1" },
+        { "id": "sugar", "en": "sugar", "tr": "şeker (toz şeker)", "ex": "Do you want sugar in your tea?", "cefr": "A1" },
+        { "id": "yoghurt", "en": "yoghurt", "tr": "yoğurt", "ex": "I eat yoghurt with honey.", "cefr": "A1" }
       ]
     },
     {
       "id": "flyers-kitchen", "title": "Flyers · In the kitchen", "titleTr": "Mutfakta", "source": "yle-flyers",
       "words": [
         { "id": "chopsticks", "en": "chopsticks", "tr": "yemek çubukları", "emoji": "🥢", "ex": "Can you eat with chopsticks?" },
-        { "id": "fork", "en": "fork", "tr": "çatal", "emoji": "🍴", "ex": "Eat your salad with a fork." },
-        { "id": "knife", "en": "knife", "tr": "bıçak", "emoji": "🔪", "ex": "Ask a grown-up to cut it with a knife." },
-        { "id": "spoon", "en": "spoon", "tr": "kaşık", "emoji": "🥄", "ex": "I eat soup with a spoon." },
-        { "id": "meal", "en": "meal", "tr": "öğün, yemek", "ex": "Breakfast is my favourite meal." },
-        { "id": "smell", "en": "smell", "tr": "koklamak, kokmak", "emoji": "👃", "flux": false, "ex": "Mmm, the cake smells good!" },
-        { "id": "taste", "en": "taste", "tr": "tadına bakmak, tatmak", "emoji": "👅", "flux": false, "ex": "Taste this soup, it's delicious!" },
-        { "id": "cooker", "en": "cooker", "tr": "ocak", "ex": "The soup is on the cooker." },
-        { "id": "fridge", "en": "fridge", "tr": "buzdolabı", "ex": "Put the milk in the fridge." },
-        { "id": "oven", "en": "oven", "tr": "fırın", "ex": "The pizza is in the oven." }
+        { "id": "fork", "en": "fork", "tr": "çatal", "emoji": "🍴", "ex": "Eat your salad with a fork.", "cefr": "A2" },
+        { "id": "knife", "en": "knife", "tr": "bıçak", "emoji": "🔪", "ex": "Ask a grown-up to cut it with a knife.", "cefr": "A1" },
+        { "id": "spoon", "en": "spoon", "tr": "kaşık", "emoji": "🥄", "ex": "I eat soup with a spoon.", "cefr": "A2" },
+        { "id": "meal", "en": "meal", "tr": "öğün, yemek", "ex": "Breakfast is my favourite meal.", "cefr": "A1" },
+        { "id": "smell", "en": "smell", "tr": "koklamak, kokmak", "emoji": "👃", "flux": false, "ex": "Mmm, the cake smells good!", "cefr": "A1" },
+        { "id": "taste", "en": "taste", "tr": "tadına bakmak, tatmak", "emoji": "👅", "flux": false, "ex": "Taste this soup, it's delicious!", "cefr": "B1" },
+        { "id": "cooker", "en": "cooker", "tr": "ocak", "ex": "The soup is on the cooker.", "cefr": "A2" },
+        { "id": "fridge", "en": "fridge", "tr": "buzdolabı", "ex": "Put the milk in the fridge.", "cefr": "A2" },
+        { "id": "oven", "en": "oven", "tr": "fırın", "ex": "The pizza is in the oven.", "cefr": "A2" }
       ]
     },
     {
       "id": "flyers-people", "title": "Flyers · People", "titleTr": "İnsanlar", "source": "yle-flyers",
       "words": [
-        { "id": "husband", "en": "husband", "tr": "koca, eş", "ex": "Her husband is a pilot." },
-        { "id": "wife", "en": "wife", "tr": "karı, eş", "ex": "His wife is a doctor." },
-        { "id": "married", "en": "married", "tr": "evli", "emoji": "💒", "flux": false, "ex": "My aunt and uncle are married." },
-        { "id": "surname", "en": "surname", "tr": "soyadı", "ex": "What's your surname?" },
-        { "id": "queen", "en": "queen", "tr": "kraliçe", "emoji": "👸", "ex": "The queen lives in a castle." },
-        { "id": "member", "en": "member", "tr": "üye", "ex": "I'm a member of the chess club." },
-        { "id": "winner", "en": "winner", "tr": "kazanan", "emoji": "🏆", "ex": "The winner gets a prize." },
-        { "id": "student", "en": "student", "tr": "öğrenci", "emoji": "🧑‍🎓", "ex": "There are twenty students in my class." },
-        { "id": "passenger", "en": "passenger", "tr": "yolcu", "ex": "The passengers are waiting for the train." }
+        { "id": "husband", "en": "husband", "tr": "koca, eş", "ex": "Her husband is a pilot.", "cefr": "A1" },
+        { "id": "wife", "en": "wife", "tr": "karı, eş", "ex": "His wife is a doctor.", "cefr": "A1" },
+        { "id": "married", "en": "married", "tr": "evli", "emoji": "💒", "flux": false, "ex": "My aunt and uncle are married.", "cefr": "A2" },
+        { "id": "surname", "en": "surname", "tr": "soyadı", "ex": "What's your surname?", "cefr": "A2" },
+        { "id": "queen", "en": "queen", "tr": "kraliçe", "emoji": "👸", "ex": "The queen lives in a castle.", "cefr": "A2" },
+        { "id": "member", "en": "member", "tr": "üye", "ex": "I'm a member of the chess club.", "cefr": "A2" },
+        { "id": "winner", "en": "winner", "tr": "kazanan", "emoji": "🏆", "ex": "The winner gets a prize.", "cefr": "A2" },
+        { "id": "student", "en": "student", "tr": "öğrenci", "emoji": "🧑‍🎓", "ex": "There are twenty students in my class.", "cefr": "A1" },
+        { "id": "passenger", "en": "passenger", "tr": "yolcu", "ex": "The passengers are waiting for the train.", "cefr": "A2" }
       ]
     },
     {
       "id": "flyers-home", "title": "Flyers · The home", "titleTr": "Ev", "source": "yle-flyers",
       "words": [
-        { "id": "cushion", "en": "cushion", "tr": "minder, kırlent", "ex": "There are three cushions on the sofa." },
-        { "id": "entrance", "en": "entrance", "tr": "giriş", "ex": "Meet me at the entrance of the museum." },
-        { "id": "exit", "en": "exit", "tr": "çıkış", "flux": false, "ex": "Where is the exit?" },
-        { "id": "gate", "en": "gate", "tr": "bahçe kapısı", "ex": "Close the gate, or the dog will run out." },
-        { "id": "key", "en": "key", "tr": "anahtar", "emoji": "🔑", "ex": "I can't find my key!" },
-        { "id": "shelf", "en": "shelf", "tr": "raf", "ex": "Put the books on the shelf." },
-        { "id": "step", "en": "step", "tr": "basamak", "ex": "Be careful on the steps." },
+        { "id": "cushion", "en": "cushion", "tr": "minder, kırlent", "ex": "There are three cushions on the sofa.", "cefr": "B1" },
+        { "id": "entrance", "en": "entrance", "tr": "giriş", "ex": "Meet me at the entrance of the museum.", "cefr": "A2" },
+        { "id": "exit", "en": "exit", "tr": "çıkış", "flux": false, "ex": "Where is the exit?", "cefr": "B1" },
+        { "id": "gate", "en": "gate", "tr": "bahçe kapısı", "ex": "Close the gate, or the dog will run out.", "cefr": "A2" },
+        { "id": "key", "en": "key", "tr": "anahtar", "emoji": "🔑", "ex": "I can't find my key!", "cefr": "A1" },
+        { "id": "shelf", "en": "shelf", "tr": "raf", "ex": "Put the books on the shelf.", "cefr": "A1" },
+        { "id": "step", "en": "step", "tr": "basamak", "ex": "Be careful on the steps.", "cefr": "A1" },
         { "id": "swing", "en": "swing", "tr": "salıncak", "ex": "I love the swing in the playground." },
-        { "id": "brush", "en": "brush", "tr": "fırça", "emoji": "🖌️", "ex": "Paint the picture with a big brush." },
-        { "id": "shampoo", "en": "shampoo", "tr": "şampuan", "emoji": "🧴", "ex": "This shampoo smells like apples." },
-        { "id": "soap", "en": "soap", "tr": "sabun", "emoji": "🧼", "ex": "Wash your hands with soap." }
+        { "id": "brush", "en": "brush", "tr": "fırça", "emoji": "🖌️", "ex": "Paint the picture with a big brush.", "cefr": "A1" },
+        { "id": "shampoo", "en": "shampoo", "tr": "şampuan", "emoji": "🧴", "ex": "This shampoo smells like apples.", "cefr": "A2" },
+        { "id": "soap", "en": "soap", "tr": "sabun", "emoji": "🧼", "ex": "Wash your hands with soap.", "cefr": "A2" }
       ]
     },
     {
       "id": "flyers-post", "title": "Flyers · Letters and news", "titleTr": "Mektuplar ve haberler", "source": "yle-flyers",
       "words": [
-        { "id": "diary", "en": "diary", "tr": "günlük, ajanda", "emoji": "📔", "ex": "I write in my diary every night." },
-        { "id": "envelope", "en": "envelope", "tr": "zarf", "emoji": "✉️", "ex": "Put the letter in an envelope." },
-        { "id": "letter", "en": "letter", "tr": "mektup", "emoji": "💌", "ex": "I wrote a letter to my grandma." },
-        { "id": "stamp", "en": "stamp", "tr": "pul", "ex": "You need a stamp on the envelope." },
-        { "id": "telephone", "en": "telephone", "tr": "telefon", "emoji": "☎️", "ex": "The telephone is ringing." },
-        { "id": "post-office", "en": "post office", "tr": "postane", "emoji": "🏤", "ex": "We send letters at the post office." },
-        { "id": "newspaper", "en": "newspaper", "tr": "gazete", "emoji": "📰", "ex": "Grandpa reads the newspaper every morning." },
-        { "id": "magazine", "en": "magazine", "tr": "dergi", "ex": "I read a magazine about animals." },
-        { "id": "news", "en": "news", "tr": "haberler", "ex": "We watch the news at seven o'clock." },
-        { "id": "invitation", "en": "invitation", "tr": "davetiye", "ex": "I got an invitation to Emma's party." }
+        { "id": "diary", "en": "diary", "tr": "günlük, ajanda", "emoji": "📔", "ex": "I write in my diary every night.", "cefr": "A2" },
+        { "id": "envelope", "en": "envelope", "tr": "zarf", "emoji": "✉️", "ex": "Put the letter in an envelope.", "cefr": "A2" },
+        { "id": "letter", "en": "letter", "tr": "mektup", "emoji": "💌", "ex": "I wrote a letter to my grandma.", "cefr": "A1" },
+        { "id": "stamp", "en": "stamp", "tr": "pul", "ex": "You need a stamp on the envelope.", "cefr": "A2" },
+        { "id": "telephone", "en": "telephone", "tr": "telefon", "emoji": "☎️", "ex": "The telephone is ringing.", "cefr": "A1" },
+        { "id": "post-office", "en": "post office", "tr": "postane", "emoji": "🏤", "ex": "We send letters at the post office.", "cefr": "A2" },
+        { "id": "newspaper", "en": "newspaper", "tr": "gazete", "emoji": "📰", "ex": "Grandpa reads the newspaper every morning.", "cefr": "A1" },
+        { "id": "magazine", "en": "magazine", "tr": "dergi", "ex": "I read a magazine about animals.", "cefr": "A1" },
+        { "id": "news", "en": "news", "tr": "haberler", "ex": "We watch the news at seven o'clock.", "cefr": "A1" },
+        { "id": "invitation", "en": "invitation", "tr": "davetiye", "ex": "I got an invitation to Emma's party.", "cefr": "B1" }
       ]
     },
     {
       "id": "flyers-places", "title": "Flyers · Places", "titleTr": "Yerler", "source": "yle-flyers",
       "words": [
-        { "id": "bank", "en": "bank", "tr": "banka", "emoji": "🏦", "ex": "Dad gets money from the bank." },
-        { "id": "bridge", "en": "bridge", "tr": "köprü", "emoji": "🌉", "ex": "We walked across the bridge." },
-        { "id": "castle", "en": "castle", "tr": "kale, şato", "emoji": "🏰", "ex": "The princess lives in a castle." },
-        { "id": "corner", "en": "corner", "tr": "köşe", "ex": "The shop is on the corner." },
-        { "id": "factory", "en": "factory", "tr": "fabrika", "emoji": "🏭", "ex": "They make cars in this factory." },
-        { "id": "fire-station", "en": "fire station", "tr": "itfaiye istasyonu", "ex": "The fire engine is at the fire station." },
-        { "id": "hotel", "en": "hotel", "tr": "otel", "emoji": "🏨", "ex": "We stayed in a hotel by the sea." },
-        { "id": "police-station", "en": "police station", "tr": "karakol", "emoji": "🚓", "ex": "The police station is next to the bank." },
-        { "id": "restaurant", "en": "restaurant", "tr": "restoran", "emoji": "🍽️", "ex": "We had dinner at a restaurant." },
-        { "id": "skyscraper", "en": "skyscraper", "tr": "gökdelen", "ex": "That skyscraper is very tall." },
-        { "id": "stadium", "en": "stadium", "tr": "stadyum", "emoji": "🏟️", "ex": "We watched football at the stadium." },
-        { "id": "theatre", "en": "theatre", "tr": "tiyatro", "emoji": "🎭", "ex": "We saw a play at the theatre." }
+        { "id": "bank", "en": "bank", "tr": "banka", "emoji": "🏦", "ex": "Dad gets money from the bank.", "cefr": "A1" },
+        { "id": "bridge", "en": "bridge", "tr": "köprü", "emoji": "🌉", "ex": "We walked across the bridge.", "cefr": "A1" },
+        { "id": "castle", "en": "castle", "tr": "kale, şato", "emoji": "🏰", "ex": "The princess lives in a castle.", "cefr": "A2" },
+        { "id": "corner", "en": "corner", "tr": "köşe", "ex": "The shop is on the corner.", "cefr": "A1" },
+        { "id": "factory", "en": "factory", "tr": "fabrika", "emoji": "🏭", "ex": "They make cars in this factory.", "cefr": "A1" },
+        { "id": "fire-station", "en": "fire station", "tr": "itfaiye istasyonu", "ex": "The fire engine is at the fire station.", "cefr": "B1" },
+        { "id": "hotel", "en": "hotel", "tr": "otel", "emoji": "🏨", "ex": "We stayed in a hotel by the sea.", "cefr": "A1" },
+        { "id": "police-station", "en": "police station", "tr": "karakol", "emoji": "🚓", "ex": "The police station is next to the bank.", "cefr": "A2" },
+        { "id": "restaurant", "en": "restaurant", "tr": "restoran", "emoji": "🍽️", "ex": "We had dinner at a restaurant.", "cefr": "A1" },
+        { "id": "skyscraper", "en": "skyscraper", "tr": "gökdelen", "ex": "That skyscraper is very tall.", "cefr": "B1" },
+        { "id": "stadium", "en": "stadium", "tr": "stadyum", "emoji": "🏟️", "ex": "We watched football at the stadium.", "cefr": "A2" },
+        { "id": "theatre", "en": "theatre", "tr": "tiyatro", "emoji": "🎭", "ex": "We saw a play at the theatre.", "cefr": "A1" }
       ]
     },
     {
       "id": "flyers-directions", "title": "Flyers · Directions", "titleTr": "Yönler", "source": "yle-flyers",
       "words": [
-        { "id": "north", "en": "north", "tr": "kuzey", "ex": "Birds fly north in spring." },
-        { "id": "south", "en": "south", "tr": "güney", "ex": "It's hot in the south of Turkey." },
-        { "id": "east", "en": "east", "tr": "doğu", "ex": "The sun comes up in the east." },
-        { "id": "west", "en": "west", "tr": "batı", "ex": "The sun goes down in the west." },
-        { "id": "left", "en": "left", "tr": "sol", "emoji": "⬅️", "ex": "Turn left at the bank." },
-        { "id": "right", "en": "right", "tr": "sağ", "emoji": "➡️", "ex": "The park is on your right." },
-        { "id": "middle", "en": "middle", "tr": "orta", "ex": "Stand in the middle of the circle." },
-        { "id": "kilometre", "en": "kilometre", "tr": "kilometre", "ex": "The school is one kilometre from my house." },
-        { "id": "path", "en": "path", "tr": "patika, yol", "ex": "Walk along the path to the lake." }
+        { "id": "north", "en": "north", "tr": "kuzey", "ex": "Birds fly north in spring.", "cefr": "A2" },
+        { "id": "south", "en": "south", "tr": "güney", "ex": "It's hot in the south of Turkey.", "cefr": "A2" },
+        { "id": "east", "en": "east", "tr": "doğu", "ex": "The sun comes up in the east.", "cefr": "A2" },
+        { "id": "west", "en": "west", "tr": "batı", "ex": "The sun goes down in the west.", "cefr": "A2" },
+        { "id": "left", "en": "left", "tr": "sol", "emoji": "⬅️", "ex": "Turn left at the bank.", "cefr": "A1" },
+        { "id": "right", "en": "right", "tr": "sağ", "emoji": "➡️", "ex": "The park is on your right.", "cefr": "A1" },
+        { "id": "middle", "en": "middle", "tr": "orta", "ex": "Stand in the middle of the circle.", "cefr": "A1" },
+        { "id": "kilometre", "en": "kilometre", "tr": "kilometre", "ex": "The school is one kilometre from my house.", "cefr": "A2" },
+        { "id": "path", "en": "path", "tr": "patika, yol", "ex": "Walk along the path to the lake.", "cefr": "A2" }
       ]
     },
     {
       "id": "flyers-subjects", "title": "Flyers · School subjects", "titleTr": "Okul dersleri", "source": "yle-flyers",
       "words": [
-        { "id": "art", "en": "art", "tr": "resim (dersi), sanat", "emoji": "🎨", "ex": "We paint pictures in art." },
-        { "id": "geography", "en": "geography", "tr": "coğrafya", "emoji": "🗺️", "ex": "In geography we learn about mountains." },
-        { "id": "history", "en": "history", "tr": "tarih", "ex": "In history we learn about the past." },
-        { "id": "language", "en": "language", "tr": "dil", "ex": "How many languages can you speak?" },
-        { "id": "maths", "en": "maths", "tr": "matematik", "emoji": "🔢", "ex": "I like maths because I like numbers." },
-        { "id": "science", "en": "science", "tr": "fen bilimleri", "emoji": "🔬", "ex": "We did an experiment in science." },
-        { "id": "subject", "en": "subject", "tr": "ders (konu)", "ex": "What's your favourite subject?" },
-        { "id": "timetable", "en": "timetable", "tr": "ders programı", "ex": "Look at the timetable. We have art today!" },
-        { "id": "study", "en": "study", "tr": "ders çalışmak", "emoji": "📚", "flux": false, "ex": "I study for my test every evening." },
-        { "id": "university", "en": "university", "tr": "üniversite", "ex": "My cousin goes to university." },
-        { "id": "college", "en": "college", "tr": "yüksekokul, kolej", "ex": "My sister studies music at college." }
+        { "id": "art", "en": "art", "tr": "resim (dersi), sanat", "emoji": "🎨", "ex": "We paint pictures in art.", "cefr": "A1" },
+        { "id": "geography", "en": "geography", "tr": "coğrafya", "emoji": "🗺️", "ex": "In geography we learn about mountains.", "cefr": "B1" },
+        { "id": "history", "en": "history", "tr": "tarih", "ex": "In history we learn about the past.", "cefr": "A1" },
+        { "id": "language", "en": "language", "tr": "dil", "ex": "How many languages can you speak?", "cefr": "A1" },
+        { "id": "maths", "en": "maths", "tr": "matematik", "emoji": "🔢", "ex": "I like maths because I like numbers.", "cefr": "A1" },
+        { "id": "science", "en": "science", "tr": "fen bilimleri", "emoji": "🔬", "ex": "We did an experiment in science.", "cefr": "A1" },
+        { "id": "subject", "en": "subject", "tr": "ders (konu)", "ex": "What's your favourite subject?", "cefr": "A1" },
+        { "id": "timetable", "en": "timetable", "tr": "ders programı", "ex": "Look at the timetable. We have art today!", "cefr": "A2" },
+        { "id": "study", "en": "study", "tr": "ders çalışmak", "emoji": "📚", "flux": false, "ex": "I study for my test every evening.", "cefr": "A1" },
+        { "id": "university", "en": "university", "tr": "üniversite", "ex": "My cousin goes to university.", "cefr": "A2" },
+        { "id": "college", "en": "college", "tr": "yüksekokul, kolej", "ex": "My sister studies music at college.", "cefr": "A1" }
       ]
     },
     {
       "id": "flyers-classroom", "title": "Flyers · In the classroom", "titleTr": "Sınıfta", "source": "yle-flyers",
       "words": [
-        { "id": "bin", "en": "bin", "tr": "çöp kutusu", "emoji": "🗑️", "ex": "Put the paper in the bin." },
-        { "id": "competition", "en": "competition", "tr": "yarışma", "ex": "I won a drawing competition!" },
-        { "id": "dictionary", "en": "dictionary", "tr": "sözlük", "ex": "Look up the word in the dictionary." },
-        { "id": "flag", "en": "flag", "tr": "bayrak", "emoji": "🚩", "ex": "The Turkish flag is red and white." },
+        { "id": "bin", "en": "bin", "tr": "çöp kutusu", "emoji": "🗑️", "ex": "Put the paper in the bin.", "cefr": "B1" },
+        { "id": "competition", "en": "competition", "tr": "yarışma", "ex": "I won a drawing competition!", "cefr": "A2" },
+        { "id": "dictionary", "en": "dictionary", "tr": "sözlük", "ex": "Look up the word in the dictionary.", "cefr": "A1" },
+        { "id": "flag", "en": "flag", "tr": "bayrak", "emoji": "🚩", "ex": "The Turkish flag is red and white.", "cefr": "A1" },
         { "id": "glue", "en": "glue", "tr": "yapıştırıcı", "ex": "Stick the picture with glue." },
-        { "id": "group", "en": "group", "tr": "grup", "ex": "Work in groups of four." },
-        { "id": "gym", "en": "gym", "tr": "spor salonu", "ex": "We play basketball in the gym." },
+        { "id": "group", "en": "group", "tr": "grup", "ex": "Work in groups of four.", "cefr": "A1" },
+        { "id": "gym", "en": "gym", "tr": "spor salonu", "ex": "We play basketball in the gym.", "cefr": "B1" },
         { "id": "project", "en": "project", "tr": "proje", "ex": "We are doing a project about the sea." },
-        { "id": "scissors", "en": "scissors", "tr": "makas", "emoji": "✂️", "ex": "Cut the paper with scissors." },
-        { "id": "club", "en": "club", "tr": "kulüp", "ex": "I go to the art club on Fridays." },
-        { "id": "online", "en": "online", "tr": "çevrim içi, internette", "flux": false, "ex": "We read the story online." }
+        { "id": "scissors", "en": "scissors", "tr": "makas", "emoji": "✂️", "ex": "Cut the paper with scissors.", "cefr": "A2" },
+        { "id": "club", "en": "club", "tr": "kulüp", "ex": "I go to the art club on Fridays.", "cefr": "A1" },
+        { "id": "online", "en": "online", "tr": "çevrim içi, internette", "flux": false, "ex": "We read the story online.", "cefr": "A2" }
       ]
     },
     {
       "id": "flyers-sports", "title": "Flyers · Sports", "titleTr": "Sporlar", "source": "yle-flyers",
       "words": [
-        { "id": "chess", "en": "chess", "tr": "satranç", "emoji": "♟️", "ex": "My grandpa taught me to play chess." },
-        { "id": "golf", "en": "golf", "tr": "golf", "emoji": "⛳", "ex": "Dad plays golf on Sundays." },
-        { "id": "race", "en": "race", "tr": "yarış", "ex": "I came second in the race." },
-        { "id": "match", "en": "match", "tr": "maç", "ex": "We won the football match!" },
-        { "id": "ski", "en": "ski", "tr": "kayak yapmak", "emoji": "🎿", "flux": false, "ex": "We ski in the mountains in winter." },
+        { "id": "chess", "en": "chess", "tr": "satranç", "emoji": "♟️", "ex": "My grandpa taught me to play chess.", "cefr": "A2" },
+        { "id": "golf", "en": "golf", "tr": "golf", "emoji": "⛳", "ex": "Dad plays golf on Sundays.", "cefr": "A2" },
+        { "id": "race", "en": "race", "tr": "yarış", "ex": "I came second in the race.", "cefr": "B1" },
+        { "id": "match", "en": "match", "tr": "maç", "ex": "We won the football match!", "cefr": "A1" },
+        { "id": "ski", "en": "ski", "tr": "kayak yapmak", "emoji": "🎿", "flux": false, "ex": "We ski in the mountains in winter.", "cefr": "A2" },
         { "id": "sledge", "en": "sledge", "tr": "kızak", "emoji": "🛷", "ex": "We went down the hill on a sledge." },
         { "id": "snowball", "en": "snowball", "tr": "kartopu", "ex": "We had a snowball fight!" },
-        { "id": "snowboard", "en": "snowboard", "tr": "snowboard", "emoji": "🏂", "ex": "He goes down the mountain on a snowboard." },
+        { "id": "snowboard", "en": "snowboard", "tr": "snowboard", "emoji": "🏂", "ex": "He goes down the mountain on a snowboard.", "cefr": "B1" },
         { "id": "snowman", "en": "snowman", "tr": "kardan adam", "emoji": "⛄", "ex": "Let's make a snowman!" },
-        { "id": "team", "en": "team", "tr": "takım", "ex": "Our team won the match." },
-        { "id": "volleyball", "en": "volleyball", "tr": "voleybol", "emoji": "🏐", "ex": "We play volleyball on the beach." }
+        { "id": "team", "en": "team", "tr": "takım", "ex": "Our team won the match.", "cefr": "A1" },
+        { "id": "volleyball", "en": "volleyball", "tr": "voleybol", "emoji": "🏐", "ex": "We play volleyball on the beach.", "cefr": "A1" }
       ]
     },
     {
       "id": "flyers-music", "title": "Flyers · Music", "titleTr": "Müzik", "source": "yle-flyers",
       "words": [
-        { "id": "concert", "en": "concert", "tr": "konser", "ex": "We went to a concert in the park." },
-        { "id": "drum", "en": "drum", "tr": "davul", "emoji": "🥁", "ex": "My brother plays the drum very loudly." },
-        { "id": "festival", "en": "festival", "tr": "festival", "ex": "There's a music festival in our town." },
-        { "id": "instrument", "en": "instrument", "tr": "çalgı, müzik aleti", "ex": "Do you play an instrument?" },
+        { "id": "concert", "en": "concert", "tr": "konser", "ex": "We went to a concert in the park.", "cefr": "A1" },
+        { "id": "drum", "en": "drum", "tr": "davul", "emoji": "🥁", "ex": "My brother plays the drum very loudly.", "cefr": "A1" },
+        { "id": "festival", "en": "festival", "tr": "festival", "ex": "There's a music festival in our town.", "cefr": "A1" },
+        { "id": "instrument", "en": "instrument", "tr": "çalgı, müzik aleti", "ex": "Do you play an instrument?", "cefr": "A2" },
         { "id": "pop-music", "en": "pop music", "tr": "pop müzik", "ex": "My sister loves pop music." },
         { "id": "rock-music", "en": "rock music", "tr": "rock müzik", "ex": "Dad listens to rock music in the car." },
-        { "id": "stage", "en": "stage", "tr": "sahne", "ex": "The singer is on the stage." },
-        { "id": "tune", "en": "tune", "tr": "ezgi, melodi", "emoji": "🎶", "ex": "I can whistle this tune." },
-        { "id": "violin", "en": "violin", "tr": "keman", "emoji": "🎻", "ex": "She plays the violin in the school band." }
+        { "id": "stage", "en": "stage", "tr": "sahne", "ex": "The singer is on the stage.", "cefr": "A1" },
+        { "id": "tune", "en": "tune", "tr": "ezgi, melodi", "emoji": "🎶", "ex": "I can whistle this tune.", "cefr": "A2" },
+        { "id": "violin", "en": "violin", "tr": "keman", "emoji": "🎻", "ex": "She plays the violin in the school band.", "cefr": "A2" }
       ]
     },
     {
       "id": "flyers-freetime", "title": "Flyers · Free time", "titleTr": "Boş zaman", "source": "yle-flyers",
       "words": [
-        { "id": "channel", "en": "channel", "tr": "(TV) kanal", "emoji": "📺", "ex": "Which channel has cartoons?" },
-        { "id": "collect", "en": "collect", "tr": "biriktirmek, toplamak", "flux": false, "ex": "I collect stickers." },
-        { "id": "join", "en": "join", "tr": "katılmak, üye olmak", "flux": false, "ex": "Do you want to join our club?" },
-        { "id": "meet", "en": "meet", "tr": "buluşmak, tanışmak", "emoji": "🤝", "flux": false, "ex": "Let's meet at the park at three." },
-        { "id": "prize", "en": "prize", "tr": "ödül", "ex": "She won first prize." },
-        { "id": "programme", "en": "programme", "tr": "(TV) program", "ex": "My favourite programme is about animals." },
-        { "id": "puzzle", "en": "puzzle", "tr": "yapboz, bulmaca", "emoji": "🧩", "ex": "This puzzle has 100 pieces." },
-        { "id": "quiz", "en": "quiz", "tr": "bilgi yarışması", "ex": "We had a quiz about animals." },
-        { "id": "suitcase", "en": "suitcase", "tr": "bavul", "emoji": "🧳", "ex": "Pack your suitcase for the holiday." }
+        { "id": "channel", "en": "channel", "tr": "(TV) kanal", "emoji": "📺", "ex": "Which channel has cartoons?", "cefr": "B1" },
+        { "id": "collect", "en": "collect", "tr": "biriktirmek, toplamak", "flux": false, "ex": "I collect stickers.", "cefr": "A1" },
+        { "id": "join", "en": "join", "tr": "katılmak, üye olmak", "flux": false, "ex": "Do you want to join our club?", "cefr": "A1" },
+        { "id": "meet", "en": "meet", "tr": "buluşmak, tanışmak", "emoji": "🤝", "flux": false, "ex": "Let's meet at the park at three.", "cefr": "A1" },
+        { "id": "prize", "en": "prize", "tr": "ödül", "ex": "She won first prize.", "cefr": "B1" },
+        { "id": "programme", "en": "programme", "tr": "(TV) program", "ex": "My favourite programme is about animals.", "cefr": "A1" },
+        { "id": "puzzle", "en": "puzzle", "tr": "yapboz, bulmaca", "emoji": "🧩", "ex": "This puzzle has 100 pieces.", "cefr": "B1" },
+        { "id": "quiz", "en": "quiz", "tr": "bilgi yarışması", "ex": "We had a quiz about animals.", "cefr": "A2" },
+        { "id": "suitcase", "en": "suitcase", "tr": "bavul", "emoji": "🧳", "ex": "Pack your suitcase for the holiday.", "cefr": "A2" }
       ]
     },
     {
       "id": "flyers-seasons", "title": "Flyers · Seasons and calendar", "titleTr": "Mevsimler ve takvim", "source": "yle-flyers",
       "words": [
-        { "id": "spring", "en": "spring", "tr": "ilkbahar", "emoji": "🌷", "ex": "Flowers grow in spring." },
-        { "id": "summer", "en": "summer", "tr": "yaz", "emoji": "🌞", "ex": "We go to the beach in summer." },
-        { "id": "autumn", "en": "autumn", "tr": "sonbahar", "emoji": "🍂", "ex": "Leaves fall from the trees in autumn." },
-        { "id": "winter", "en": "winter", "tr": "kış", "ex": "It snows in winter." },
-        { "id": "calendar", "en": "calendar", "tr": "takvim", "emoji": "📅", "ex": "Look at the calendar. It's my birthday soon!" },
-        { "id": "century", "en": "century", "tr": "yüzyıl", "ex": "This castle is from the 12th century." },
-        { "id": "date", "en": "date", "tr": "tarih (gün)", "ex": "What's the date today?" },
-        { "id": "month", "en": "month", "tr": "ay (takvimde)", "emoji": "🗓️", "ex": "There are twelve months in a year." },
-        { "id": "future", "en": "future", "tr": "gelecek", "emoji": "🔮", "ex": "In the future, I want to be a pilot." },
-        { "id": "tomorrow", "en": "tomorrow", "tr": "yarın", "flux": false, "ex": "See you tomorrow!" }
+        { "id": "spring", "en": "spring", "tr": "ilkbahar", "emoji": "🌷", "ex": "Flowers grow in spring.", "cefr": "A1" },
+        { "id": "summer", "en": "summer", "tr": "yaz", "emoji": "🌞", "ex": "We go to the beach in summer.", "cefr": "A1" },
+        { "id": "autumn", "en": "autumn", "tr": "sonbahar", "emoji": "🍂", "ex": "Leaves fall from the trees in autumn.", "cefr": "A1" },
+        { "id": "winter", "en": "winter", "tr": "kış", "ex": "It snows in winter.", "cefr": "A1" },
+        { "id": "calendar", "en": "calendar", "tr": "takvim", "emoji": "📅", "ex": "Look at the calendar. It's my birthday soon!", "cefr": "A2" },
+        { "id": "century", "en": "century", "tr": "yüzyıl", "ex": "This castle is from the 12th century.", "cefr": "A2" },
+        { "id": "date", "en": "date", "tr": "tarih (gün)", "ex": "What's the date today?", "cefr": "A1" },
+        { "id": "month", "en": "month", "tr": "ay (takvimde)", "emoji": "🗓️", "ex": "There are twelve months in a year.", "cefr": "A1" },
+        { "id": "future", "en": "future", "tr": "gelecek", "emoji": "🔮", "ex": "In the future, I want to be a pilot.", "cefr": "A1" },
+        { "id": "tomorrow", "en": "tomorrow", "tr": "yarın", "flux": false, "ex": "See you tomorrow!", "cefr": "A1" }
       ]
     },
     {
       "id": "flyers-clock", "title": "Flyers · Clock time", "titleTr": "Saat ve zaman", "source": "yle-flyers",
       "words": [
-        { "id": "early", "en": "early", "tr": "erken", "emoji": "🌅", "flux": false, "ex": "I get up early on school days." },
-        { "id": "late", "en": "late", "tr": "geç", "flux": false, "ex": "Hurry up, we're late!" },
-        { "id": "later", "en": "later", "tr": "daha sonra", "flux": false, "ex": "See you later!" },
-        { "id": "hour", "en": "hour", "tr": "saat (60 dakika)", "ex": "The film is two hours long." },
-        { "id": "minute", "en": "minute", "tr": "dakika", "emoji": "⏱️", "ex": "Wait a minute, please." },
-        { "id": "midday", "en": "midday", "tr": "öğle vakti", "ex": "We have lunch at midday." },
-        { "id": "midnight", "en": "midnight", "tr": "gece yarısı", "emoji": "🕛", "ex": "The fireworks start at midnight." },
-        { "id": "tonight", "en": "tonight", "tr": "bu gece", "flux": false, "ex": "What are we eating tonight?" },
-        { "id": "time", "en": "time", "tr": "zaman, saat", "emoji": "⏰", "ex": "What time is it?" }
+        { "id": "early", "en": "early", "tr": "erken", "emoji": "🌅", "flux": false, "ex": "I get up early on school days.", "cefr": "A1" },
+        { "id": "late", "en": "late", "tr": "geç", "flux": false, "ex": "Hurry up, we're late!", "cefr": "A1" },
+        { "id": "later", "en": "later", "tr": "daha sonra", "flux": false, "ex": "See you later!", "cefr": "A1" },
+        { "id": "hour", "en": "hour", "tr": "saat (60 dakika)", "ex": "The film is two hours long.", "cefr": "A1" },
+        { "id": "minute", "en": "minute", "tr": "dakika", "emoji": "⏱️", "ex": "Wait a minute, please.", "cefr": "A1" },
+        { "id": "midday", "en": "midday", "tr": "öğle vakti", "ex": "We have lunch at midday.", "cefr": "A2" },
+        { "id": "midnight", "en": "midnight", "tr": "gece yarısı", "emoji": "🕛", "ex": "The fireworks start at midnight.", "cefr": "A2" },
+        { "id": "tonight", "en": "tonight", "tr": "bu gece", "flux": false, "ex": "What are we eating tonight?", "cefr": "A1" },
+        { "id": "time", "en": "time", "tr": "zaman, saat", "emoji": "⏰", "ex": "What time is it?", "cefr": "A1" }
       ]
     },
     {
       "id": "flyers-months", "title": "Flyers · Months", "titleTr": "Aylar", "source": "yle-flyers",
       "words": [
-        { "id": "january", "en": "January", "tr": "Ocak", "ex": "January is cold and snowy." },
-        { "id": "february", "en": "February", "tr": "Şubat", "ex": "February is the shortest month." },
-        { "id": "march", "en": "March", "tr": "Mart", "ex": "My birthday is in March." },
-        { "id": "april", "en": "April", "tr": "Nisan", "ex": "Children's Day is in April." },
-        { "id": "may", "en": "May", "tr": "Mayıs", "ex": "Flowers grow in May." },
-        { "id": "june", "en": "June", "tr": "Haziran", "ex": "School ends in June." },
-        { "id": "july", "en": "July", "tr": "Temmuz", "ex": "We go to the beach in July." },
-        { "id": "august", "en": "August", "tr": "Ağustos", "ex": "August is very hot." },
-        { "id": "september", "en": "September", "tr": "Eylül", "ex": "School starts in September." },
-        { "id": "october", "en": "October", "tr": "Ekim", "ex": "Republic Day is in October." },
-        { "id": "november", "en": "November", "tr": "Kasım", "ex": "It often rains in November." },
-        { "id": "december", "en": "December", "tr": "Aralık", "ex": "December is the last month of the year." }
+        { "id": "january", "en": "January", "tr": "Ocak", "ex": "January is cold and snowy.", "cefr": "A1" },
+        { "id": "february", "en": "February", "tr": "Şubat", "ex": "February is the shortest month.", "cefr": "A1" },
+        { "id": "march", "en": "March", "tr": "Mart", "ex": "My birthday is in March.", "cefr": "A1" },
+        { "id": "april", "en": "April", "tr": "Nisan", "ex": "Children's Day is in April.", "cefr": "A1" },
+        { "id": "may", "en": "May", "tr": "Mayıs", "ex": "Flowers grow in May.", "cefr": "A1" },
+        { "id": "june", "en": "June", "tr": "Haziran", "ex": "School ends in June.", "cefr": "A1" },
+        { "id": "july", "en": "July", "tr": "Temmuz", "ex": "We go to the beach in July.", "cefr": "A1" },
+        { "id": "august", "en": "August", "tr": "Ağustos", "ex": "August is very hot.", "cefr": "A1" },
+        { "id": "september", "en": "September", "tr": "Eylül", "ex": "School starts in September.", "cefr": "A1" },
+        { "id": "october", "en": "October", "tr": "Ekim", "ex": "Republic Day is in October.", "cefr": "A1" },
+        { "id": "november", "en": "November", "tr": "Kasım", "ex": "It often rains in November.", "cefr": "A1" },
+        { "id": "december", "en": "December", "tr": "Aralık", "ex": "December is the last month of the year.", "cefr": "A1" }
       ]
     },
     {
       "id": "flyers-transport", "title": "Flyers · Transport", "titleTr": "Ulaşım", "source": "yle-flyers",
       "words": [
-        { "id": "airport", "en": "airport", "tr": "havalimanı", "emoji": "🛫", "ex": "We waited at the airport for our plane." },
-        { "id": "ambulance", "en": "ambulance", "tr": "ambulans", "emoji": "🚑", "ex": "The ambulance goes to the hospital." },
-        { "id": "bicycle", "en": "bicycle", "tr": "bisiklet", "emoji": "🚲", "ex": "I ride my bicycle to school." },
+        { "id": "airport", "en": "airport", "tr": "havalimanı", "emoji": "🛫", "ex": "We waited at the airport for our plane.", "cefr": "A1" },
+        { "id": "ambulance", "en": "ambulance", "tr": "ambulans", "emoji": "🚑", "ex": "The ambulance goes to the hospital.", "cefr": "B1" },
+        { "id": "bicycle", "en": "bicycle", "tr": "bisiklet", "emoji": "🚲", "ex": "I ride my bicycle to school.", "cefr": "A1" },
         { "id": "fire-engine", "en": "fire engine", "tr": "itfaiye aracı", "emoji": "🚒", "ex": "The fire engine is big and red." },
-        { "id": "journey", "en": "journey", "tr": "yolculuk", "ex": "The journey to Grandma's takes two hours." },
-        { "id": "motorway", "en": "motorway", "tr": "otoyol", "ex": "Cars go fast on the motorway." },
-        { "id": "platform", "en": "platform", "tr": "peron", "ex": "The train leaves from platform two." },
-        { "id": "railway", "en": "railway", "tr": "demiryolu", "emoji": "🛤️", "ex": "The railway goes over the bridge." },
-        { "id": "taxi", "en": "taxi", "tr": "taksi", "emoji": "🚕", "ex": "We took a taxi to the hotel." },
-        { "id": "tour", "en": "tour", "tr": "tur, gezi", "ex": "We went on a tour of the castle." },
-        { "id": "traffic", "en": "traffic", "tr": "trafik", "emoji": "🚦", "ex": "There's a lot of traffic this morning." },
-        { "id": "wheel", "en": "wheel", "tr": "tekerlek", "emoji": "🛞", "ex": "A bike has two wheels." },
+        { "id": "journey", "en": "journey", "tr": "yolculuk", "ex": "The journey to Grandma's takes two hours.", "cefr": "A2" },
+        { "id": "motorway", "en": "motorway", "tr": "otoyol", "ex": "Cars go fast on the motorway.", "cefr": "A2" },
+        { "id": "platform", "en": "platform", "tr": "peron", "ex": "The train leaves from platform two.", "cefr": "B1" },
+        { "id": "railway", "en": "railway", "tr": "demiryolu", "emoji": "🛤️", "ex": "The railway goes over the bridge.", "cefr": "B1" },
+        { "id": "taxi", "en": "taxi", "tr": "taksi", "emoji": "🚕", "ex": "We took a taxi to the hotel.", "cefr": "A1" },
+        { "id": "tour", "en": "tour", "tr": "tur, gezi", "ex": "We went on a tour of the castle.", "cefr": "A2" },
+        { "id": "traffic", "en": "traffic", "tr": "trafik", "emoji": "🚦", "ex": "There's a lot of traffic this morning.", "cefr": "A2" },
+        { "id": "wheel", "en": "wheel", "tr": "tekerlek", "emoji": "🛞", "ex": "A bike has two wheels.", "cefr": "A1" },
         { "id": "tyre", "en": "tyre", "tr": "lastik (tekerlek lastiği)", "ex": "My bike has a flat tyre." }
       ]
     },
     {
       "id": "flyers-work", "title": "Flyers · Work", "titleTr": "Meslekler", "source": "yle-flyers",
       "words": [
-        { "id": "artist", "en": "artist", "tr": "sanatçı, ressam", "emoji": "🧑‍🎨", "ex": "The artist paints beautiful pictures." },
-        { "id": "designer", "en": "designer", "tr": "tasarımcı", "ex": "She is a clothes designer." },
-        { "id": "engineer", "en": "engineer", "tr": "mühendis", "ex": "My mum is an engineer. She builds bridges." },
-        { "id": "firefighter", "en": "firefighter", "tr": "itfaiyeci", "emoji": "🧑‍🚒", "ex": "The firefighter climbed the ladder." },
-        { "id": "job", "en": "job", "tr": "iş, meslek", "ex": "What job do you want to do?" },
-        { "id": "journalist", "en": "journalist", "tr": "gazeteci", "ex": "The journalist writes for a newspaper." },
-        { "id": "manager", "en": "manager", "tr": "yönetici, müdür", "ex": "The manager of the shop is very kind." },
-        { "id": "mechanic", "en": "mechanic", "tr": "tamirci", "emoji": "🧑‍🔧", "ex": "The mechanic is fixing our car." },
-        { "id": "meeting", "en": "meeting", "tr": "toplantı", "ex": "Dad has a meeting at ten o'clock." },
-        { "id": "office", "en": "office", "tr": "ofis", "ex": "My aunt works in a big office." },
-        { "id": "photographer", "en": "photographer", "tr": "fotoğrafçı", "ex": "The photographer took a picture of our class." },
-        { "id": "pilot", "en": "pilot", "tr": "pilot", "emoji": "🧑‍✈️", "ex": "The pilot flies the plane." },
-        { "id": "police-officer", "en": "police officer", "tr": "polis memuru", "emoji": "👮", "ex": "The police officer helped us find the way." },
-        { "id": "singer", "en": "singer", "tr": "şarkıcı", "ex": "She is a famous singer." }
+        { "id": "artist", "en": "artist", "tr": "sanatçı, ressam", "emoji": "🧑‍🎨", "ex": "The artist paints beautiful pictures.", "cefr": "B1" },
+        { "id": "designer", "en": "designer", "tr": "tasarımcı", "ex": "She is a clothes designer.", "cefr": "B1" },
+        { "id": "engineer", "en": "engineer", "tr": "mühendis", "ex": "My mum is an engineer. She builds bridges.", "cefr": "A1" },
+        { "id": "firefighter", "en": "firefighter", "tr": "itfaiyeci", "emoji": "🧑‍🚒", "ex": "The firefighter climbed the ladder.", "cefr": "B1" },
+        { "id": "job", "en": "job", "tr": "iş, meslek", "ex": "What job do you want to do?", "cefr": "A1" },
+        { "id": "journalist", "en": "journalist", "tr": "gazeteci", "ex": "The journalist writes for a newspaper.", "cefr": "B1" },
+        { "id": "manager", "en": "manager", "tr": "yönetici, müdür", "ex": "The manager of the shop is very kind.", "cefr": "A2" },
+        { "id": "mechanic", "en": "mechanic", "tr": "tamirci", "emoji": "🧑‍🔧", "ex": "The mechanic is fixing our car.", "cefr": "B1" },
+        { "id": "meeting", "en": "meeting", "tr": "toplantı", "ex": "Dad has a meeting at ten o'clock.", "cefr": "A1" },
+        { "id": "office", "en": "office", "tr": "ofis", "ex": "My aunt works in a big office.", "cefr": "A1" },
+        { "id": "photographer", "en": "photographer", "tr": "fotoğrafçı", "ex": "The photographer took a picture of our class.", "cefr": "A2" },
+        { "id": "pilot", "en": "pilot", "tr": "pilot", "emoji": "🧑‍✈️", "ex": "The pilot flies the plane.", "cefr": "A2" },
+        { "id": "police-officer", "en": "police officer", "tr": "polis memuru", "emoji": "👮", "ex": "The police officer helped us find the way.", "cefr": "A2" },
+        { "id": "singer", "en": "singer", "tr": "şarkıcı", "ex": "She is a famous singer.", "cefr": "A1" }
       ]
     },
     {
       "id": "flyers-nature", "title": "Flyers · Nature", "titleTr": "Doğa", "source": "yle-flyers",
       "words": [
-        { "id": "air", "en": "air", "tr": "hava (soluduğumuz)", "ex": "Fresh air is good for you." },
-        { "id": "cave", "en": "cave", "tr": "mağara", "ex": "Bats live in this cave." },
-        { "id": "hill", "en": "hill", "tr": "tepe", "ex": "We ran up the hill." },
-        { "id": "land", "en": "land", "tr": "kara, toprak", "ex": "Frogs live in water and on land." },
-        { "id": "ocean", "en": "ocean", "tr": "okyanus", "emoji": "🌊", "ex": "Whales live in the ocean." },
-        { "id": "pond", "en": "pond", "tr": "gölet", "ex": "There are ducks on the pond." },
-        { "id": "stone", "en": "stone", "tr": "taş", "ex": "I found a smooth stone by the river." },
-        { "id": "stream", "en": "stream", "tr": "dere", "ex": "We crossed the stream on stones." },
-        { "id": "view", "en": "view", "tr": "manzara", "ex": "What a beautiful view!" },
+        { "id": "air", "en": "air", "tr": "hava (soluduğumuz)", "ex": "Fresh air is good for you.", "cefr": "A2" },
+        { "id": "cave", "en": "cave", "tr": "mağara", "ex": "Bats live in this cave.", "cefr": "B1" },
+        { "id": "hill", "en": "hill", "tr": "tepe", "ex": "We ran up the hill.", "cefr": "A1" },
+        { "id": "land", "en": "land", "tr": "kara, toprak", "ex": "Frogs live in water and on land.", "cefr": "A2" },
+        { "id": "ocean", "en": "ocean", "tr": "okyanus", "emoji": "🌊", "ex": "Whales live in the ocean.", "cefr": "B1" },
+        { "id": "pond", "en": "pond", "tr": "gölet", "ex": "There are ducks on the pond.", "cefr": "B1" },
+        { "id": "stone", "en": "stone", "tr": "taş", "ex": "I found a smooth stone by the river.", "cefr": "A1" },
+        { "id": "stream", "en": "stream", "tr": "dere", "ex": "We crossed the stream on stones.", "cefr": "B1" },
+        { "id": "view", "en": "view", "tr": "manzara", "ex": "What a beautiful view!", "cefr": "A2" },
         { "id": "environment", "en": "environment", "tr": "çevre", "ex": "We must look after the environment." },
-        { "id": "fog", "en": "fog", "tr": "sis", "emoji": "🌫️", "ex": "I can't see the road in the fog." },
-        { "id": "foggy", "en": "foggy", "tr": "sisli", "flux": false, "ex": "It's foggy this morning." },
-        { "id": "storm", "en": "storm", "tr": "fırtına", "emoji": "⛈️", "ex": "We stayed inside during the storm." }
+        { "id": "fog", "en": "fog", "tr": "sis", "emoji": "🌫️", "ex": "I can't see the road in the fog.", "cefr": "A2" },
+        { "id": "foggy", "en": "foggy", "tr": "sisli", "flux": false, "ex": "It's foggy this morning.", "cefr": "A1" },
+        { "id": "storm", "en": "storm", "tr": "fırtına", "emoji": "⛈️", "ex": "We stayed inside during the storm.", "cefr": "A2" }
       ]
     },
     {
       "id": "flyers-space", "title": "Flyers · Space", "titleTr": "Uzay", "source": "yle-flyers",
       "words": [
-        { "id": "earth", "en": "Earth", "tr": "Dünya (gezegen)", "emoji": "🌏", "ex": "The Earth goes around the Sun." },
-        { "id": "planet", "en": "planet", "tr": "gezegen", "emoji": "🪐", "ex": "Mars is a red planet." },
-        { "id": "space", "en": "space", "tr": "uzay", "ex": "Astronauts live in space." },
+        { "id": "earth", "en": "Earth", "tr": "Dünya (gezegen)", "emoji": "🌏", "ex": "The Earth goes around the Sun.", "cefr": "A2" },
+        { "id": "planet", "en": "planet", "tr": "gezegen", "emoji": "🪐", "ex": "Mars is a red planet.", "cefr": "A2" },
+        { "id": "space", "en": "space", "tr": "uzay", "ex": "Astronauts live in space.", "cefr": "A2" },
         { "id": "rocket", "en": "rocket", "tr": "roket", "emoji": "🚀", "ex": "The rocket is flying to the moon." },
-        { "id": "spaceship", "en": "spaceship", "tr": "uzay gemisi", "emoji": "🛸", "ex": "The aliens came in a spaceship." },
-        { "id": "astronaut", "en": "astronaut", "tr": "astronot", "emoji": "🧑‍🚀", "ex": "An astronaut walked on the moon." }
+        { "id": "spaceship", "en": "spaceship", "tr": "uzay gemisi", "emoji": "🛸", "ex": "The aliens came in a spaceship.", "cefr": "A2" },
+        { "id": "astronaut", "en": "astronaut", "tr": "astronot", "emoji": "🧑‍🚀", "ex": "An astronaut walked on the moon.", "cefr": "A2" }
       ]
     }
   ]

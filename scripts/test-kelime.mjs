@@ -41,6 +41,7 @@ for (const g of bank.groups || []) {
     if (w.ex && !new RegExp("\\b" + w.en.split(" ")[0].replace(/[-']/g, ".") , "i").test(w.ex)) err(ww, "ex kelimeyi içermeli");
     if (w.emoji != null && (typeof w.emoji !== "string" || w.emoji.length > 8)) err(ww, "emoji tek bir emoji olmalı");
     if (w.flux != null && typeof w.flux !== "boolean") err(ww, "flux true/false olmalı");
+    if (w.cefr != null && !["A1", "A2", "B1"].includes(w.cefr)) err(ww, "cefr yalnız A1, A2 ya da B1 olabilir (seviyesi yoksa alan yazılmaz; scripts/cefr-ekle.py)");
   }
 }
 for (const [id, p] of Object.entries(images)) {
@@ -130,7 +131,9 @@ ok(K.addDays("2026-03-28", 7) === "2026-04-04", "addDays ay geçişi");
   let s = K.record(d, "tent", true, "2026-12-11");
   ok(s.box === 1 && s.due === "2026-12-12", "ilk doğru: 1. yörünge, yarın");
   s = K.record(d, "tent", true, "2026-12-12"); ok(s.box === 2 && s.due === "2026-12-14", "2. yörünge, 2 gün sonra");
+  ok(s.ilk === "2026-12-11" && !s.ogr, "ilk karşılaşma günü yazılır, henüz öğrenilmedi");
   K.record(d, "tent", true, "2026-12-14"); K.record(d, "tent", true, "2026-12-18");
+  ok(d.words.tent.ogr === "2026-12-18" && d.words.tent.ilk === "2026-12-11", "4. yörüngeye çıktığı gün öğrenildi sayılır");
   s = K.record(d, "tent", true, "2026-12-25"); ok(s.box === 5 && s.due === "2027-01-08", "5. yörünge, 14 gün sonra");
   s = K.record(d, "tent", true, "2027-01-08"); ok(s.box === 5, "5'in üstü yok");
   s = K.record(d, "tent", false, "2027-01-08"); ok(s.box === 1 && s.due === "2027-01-09" && K.isHard(s), "yanlış: rampaya döner, yarın, zorlandıkların");

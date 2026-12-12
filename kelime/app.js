@@ -10,7 +10,7 @@
 
   /* ---------------- kayıt ---------------- */
   var data = G.store.get("gulce.kelime", null) || {};
-  if (!data.words) data.words = {};                        // id: {box, due, seen, right, wrong, last}
+  if (!data.words) data.words = {};                        // id: {box, due, seen, right, wrong, last, ilk, ogr}
   if (!Array.isArray(data.sessions)) data.sessions = [];   // {date, total, correct, secs, up}
   function save() { G.store.set("gulce.kelime", data); }
 
@@ -147,7 +147,7 @@
     var bl = $("bookList"); bl.innerHTML = "";
     lib.groups.forEach(function (g) {
       var ws = lib.words.filter(function (w) { return w.group === g.id; });
-      var learned = ws.filter(function (w) { var s = data.words[w.id]; return s && s.box >= 4; }).length;
+      var learned = ws.filter(function (w) { var s = data.words[w.id]; return s && s.box >= K.LEARNED_BOX; }).length;
       var d = el("details", "group"), sm = el("summary");
       var left = el("span", null, g.titleTr + " ");
       left.appendChild(el("small", null, lessonText(g)));
