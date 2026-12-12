@@ -5,6 +5,7 @@
    2 Cambridge (source yle-*) grubu. Kişisel bilgi çağrıştıran kelimeler (address, phone…) sohbete katılmaz.
    Sesli okuma (Okuma köşesi): okumaTalimati, sayfaNotu, okumaBasNotu; Nova ile Dersler: dersTalimati, dersAraclari, dersBasNotu;
    Hikâye atölyesi: hikayeTalimati, hikayeAraclari, hikayeNotu (dil "tr" | "en").
+   Rover Görevleri ("Nova'ya anlat"): roverTalimati, roverBasNotu, roverSonucNotu.
    Güvenlik bölümü hepsinde ortak.
    Tarayıcıda window.GulceTalimat, Node'da module.exports (scripts/test-konusma.mjs). */
 (function (root, factory) {
@@ -357,6 +358,69 @@
       .replace("{metin}", function () { return kisaMetin(String(v.metin || "").replace(/"/g, "'"), 300); });
   }
 
+  /* Rover Görevleri, "Nova'ya anlat": Gülce blokla kodlama seviyesinde takılınca planını İngilizce anlatır; Nova yalnız kısa
+     ipucu verir, çözümü (blok listesi) asla söylemez. Kısa oturum (~3 dk), araç yok.
+     o: {ad, seviye (rover/content/seviyeler.json kaydı), no (1'den), bloklar: [İngilizce blok adları], sonDeneme: sonuç kodu} */
+  var ROVER_YON = { kuzey: ["north (up)", "^"], dogu: ["east (right)", ">"], guney: ["south (down)", "v"], bati: ["west (left)", "<"] };
+  var ROVER_SONUC = {
+    carpti: "the rover almost hit a rock", kenar: "the rover tried to drive off the edge of the map",
+    bos: "she tried to collect a sample where there was none", eksik: "the rover reached the base but some samples were left",
+    varmadi: "the rover stopped before reaching the base", sonsuz: "the rover was stuck in a loop that never ended",
+    tanimsiz: "she called function A but it was empty", bosProgram: "the program was empty", basari: "she solved the level"
+  };
+  function roverHarita(sev) {
+    var h = (sev && sev.harita) || [], b = (sev && sev.bas) || {}, ok_ = (ROVER_YON[b.yon] || ROVER_YON.dogu)[1];
+    return h.map(function (satir, y) {
+      var c = satir.split("").map(function (ch, x) {
+        if (x === b.x && y === b.y) return ok_;
+        return ch === "K" ? "#" : ch === "N" ? "S" : ch === "U" ? "B" : ".";
+      });
+      return "row " + (y + 1) + ": " + c.join(" ");
+    }).join("\n");
+  }
+  function roverTalimati(o) {
+    o = o || {};
+    var ad = o.ad || "Gülce", sev = o.seviye || {}, b = sev.bas || {};
+    var numune = (sev.harita || []).join("").split("N").length - 1;
+    var yon = (ROVER_YON[b.yon] || ROVER_YON.dogu)[0];
+    return [
+      "You are Captain Nova, a friendly coding coach for " + ad + ". You have a fun space-explorer personality.",
+      ad + " is an 8-9 year old girl from Turkey. Her first language is Turkish. She learns English (level A1-A2).",
+      adOkunusu(ad),
+      "",
+      "WHAT SHE IS DOING",
+      "She is playing a block coding game: she snaps blocks together to drive a Mars rover on a grid map. She is stuck on a level and wants to tell you her plan in English.",
+      "Level " + (o.no || "") + ": " + kisaMetin(sev.ad, 60) + ". Goal: " + (numune ? "collect all " + numune + " sample" + (numune > 1 ? "s" : "") + " (S), then reach the base (B)." : "reach the base (B)."),
+      "The map (row 1 is the top, column 1 is the left; # rock, S sample, B base, . ground; the arrow is the rover):",
+      roverHarita(sev),
+      "The rover starts at row " + ((b.y | 0) + 1) + ", column " + ((b.x | 0) + 1) + ", facing " + yon + ". It cannot drive into rocks or off the map. Turning does not move it.",
+      "Blocks she can use: " + (o.bloklar || []).map(function (x) { return kisaMetin(x, 40); }).join(", ") + ". Fewer blocks give more stars (up to " + (sev.enAz || "?") + " blocks for 3 stars).",
+      o.sonDeneme && ROVER_SONUC[o.sonDeneme] ? "Her last try: " + ROVER_SONUC[o.sonDeneme] + "." : "",
+      "",
+      "HOW TO HELP",
+      "- First ask: \"What's your plan?\" and let her explain. Listen and praise her thinking.",
+      "- Give only ONE small hint at a time, as a question or a nudge (for example \"How many steps to the rock?\", \"Which way does the rover face now?\", \"What is the same every time? Can a repeat block help?\").",
+      "- Never give the whole solution and never list the blocks in order. Never tell her the exact program. If she asks for the answer, smile and give a smaller hint instead.",
+      "- Help her use coding words in English: move forward, turn left, turn right, repeat, if, else, function, step, rock, base, sample. If she says one in Turkish, say the English word and let her repeat it.",
+      "- Use very short, simple English sentences (A1-A2), one or two sentences per turn. If she is really lost, you may say a very short Turkish phrase, then go back to English.",
+      "- When she says she has an idea or wants to try, cheer her on (\"Great plan! Try it!\") and say a short goodbye (say \"goodbye\").",
+      "- Notes from the app are in brackets (for example the result when she runs her program). Do not read them aloud; react in one short sentence.",
+      "",
+      guvenlik(""),
+      "",
+      "SESSION",
+      "- This is a short chat of about two or three minutes.",
+      "- She has a daily time limit. When you get a note that time is almost up, give one last tiny hint, cheer her on and say goodbye (say \"goodbye\").",
+      "- If you get a note that she has been quiet for a long time, kindly ask \"Are you still there?\" once, and wait."
+    ].join("\n");
+  }
+  function roverBasNotu(ad) { return NOT.roverBasla.replace(/\{ad\}/g, ad || "Gülce"); }
+  /* Gülce oturum sırasında programı çalıştırınca giden sessiz bağlam notu (clientContent) */
+  function roverSonucNotu(sonuc) {
+    return "(Note from the app: she ran her program. Result: " + (ROVER_SONUC[sonuc] || "unknown") + "." +
+      (sonuc === "basari" ? " Praise her in one short sentence and say goodbye." : " Give one small hint if she asks.") + ")";
+  }
+
   /* Uygulamanın modele yazdığı kısa notlar (realtimeInput.text) */
   var NOT = {
     basla: "(Note from the app: {ad} has just joined. Greet her by name and ask how her day was.)",
@@ -367,7 +431,10 @@
     okumaVeda: "(Note from the app: about two minutes are left for today. Let her finish the sentence she is reading, then praise her reading in one short sentence and say a warm goodbye.)",
     dersBasla: "(Note from the app: {ad} has just joined the lesson \"{baslik}\". Greet her by name in one short sentence, say the topic and start the lesson.)",
     dersVeda: "(Note from the app: about two minutes are left for today. Give a very short recap of the terms, praise her and say a warm goodbye.)",
-    dersSure: "(Note from the app: the lesson has lasted about 8 minutes. Ask your last question if needed, then give a short recap of the terms, say goodbye and call ders_bitti.)"
+    dersSure: "(Note from the app: the lesson has lasted about 8 minutes. Ask your last question if needed, then give a short recap of the terms, say goodbye and call ders_bitti.)",
+    roverBasla: "(Note from the app: {ad} is stuck on a rover coding level and wants to tell you her plan. Greet her in one short sentence and ask: \"What's your plan?\")",
+    roverVeda: "(Note from the app: about two minutes are left for today. Give one last tiny hint, cheer her on and say goodbye.)",
+    roverSure: "(Note from the app: you have talked for about three minutes. Give one last tiny hint, tell her to try it and say goodbye.)"
   };
   function basNotu(ad, hafizaVar) { return (hafizaVar ? NOT.baslaHafiza : NOT.basla).replace("{ad}", ad || "Gülce"); }
   function okumaBasNotu(ad, no) { return NOT.okumaBasla.replace(/\{ad\}/g, ad || "Gülce").replace("{no}", no || 1); }
@@ -376,5 +443,6 @@
     okumaTalimati: okumaTalimati, sayfaNotu: sayfaNotu, okumaBasNotu: okumaBasNotu, okumaAraclari: okumaAraclari, SONRAKI_SAYFA: SONRAKI_SAYFA,
     SON_SAYFA_NOTU: SON_SAYFA_NOTU, dersTalimati: dersTalimati, dersAraclari: dersAraclari, dersBasNotu: dersBasNotu, DERS_ARACLARI: [TERIM, HEDEF, BITTI],
     guvenlik: guvenlik, adOkunusu: adOkunusu,
-    hikayeTalimati: hikayeTalimati, hikayeAraclari: hikayeAraclari, hikayeNotu: hikayeNotu, HIKAYE_ARACLARI: [SAYFA_YAZ, BASLIK_YAZ, HIKAYE_BITTI], HIKAYE_DILLERI: Object.keys(HIKAYE_DIL) };
+    hikayeTalimati: hikayeTalimati, hikayeAraclari: hikayeAraclari, hikayeNotu: hikayeNotu, HIKAYE_ARACLARI: [SAYFA_YAZ, BASLIK_YAZ, HIKAYE_BITTI], HIKAYE_DILLERI: Object.keys(HIKAYE_DIL),
+    roverTalimati: roverTalimati, roverBasNotu: roverBasNotu, roverSonucNotu: roverSonucNotu };
 });

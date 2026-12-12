@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "homeOrder": ["konusma", "dersler", "kelime", "okuma", "bilsem", "ses", "ingilizce", "carpim", "bolme", "hikaye"],
+  "homeOrder": ["konusma", "dersler", "kelime", "okuma", "bilsem", "rover", "ses", "ingilizce", "carpim", "bolme", "hikaye"],
   "subjects": [
     {
       "id": "matematik",
@@ -44,6 +44,23 @@
           "image": null,
           "progressKey": "gulce.bilsem",
           "daily": false
+        }
+      ]
+    },
+    {
+      "id": "kodlama",
+      "title": "Kodlama",
+      "modules": [
+        {
+          "id": "rover",
+          "href": "rover/",
+          "title": "Rover Görevleri",
+          "text": "Blokla kodla: Mars aracını labirentte yürüt, numune topla. Döngü, koşul, fonksiyon.",
+          "glyph": "🤖",
+          "color": "coral",
+          "image": "img/moduller/rover.svg",
+          "progressKey": "gulce.rover",
+          "daily": true
         }
       ]
     },

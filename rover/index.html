@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0F24">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Rover Görevleri</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/bulut-ayar.js"></script>
+<script src="../shared/bulut.js"></script>
+<script src="../shared/gulce.js"></script>
+<script src="../shared/nova.js"></script>
+<script src="../konusma/canli.js"></script>
+<script src="../konusma/talimat.js"></script>
+<script src="../konusma/oturum.js"></script>
+<script src="lib/blockly/blockly_compressed.js"></script>
+<script src="lib/blockly/msg/tr.js"></script>
+<script src="logic.js"></script>
+<script src="bloklar.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="home" id="homeLink" href="../" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.2V20h4.9v-5.6h3V20h4.9v-9.8L12 5.2z" fill="currentColor"/></svg><span>Ana sayfa</span></a>
+  <h1 id="title">Rover Görevleri</h1>
+  <span class="badge" id="todayBadge">Bugün görev yok</span>
+</header>
+
+<!-- SEVİYE LİSTESİ (kayabilir) -->
+<section id="liste" class="screen on">
+  <div class="ozet panel">
+    <div class="oz-rover" aria-hidden="true"><img src="../img/moduller/rover.svg" alt=""></div>
+    <div class="oz-yazi">
+      <b id="ozBaslik">Mars'ta keşif seni bekliyor</b>
+      <span id="ozAlt" class="muted"></span>
+    </div>
+    <button class="key primary" id="devamBtn" type="button">Başla</button>
+  </div>
+  <div id="kademeler"></div>
+  <p class="muted small not">Blokları sürükle, rover'ı üsse götür. Az blokla çözersen 3 yıldız! Blokların altındaki küçük yazılar kodlamanın İngilizce adları.</p>
+</section>
+
+<!-- OYUN EKRANI (kaydırmadan sığar) -->
+<section id="oyun" class="screen fit" aria-label="Seviye">
+  <div class="otop">
+    <button class="key small" id="geriBtn" type="button">‹ Seviyeler</button>
+    <div class="obaslik"><b id="oAd"></b> <span class="chip" id="oKademe"></span></div>
+    <span class="sayac" id="sayac" title="Kullandığın blok sayısı"></span>
+  </div>
+  <div class="ogovde">
+    <div class="sahne panel">
+      <p class="hedef" id="oHedef"></p>
+      <div class="harita" id="harita" role="img" aria-label="Mars haritası"></div>
+      <p class="mesaj" id="mesaj" role="status" aria-live="polite"></p>
+      <div class="nova-bar" id="novaBar" data-durum="" hidden>
+        <span class="nova-yuz" aria-hidden="true">🚀</span>
+        <span class="nova-yazi"><b id="novaDurum">Nova geliyor…</b><span id="novaSoz" lang="en"></span></span>
+        <span class="nova-kalan" id="novaKalan" title="Bugün kalan Nova süresi"></span>
+        <button class="key small" id="novaBitir" type="button">Bitir</button>
+      </div>
+      <div class="kontrol">
+        <button class="key primary calistir" id="calistirBtn" type="button"><span aria-hidden="true">▶</span> Çalıştır</button>
+        <button class="key" id="bastanBtn" type="button"><span aria-hidden="true">↺</span> Baştan</button>
+        <button class="key" id="hizBtn" type="button" aria-label="Hız"></button>
+        <button class="key nova-dugme" id="novaBtn" type="button"><span aria-hidden="true">🧑‍🚀</span> Nova'ya anlat</button>
+      </div>
+    </div>
+    <div class="kod panel"><div id="blokAlan" class="blok-alan"></div></div>
+  </div>
+</section>
+
+<!-- KUTLAMA -->
+<div class="party" id="party" hidden>
+  <div class="burst" id="burst" aria-hidden="true"></div>
+  <div class="panel partycard" role="dialog" aria-labelledby="partyTitle">
+    <div class="yildizlar" id="partyYildiz" aria-hidden="true"></div>
+    <div class="big" id="partyTitle">Görev tamam!</div>
+    <div class="muted" id="partySub"></div>
+    <div class="partynot" id="partyNot" hidden></div>
+    <div class="partybtns">
+      <button class="key" id="tekrarBtn" type="button">Yeniden dene</button>
+      <button class="key primary" id="sonrakiBtn" type="button">Sonraki seviye ›</button>
+    </div>
+  </div>
+</div>
+
+<div class="loading" id="loading">Yükleniyor…</div>
+<script src="app.js"></script>
+</body>
+</html>
