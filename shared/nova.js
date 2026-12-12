@@ -1,4 +1,4 @@
-/* Kaptan Nova sohbet analizleri: Captain Nova Konuşma Atölyesi yazar, veli ekranı ve Kelime Kâşifi okur.
+/* Captain Nova sohbet analizleri: Captain Nova Konuşma Atölyesi yazar, veli ekranı ve Kelime Kâşifi okur.
    Kayıt Gulce.store "gulce.nova" (bulut eşitlemesi kapsar; veli cihazında ".veli" ekiyle ayrı ve yerel):
      { oturumlar: [{date, time, secs, ozet, zorlandigi[], hatalar[{soyledigi, dogrusu, aciklama}], iyiKullandigi[],
                     sonrakiSohbet[], seviye, tekrar[en],

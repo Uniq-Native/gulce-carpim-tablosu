@@ -1,11 +1,11 @@
-/* Okuma köşesi: Global Storybooks English hikâyeleri (resim, İngilizce metin; Gülce sesli okur, Kaptan Nova dinler).
+/* Okuma köşesi: Global Storybooks English hikâyeleri (resim, İngilizce metin; Gülce sesli okur, Captain Nova dinler).
    İçerik: content/hikayeler.json (scripts/okuma-indir.py üretir), resimler content/<id>/NN.webp. Kayıtlı ses yok.
    İlerleme: Gulce.store "gulce.okuma" → { sessions: [{date, time, story, title, level, pages, secs}],
    stories: { <id>: { reads, last, page } }, trAcik, trNova }. Bir hikâyeyi "Bitti" ile bitirmek bir oturumdur.
    Nova ile sesli okuma hikâye kartına dokununca kendiliğinden başlar (ses ve mikrofon bu dokunuşun içinde açılır;
    düğme yok). Hikâyeden çıkınca, rafa dönünce ya da sekme gizlenince oturum kapanır, süre sayımı durur. Nova gelemezse
    (girişsiz, günlük süre dolmuş, mikrofon izni yok, internet yok) sayfalar yine okunur; kısa bir not nedenini söyler.
-   Gülce sayfayı kendi sesiyle okur, Kaptan Nova (Gemini Live; Captain Nova Konuşma Atölyesi'nin oturum motoru
+   Gülce sayfayı kendi sesiyle okur, Captain Nova (Gemini Live; Captain Nova Konuşma Atölyesi'nin oturum motoru
    konusma/oturum.js) dinler, takıldığı kelimeyi söyler, sayfa sonunda kısa över. Talimat konusma/talimat.js okumaTalimati;
    sayfa değişince yeni metin modele bağlam notu olarak gider (clientContent). Sayfa doğru okununca Nova kısa över ve
    sonraki_sayfa aracını çağırır (Gemini Live function calling); sözü bitince sayfa kendiliğinden geçer (aracCagrisi).
@@ -118,8 +118,8 @@
     bank.stories.forEach(function (s) { var li = el("li"); li.appendChild(creditBlock(s, true)); cl.appendChild(li); });
     var total = bank.stories.length, readAll = bank.stories.filter(function (s) { return readsOf(s.id) > 0; }).length;
     $("heroSub").textContent = readAll
-      ? total + " hikâyeden " + readAll + " tanesini okudun. Sen sesli oku, Kaptan Nova dinlesin."
-      : "İngilizce resimli hikâyeler. Sen sesli oku, Kaptan Nova dinlesin.";
+      ? total + " hikâyeden " + readAll + " tanesini okudun. Sen sesli oku, Captain Nova dinlesin."
+      : "İngilizce resimli hikâyeler. Sen sesli oku, Captain Nova dinlesin.";
     $("heroLine").textContent = G.KID + ", bugün hangi hikâyeyi okuyacaksın?";
     badge();
   }
@@ -254,7 +254,7 @@
     }
   }) : null;
   var NOVA_YAZI = { izin: "Nova geliyor… Tarayıcı mikrofonu sorarsa Allow (İzin ver) de.", baglaniyor: "Nova geliyor…",
-    dinliyorum: "Oku, Kaptan Nova dinliyor", konusuyor: "Kaptan Nova konuşuyor", yeniden: "Bağlantı tazeleniyor…" };
+    dinliyorum: "Oku, Captain Nova dinliyor", konusuyor: "Captain Nova konuşuyor", yeniden: "Bağlantı tazeleniyor…" };
 
   /* Nova sayfanın doğru okunduğuna karar verip sonraki_sayfa'yı çağırdı: kısa övgüsü bitince sayfa kendiliğinden geçer.
      Çift tetikleme koruması: sayfa başına tek bekleyen geçiş; Gülce bu arada elle geçerse (sayfaDegisti) bekleyen silinir.
@@ -291,12 +291,12 @@
   var izinKapali = false, KENDIN = "Hikâyeyi şimdilik kendin okuyabilirsin.";
   var SURE_DOLDU = "Bugünlük Nova süren doldu. Hikâyeyi kendin oku, yarın yine birlikte okuruz!";
   function novaEngeli() {
-    if (!K) return "Bu tarayıcıda Kaptan Nova gelemiyor. " + KENDIN;
-    if (!K.girisVar()) return B && B.enabled ? "Kaptan Nova'nın gelmesi için ana sayfada şifreyle giriş yapılmalı. " + KENDIN
-      : "Kaptan Nova bu cihazda kapalı (Gülce Hub girişi gerekir). " + KENDIN;
+    if (!K) return "Bu tarayıcıda Captain Nova gelemiyor. " + KENDIN;
+    if (!K.girisVar()) return B && B.enabled ? "Captain Nova'nın gelmesi için ana sayfada şifreyle giriş yapılmalı. " + KENDIN
+      : "Captain Nova bu cihazda kapalı (Gülce Hub girişi gerekir). " + KENDIN;
     if (K.kalan() === 0) return SURE_DOLDU;
-    if (navigator.onLine === false) return "İnternet yok, Kaptan Nova bu sefer gelemedi. " + KENDIN;
-    if (izinKapali) return "Mikrofon izni kapalı, Kaptan Nova seni duyamıyor. " + KENDIN +
+    if (navigator.onLine === false) return "İnternet yok, Captain Nova bu sefer gelemedi. " + KENDIN;
+    if (izinKapali) return "Mikrofon izni kapalı, Captain Nova seni duyamıyor. " + KENDIN +
       " (İzin için: adres çubuğundaki simge → Site settings → Microphone → Allow)";
     return "";
   }
@@ -384,7 +384,7 @@
     });
     var oran = toplam ? Math.round((okunan / toplam) * 100) / 100 : null;
     var mesaj = secs < 5 ? "" : neden === "sure" ? SURE_DOLDU
-      : neden === "sessiz" ? "Kaptan Nova sesini duyamayınca ayrıldı. Rafa dönüp hikâyeyi yeniden açınca yine gelir."
+      : neden === "sessiz" ? "Captain Nova sesini duyamayınca ayrıldı. Rafa dönüp hikâyeyi yeniden açınca yine gelir."
       : neden === "koptu" ? "Bağlantı koptu. " + KENDIN + " Rafa dönüp hikâyeyi yeniden açınca Nova yine gelir."
       : "Harika okudun, " + G.KID + "!" + (toplam ? " " + okunan + " kelimeyi okudun." : "");
     if (mesaj) novaNot(mesaj, neden === "koptu" ? "err" : "ok");
@@ -393,7 +393,7 @@
       K.analizGonder(s, meta, { tur: "okuma", hikaye: simdiki.story.title, sayfalar: sayfalar }).then(function (a) {
         var n = a ? (a.tekrarKelimeleri || []).length : 0;
         if (!n) return;
-        var t = "🚀 Kaptan Nova, Kelime Kâşifi'ne " + n + " tekrar kelimesi bıraktı.";
+        var t = "🚀 Captain Nova, Kelime Kâşifi'ne " + n + " tekrar kelimesi bıraktı.";
         if (!$("party").hidden) { $("partyNot").textContent = t; $("partyNot").hidden = false; }
         else if (story === simdiki.story) novaNot(t, "ok");
       });

@@ -8,7 +8,7 @@ Kaynaklar (hepsi herkese açık):
   - Seviye listeleri: .../stories/en/level<N>/
   - Resim lisansları: https://github.com/global-asp/gsn-imagebank (README tablosu)
 
-Kayıtlı sesler indirilmez: okuyucuda "Dinle" yok, sesli okumayı Kaptan Nova dinler (okuma/app.js).
+Kayıtlı sesler indirilmez: okuyucuda "Dinle" yok, sesli okumayı Captain Nova dinler (okuma/app.js).
 Bir hikâye yalnız metni ve resimleri CC BY (sürüm farketmez; NC/SA/ND yok) ise eklenir.
 Lisansı bulunamayan ya da CC BY dışında olan hikâye atlanır ve nedeni yazılır.
 
