@@ -29,7 +29,8 @@ ${title}
 <style>html,body{margin:0;padding:0;background:#12181D}*{-webkit-touch-callout:none}</style>
 <script src="../shared/bulut-ayar.js"></script>
 <script src="../shared/bulut.js"></script>
-<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){})});</script>
+<script src="../shared/guncelle.js"></script>
+<script>if(window.GulceGuncelle)GulceGuncelle("../sw.js");</script>
 </head>
 <body>
 `;
