@@ -147,6 +147,8 @@ ok(S.position(lib.byKey["p:harf-x"]) === "last" && S.position(lib.byKey["p:ship"
   s = S.record(data, "d:the", false, "2026-12-30");
   ok(s.box === 1 && s.due === "2026-12-31" && S.isHard(s), "yanlış: rampaya döner, ertesi gün, zorlandıklarında");
   ok(S.isDue(s, "2026-12-31") && !S.isDue(s, "2026-12-30"), "vakti gelince sorulur");
+  s = S.record(data, "d:the", true, "2026-12-30", true);
+  ok(s.box === 1 && s.due === "2026-12-31", "aynı setteki ikinci deneme yörünge atlatmaz");
 }
 
 // Günlük set: ilk gün

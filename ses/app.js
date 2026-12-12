@@ -148,7 +148,7 @@
     var x = cur.x;
     run.queue.shift();
     var before = S.boxOf(data, x.key);
-    var s = S.record(data, x.key, ok, G.today());
+    var s = S.record(data, x.key, ok, G.today(), !!run.again[x.key]);
     if (ok) { run.correct++; if (s.box > before && !run.again[x.key]) run.up++; }
     else {
       if (run.missed.indexOf(x.key) < 0) run.missed.push(x.key);

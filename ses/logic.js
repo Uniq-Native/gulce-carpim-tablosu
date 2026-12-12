@@ -77,10 +77,12 @@
   function isDue(s, today) { return !!s && s.box > 0 && (!s.due || s.due <= today); }
   function isHard(s) { return !!s && s.wrong > 0 && s.box <= 1 && s.seen > 0; }
 
-  function record(data, key, ok, today) {
+  /* retry: aynı setin sonundaki ikinci deneme; doğru olsa da yörünge atlamaz (rampada kalır, ertesi gün yine gelir) */
+  function record(data, key, ok, today, retry) {
     var s = state(data, key);
     s.seen++; s.last = today;
-    if (ok) { s.right++; s.box = Math.min(BOXES, (s.box || 0) + 1); s.due = addDays(today, INTERVAL[s.box]); }
+    if (ok && retry) { s.right++; s.box = 1; s.due = addDays(today, 1); }
+    else if (ok) { s.right++; s.box = Math.min(BOXES, (s.box || 0) + 1); s.due = addDays(today, INTERVAL[s.box]); }
     else { s.wrong++; s.box = 1; s.due = addDays(today, 1); }
     return s;
   }
@@ -187,13 +189,10 @@
   function hearOptions(lib, item, n, rnd) {
     n = n || 4; rnd = rnd || Math.random;
     var answer = item.g[item.f];
-    var pool = lib.steps[item.step].opts.slice();
-    for (var i = item.step - 1; i >= 0 && pool.length < n + 3; i--) pool = pool.concat(lib.steps[i].opts);
     var seen = {}, cand = [];
-    pool.forEach(function (o) {
-      if (seen[o] || clash(answer, o) || clash(o, answer)) return;
-      seen[o] = 1; cand.push(o);
-    });
+    var add = function (o) { if (!seen[o] && !clash(answer, o) && !clash(o, answer)) { seen[o] = 1; cand.push(o); } };
+    lib.steps[item.step].opts.forEach(add);
+    for (var i = item.step - 1; i >= 0 && cand.length < n - 1; i--) lib.steps[i].opts.forEach(add);   // basamakta yetmezse öncekilerden
     return shuffle([answer].concat(shuffle(cand, rnd).slice(0, n - 1)), rnd);
   }
   /* "Kelimeyi kur": kelimenin ses kartları + kelimede olmayan bir şaşırtma kartı, karışık (doğru sırada gelmez) */
