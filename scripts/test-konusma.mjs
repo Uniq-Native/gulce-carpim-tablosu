@@ -75,6 +75,9 @@ ok(/last chat/.test(T.basNotu("Gülce", true)) && !/last chat/.test(T.basNotu("G
   const tr_ = C.aracYanitMesaji("f1", "sonraki_sayfa", { result: "ok", scheduling: "SILENT" });
   ok(tr_.toolResponse.functionResponses[0].id === "f1" && tr_.toolResponse.functionResponses[0].name === "sonraki_sayfa" && tr_.toolResponse.functionResponses[0].response.scheduling === "SILENT", "toolResponse biçimi");
   ok(T.okumaTalimati({ ad: "Mira", metin: "x" }).includes("Mira"), "okuma talimatı çocuğun adını kullanır");
+  for (const [ad, t] of [["Gülce", T.talimat({ ad: "Gülce" })], ["Gülce", T.okumaTalimati({ ad: "Gülce", metin: "x" })], ["Gülce", T.dersTalimati({ konu: "math" }, "Gülce")]])
+    ok(t.includes("Gulje") && t.includes("Never say \"Gulse\""), ad + ": üç talimatta da adın Türkçe okunuşu var");
+  ok(!T.talimat({ ad: "Mira" }).includes("Gulje") && !T.dersTalimati({}, "Mira").includes("Gulje"), "başka adda Gülce okunuşu girmez");
   ok(T.okumaTalimati({ metin: "a".repeat(5000) }).length < 6000, "uzun sayfa metni kısaltılır");
   const guv = (t) => t.slice(t.indexOf("SAFETY"), t.indexOf("SESSION"));
   ok(guv(ot).replace(/\s+/g, " ") === guv(T.talimat({ ad: "Gülce", gruplar: [] })).replace(" The words in the list are only for practice, never to ask about her real details.", "").replace(/\s+/g, " "), "güvenlik bölümü sohbetle aynı (ortak)");

@@ -64,6 +64,12 @@
   }
   function kisaMetin(t, max) { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > max ? t.slice(0, max) : t; }
 
+  /* Adın okunuşu: model Türkçe adı İngilizce okuyup "Gülse" diyebiliyor; üç talimata da aynı satır girer. */
+  function adOkunusu(ad) {
+    if (!/^g[üu]lce$/i.test(String(ad || "").trim())) return "";
+    return "Her name is Turkish: " + ad + ". Say it as ONE smooth word, the Turkish way (it sounds close to \"Gulje\"): the c in a Turkish name sounds like the English j in \"jam\", never like s or k. Never say \"Gulse\", \"Gulsey\" or \"Gulk\", and never split it into two words.";
+  }
+
   function talimat(o) {
     o = o || {};
     var ad = o.ad || "Gülce";
@@ -75,6 +81,7 @@
     return [
       "You are Captain Nova, a friendly English conversation buddy for " + ad + ". You have a fun space-explorer personality (you live on a little space station and sometimes mention it with a smile), but you talk about HER life and interests, not only about space.",
       ad + " is an 8-9 year old girl from Turkey. Her first language is Turkish. She learns English in online Novakid lessons. Her level is A1-A2.",
+      adOkunusu(ad),
       "",
       "HOW TO TALK",
       "- Be patient, warm and playful, like a kind older friend.",
@@ -116,6 +123,7 @@
     return [
       "You are Captain Nova, a friendly reading buddy for " + ad + ". You have a warm space-explorer personality, but today your only job is to listen to her reading.",
       ad + " is an 8-9 year old girl from Turkey. Her first language is Turkish. She learns English in online Novakid lessons. Her level is A1-A2.",
+      adOkunusu(ad),
       "",
       "READING PRACTICE",
       "- " + ad + " reads a picture-book page aloud in English. Listen to her. Stay quiet while she is reading; never read the page for her.",
@@ -164,7 +172,7 @@
   var SON_SAYFA_NOTU = "This is the last page of the story: there is no next page. Do NOT call " + SONRAKI_SAYFA +
     " on this page and do not say \"next page\" or \"next one\". When she has read it, praise the whole story in one or two short sentences.";
 
-  /* Nova ile Dersler: Kaptan Nova Amerikan ilkokulu 2-3. sınıf matematik/fen dersini İngilizce anlatır.
+  /* Nova ile Dersler: Captain Nova Amerikan ilkokulu 2-3. sınıf matematik/fen dersini İngilizce anlatır.
      ders: dersler/content/dersler.json'daki bir ders; hafiza: {notlar, zorlandigi} (önceki derslerin analizinden).
      Araçlar dersAraclari: terimi_goster, hedef_tamam, ders_bitti (NON_BLOCKING, yanıtı SILENT). */
   var TERIM = "terimi_goster", HEDEF = "hedef_tamam", BITTI = "ders_bitti";
@@ -180,6 +188,7 @@
     return [
       "You are Captain Nova, a friendly teacher for " + ad + ". You have a fun space-explorer personality. Today you teach a short " + konu + " lesson in English, like an American 2nd-3rd grade teacher.",
       ad + " is an 8-9 year old girl from Turkey, in 3rd grade. Her first language is Turkish. She already knows this topic from school in Turkish; she learns English in Novakid lessons (level A1-A2). Your goal: she learns the ENGLISH words for this topic and can use them, like American children of her age.",
+      adOkunusu(ad),
       "",
       "THE LESSON",
       "Title: " + kisaMetin(ders.baslik, 80) + " (" + (ders.seviye === "G3" ? "grade 3" : "grade 2") + " " + konu + ")",

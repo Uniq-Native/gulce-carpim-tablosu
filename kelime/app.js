@@ -1,6 +1,6 @@
 /* Kelime Kâşifi: Novakid derslerindeki (ve Cambridge Movers/Flyers listelerindeki) kelimelerle resimli kelime testi.
    Kelimeler: content/kelimeler.json. Görseller: ../img/kelime/index.json (onaylı sembol setleri; görselsiz kelimede resim yok).
-   "Nova'dan tekrar": Kaptan Nova sohbet analizlerinin tekrar kelimeleri (Gulce.store "gulce.nova", shared/nova.js)
+   "Nova'dan tekrar": Captain Nova sohbet analizlerinin tekrar kelimeleri (Gulce.store "gulce.nova", shared/nova.js)
    dinamik grup olarak kitaplığa katılır (görselsiz; yazılı sorular). Yıldıza çıkanlar listeden düşer.
    "Nova ile Dersler": ders terimleri (source "nova-ders") yalnız ders bitince açılır (gulce.dersler, dersKilidi).
    İlerleme: Gulce.store "gulce.kelime" (+ isim soneki). */
@@ -174,7 +174,7 @@
   var YLE = { "yle-movers": "Cambridge A1 Movers", "yle-flyers": "Cambridge A2 Flyers" };
   function lessonText(g) {
     if (YLE[g.source]) return YLE[g.source];
-    if (g.source === "nova") return "Kaptan Nova ile sohbetlerden";
+    if (g.source === "nova") return "Captain Nova ile sohbetlerden";
     if (g.source === "nova-ders") return "Nova ile Dersler";
     if (g.lesson) { var p = g.lesson.split("-"); return +p[2] + " " + AY[+p[1] - 1] + " dersi"; }
     if (g.period) { var q = g.period.split("-"); return AY[+q[1] - 1] + " dersleri"; }

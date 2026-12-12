@@ -8,7 +8,7 @@
    Okuma köşesinde hikâye açılınca başlayan Nova ile sesli okuma aynı konusma/ dosyalarını (canli.js, talimat.js, oturum.js, ses-worklet.js) kullanır.
    Nova ile Dersler (dersler/) aynı oturum motorunu kullanır; Kelime Kâşifi ve veli ekranı dersler/logic.js'i de yükler.
    Ana sayfanın "Günün bilgisi" kutusu content/bilgi.json ve shared/bilgi.js ile çalışır (eski content/uzay.json artık okunmuyor). */
-var VERSION = "gulce-v33";
+var VERSION = "gulce-v34";
 var SHELL = [
   "./", "index.html", "modules.json", "content/bilgi.json", "shared/bilgi.js", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css", "shared/bulut.js", "shared/bulut-ayar.js", "shared/guncelle.js", "shared/nova.js",
   "icons/icon-192.png", "icons/icon-512.png",

@@ -1,4 +1,4 @@
-/* Kaptan Nova canlı oturum motoru: Captain Nova Konuşma Atölyesi (konusma/app.js) ve Okuma köşesindeki "Nova ile sesli oku"
+/* Captain Nova canlı oturum motoru: Captain Nova Konuşma Atölyesi (konusma/app.js) ve Okuma köşesindeki "Nova ile sesli oku"
    (okuma/app.js) aynı kodu kullanır. Sayfaya özgü olan yalnız talimat, açılış notu ve görünümdür (ui geri çağrıları).
    - Token: konusma-worker (POST /token, Firebase ID token ile). API anahtarı sayfaya gelmez.
    - Protokol: canli.js (çıplak WebSocket), ses: ses-worklet.js (AudioWorklet).
@@ -130,8 +130,8 @@
           if (e && e.uyari) { hata(e.message); return; }
           if (e && e.status === 429) { hata(""); kalanAyarla(0); return; }
           if (e && e.status === 401) hata("Giriş süresi dolmuş olabilir. Ana sayfayı açıp tekrar dene.");
-          else if (e && e.status) hata("Kaptan Nova şu an açılamadı (" + e.status + "). Biraz sonra tekrar dene.");
-          else if (e && /baglanti/.test(e.message || "")) hata("Kaptan Nova'ya bağlanılamadı. Biraz sonra tekrar dene.");
+          else if (e && e.status) hata("Captain Nova şu an açılamadı (" + e.status + "). Biraz sonra tekrar dene.");
+          else if (e && /baglanti/.test(e.message || "")) hata("Captain Nova'ya bağlanılamadı. Biraz sonra tekrar dene.");
           else hata("İnternete bağlanıp tekrar dene.");
         });
     }

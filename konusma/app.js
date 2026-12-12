@@ -38,11 +38,11 @@
   /* ---------------- görünüm ---------------- */
   var kapsul = $("kapsul");
   var YAZI = {
-    hazir: ["Kaptan Nova seni bekliyor", "İngilizce sohbet: sen konuş, o dinlesin."],
+    hazir: ["Captain Nova seni bekliyor", "İngilizce sohbet: sen konuş, o dinlesin."],
     izin: ["Mikrofon açılıyor…", "Tarayıcı sorarsa Allow (İzin ver) düğmesine dokun."],
     baglaniyor: ["Atölyeye bağlanıyor…", "Birkaç saniye sürebilir."],
     dinliyorum: ["Dinliyorum, konuş!", "İngilizce cevap ver. Takılırsan ipucu iste: \"Can you help me?\""],
-    konusuyor: ["Kaptan Nova konuşuyor", "Sözünü kesebilirsin: konuşunca o susar."],
+    konusuyor: ["Captain Nova konuşuyor", "Sözünü kesebilirsin: konuşunca o susar."],
     yeniden: ["Bağlantı tazeleniyor…", "Bir saniye, kaldığınız yerden devam ediyor."]
   };
   function durum(d) {
@@ -93,7 +93,7 @@
     $("konularKutu").hidden = true;
     $("ipucu").hidden = true;
     $("durumYazi").textContent = "Bugünlük bu kadar!";
-    $("durumAlt").textContent = "Yarın Kaptan Nova ile yine konuşabilirsin.";
+    $("durumAlt").textContent = "Yarın Captain Nova ile yine konuşabilirsin.";
   }
 
   /* ---------------- konular ---------------- */
@@ -164,10 +164,10 @@
     if (secs >= 60) analizGonder(s, meta);
     if (secs >= 5) {
       var sure = neden === "sure";
-      $("partyTitle").textContent = neden === "koptu" ? "Bağlantı koptu" : sure ? "Bugünlük bu kadar, " + G.KID + "!" : neden === "sessiz" ? "Kaptan Nova bekledi" : "Harika, " + G.KID + "!";
+      $("partyTitle").textContent = neden === "koptu" ? "Bağlantı koptu" : sure ? "Bugünlük bu kadar, " + G.KID + "!" : neden === "sessiz" ? "Captain Nova bekledi" : "Harika, " + G.KID + "!";
       $("partySub").textContent = dk(secs) + " İngilizce konuştun." + (neden === "koptu" ? " İstersen yeniden başlayabilirsin."
         : sure ? " Bugünlük Nova ile konuşma süren doldu, yarın görüşürüz!"
-        : neden === "sessiz" ? " Sesini duyamayınca sohbeti kapattı. İstediğinde yeniden başlayabilirsin." : " Kaptan Nova seninle gurur duyuyor.");
+        : neden === "sessiz" ? " Sesini duyamayınca sohbeti kapattı. İstediğinde yeniden başlayabilirsin." : " Captain Nova seninle gurur duyuyor.");
       $("tekrarBtn").hidden = sure || kalanSn === 0;
       $("party").hidden = false;
     }
@@ -178,7 +178,7 @@
   function analizGonder(s, meta) {
     K.analizGonder(s, meta).then(function (a) {
       var n = a ? (a.tekrarKelimeleri || []).length : 0;
-      if (n) { $("partyNot").textContent = "🚀 Kaptan Nova, Kelime Kâşifi'ne " + n + " tekrar kelimesi bıraktı."; $("partyNot").hidden = false; }
+      if (n) { $("partyNot").textContent = "🚀 Captain Nova, Kelime Kâşifi'ne " + n + " tekrar kelimesi bıraktı."; $("partyNot").hidden = false; }
     });
   }
 

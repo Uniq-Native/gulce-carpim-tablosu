@@ -1,4 +1,4 @@
-// Kaptan Nova gerçek deneme (elle çalıştırılır, CI'da YOK): Gemini anahtarı yalnız ortam değişkeninde (GEMINI_API_KEY),
+// Captain Nova gerçek deneme (elle çalıştırılır, CI'da YOK): Gemini anahtarı yalnız ortam değişkeninde (GEMINI_API_KEY),
 // ekrana/dosyaya yazılmaz. Kullanım:
 //   node scripts/gercek-deneme-nova.mjs analiz   sahte bir dökümü Worker'ın analiz işleviyle (konusma-worker/src/analiz.js) çözümler
 //   node scripts/gercek-deneme-nova.mjs canli    konusma/canli.js + talimat.js ile Gemini Live'a bağlanır (Worker'daki token gövdesi),

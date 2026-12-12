@@ -48,7 +48,7 @@
     return a;
   }
 
-  /* Kaynak katmanı: 0 Novakid dersleri, 1 "Nova'dan tekrar" (Kaptan Nova sohbet analizinden, dinamik),
+  /* Kaynak katmanı: 0 Novakid dersleri, 1 "Nova'dan tekrar" (Captain Nova sohbet analizinden, dinamik),
      2 Cambridge A1 Movers, 3 Cambridge A2 Flyers.
      Novakid her zaman önce gelir; Nova'dan tekrar sonra (günlük sette ayrılmış yeri de var), Cambridge paketleri
      yalnız boş kalan yerleri doldurur. */

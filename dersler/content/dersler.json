@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "about": "Nova ile Dersler: Amerikan ilkokulu 2-3. sınıf matematik (Common Core) ve fen (NGSS) konuları, Kaptan Nova İngilizce anlatır. Her dersin terimleri Kelime Kâşifi'ne statik grup olarak girer (scripts/dersler-kelime.mjs), ders bitince açılır. Kaynaklar README'de.",
+  "about": "Nova ile Dersler: Amerikan ilkokulu 2-3. sınıf matematik (Common Core) ve fen (NGSS) konuları, Captain Nova İngilizce anlatır. Her dersin terimleri Kelime Kâşifi'ne statik grup olarak girer (scripts/dersler-kelime.mjs), ders bitince açılır. Kaynaklar README'de.",
   "lessons": [
     {
       "id": "place-value", "konu": "math", "baslik": "Place Value", "baslikTr": "Basamak değeri", "seviye": "G2", "emoji": "🔢", "standart": "2.NBT.A.1",

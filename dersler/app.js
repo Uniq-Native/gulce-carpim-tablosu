@@ -1,4 +1,4 @@
-/* Nova ile Dersler: Kaptan Nova (Gemini Live; Captain Nova Konuşma Atölyesi'nin oturum motoru konusma/oturum.js) Amerikan
+/* Nova ile Dersler: Captain Nova (Gemini Live; Captain Nova Konuşma Atölyesi'nin oturum motoru konusma/oturum.js) Amerikan
    ilkokulu 2-3. sınıf matematik ve fen konularını İngilizce anlatır; Gülce terimleri öğrenir, soruları cevaplar.
    - İçerik content/dersler.json (ders: konu, başlık, seviye, hedefler, terimler, örnekler). Saf mantık logic.js (GulceDersler).
    - Ders seçimi: Math / Science sekmeleri, ders kartları (biten derste yıldız), en az ders bitirilen konudan "Sıradaki ders".
@@ -76,7 +76,7 @@
     });
     var top = il.math.tamam + il.science.tamam;
     $("secimNot").textContent = top ? top + " ders bitirdin. Biten dersin terimleri Kelime Kâşifi'nde seni bekliyor."
-      : "Bir derse dokun, Kaptan Nova gelsin. Biten dersin terimleri Kelime Kâşifi'ne düşer.";
+      : "Bir derse dokun, Captain Nova gelsin. Biten dersin terimleri Kelime Kâşifi'ne düşer.";
     badge();
   }
   function sekme(k) { data.sekme = k; save(); renderSecim(); }
@@ -153,7 +153,7 @@
   $("cevapBtn").addEventListener("click", function () { cevapAcik = true; ornekGoster(); });
   $("ornekBtn").addEventListener("click", function () { ornekNo++; cevapAcik = false; ornekGoster(); });
 
-  /* ---------------- Kaptan Nova (konusma/oturum.js) ---------------- */
+  /* ---------------- Captain Nova (konusma/oturum.js) ---------------- */
   var novaTur = "", sureSaat = 0, bitisSaat = 0, bitis = null;
   var K = window.GulceKapsul ? window.GulceKapsul.olustur({
     worklet: "../konusma/ses-worklet.js",
@@ -193,7 +193,7 @@
     }
   }) : null;
   var NOVA_YAZI = { izin: "Nova geliyor… Tarayıcı mikrofonu sorarsa Allow (İzin ver) de.", baglaniyor: "Nova geliyor…",
-    dinliyorum: "Kaptan Nova dinliyor, cevap ver!", konusuyor: "Kaptan Nova konuşuyor", yeniden: "Bağlantı tazeleniyor…" };
+    dinliyorum: "Captain Nova dinliyor, cevap ver!", konusuyor: "Captain Nova konuşuyor", yeniden: "Bağlantı tazeleniyor…" };
 
   /* Araç çağrısı: etkisi ekrana, yanıt SILENT. ders_bitti: Nova'nın sözü bitince (tur sonu + ses sustu; gelmezse 10 sn)
      oturum kapanır ve kutlama açılır. */
@@ -219,12 +219,12 @@
   var izinKapali = false, KENDIN = "Terimlere dokunup dinleyebilir, örneklerle kendin çalışabilirsin.";
   var SURE_DOLDU = "Bugünlük Nova süren doldu. Terimlere ve örneklere kendin bakabilirsin, yarın Nova ile ders yaparız!";
   function novaEngeli() {
-    if (!K) return "Bu tarayıcıda Kaptan Nova gelemiyor. " + KENDIN;
-    if (!K.girisVar()) return B && B.enabled ? "Kaptan Nova'nın gelmesi için ana sayfada şifreyle giriş yapılmalı. " + KENDIN
-      : "Kaptan Nova bu cihazda kapalı (Gülce Hub girişi gerekir). " + KENDIN;
+    if (!K) return "Bu tarayıcıda Captain Nova gelemiyor. " + KENDIN;
+    if (!K.girisVar()) return B && B.enabled ? "Captain Nova'nın gelmesi için ana sayfada şifreyle giriş yapılmalı. " + KENDIN
+      : "Captain Nova bu cihazda kapalı (Gülce Hub girişi gerekir). " + KENDIN;
     if (K.kalan() === 0) return SURE_DOLDU;
-    if (navigator.onLine === false) return "İnternet yok, Kaptan Nova bu sefer gelemedi. " + KENDIN;
-    if (izinKapali) return "Mikrofon izni kapalı, Kaptan Nova seni duyamıyor. " + KENDIN +
+    if (navigator.onLine === false) return "İnternet yok, Captain Nova bu sefer gelemedi. " + KENDIN;
+    if (izinKapali) return "Mikrofon izni kapalı, Captain Nova seni duyamıyor. " + KENDIN +
       " (İzin için: adres çubuğundaki simge → Site settings → Microphone → Allow)";
     return "";
   }
@@ -248,7 +248,7 @@
     if (o.tamam) kutla(d, o);
     else if (ekran) {
       novaNot(neden === "sure" ? SURE_DOLDU
-        : neden === "sessiz" ? "Kaptan Nova sesini duyamayınca ayrıldı. Derslere dönüp yeniden açınca yine gelir."
+        : neden === "sessiz" ? "Captain Nova sesini duyamayınca ayrıldı. Derslere dönüp yeniden açınca yine gelir."
         : neden === "koptu" ? "Bağlantı koptu. Derslere dönüp dersi yeniden açınca Nova yine gelir."
         : "Bu ders yarım kaldı. Derslere dönüp yeniden açınca Nova baştan anlatır.", neden === "koptu" ? "err" : "");
       ornekModu();
