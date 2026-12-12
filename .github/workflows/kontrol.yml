@@ -19,6 +19,7 @@ jobs:
       - run: node scripts/test-bolme.mjs
       - run: node scripts/test-kelime.mjs
       - run: node scripts/test-hafta.mjs
+      - run: node scripts/test-grafik.mjs
       - run: node scripts/test-ses.mjs
       - run: node scripts/test-bulut.mjs
       - run: node scripts/test-bilsem.mjs

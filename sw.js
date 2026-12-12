@@ -8,7 +8,7 @@
    Okuma köşesinde hikâye açılınca başlayan Nova ile sesli okuma aynı konusma/ dosyalarını (canli.js, talimat.js, oturum.js, ses-worklet.js) kullanır.
    Nova ile Dersler (dersler/) aynı oturum motorunu kullanır; Kelime Kâşifi ve veli ekranı dersler/logic.js'i de yükler.
    Ana sayfanın "Günün bilgisi" kutusu content/bilgi.json ve shared/bilgi.js ile çalışır (eski content/uzay.json artık okunmuyor). */
-var VERSION = "gulce-v31";
+var VERSION = "gulce-v32";
 var SHELL = [
   "./", "index.html", "modules.json", "content/bilgi.json", "shared/bilgi.js", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css", "shared/bulut.js", "shared/bulut-ayar.js", "shared/guncelle.js", "shared/nova.js",
   "icons/icon-192.png", "icons/icon-512.png",
@@ -16,7 +16,7 @@ var SHELL = [
   "carpim/", "carpim/index.html",
   "ingilizce/", "ingilizce/index.html", "ingilizce/app.js", "ingilizce/style.css", "ingilizce/content/index.json",
   "bolme/", "bolme/index.html", "bolme/app.js", "bolme/logic.js", "bolme/style.css",
-  "veli/", "veli/index.html", "veli/app.js", "veli/hafta.js",
+  "veli/", "veli/index.html", "veli/app.js", "veli/hafta.js", "veli/grafik.js",
   "kelime/", "kelime/index.html", "kelime/app.js", "kelime/logic.js", "kelime/style.css", "kelime/content/kelimeler.json",
   "ses/", "ses/index.html", "ses/app.js", "ses/logic.js", "ses/style.css", "ses/content/dolch.json", "ses/content/phonics.json",
   "bilsem/", "bilsem/index.html", "bilsem/app.js", "bilsem/logic.js", "bilsem/style.css",

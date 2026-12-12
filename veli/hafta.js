@@ -71,15 +71,16 @@
     MODULLER.forEach(function (m) {
       var ses = oturumlar(data[m.key]).filter(function (s) { return icinde(s.date); });
       if (!ses.length) return;
-      var gun = {}, soru = 0, dogru = 0, sn = 0;
+      var gun = {}, gunSn = {}, soru = 0, dogru = 0, sn = 0;
       ses.forEach(function (s) {
         gun[s.date] = aktif[s.date] = true;
         soru += sayi(m.key === "gulce.stats" ? s.asked : s.total);
         dogru += sayi(s.correct);
         sn += sayi(s.secs);
+        gunSn[s.date] = (gunSn[s.date] || 0) + sayi(s.secs);
       });
       moduller.push({ key: m.key, ad: m.ad, birim: m.birim, gun: Object.keys(gun).length, oturum: ses.length,
-        soru: m.birim === "soru" ? soru : 0, dogru: m.birim === "soru" ? dogru : 0, sn: Math.round(sn) });
+        soru: m.birim === "soru" ? soru : 0, dogru: m.birim === "soru" ? dogru : 0, sn: Math.round(sn), gunSn: gunSn });
     });
 
     /* Kelime Kâşifi: ilk karşılaşma (ilk) ve öğrenme (ogr, 4. yörünge) günü. Eski kayıtta ilk yoksa:
@@ -101,8 +102,13 @@
     };
     var soru = moduller.reduce(function (a, m) { return a + m.soru; }, 0);
     var sn = moduller.reduce(function (a, m) { return a + m.sn; }, 0);
+    /* Gün gün modül saniyeleri (yığılmış çubuk grafik için): [{gun, sn, parcalar: [{key, ad, sn}]}] */
+    var gunluk = gunler.map(function (g) {
+      var parcalar = moduller.filter(function (m) { return m.gunSn[g]; }).map(function (m) { return { key: m.key, ad: m.ad, sn: Math.round(m.gunSn[g]) }; });
+      return { gun: g, sn: parcalar.reduce(function (a, p) { return a + p.sn; }, 0), parcalar: parcalar };
+    });
     return {
-      gunler: gunler, aktifGun: Object.keys(aktif).length, moduller: moduller,
+      gunler: gunler, aktifGun: Object.keys(aktif).length, moduller: moduller, gunluk: gunluk,
       soru: soru, sn: sn,
       kelime: { yeni: yeni, ogrenilen: ogrenilen, ogrKaydiVar: ogrVar, novaEklenen: novaEklenen },
       konusma: dk("gulce.konusma"), okuma: dk("gulce.okuma"),
@@ -110,6 +116,11 @@
       dersler: (function () { var x = dk("gulce.dersler"); x.tamam = oturumlar(data["gulce.dersler"]).filter(function (s) { return s.tamam && icinde(s.date); }).length; return x; })(),
       zorlanan: zorlananlar(nova, gunler, 8)
     };
+  }
+
+  /* Haftada hiç kayıt var mı (kıyasta "geçen hafta veri yok" demek için) */
+  function veriVar(h) {
+    return !!(h && (h.moduller.length || h.kelime.yeni || h.kelime.ogrenilen || h.kelime.novaEklenen || h.zorlanan.length));
   }
 
   /* Nova analizlerinde (sohbet ve sesli okuma) en sık zorlandıkları: [{metin, sayi}], çok görülen önce.
@@ -131,7 +142,8 @@
   }
 
   /* Haftalık özet. an: şimdiki an (Date ya da ms). geri: 0 bu hafta, 1 geçen hafta...
-     Dönüş: { bas, son, bugun, buHafta, ...hesapla(), onceki: hesapla(önceki hafta), kiyas: [...], bos } */
+     Dönüş: { bas, son, bugun, buHafta, ...hesapla(), gunluk: [{gun, sn, parcalar}], novaSn, onceki: hesapla(önceki hafta),
+     kiyas: [...], bos, oncekiVeriVar } */
   function ozet(data, an, geri) {
     data = obj(data);
     var bugun = istanbulGunu(an), bas = gunEkle(haftaBasi(bugun), -7 * (geri || 0));
@@ -143,9 +155,13 @@
     ekle("Toplam süre", Math.round(bu.sn / 60), Math.round(on.sn / 60), "dk");
     ekle("Çözdüğü soru", bu.soru, on.soru, "soru");
     ekle("Yeni kelime", bu.kelime.yeni, on.kelime.yeni, "kelime");
+    ekle("Nova ile dakika", Math.round((bu.konusma.sn + bu.dersler.sn) / 60), Math.round((on.konusma.sn + on.dersler.sn) / 60), "dk");
     bu.bas = bas; bu.son = gunler[6]; bu.bugun = bugun; bu.buHafta = !geri;
     bu.onceki = on; bu.kiyas = kiyas;
-    bu.bos = !bu.moduller.length && !bu.kelime.yeni && !bu.kelime.ogrenilen && !bu.kelime.novaEklenen && !bu.zorlanan.length;
+    bu.bos = !veriVar(bu);
+    bu.oncekiVeriVar = veriVar(on);
+    /* Nova dakikası: Captain Nova Konuşma Atölyesi + Nova ile Dersler */
+    bu.novaSn = bu.konusma.sn + bu.dersler.sn; on.novaSn = on.konusma.sn + on.dersler.sn;
     return bu;
   }
 

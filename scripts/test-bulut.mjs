@@ -86,7 +86,7 @@ ok(carpim.includes("shared/bulut.js") && carpim.includes("GulceBulut.changed"), 
 for (const f of ["index.html", "bolme/app.js", "kelime/app.js", "ingilizce/app.js", "bilsem/app.js", "konusma/app.js", "ses/app.js", "dersler/app.js", "dersler/logic.js", "okuma/app.js"]) {
   ok(!/localStorage\.setItem/.test(readFileSync(join(root, f), "utf8")), f + ": localStorage'a doğrudan yazmamalı");
 }
-ok(/id="deneme"[\s\S]*href="\.\.\/"/.test(readFileSync(join(root, "veli/index.html"), "utf8")), "veli ekranında 'Uygulamayı dene' bağlantısı olmalı");
+ok(/id="deneme"[\s\S]*href="\.\.\/"/.test(readFileSync(join(root, "veli/index.html"), "utf8")), "veli ekranında 'Veli olarak oyna' bağlantısı olmalı");
 
 // Nova ile Dersler: kayıt gulce.dersler eşitlenir (SYNC_RE); ana sayfa altı yazısı bulut açıkken doğru
 ok(B.syncable("gulce.dersler") && !B.syncable("gulce.dersler.veli") && !B.syncable("gulce.dersler.mira"), "gulce.dersler eşitlenir, veli/isimli kopyaları eşitlenmez");
