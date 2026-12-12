@@ -4,8 +4,9 @@
    Dosya eklenince/değişince VERSION artırılır. Kurulum ve arka plan tazeleme tarayıcı HTTP önbelleğini atlar,
    yoksa yeni sürüm eski dosyayı önbelleğe alabilir.
    Konuşma Kapsülü: Worker (workers.dev: token, süre sayacı, durum, ayar, sohbet analizi) ve Gemini Live (WebSocket)
-   başka kökendir; aşağıdaki fetch dinleyicisi başka kökenli ve GET olmayan istekleri hiç ele almaz, önbelleğe asla girmezler. */
-var VERSION = "gulce-v25";
+   başka kökendir; aşağıdaki fetch dinleyicisi başka kökenli ve GET olmayan istekleri hiç ele almaz, önbelleğe asla girmezler.
+   Okuma köşesindeki "Nova ile sesli oku" aynı konusma/ dosyalarını (canli.js, talimat.js, oturum.js, ses-worklet.js) kullanır. */
+var VERSION = "gulce-v26";
 var SHELL = [
   "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css", "shared/bulut.js", "shared/bulut-ayar.js", "shared/guncelle.js", "shared/nova.js",
   "icons/icon-192.png", "icons/icon-512.png",
@@ -16,8 +17,8 @@ var SHELL = [
   "veli/", "veli/index.html", "veli/app.js",
   "kelime/", "kelime/index.html", "kelime/app.js", "kelime/logic.js", "kelime/style.css", "kelime/content/kelimeler.json",
   "bilsem/", "bilsem/index.html", "bilsem/app.js", "bilsem/logic.js", "bilsem/style.css",
-  "okuma/", "okuma/index.html", "okuma/app.js", "okuma/style.css", "okuma/content/hikayeler.json",
-  "konusma/", "konusma/index.html", "konusma/app.js", "konusma/canli.js", "konusma/talimat.js", "konusma/ses-worklet.js", "konusma/style.css"
+  "okuma/", "okuma/index.html", "okuma/app.js", "okuma/hizala.js", "okuma/style.css", "okuma/content/hikayeler.json",
+  "konusma/", "konusma/index.html", "konusma/app.js", "konusma/canli.js", "konusma/talimat.js", "konusma/oturum.js", "konusma/ses-worklet.js", "konusma/style.css"
 ];
 
 self.addEventListener("install", function (e) {

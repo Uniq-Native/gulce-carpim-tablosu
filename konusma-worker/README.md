@@ -15,7 +15,7 @@ Konuşma Kapsülü'nün sunucu tarafı: Gemini Live kısa ömürlü token'ı (ep
 | `POST /sayac` | iki hesap | `{sn}`: bağlıyken dakikada bir, oturum sonunda artık saniyeler. O günün kullanılan saniyesine eklenir; tek istekte en çok **70 sn**, art arda yağdırılan istek son istekten bu yana geçeni (+10 sn) aşamaz. Yanıt `{sayilan, kullanilanSn, kalanSn}`. |
 | `GET /durum` | iki hesap | `{gun, ben, gunlukDk, ekDk, gulce:{kullanilanSn, sinirSn, kalanSn}, veli:{…}}`. |
 | `POST /ayar` | **yalnız veli** (diğerine 403) | `{gunlukDk}` (15/30/45/60/90) ya da `{bugunEkDk}` (5–60; bugüne eklenir, gün başına en çok 180). Yanıt `/durum` ile aynı. |
-| `POST /analiz` | iki hesap | `{dokum:[{kim:"cocuk"\|"nova", metin}], sureSn, ad}`, en çok **40 KB** (üstü 413; çocuk hiç konuşmadıysa 400). Dökümü `gemini-3.5-flash-lite`'a (generateContent, `responseMimeType: application/json` + `responseSchema`) verir, sonucu denetleyip kısaltarak döner: `{analiz:{ozet, zorlandigi, hatalar, iyiKullandigi, tekrarKelimeleri, sonrakiSohbet, seviye}, model}`. **Döküm saklanmaz** (KV'ye de yazılmaz). |
+| `POST /analiz` | iki hesap | `{dokum:[{kim:"cocuk"\|"nova", metin}], sureSn, ad}`, en çok **40 KB** (üstü 413; çocuk hiç konuşmadıysa 400). Dökümü `gemini-3.5-flash-lite`'a (generateContent, `responseMimeType: application/json` + `responseSchema`) verir, sonucu denetleyip kısaltarak döner: `{analiz:{ozet, zorlandigi, hatalar, iyiKullandigi, tekrarKelimeleri, sonrakiSohbet, seviye}, model}`. **Döküm saklanmaz** (KV'ye de yazılmaz). Sesli okumada (Okuma köşesi) gövdeye `tur:"okuma"`, `hikaye`, `sayfalar:[{no, metin, oran, atlanan, yardim}]` eklenir: ayrı analiz talimatı ve şema; çıktıya ortak alanlara ek olarak `okuma:{akicilik, takildigi, veliOzeti}` gelir, yanıtta `tur`. `tur` yoksa sohbet analizi (eski sayfa). |
 | `GET /saglik` | herkes | `{ok, anahtar, kv}`. |
 
 Analiz modeli: `gemini-3.5-flash-lite`. Kaynak: https://ai.google.dev/gemini-api/docs/models (12 Ara 2026: "Stable", "fastest, most cost-effective 3.5 model"; sayfa yeni projeler için 2.5 Flash-Lite yerine bunu öneriyor) ve https://ai.google.dev/gemini-api/docs/pricing (ücretsiz katmanda var; ücretli: girdi $0,30, çıktı $2,50 / 1M token). Değiştirmek için `src/mantik.js` `ANALIZ_MODEL`.
@@ -47,10 +47,10 @@ Gün Europe/Istanbul saatine göredir. Gülce ve veli ayrı sayılır (velinin d
 
     curl -X POST http://127.0.0.1:8787/sayac -H "X-Test-Rol: gulce" -d '{"sn":60}'
 
-Testler: `node scripts/test-konusma-worker.mjs` (ağsız; sahte KV ve sahte Gemini). Gerçek Gemini denemesi: `GEMINI_API_KEY=… node scripts/gercek-deneme-nova.mjs analiz|canli`.
+Testler: `node scripts/test-konusma-worker.mjs` (ağsız; sahte KV ve sahte Gemini). Gerçek Gemini denemesi: `GEMINI_API_KEY=… node scripts/gercek-deneme-nova.mjs analiz|canli|okuma`.
 
 ## Yayın
 
     cd konusma-worker && wrangler deploy
 
-Yeni Worker eski sayfayla uyumludur (`/token` yanıtında `token` yine var; eski sayfa `/sayac` göndermediği için yalnız token ömrü sınırlanır). Yeni sayfa eski Worker'la da açılır: `kalanSn` gelmezse eski 15 dk sınırıyla çalışır, sayaç/analiz uçlarının 404'ünü yok sayar.
+Yeni Worker eski sayfayla uyumludur (`/token` yanıtında `token` yine var; eski sayfa `/sayac` göndermediği için yalnız token ömrü sınırlanır). Sesli okuma: eski Worker `tur`/`sayfalar` alanlarını yok sayıp sohbet analizi döner; sayfa yine "Sesli okuma" olarak ve istemcinin hizalamasıyla kaydeder. Yeni Worker'a `tur`suz gelen eski sayfa isteği aynen sohbet analizi alır. Yeni sayfa eski Worker'la da açılır: `kalanSn` gelmezse eski 15 dk sınırıyla çalışır, sayaç/analiz uçlarının 404'ünü yok sayar.

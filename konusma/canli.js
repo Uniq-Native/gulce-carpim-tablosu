@@ -84,6 +84,8 @@
   function sesMesaji(b64) { return { realtimeInput: { audio: { data: b64, mimeType: GIRIS_MIME } } }; }
   function sesBittiMesaji() { return { realtimeInput: { audioStreamEnd: true } }; }
   function metinMesaji(t) { return { realtimeInput: { text: String(t) } }; }
+  /* Yanıt beklemeyen bağlam notu (ör. sesli okumada yeni sayfanın metni): clientContent, turnComplete: false */
+  function bilgiMesaji(t) { return { clientContent: { turns: [{ role: "user", parts: [{ text: String(t) }] }], turnComplete: false } }; }
 
   /* Sunucu mesajını sade olaylara çevirir. */
   function coz(m) {
@@ -243,6 +245,7 @@
   };
   Oturum.prototype.ses = function (b64) { return this.gonder(sesMesaji(b64)); };
   Oturum.prototype.metin = function (t) { return this.gonder(metinMesaji(t)); };
+  Oturum.prototype.bilgi = function (t) { return this.gonder(bilgiMesaji(t)); };
   Oturum.prototype.sesBitti = function () { return this.gonder(sesBittiMesaji()); };
 
   Oturum.prototype.kapat = function (neden) {
@@ -264,7 +267,7 @@
   return {
     HOST: HOST, GIRIS_HIZI: GIRIS_HIZI, CIKIS_HIZI: CIKIS_HIZI, GIRIS_MIME: GIRIS_MIME, SURE: SURE,
     sureDurumu: sureDurumu, sureYazi: sureYazi, sessizlik: sessizlik, kapanisNedeni: kapanisNedeni, vedaMi: vedaMi, wsUrl: wsUrl, setupMesaji: setupMesaji,
-    sesMesaji: sesMesaji, sesBittiMesaji: sesBittiMesaji, metinMesaji: metinMesaji, coz: coz,
+    sesMesaji: sesMesaji, sesBittiMesaji: sesBittiMesaji, metinMesaji: metinMesaji, bilgiMesaji: bilgiMesaji, coz: coz,
     b64Bayt: b64Bayt, baytB64: baytB64, pcmFloat: pcmFloat, Oturum: Oturum
   };
 });

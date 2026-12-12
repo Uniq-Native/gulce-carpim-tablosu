@@ -1,7 +1,9 @@
 /* Kaptan Nova sohbet analizleri: Konuşma Kapsülü yazar, veli ekranı ve Kelime Kâşifi okur.
    Kayıt Gulce.store "gulce.nova" (bulut eşitlemesi kapsar; veli cihazında ".veli" ekiyle ayrı ve yerel):
      { oturumlar: [{date, time, secs, ozet, zorlandigi[], hatalar[{soyledigi, dogrusu, aciklama}], iyiKullandigi[],
-                    sonrakiSohbet[], seviye, tekrar[en]}],          son 30 oturum, en yeni sonda
+                    sonrakiSohbet[], seviye, tekrar[en],
+                    sesli okumada ek olarak: tur: "okuma", hikaye, okuma {akicilik, takildigi[], veliOzeti, oran}}],
+                                                                    son 30 oturum, en yeni sonda (tur yoksa sohbet)
        kelimeler: [{id, en, tr, ex, eklendi, son, sayi}] }        "Nova'dan tekrar" grubu, en çok 40
    Tam sohbet dökümü hiçbir yerde saklanmaz; yalnız Worker'ın döndürdüğü analiz.
    Tarayıcıda window.GulceNova, Node'da module.exports (scripts/test-konusma.mjs, test-kelime.mjs). */
@@ -56,15 +58,31 @@
     return kayit.kelimeler.length !== once;
   }
 
-  /* Worker'ın analizini oturum olarak ekler. meta: {date, time, secs}. Son 30 oturum kalır. */
+  var AKICILIK = { akici: 1, gelisiyor: 1, zorlaniyor: 1 };
+  /* Worker'ın analizini oturum olarak ekler. meta: {date, time, secs} ve sesli okumada {tur: "okuma", hikaye,
+     okuma: {oran, takildigi}} (istemcinin hizalaması; eski Worker okuma alanı döndürmezse yalnız bu kalır).
+     Son 30 oturum kalır. */
   function oturumEkle(kayit, analiz, meta, kelimeDurum) {
     var a = analiz || {};
-    kayit.oturumlar.push({
+    var o = {
       date: meta.date, time: meta.time || "", secs: Number(meta.secs) || 0,
       ozet: String(a.ozet || ""), zorlandigi: dizi(a.zorlandigi), hatalar: dizi(a.hatalar), iyiKullandigi: dizi(a.iyiKullandigi),
       sonrakiSohbet: dizi(a.sonrakiSohbet), seviye: a.seviye === "A2" ? "A2" : "A1",
       tekrar: dizi(a.tekrarKelimeleri).map(function (w) { return w && w.en; }).filter(Boolean)
-    });
+    };
+    if (meta.tur === "okuma") {
+      var ao = a.okuma && typeof a.okuma === "object" ? a.okuma : {}, mo = meta.okuma || {};
+      var oran = Number(mo.oran);
+      o.tur = "okuma";
+      o.hikaye = String(meta.hikaye || "");
+      o.okuma = {
+        akicilik: AKICILIK[ao.akicilik] ? ao.akicilik : "",
+        takildigi: (dizi(ao.takildigi).length ? dizi(ao.takildigi) : dizi(mo.takildigi)).map(String).slice(0, 10),
+        veliOzeti: String(ao.veliOzeti || ""),
+        oran: isFinite(oran) && mo.oran != null ? Math.max(0, Math.min(1, oran)) : null
+      };
+    }
+    kayit.oturumlar.push(o);
     if (kayit.oturumlar.length > OTURUM_UST) kayit.oturumlar = kayit.oturumlar.slice(-OTURUM_UST);
     kelimeleriBirlestir(kayit, a.tekrarKelimeleri, meta.date);
     kelimeleriBuda(kayit, kelimeDurum);
@@ -81,6 +99,8 @@
     });
     return { notlar: notlar.slice(-9), zorlandigi: zor.slice(-12) };
   }
+
+  function okumaMi(o) { return !!(o && o.tur === "okuma"); }
 
   /* Veli ekranı: verilen günlerde en sık zorlanılanlar [{metin, sayi}] (çok görülen önce) */
   function sikZorlanan(kayit, gunler, ust) {
@@ -99,5 +119,5 @@
   }
 
   return { KEY: KEY, OTURUM_UST: OTURUM_UST, KELIME_UST: KELIME_UST, oku: oku, kelimeId: kelimeId, kelimeleriBirlestir: kelimeleriBirlestir,
-    kelimeleriBuda: kelimeleriBuda, oturumEkle: oturumEkle, hafiza: hafiza, sikZorlanan: sikZorlanan };
+    kelimeleriBuda: kelimeleriBuda, oturumEkle: oturumEkle, hafiza: hafiza, sikZorlanan: sikZorlanan, okumaMi: okumaMi };
 });

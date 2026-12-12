@@ -16,6 +16,11 @@
 <script src="../shared/bulut-ayar.js"></script>
 <script src="../shared/bulut.js"></script>
 <script src="../shared/gulce.js"></script>
+<script src="../shared/nova.js"></script>
+<script src="../konusma/canli.js"></script>
+<script src="../konusma/talimat.js"></script>
+<script src="../konusma/oturum.js"></script>
+<script src="hizala.js"></script>
 </head>
 <body>
 <header class="bar">
@@ -48,12 +53,23 @@
     <div class="rtitle" id="rTitle"></div>
     <button class="toggle" id="autoBtn" type="button" aria-pressed="true"><span class="sw" aria-hidden="true"></span><span>Sesli oku</span></button>
   </div>
+  <div class="nova-bar" id="novaBar" data-durum="" role="status" aria-live="polite" hidden>
+    <span class="nova-yuz" aria-hidden="true">🚀</span>
+    <div class="nova-yazi"><b id="novaDurum">Kaptan Nova dinliyor</b><span id="novaSoz" lang="en"></span></div>
+    <span class="nova-kalan" id="novaKalan" title="Bugün kalan Nova süresi">30:00</span>
+    <button class="key small" id="novaBitir" type="button">Bitir</button>
+  </div>
   <div class="stage" id="stage">
     <div class="page" id="page">
       <div class="pic"><img id="pImg" alt=""></div>
       <div class="ptext">
         <p class="words" id="pText" lang="en"></p>
-        <button class="listen" id="listenBtn" type="button"><span class="ic" aria-hidden="true">🔊</span><span id="listenLabel">Dinle</span></button>
+        <p class="lejant small" id="lejant" hidden><span class="w-okundu">okundu</span> <span class="w-atlandi">atlandı / takıldı</span></p>
+        <div class="pbtns">
+          <button class="listen" id="listenBtn" type="button"><span class="ic" aria-hidden="true">🔊</span><span id="listenLabel">Dinle</span></button>
+          <button class="nova-btn" id="novaBtn" type="button"><span class="ic" aria-hidden="true">🎙️</span><span>Nova ile sesli oku</span></button>
+        </div>
+        <p class="nova-not small" id="novaNot">Sen sesli okursun, Kaptan Nova dinler ve takıldığın kelimede yardım eder. Mikrofon izni ister.</p>
         <div class="finish" id="finish" hidden>
           <button class="key primary bitti" id="doneBtn" type="button">Bitti ✓</button>
           <div class="credit-box" id="pageCredit"></div>
@@ -77,6 +93,7 @@
     <div class="huge" aria-hidden="true">🌟</div>
     <div class="big" id="partyTitle">Harika!</div>
     <div class="muted" id="partySub"></div>
+    <div class="partynot" id="partyNot" hidden></div>
     <div class="partybtns">
       <button class="key" id="againBtn" type="button">Baştan oku</button>
       <button class="key primary" id="shelfBtn" type="button">Rafa dön</button>
