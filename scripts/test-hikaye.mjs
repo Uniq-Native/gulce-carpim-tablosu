@@ -258,6 +258,12 @@ const veli = read("veli/app.js"), veliHtml = read("veli/index.html");
 ok(/renderHikaye/.test(veli) && /id="hikaye"/.test(veliHtml) && veliHtml.includes('src="../hikaye/logic.js"'), "veli ekranı Hikâyeler kartı");
 ok(/"gulce\.hikaye"/.test(veli), "veli ekranı gulce.hikaye'yi okur");
 ok(read("README.md").includes("Hikâye atölyesi (`hikaye/`)"), "README bölümü");
+{ /* Uzay Yolculuğu yakıtı: biten kitap ya da ≥1 dk Nova oturumu sayılır, kısa oturum sayılmaz */
+  const Y = req("../yolculuk/logic.js");
+  const g = Y.gunlukYakit(["gulce.hikaye"], { "gulce.hikaye": { sessions: [
+    { date: "2026-12-10", tur: "nova", nova: true, secs: 20 }, { date: "2026-12-11", tur: "nova", nova: true, secs: 90 }, { date: "2026-12-12", tur: "bitti" }] } });
+  ok(!g["2026-12-10"] && g["2026-12-11"] && g["2026-12-12"], "yolculuk yakıtı hikâye oturumlarını doğru sayar");
+}
 ok(read(".github/workflows/kontrol.yml").includes("node scripts/test-hikaye.mjs"), "CI test-hikaye çalıştırır");
 
 if (fails) { console.error(fails + " / " + checks + " denetim başarısız"); process.exit(1); }
