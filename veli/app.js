@@ -29,7 +29,7 @@
 
   function localData() {
     var out = {};
-    KEYS.concat(["gulce.nova", "gulce.yolculuk"]).forEach(function (k) { try { var v = localStorage.getItem(k); if (v) out[k] = JSON.parse(v); } catch (e) {} });
+    KEYS.concat(["gulce.nova", "gulce.yolculuk", "gulce.hikaye"]).forEach(function (k) { try { var v = localStorage.getItem(k); if (v) out[k] = JSON.parse(v); } catch (e) {} });
     return out;
   }
   function sessionsOf(key, d) {
@@ -568,6 +568,31 @@
   $("haftaBu").addEventListener("click", function () { haftaGeri = 0; renderHafta(); });
   $("haftaGecen").addEventListener("click", function () { haftaGeri = 1; renderHafta(); });
 
+  /* Hikâye atölyesi: "gulce.hikaye" (hikaye/logic.js). Biten kitap sayısı, son kitabın kapağı ve başlığı.
+     Çizimler bulutta yok; kapak çizimiyse kayıttaki küçük kopyası görünür, banka resmiyse resim dosyası. */
+  function renderHikaye(d) {
+    var box = $("hikaye"), HK = window.GulceHikaye; box.textContent = "";
+    if (!HK) return;
+    var o = HK.ozet(d, G.today());
+    box.appendChild(ministat([[String(o.biten), "rafta · kitap"], [String(o.sayfa), "toplam · sayfa"], [String(o.novaDk), "Nova ile · dk"]]));
+    if (!o.son) { box.appendChild(el("p", "empty", o.taslak ? "Yarım kalan " + o.taslak + " hikâyesi var, henüz biten kitap yok." : "Henüz yazılan kitap yok.")); return; }
+    var son = el("div", "hk-son"), kp = el("span", "hk-kapak", "✎");
+    if (o.son.kapak) { kp.textContent = ""; var im = el("img"); im.alt = ""; im.src = o.son.kapak.tur === "banka" ? "../hikaye/resim/k/" + o.son.kapak.deger + ".webp" : o.son.kapak.deger; kp.appendChild(im); }
+    son.appendChild(kp);
+    var y = el("div");
+    y.appendChild(el("em", null, "Son kitap · " + tarih(o.son.tarih) + " · " + o.son.sayfa + " sayfa"));
+    y.appendChild(el("b", null, o.son.baslik));
+    if (o.son.ilk) y.appendChild(el("q", null, o.son.ilk));
+    son.appendChild(y); box.appendChild(son);
+    if (o.kitaplar.length > 1) {
+      var det = el("details", "ac"); det.appendChild(el("summary", null, "Bütün kitaplar (" + o.biten + ")"));
+      var ul = el("ul", "liste");
+      o.kitaplar.forEach(function (x) { var li = el("li"); li.appendChild(el("span", null, x.baslik)); li.appendChild(el("em", null, x.sayfa + " sayfa · " + tarih(x.tarih))); ul.appendChild(li); });
+      det.appendChild(ul); box.appendChild(det);
+    }
+    if (o.taslak) box.appendChild(el("p", "empty", "Yarım kalan hikâye: " + o.taslak));
+  }
+
   /* Kelime Kâşifi seviye ilerlemesi (CEFR-J): A1, A2, B1 için öğrenilen / toplam (ilerleme halkası) */
   function renderSeviye(data) {
     var H = window.GulceHafta, sec = $("seviyeKart");
@@ -622,6 +647,7 @@
     renderSeviye(data);
     renderOkuma(data["gulce.okuma"]);
     renderSes(data["gulce.ses"]);
+    renderHikaye(data["gulce.hikaye"]);
     renderKonusma(data["gulce.konusma"], data["gulce.nova"]);
     renderDersler(data["gulce.dersler"]);
     var all = [];

@@ -1,7 +1,7 @@
 /* Uzay Yolculuğu: bütün modüllerin ortak ilerleme ve ödül döngüsü. Saf hesaplama, ağ yok.
    - Yakıt: bir modülde o günün işi bitince 1 yakıt (aynı modül günde en çok 1). Yeni veri toplanmaz;
      modüllerin kendi kayıtlarındaki sessions:[{date}] okunur (Nova ile Dersler: yalnız biten ders "tamam",
-     Konuşma Atölyesi: en az 1 dakikalık sohbet).
+     Konuşma Atölyesi: en az 1 dakikalık sohbet, Hikâye atölyesi: biten kitap ya da en az 1 dakikalık Nova oturumu).
    - Gemi yakıt dolunca bir sonraki durağa gider: ilk durak 4, ikinci 6, sonrakiler 8 yakıt
      (günde 3-4 modül çalışınca 2-3 günde bir durak).
    - Kayıt "gulce.yolculuk" (Gulce.store; bulut eşitlemesi diğer gulce.* anahtarlarıyla aynı):
@@ -71,6 +71,7 @@
     if (!s || typeof s.date !== "string" || !GUN_RE.test(s.date)) return false;
     if (anahtar === "gulce.dersler") return !!s.tamam;
     if (anahtar === "gulce.konusma") return (Number(s.secs) || 0) >= 60;
+    if (anahtar === "gulce.hikaye") return s.tur === "bitti" || (Number(s.secs) || 0) >= 60;
     return true;
   }
 

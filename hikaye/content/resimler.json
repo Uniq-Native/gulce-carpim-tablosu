@@ -1,0 +1,5613 @@
+{
+ "schema": 1,
+ "kaynak": {
+  "ad": "Pratham Books resim bankası (pb-imagebank)",
+  "url": "https://github.com/global-asp/pb-imagebank",
+  "not": "Resimler StoryWeaver'daki Pratham Books hikâyelerinden; küçültülüp WebP'ye çevrildi, başka değişiklik yok."
+ },
+ "etiketler": [
+  {
+   "id": "uzay",
+   "ad": "Uzay ve gökyüzü"
+  },
+  {
+   "id": "hayvan",
+   "ad": "Hayvanlar"
+  },
+  {
+   "id": "doga",
+   "ad": "Doğa"
+  },
+  {
+   "id": "deniz",
+   "ad": "Deniz ve su"
+  },
+  {
+   "id": "hava",
+   "ad": "Hava"
+  },
+  {
+   "id": "cocuk",
+   "ad": "Çocuklar ve aile"
+  },
+  {
+   "id": "ev",
+   "ad": "Ev, okul, şehir"
+  },
+  {
+   "id": "tasit",
+   "ad": "Taşıtlar"
+  },
+  {
+   "id": "yemek",
+   "ad": "Yemek"
+  },
+  {
+   "id": "oyun",
+   "ad": "Oyun ve eğlence"
+  }
+ ],
+ "resimler": [
+  {
+   "id": "0009-09",
+   "w": 480,
+   "h": 258,
+   "en": "Girl and bird looking at starry night sky with kolams",
+   "etiket": [
+    "uzay",
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "kuş",
+    "yıldızlı",
+    "yıldız",
+    "gece",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "Susheela's Kolams",
+    "url": "https://storyweaver.org.in/stories/54-susheela-s-kolams",
+    "yazar": "Sridala Swami",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0011-01",
+   "w": 480,
+   "h": 472,
+   "en": "Sun sleeping",
+   "etiket": [
+    "hava"
+   ],
+   "ara": [
+    "güneş",
+    "uyumak"
+   ],
+   "kunye": {
+    "hikaye": "Sister, Sister, Where Does the Sun Go at Night?",
+    "url": "https://storyweaver.org.in/stories/67-sister-sister-where-does-the-sun-go-at-night",
+    "yazar": "Roopa Pai",
+    "cizer": "Greystroke",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0016-01",
+   "w": 480,
+   "h": 472,
+   "en": "Girl on terrace looking at the full moon at night",
+   "etiket": [
+    "uzay",
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "kız",
+    "teras",
+    "dam",
+    "ay",
+    "gece"
+   ],
+   "kunye": {
+    "hikaye": "Kheer on a Full Moon Night",
+    "url": "https://storyweaver.org.in/stories/88-kheer-on-a-full-moon-night",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0018-04",
+   "w": 480,
+   "h": 230,
+   "en": "Owl on a tree on a half moon night",
+   "etiket": [
+    "uzay",
+    "hayvan",
+    "doga"
+   ],
+   "ara": [
+    "baykuş",
+    "ağaç",
+    "ay",
+    "gece"
+   ],
+   "kunye": {
+    "hikaye": "Goloo the Circle",
+    "url": "https://storyweaver.org.in/stories/90-goloo-the-circle",
+    "yazar": "Jagdish Joshi",
+    "cizer": "Jagdish Joshi",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0042-02",
+   "w": 480,
+   "h": 354,
+   "en": "Boy pointing to the sky and girl watching",
+   "etiket": [
+    "uzay",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "gökyüzü",
+    "gök",
+    "kız"
+   ],
+   "kunye": {
+    "hikaye": "Sister, Sister Why is the Sky So Blue?",
+    "url": "https://storyweaver.org.in/stories/187-sister-sister-why-is-the-sky-so-blue",
+    "yazar": "Roopa Pai",
+    "cizer": "Greystroke",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0042-15",
+   "w": 480,
+   "h": 354,
+   "en": "Sun and partial rainbow",
+   "etiket": [
+    "hava"
+   ],
+   "ara": [
+    "güneş",
+    "gökkuşağı"
+   ],
+   "kunye": {
+    "hikaye": "Sister, Sister Why is the Sky So Blue?",
+    "url": "https://storyweaver.org.in/stories/187-sister-sister-why-is-the-sky-so-blue",
+    "yazar": "Roopa Pai",
+    "cizer": "Greystroke",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0044-03",
+   "w": 480,
+   "h": 230,
+   "en": "Star earrings",
+   "etiket": [
+    "uzay"
+   ],
+   "ara": [
+    "yıldız"
+   ],
+   "kunye": {
+    "hikaye": "Ramya's Stars",
+    "url": "https://storyweaver.org.in/stories/189-ramya-s-stars",
+    "yazar": "Mala Ashok",
+    "cizer": "Helga Parekh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0044-05",
+   "w": 480,
+   "h": 230,
+   "en": "Girl looking at moon from window",
+   "etiket": [
+    "uzay",
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "kız",
+    "ay",
+    "pencere"
+   ],
+   "kunye": {
+    "hikaye": "Ramya's Stars",
+    "url": "https://storyweaver.org.in/stories/189-ramya-s-stars",
+    "yazar": "Mala Ashok",
+    "cizer": "Helga Parekh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0044-08",
+   "w": 320,
+   "h": 153,
+   "en": "Girl with teddy bear under the night-sky",
+   "etiket": [
+    "uzay",
+    "hayvan",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "oyuncak",
+    "ayı",
+    "gece",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "Ramya's Stars",
+    "url": "https://storyweaver.org.in/stories/189-ramya-s-stars",
+    "yazar": "Mala Ashok",
+    "cizer": "Helga Parekh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0053-01",
+   "w": 480,
+   "h": 230,
+   "en": "Boy holding a cap against a full moon sky",
+   "etiket": [
+    "uzay",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "şapka",
+    "ay",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "The Moon and The Cap",
+    "url": "https://storyweaver.org.in/stories/234-the-moon-and-the-cap",
+    "yazar": "Rohini Nilekani",
+    "cizer": "Angie & Upesh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0053-08",
+   "w": 480,
+   "h": 258,
+   "en": "Boy looking at moon wearing a cap",
+   "etiket": [
+    "uzay",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "ay",
+    "şapka"
+   ],
+   "kunye": {
+    "hikaye": "The Moon and The Cap",
+    "url": "https://storyweaver.org.in/stories/234-the-moon-and-the-cap",
+    "yazar": "Rohini Nilekani",
+    "cizer": "Angie & Upesh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0053-10",
+   "w": 480,
+   "h": 258,
+   "en": "Boy wearing a red cap and smiling moon wearing a blue cap",
+   "etiket": [
+    "uzay",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "şapka",
+    "gülümsemek",
+    "ay"
+   ],
+   "kunye": {
+    "hikaye": "The Moon and The Cap",
+    "url": "https://storyweaver.org.in/stories/234-the-moon-and-the-cap",
+    "yazar": "Rohini Nilekani",
+    "cizer": "Angie & Upesh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0053-11",
+   "w": 480,
+   "h": 258,
+   "en": "Boys looking at the sun",
+   "etiket": [
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlanlar",
+    "çocuk",
+    "güneş"
+   ],
+   "kunye": {
+    "hikaye": "The Moon and The Cap",
+    "url": "https://storyweaver.org.in/stories/234-the-moon-and-the-cap",
+    "yazar": "Rohini Nilekani",
+    "cizer": "Angie & Upesh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0061-01",
+   "w": 480,
+   "h": 472,
+   "en": "Girl looking at sun with ice cream in front of her",
+   "etiket": [
+    "hava",
+    "cocuk",
+    "yemek"
+   ],
+   "ara": [
+    "kız",
+    "güneş",
+    "dondurma"
+   ],
+   "kunye": {
+    "hikaye": "Lassi, Ice-cream or Falooda?",
+    "url": "https://storyweaver.org.in/stories/296-lassi-ice-cream-or-falooda",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0061-07",
+   "w": 480,
+   "h": 472,
+   "en": "Girl gardening in the sun",
+   "etiket": [
+    "doga",
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "bahçe",
+    "güneş"
+   ],
+   "kunye": {
+    "hikaye": "Lassi, Ice-cream or Falooda?",
+    "url": "https://storyweaver.org.in/stories/296-lassi-ice-cream-or-falooda",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0068-06",
+   "w": 480,
+   "h": 472,
+   "en": "Auto with helicopter blades in sky",
+   "etiket": [
+    "uzay",
+    "tasit"
+   ],
+   "ara": [
+    "üç",
+    "tekerlekli",
+    "taksi",
+    "helikopter",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "The Auto That Flew",
+    "url": "https://storyweaver.org.in/stories/360-the-auto-that-flew",
+    "yazar": "Ken Spillman",
+    "cizer": "Ajanta Guhathakurta",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0068-15",
+   "w": 480,
+   "h": 472,
+   "en": "Birds and auto in the sky",
+   "etiket": [
+    "uzay",
+    "hayvan",
+    "tasit"
+   ],
+   "ara": [
+    "kuşlar",
+    "kuş",
+    "üç",
+    "tekerlekli",
+    "taksi",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "The Auto That Flew",
+    "url": "https://storyweaver.org.in/stories/360-the-auto-that-flew",
+    "yazar": "Ken Spillman",
+    "cizer": "Ajanta Guhathakurta",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0068-19",
+   "w": 480,
+   "h": 472,
+   "en": "Auto in the sky and cars on road below",
+   "etiket": [
+    "uzay",
+    "ev",
+    "tasit"
+   ],
+   "ara": [
+    "üç",
+    "tekerlekli",
+    "taksi",
+    "gökyüzü",
+    "gök",
+    "arabalar",
+    "araba",
+    "yol"
+   ],
+   "kunye": {
+    "hikaye": "The Auto That Flew",
+    "url": "https://storyweaver.org.in/stories/360-the-auto-that-flew",
+    "yazar": "Ken Spillman",
+    "cizer": "Ajanta Guhathakurta",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0069-06",
+   "w": 480,
+   "h": 230,
+   "en": "Boy holding a red raincoat and looking at the sky",
+   "etiket": [
+    "uzay",
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "yağmurluk",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "The Red Raincoat",
+    "url": "https://storyweaver.org.in/stories/369-the-red-raincoat",
+    "yazar": "Kiran Kasturia",
+    "cizer": "Zainab Tambawalla",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0069-07",
+   "w": 480,
+   "h": 230,
+   "en": "Boy with red raincoat and peacock looking at cloudy sky",
+   "etiket": [
+    "uzay",
+    "hayvan",
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "yağmurluk",
+    "tavus",
+    "kuşu",
+    "bulutlu",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "The Red Raincoat",
+    "url": "https://storyweaver.org.in/stories/369-the-red-raincoat",
+    "yazar": "Kiran Kasturia",
+    "cizer": "Zainab Tambawalla",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0070-07",
+   "w": 480,
+   "h": 230,
+   "en": "Tall trees against the night sky and half moon",
+   "etiket": [
+    "uzay",
+    "doga"
+   ],
+   "ara": [
+    "ağaçlar",
+    "ağaç",
+    "gece",
+    "gökyüzü",
+    "gök",
+    "ay"
+   ],
+   "kunye": {
+    "hikaye": "Bani",
+    "url": "https://storyweaver.org.in/stories/396-bani",
+    "yazar": "Herminder Ohri",
+    "cizer": "Taposhi Ghoshal",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0070-08",
+   "w": 480,
+   "h": 230,
+   "en": "Girl flying in the night sky",
+   "etiket": [
+    "uzay",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "uçmak",
+    "gece",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "Bani",
+    "url": "https://storyweaver.org.in/stories/396-bani",
+    "yazar": "Herminder Ohri",
+    "cizer": "Taposhi Ghoshal",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0081-13",
+   "w": 480,
+   "h": 230,
+   "en": "Crows flying in the sky",
+   "etiket": [
+    "uzay",
+    "hayvan"
+   ],
+   "ara": [
+    "kargalar",
+    "karga",
+    "uçmak",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "ಕಾಗೆ ಬಳಗವ ಕರೆಯಿತು",
+    "url": "https://storyweaver.org.in/stories/651-kaage-balagava-kareyithu",
+    "yazar": "Venkatramana Gowda",
+    "cizer": "Padmanabh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0087-01",
+   "w": 480,
+   "h": 230,
+   "en": "Boys waving to the cloud in the sky",
+   "etiket": [
+    "uzay",
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlanlar",
+    "çocuk",
+    "bulut",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "बरसा बादल",
+    "url": "https://storyweaver.org.in/stories/695-barsaa-baadal",
+    "yazar": "Sanjiv Jaiswal 'Sanjay'",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0087-04",
+   "w": 480,
+   "h": 258,
+   "en": "Fish looking up at the cloud in the sky",
+   "etiket": [
+    "uzay",
+    "hayvan",
+    "hava"
+   ],
+   "ara": [
+    "balık",
+    "bulut",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "बरसा बादल",
+    "url": "https://storyweaver.org.in/stories/695-barsaa-baadal",
+    "yazar": "Sanjiv Jaiswal 'Sanjay'",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0087-05",
+   "w": 480,
+   "h": 258,
+   "en": "Farmer gazing at the cloud in the sky",
+   "etiket": [
+    "uzay",
+    "hava"
+   ],
+   "ara": [
+    "çiftçi",
+    "bulut",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "बरसा बादल",
+    "url": "https://storyweaver.org.in/stories/695-barsaa-baadal",
+    "yazar": "Sanjiv Jaiswal 'Sanjay'",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0101-07",
+   "w": 480,
+   "h": 230,
+   "en": "Flying boy with a rocket",
+   "etiket": [
+    "uzay",
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "uçmak",
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "roket"
+   ],
+   "kunye": {
+    "hikaye": "तरंगत तरंगत",
+    "url": "https://storyweaver.org.in/stories/838-tarangat-tarangat",
+    "yazar": "Vidya Tiware",
+    "cizer": "Rijuta Ghate",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0101-08",
+   "w": 480,
+   "h": 230,
+   "en": "Flying boy with stars around him",
+   "etiket": [
+    "uzay",
+    "cocuk"
+   ],
+   "ara": [
+    "uçmak",
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "yıldızlar",
+    "yıldız"
+   ],
+   "kunye": {
+    "hikaye": "तरंगत तरंगत",
+    "url": "https://storyweaver.org.in/stories/838-tarangat-tarangat",
+    "yazar": "Vidya Tiware",
+    "cizer": "Rijuta Ghate",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0134-09",
+   "w": 480,
+   "h": 230,
+   "en": "Manta ray swimming in the sun",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "hava"
+   ],
+   "ara": [
+    "vatoz",
+    "yüzmek",
+    "güneş"
+   ],
+   "kunye": {
+    "hikaye": "Pishi Caught in a Storm",
+    "url": "https://storyweaver.org.in/stories/1205-pishi-caught-in-a-storm",
+    "yazar": "",
+    "cizer": "Sangeeta Das",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0136-07",
+   "w": 480,
+   "h": 230,
+   "en": "A girl lying outside a tent and gazing at the night-sky",
+   "etiket": [
+    "uzay",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "çadır",
+    "gece",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "Tara Finds Her Stars",
+    "url": "https://storyweaver.org.in/stories/1219-tara-finds-her-stars",
+    "yazar": "",
+    "cizer": "Shikha Nambiar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0146-12",
+   "w": 480,
+   "h": 471,
+   "en": "Girl waking up in bed in the morning and a smiling sun",
+   "etiket": [
+    "hava",
+    "cocuk",
+    "ev",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "yatak",
+    "gülümsemek",
+    "güneş"
+   ],
+   "kunye": {
+    "hikaye": "My Diwali Book",
+    "url": "https://storyweaver.org.in/stories/1481-my-diwali-book",
+    "yazar": "Rakhee Iyer",
+    "cizer": "Taposhi Ghoshal",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0152-16",
+   "w": 480,
+   "h": 345,
+   "en": "Clouds and sky",
+   "etiket": [
+    "uzay",
+    "hava"
+   ],
+   "ara": [
+    "bulutlar",
+    "bulut",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "Mangoes For Moidootty",
+    "url": "https://storyweaver.org.in/stories/1685-mangoes-for-moidootty",
+    "yazar": "Sreedevi Gopakumar",
+    "cizer": "Greystroke",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0181-07",
+   "w": 480,
+   "h": 471,
+   "en": "Girl looking at the sun",
+   "etiket": [
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "güneş"
+   ],
+   "kunye": {
+    "hikaye": "Prakruti",
+    "url": "https://storyweaver.org.in/stories/2064-prakruti",
+    "yazar": "Prakruti & Shruti Bhat",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0181-12",
+   "w": 480,
+   "h": 471,
+   "en": "Girl gardening in the sun",
+   "etiket": [
+    "doga",
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "bahçe",
+    "güneş"
+   ],
+   "kunye": {
+    "hikaye": "Prakruti",
+    "url": "https://storyweaver.org.in/stories/2064-prakruti",
+    "yazar": "Prakruti & Shruti Bhat",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0198-06",
+   "w": 480,
+   "h": 259,
+   "en": "Sun shining over a field",
+   "etiket": [
+    "doga",
+    "hava"
+   ],
+   "ara": [
+    "güneş",
+    "tarla",
+    "çayır"
+   ],
+   "kunye": {
+    "hikaye": "மானஸாவின் ஆசை",
+    "url": "https://storyweaver.org.in/stories/2270-manasa-wish",
+    "yazar": "Manickavasagam Deivanayagam",
+    "cizer": "Natasha Sharma",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0276-08",
+   "w": 480,
+   "h": 473,
+   "en": "Vulture flying above sky",
+   "etiket": [
+    "uzay",
+    "hayvan"
+   ],
+   "ara": [
+    "akbaba",
+    "uçmak",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "King of Birds",
+    "url": "https://storyweaver.org.in/stories/3266-king-of-birds",
+    "yazar": "African Storybook Initiative",
+    "cizer": "Wiehan de Jager",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0276-10",
+   "w": 480,
+   "h": 473,
+   "en": "Birds flying in the sky",
+   "etiket": [
+    "uzay",
+    "hayvan"
+   ],
+   "ara": [
+    "kuşlar",
+    "kuş",
+    "uçmak",
+    "gökyüzü",
+    "gök"
+   ],
+   "kunye": {
+    "hikaye": "King of Birds",
+    "url": "https://storyweaver.org.in/stories/3266-king-of-birds",
+    "yazar": "African Storybook Initiative",
+    "cizer": "Wiehan de Jager",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0310-01",
+   "w": 480,
+   "h": 354,
+   "en": "star dust",
+   "etiket": [
+    "uzay"
+   ],
+   "ara": [
+    "yıldız"
+   ],
+   "kunye": {
+    "hikaye": "The Moon and the Stars",
+    "url": "https://storyweaver.org.in/stories/3744-the-moon-and-the-stars",
+    "yazar": "Nidhi Jha",
+    "cizer": "Nidhi Jha",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0310-02",
+   "w": 480,
+   "h": 270,
+   "en": "Moon and world",
+   "etiket": [
+    "uzay"
+   ],
+   "ara": [
+    "ay",
+    "dünya"
+   ],
+   "kunye": {
+    "hikaye": "The Moon and the Stars",
+    "url": "https://storyweaver.org.in/stories/3744-the-moon-and-the-stars",
+    "yazar": "Nidhi Jha",
+    "cizer": "Nidhi Jha",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0310-05",
+   "w": 480,
+   "h": 354,
+   "en": "sun and moon 3",
+   "etiket": [
+    "uzay",
+    "hava"
+   ],
+   "ara": [
+    "güneş",
+    "ay"
+   ],
+   "kunye": {
+    "hikaye": "The Moon and the Stars",
+    "url": "https://storyweaver.org.in/stories/3744-the-moon-and-the-stars",
+    "yazar": "Nidhi Jha",
+    "cizer": "Nidhi Jha",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0328-01",
+   "w": 480,
+   "h": 230,
+   "en": "Astronaut and alien",
+   "etiket": [
+    "uzay"
+   ],
+   "ara": [
+    "astronot",
+    "uzaylı"
+   ],
+   "kunye": {
+    "hikaye": "LITTLE BLUE ALIEN",
+    "url": "https://storyweaver.org.in/stories/3954-little-blue-alien",
+    "yazar": "Mohan Bambha",
+    "cizer": "Kavita Singh Kale",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0328-02",
+   "w": 480,
+   "h": 230,
+   "en": "Rocket flying through outer space",
+   "etiket": [
+    "uzay",
+    "tasit"
+   ],
+   "ara": [
+    "roket",
+    "uçmak",
+    "uzay"
+   ],
+   "kunye": {
+    "hikaye": "LITTLE BLUE ALIEN",
+    "url": "https://storyweaver.org.in/stories/3954-little-blue-alien",
+    "yazar": "Mohan Bambha",
+    "cizer": "Kavita Singh Kale",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0328-03",
+   "w": 480,
+   "h": 230,
+   "en": "Alien Magician",
+   "etiket": [
+    "uzay",
+    "oyun"
+   ],
+   "ara": [
+    "uzaylı",
+    "sihirbaz"
+   ],
+   "kunye": {
+    "hikaye": "LITTLE BLUE ALIEN",
+    "url": "https://storyweaver.org.in/stories/3954-little-blue-alien",
+    "yazar": "Mohan Bambha",
+    "cizer": "Kavita Singh Kale",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0328-04",
+   "w": 480,
+   "h": 230,
+   "en": "Rocket flying through outer space",
+   "etiket": [
+    "uzay",
+    "tasit"
+   ],
+   "ara": [
+    "roket",
+    "uçmak",
+    "uzay"
+   ],
+   "kunye": {
+    "hikaye": "LITTLE BLUE ALIEN",
+    "url": "https://storyweaver.org.in/stories/3954-little-blue-alien",
+    "yazar": "Mohan Bambha",
+    "cizer": "Kavita Singh Kale",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0329-01",
+   "w": 480,
+   "h": 230,
+   "en": "Rocket flying over green hills",
+   "etiket": [
+    "uzay",
+    "doga",
+    "tasit"
+   ],
+   "ara": [
+    "roket",
+    "uçmak",
+    "tepeler",
+    "tepe"
+   ],
+   "kunye": {
+    "hikaye": "THE CHANGE",
+    "url": "https://storyweaver.org.in/stories/3960-the-change",
+    "yazar": "Shaunak Kolhapure",
+    "cizer": "Kavita Singh Kale",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0329-05",
+   "w": 480,
+   "h": 259,
+   "en": "Astronaut and alien",
+   "etiket": [
+    "uzay"
+   ],
+   "ara": [
+    "astronot",
+    "uzaylı"
+   ],
+   "kunye": {
+    "hikaye": "THE CHANGE",
+    "url": "https://storyweaver.org.in/stories/3960-the-change",
+    "yazar": "Shaunak Kolhapure",
+    "cizer": "Kavita Singh Kale",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0003-02",
+   "w": 480,
+   "h": 230,
+   "en": "Boy showering and wind blowing",
+   "etiket": [
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "rüzgâr",
+    "rüzgar"
+   ],
+   "kunye": {
+    "hikaye": "वारा",
+    "url": "https://storyweaver.org.in/stories/15-vaaraa",
+    "yazar": "Madhuri Pai",
+    "cizer": "Rijuta Ghate",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0003-03",
+   "w": 480,
+   "h": 258,
+   "en": "Girl blowing on cup with wind",
+   "etiket": [
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "rüzgâr",
+    "rüzgar"
+   ],
+   "kunye": {
+    "hikaye": "वारा",
+    "url": "https://storyweaver.org.in/stories/15-vaaraa",
+    "yazar": "Madhuri Pai",
+    "cizer": "Rijuta Ghate",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0015-09",
+   "w": 480,
+   "h": 472,
+   "en": "Girls laughing and playing in the snow",
+   "etiket": [
+    "hava",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kızlar",
+    "kız",
+    "gülmek",
+    "oynamak",
+    "oyun",
+    "kar"
+   ],
+   "kunye": {
+    "hikaye": "Hot Tea and Warm Rugs",
+    "url": "https://storyweaver.org.in/stories/86-hot-tea-and-warm-rugs",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0017-01",
+   "w": 480,
+   "h": 472,
+   "en": "Girl and peacock in the rain",
+   "etiket": [
+    "hayvan",
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "tavus",
+    "kuşu",
+    "yağmur"
+   ],
+   "kunye": {
+    "hikaye": "Peacocks and Pakodas!",
+    "url": "https://storyweaver.org.in/stories/89-peacocks-and-pakodas",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0017-02",
+   "w": 480,
+   "h": 472,
+   "en": "Girl enjoying the rain",
+   "etiket": [
+    "hava",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "yağmur"
+   ],
+   "kunye": {
+    "hikaye": "Peacocks and Pakodas!",
+    "url": "https://storyweaver.org.in/stories/89-peacocks-and-pakodas",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0017-03",
+   "w": 480,
+   "h": 472,
+   "en": "Girl looking at rain water collecting in drums and man standing with umbrella",
+   "etiket": [
+    "deniz",
+    "hava",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "yağmur",
+    "su",
+    "davul",
+    "adam",
+    "amca",
+    "şemsiye"
+   ],
+   "kunye": {
+    "hikaye": "Peacocks and Pakodas!",
+    "url": "https://storyweaver.org.in/stories/89-peacocks-and-pakodas",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0018-01",
+   "w": 480,
+   "h": 230,
+   "en": "Child holding umbrella",
+   "etiket": [
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "çocuk",
+    "şemsiye"
+   ],
+   "kunye": {
+    "hikaye": "Goloo the Circle",
+    "url": "https://storyweaver.org.in/stories/90-goloo-the-circle",
+    "yazar": "Jagdish Joshi",
+    "cizer": "Jagdish Joshi",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0036-04",
+   "w": 480,
+   "h": 230,
+   "en": "Rainbow, feet, clouds and trees",
+   "etiket": [
+    "doga",
+    "hava"
+   ],
+   "ara": [
+    "gökkuşağı",
+    "bulutlar",
+    "bulut",
+    "ağaçlar",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "What Does Anu See?",
+    "url": "https://storyweaver.org.in/stories/169-what-does-anu-see",
+    "yazar": "Lavanya Karthik",
+    "cizer": "Lavanya Karthik",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0069-08",
+   "w": 480,
+   "h": 230,
+   "en": "Boy, snail and frog enjoying the rain",
+   "etiket": [
+    "hayvan",
+    "hava",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "salyangoz",
+    "kurbağa",
+    "yağmur"
+   ],
+   "kunye": {
+    "hikaye": "The Red Raincoat",
+    "url": "https://storyweaver.org.in/stories/369-the-red-raincoat",
+    "yazar": "Kiran Kasturia",
+    "cizer": "Zainab Tambawalla",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0073-09",
+   "w": 480,
+   "h": 258,
+   "en": "Girl and women holding umbrellas in the rain",
+   "etiket": [
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "kadınlar",
+    "şemsiye",
+    "yağmur"
+   ],
+   "kunye": {
+    "hikaye": "Colours (Tell me now series)",
+    "url": "https://storyweaver.org.in/stories/462-colours-tell-me-now-series",
+    "yazar": "Madhav Chavan",
+    "cizer": "Rijuta Ghate",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0101-01",
+   "w": 480,
+   "h": 230,
+   "en": "Boy in the clouds",
+   "etiket": [
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "bulutlar",
+    "bulut"
+   ],
+   "kunye": {
+    "hikaye": "तरंगत तरंगत",
+    "url": "https://storyweaver.org.in/stories/838-tarangat-tarangat",
+    "yazar": "Vidya Tiware",
+    "cizer": "Rijuta Ghate",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0135-01",
+   "w": 480,
+   "h": 230,
+   "en": "Man and dinosaur under an umbrella",
+   "etiket": [
+    "hayvan",
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "adam",
+    "amca",
+    "dinozor",
+    "şemsiye"
+   ],
+   "kunye": {
+    "hikaye": "बारिश में क्या गाएँ ?",
+    "url": "https://storyweaver.org.in/stories/1207-baarish-mein-kya-gaayein",
+    "yazar": "",
+    "cizer": "Rajiv Eipe",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0135-06",
+   "w": 480,
+   "h": 230,
+   "en": "A man and a dinosaur watching dark clouds in a desert",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "hava",
+    "cocuk"
+   ],
+   "ara": [
+    "adam",
+    "amca",
+    "dinozor",
+    "bulutlar",
+    "bulut",
+    "çöl"
+   ],
+   "kunye": {
+    "hikaye": "बारिश में क्या गाएँ ?",
+    "url": "https://storyweaver.org.in/stories/1207-baarish-mein-kya-gaayein",
+    "yazar": "",
+    "cizer": "Rajiv Eipe",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0180-08",
+   "w": 480,
+   "h": 230,
+   "en": "Blue cloud over a hill",
+   "etiket": [
+    "doga",
+    "hava"
+   ],
+   "ara": [
+    "bulut",
+    "tepe"
+   ],
+   "kunye": {
+    "hikaye": "The Rainbow Story",
+    "url": "https://storyweaver.org.in/stories/2057-the-rainbow-story",
+    "yazar": "Prakruti & Shruti Bhat",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0180-11",
+   "w": 480,
+   "h": 230,
+   "en": "Rainbow, feet, clouds and trees",
+   "etiket": [
+    "doga",
+    "hava"
+   ],
+   "ara": [
+    "gökkuşağı",
+    "bulutlar",
+    "bulut",
+    "ağaçlar",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "The Rainbow Story",
+    "url": "https://storyweaver.org.in/stories/2057-the-rainbow-story",
+    "yazar": "Prakruti & Shruti Bhat",
+    "cizer": "Lavanya Karthik",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0187-01",
+   "w": 480,
+   "h": 354,
+   "en": "Boy and frog enjoying the rain",
+   "etiket": [
+    "hayvan",
+    "hava",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "kurbağa",
+    "yağmur"
+   ],
+   "kunye": {
+    "hikaye": "Happy world",
+    "url": "https://storyweaver.org.in/stories/2138-happy-world",
+    "yazar": "Reshma Krishnamurthy Sharma",
+    "cizer": "Zainab Tambawalla",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0239-03",
+   "w": 480,
+   "h": 230,
+   "en": "Rain",
+   "etiket": [
+    "hava"
+   ],
+   "ara": [
+    "yağmur"
+   ],
+   "kunye": {
+    "hikaye": "ஜோர் மழை வா, வா!",
+    "url": "https://storyweaver.org.in/stories/2688-jor-mazhe-vaa-vaa",
+    "yazar": "Ranjani Narayanan",
+    "cizer": "Greystroke",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0239-06",
+   "w": 480,
+   "h": 230,
+   "en": "Girl enjoying the rain",
+   "etiket": [
+    "hava",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "yağmur"
+   ],
+   "kunye": {
+    "hikaye": "ஜோர் மழை வா, வா!",
+    "url": "https://storyweaver.org.in/stories/2688-jor-mazhe-vaa-vaa",
+    "yazar": "Ranjani Narayanan",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0036-07",
+   "w": 480,
+   "h": 230,
+   "en": "Girl, waves and birds",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "dalgalar",
+    "dalga",
+    "kuşlar",
+    "kuş"
+   ],
+   "kunye": {
+    "hikaye": "What Does Anu See?",
+    "url": "https://storyweaver.org.in/stories/169-what-does-anu-see",
+    "yazar": "Lavanya Karthik",
+    "cizer": "Lavanya Karthik",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0051-12",
+   "w": 480,
+   "h": 354,
+   "en": "Man rowing a boat near bridge",
+   "etiket": [
+    "deniz",
+    "cocuk",
+    "ev",
+    "tasit"
+   ],
+   "ara": [
+    "adam",
+    "amca",
+    "kürek",
+    "kayık",
+    "tekne",
+    "köprü"
+   ],
+   "kunye": {
+    "hikaye": "The Timid Train",
+    "url": "https://storyweaver.org.in/stories/209-the-timid-train",
+    "yazar": "Bharati Jagannathan",
+    "cizer": "Preeti Krishnamurthy",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0071-12",
+   "w": 480,
+   "h": 258,
+   "en": "Goat sailing in a red boat",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "tasit"
+   ],
+   "ara": [
+    "keçi",
+    "yelken",
+    "kayık",
+    "tekne"
+   ],
+   "kunye": {
+    "hikaye": "Colours of Nature",
+    "url": "https://storyweaver.org.in/stories/409-colours-of-nature",
+    "yazar": "Bulbul Sharma",
+    "cizer": "Bulbul Sharma",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0086-07",
+   "w": 480,
+   "h": 258,
+   "en": "A group of underwater creatures huddled around a radio",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "oyun"
+   ],
+   "ara": [
+    "su",
+    "altı",
+    "deniz",
+    "canlılar",
+    "hayvan",
+    "radyo"
+   ],
+   "kunye": {
+    "hikaye": "ಮೀನು ಕೇಳಿದ ವಾರ್ತೆ",
+    "url": "https://storyweaver.org.in/stories/690-meenu-kelida-vaarthe",
+    "yazar": "Venkatramana Gowda",
+    "cizer": "Srikrishna Kedilaya",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0091-04",
+   "w": 480,
+   "h": 230,
+   "en": "Squirrels running on a rope to a boat",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "tasit"
+   ],
+   "ara": [
+    "sincaplar",
+    "sincap",
+    "koşmak",
+    "kayık",
+    "tekne"
+   ],
+   "kunye": {
+    "hikaye": "The Boat Ride",
+    "url": "https://storyweaver.org.in/stories/723-the-boat-ride",
+    "yazar": "Herminder Ohri",
+    "cizer": "Herminder Ohri",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0091-05",
+   "w": 480,
+   "h": 230,
+   "en": "Squirrels on a boat, seeing fishes and swans",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "tasit"
+   ],
+   "ara": [
+    "sincaplar",
+    "sincap",
+    "kayık",
+    "tekne",
+    "balıklar",
+    "balık",
+    "kuğular",
+    "kuğu"
+   ],
+   "kunye": {
+    "hikaye": "The Boat Ride",
+    "url": "https://storyweaver.org.in/stories/723-the-boat-ride",
+    "yazar": "Herminder Ohri",
+    "cizer": "Herminder Ohri",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0131-05",
+   "w": 480,
+   "h": 354,
+   "en": "Girl calling out to the elephant bird which is splashing about in the sea",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "fil",
+    "kuş",
+    "deniz"
+   ],
+   "kunye": {
+    "hikaye": "The Elephant Bird",
+    "url": "https://storyweaver.org.in/stories/1101-the-elephant-bird",
+    "yazar": "Arefa Tehsin",
+    "cizer": "Sonal Goyal, Sumit Sakhuja",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0136-03",
+   "w": 480,
+   "h": 230,
+   "en": "A girl on a boat",
+   "etiket": [
+    "deniz",
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "kız",
+    "kayık",
+    "tekne"
+   ],
+   "kunye": {
+    "hikaye": "Tara Finds Her Stars",
+    "url": "https://storyweaver.org.in/stories/1219-tara-finds-her-stars",
+    "yazar": "",
+    "cizer": "Shikha Nambiar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0178-05",
+   "w": 480,
+   "h": 259,
+   "en": "Squirrels on a boat, seeing fishes and swans",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "tasit"
+   ],
+   "ara": [
+    "sincaplar",
+    "sincap",
+    "kayık",
+    "tekne",
+    "balıklar",
+    "balık",
+    "kuğular",
+    "kuğu"
+   ],
+   "kunye": {
+    "hikaye": "Long Water",
+    "url": "https://storyweaver.org.in/stories/2011-long-water",
+    "yazar": "Madhuri Pai",
+    "cizer": "Herminder Ohri",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0189-08",
+   "w": 480,
+   "h": 230,
+   "en": "Girl calling out to the elephant bird which is splashing about in the sea",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "fil",
+    "kuş",
+    "deniz"
+   ],
+   "kunye": {
+    "hikaye": "Tina and the crazy animal",
+    "url": "https://storyweaver.org.in/stories/2166-tina-and-the-crazy-animal",
+    "yazar": "Rachita Uday Kumar",
+    "cizer": "Sonal Goyal, Sumit Sakhuja",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0203-06",
+   "w": 480,
+   "h": 259,
+   "en": "Man rowing a boat near bridge",
+   "etiket": [
+    "deniz",
+    "cocuk",
+    "ev",
+    "tasit"
+   ],
+   "ara": [
+    "adam",
+    "amca",
+    "kürek",
+    "kayık",
+    "tekne",
+    "köprü"
+   ],
+   "kunye": {
+    "hikaye": "The train journey",
+    "url": "https://storyweaver.org.in/stories/2375-the-train-journey",
+    "yazar": "Kanti Jadia",
+    "cizer": "Preeti Krishnamurthy",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0204-02",
+   "w": 320,
+   "h": 345,
+   "en": "Summer day by the sea",
+   "etiket": [
+    "deniz",
+    "hava"
+   ],
+   "ara": [
+    "yaz",
+    "deniz"
+   ],
+   "kunye": {
+    "hikaye": "The Story of Stories",
+    "url": "https://storyweaver.org.in/stories/2380-the-story-of-stories",
+    "yazar": "Roopa Pai",
+    "cizer": "Prashant Miranda",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0204-10",
+   "w": 240,
+   "h": 345,
+   "en": "Bear and man travelling on a boat",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "ayı",
+    "adam",
+    "amca",
+    "kayık",
+    "tekne"
+   ],
+   "kunye": {
+    "hikaye": "The Story of Stories",
+    "url": "https://storyweaver.org.in/stories/2380-the-story-of-stories",
+    "yazar": "Roopa Pai",
+    "cizer": "Prashant Miranda",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0274-03",
+   "w": 240,
+   "h": 344,
+   "en": "A sailing ship",
+   "etiket": [
+    "deniz",
+    "tasit"
+   ],
+   "ara": [
+    "yelken",
+    "gemi"
+   ],
+   "kunye": {
+    "hikaye": "WONDERS OF MARTINA'S ADVENTURE",
+    "url": "https://storyweaver.org.in/stories/3234-wonders-of-martina-s-adventure",
+    "yazar": "anusri",
+    "cizer": "Sangeeta Das",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0298-01",
+   "w": 480,
+   "h": 230,
+   "en": "A sailing ship",
+   "etiket": [
+    "deniz",
+    "tasit"
+   ],
+   "ara": [
+    "yelken",
+    "gemi"
+   ],
+   "kunye": {
+    "hikaye": "Inhabitants of the Sea",
+    "url": "https://storyweaver.org.in/stories/3565-inhabitants-of-the-sea",
+    "yazar": "Payoshni Saraf",
+    "cizer": "Sangeeta Das",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0341-03",
+   "w": 480,
+   "h": 259,
+   "en": "A group of marine animals swimming in the sea",
+   "etiket": [
+    "hayvan",
+    "deniz"
+   ],
+   "ara": [
+    "hayvanlar",
+    "hayvan",
+    "yüzmek",
+    "deniz"
+   ],
+   "kunye": {
+    "hikaye": "Fonky's Fishy Party",
+    "url": "https://storyweaver.org.in/stories/4111-fonky-s-fishy-party",
+    "yazar": "vinuta shirgopikar",
+    "cizer": "Srikrishna Kedilaya",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0341-05",
+   "w": 480,
+   "h": 259,
+   "en": "A group of underwater creatures huddled around a radio",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "oyun"
+   ],
+   "ara": [
+    "su",
+    "altı",
+    "deniz",
+    "canlılar",
+    "hayvan",
+    "radyo"
+   ],
+   "kunye": {
+    "hikaye": "Fonky's Fishy Party",
+    "url": "https://storyweaver.org.in/stories/4111-fonky-s-fishy-party",
+    "yazar": "vinuta shirgopikar",
+    "cizer": "Srikrishna Kedilaya",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0356-02",
+   "w": 480,
+   "h": 354,
+   "en": "Girl and old woman in a boat",
+   "etiket": [
+    "deniz",
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "kız",
+    "kadın",
+    "teyze",
+    "kayık",
+    "tekne"
+   ],
+   "kunye": {
+    "hikaye": "Life full of dreams",
+    "url": "https://storyweaver.org.in/stories/4562-life-full-of-dreams",
+    "yazar": "Batul Bhanpurawala",
+    "cizer": "Vibhash Pandey",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0416-02",
+   "w": 480,
+   "h": 259,
+   "en": "Explorers in a boat, heading out for a dive",
+   "etiket": [
+    "deniz",
+    "tasit"
+   ],
+   "ara": [
+    "kâşifler",
+    "kâşif",
+    "kayık",
+    "tekne"
+   ],
+   "kunye": {
+    "hikaye": "DIVE!",
+    "url": "https://storyweaver.org.in/stories/5287-dive",
+    "yazar": "Rajiv Eipe",
+    "cizer": "Rajiv Eipe",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0416-03",
+   "w": 480,
+   "h": 259,
+   "en": "Explorers getting ready for an underwater adventure",
+   "etiket": [
+    "deniz",
+    "oyun"
+   ],
+   "ara": [
+    "kâşifler",
+    "kâşif",
+    "su",
+    "altı",
+    "deniz"
+   ],
+   "kunye": {
+    "hikaye": "DIVE!",
+    "url": "https://storyweaver.org.in/stories/5287-dive",
+    "yazar": "Rajiv Eipe",
+    "cizer": "Rajiv Eipe",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0416-05",
+   "w": 480,
+   "h": 259,
+   "en": "Explorers looking at fascinating creatures underwater",
+   "etiket": [
+    "hayvan",
+    "deniz"
+   ],
+   "ara": [
+    "kâşifler",
+    "kâşif",
+    "canlılar",
+    "hayvan",
+    "su",
+    "altı",
+    "deniz"
+   ],
+   "kunye": {
+    "hikaye": "DIVE!",
+    "url": "https://storyweaver.org.in/stories/5287-dive",
+    "yazar": "Rajiv Eipe",
+    "cizer": "Rajiv Eipe",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0419-02",
+   "w": 240,
+   "h": 344,
+   "en": "Clownfish guard their sea anemone home",
+   "etiket": [
+    "hayvan",
+    "deniz",
+    "ev"
+   ],
+   "ara": [
+    "palyaço",
+    "balığı",
+    "balık",
+    "deniz",
+    "ev"
+   ],
+   "kunye": {
+    "hikaye": "ईन्डिन टॉवेर",
+    "url": "https://storyweaver.org.in/stories/5375-indian-tower",
+    "yazar": "Sajid Hussain",
+    "cizer": "Rajiv Eipe",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0421-02",
+   "w": 480,
+   "h": 230,
+   "en": "Explorers in a boat, heading out for a dive",
+   "etiket": [
+    "deniz",
+    "tasit"
+   ],
+   "ara": [
+    "kâşifler",
+    "kâşif",
+    "kayık",
+    "tekne"
+   ],
+   "kunye": {
+    "hikaye": "Under the sea",
+    "url": "https://storyweaver.org.in/stories/5415-under-the-sea",
+    "yazar": "Geeta Varma",
+    "cizer": "Rajiv Eipe",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0421-08",
+   "w": 480,
+   "h": 230,
+   "en": "Triggerfish, sea urchins, coral grouper and a reef octopus in a reef",
+   "etiket": [
+    "hayvan",
+    "deniz"
+   ],
+   "ara": [
+    "deniz",
+    "mercan",
+    "resif",
+    "ahtapot"
+   ],
+   "kunye": {
+    "hikaye": "Under the sea",
+    "url": "https://storyweaver.org.in/stories/5415-under-the-sea",
+    "yazar": "Geeta Varma",
+    "cizer": "Rajiv Eipe",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0424-04",
+   "w": 480,
+   "h": 259,
+   "en": "Summer day by the sea",
+   "etiket": [
+    "deniz",
+    "hava"
+   ],
+   "ara": [
+    "yaz",
+    "deniz"
+   ],
+   "kunye": {
+    "hikaye": "The Moon and Daisy",
+    "url": "https://storyweaver.org.in/stories/5428-the-moon-and-daisy",
+    "yazar": "Joysree Das",
+    "cizer": "Prashant Miranda",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0021-01",
+   "w": 480,
+   "h": 230,
+   "en": "Girl waving and train in the background",
+   "etiket": [
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "kız",
+    "tren"
+   ],
+   "kunye": {
+    "hikaye": "छुक-छुक-छक",
+    "url": "https://storyweaver.org.in/stories/101-chhuk-chhuk-chhak",
+    "yazar": "Vinita Krishna",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0021-06",
+   "w": 480,
+   "h": 230,
+   "en": "Drawing of a moving train",
+   "etiket": [
+    "tasit",
+    "oyun"
+   ],
+   "ara": [
+    "resim",
+    "çizmek",
+    "tren"
+   ],
+   "kunye": {
+    "hikaye": "छुक-छुक-छक",
+    "url": "https://storyweaver.org.in/stories/101-chhuk-chhuk-chhak",
+    "yazar": "Vinita Krishna",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0021-08",
+   "w": 480,
+   "h": 230,
+   "en": "Girl and dog running happily with train in the background",
+   "etiket": [
+    "hayvan",
+    "cocuk",
+    "tasit",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "köpek",
+    "koşmak",
+    "mutlu",
+    "tren"
+   ],
+   "kunye": {
+    "hikaye": "छुक-छुक-छक",
+    "url": "https://storyweaver.org.in/stories/101-chhuk-chhuk-chhak",
+    "yazar": "Vinita Krishna",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0051-01",
+   "w": 480,
+   "h": 472,
+   "en": "Train on a bridge",
+   "etiket": [
+    "ev",
+    "tasit"
+   ],
+   "ara": [
+    "tren",
+    "köprü"
+   ],
+   "kunye": {
+    "hikaye": "The Timid Train",
+    "url": "https://storyweaver.org.in/stories/209-the-timid-train",
+    "yazar": "Bharati Jagannathan",
+    "cizer": "Preeti Krishnamurthy",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0051-04",
+   "w": 480,
+   "h": 472,
+   "en": "Train on tracks",
+   "etiket": [
+    "tasit"
+   ],
+   "ara": [
+    "tren"
+   ],
+   "kunye": {
+    "hikaye": "The Timid Train",
+    "url": "https://storyweaver.org.in/stories/209-the-timid-train",
+    "yazar": "Bharati Jagannathan",
+    "cizer": "Preeti Krishnamurthy",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0101-06",
+   "w": 480,
+   "h": 230,
+   "en": "Flying boy with an aeroplane",
+   "etiket": [
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "uçmak",
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "uçak"
+   ],
+   "kunye": {
+    "hikaye": "तरंगत तरंगत",
+    "url": "https://storyweaver.org.in/stories/838-tarangat-tarangat",
+    "yazar": "Vidya Tiware",
+    "cizer": "Rijuta Ghate",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0118-12",
+   "w": 480,
+   "h": 258,
+   "en": "A girl, a boy and a dog looking at a deflated balloon",
+   "etiket": [
+    "hayvan",
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "kız",
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "köpek",
+    "balon"
+   ],
+   "kunye": {
+    "hikaye": "Why, Oh Why!",
+    "url": "https://storyweaver.org.in/stories/991-why-oh-why",
+    "yazar": "Richa Bhaskar",
+    "cizer": "Shailja Jain Chougule",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0136-02",
+   "w": 480,
+   "h": 230,
+   "en": "A girl on a train",
+   "etiket": [
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "kız",
+    "tren"
+   ],
+   "kunye": {
+    "hikaye": "Tara Finds Her Stars",
+    "url": "https://storyweaver.org.in/stories/1219-tara-finds-her-stars",
+    "yazar": "",
+    "cizer": "Shikha Nambiar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0141-04",
+   "w": 480,
+   "h": 230,
+   "en": "A girl on a train",
+   "etiket": [
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "kız",
+    "tren"
+   ],
+   "kunye": {
+    "hikaye": "Who Made This World?",
+    "url": "https://storyweaver.org.in/stories/1365-who-made-this-world",
+    "yazar": "Chandra R",
+    "cizer": "Shikha Nambiar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0203-02",
+   "w": 480,
+   "h": 259,
+   "en": "Man waving from blue train",
+   "etiket": [
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "adam",
+    "amca",
+    "tren"
+   ],
+   "kunye": {
+    "hikaye": "The train journey",
+    "url": "https://storyweaver.org.in/stories/2375-the-train-journey",
+    "yazar": "Kanti Jadia",
+    "cizer": "Preeti Krishnamurthy",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0210-02",
+   "w": 480,
+   "h": 235,
+   "en": "car",
+   "etiket": [
+    "tasit"
+   ],
+   "ara": [
+    "araba"
+   ],
+   "kunye": {
+    "hikaye": "Friendship in need is friend indeed",
+    "url": "https://storyweaver.org.in/stories/2456-friendship-in-need-is-friend-indeed",
+    "yazar": "Arun Rajendran",
+    "cizer": "Nirvaan Pahwa",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0308-07",
+   "w": 480,
+   "h": 345,
+   "en": "Flying auto",
+   "etiket": [
+    "tasit"
+   ],
+   "ara": [
+    "uçmak",
+    "üç",
+    "tekerlekli",
+    "taksi"
+   ],
+   "kunye": {
+    "hikaye": "Starry and the land of the unknown",
+    "url": "https://storyweaver.org.in/stories/3724-starry-and-the-land-of-the-unknown",
+    "yazar": "Rachita Uday Kumar",
+    "cizer": "Ajanta Guhathakurta",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0326-02",
+   "w": 480,
+   "h": 259,
+   "en": "Girl looking at a train through a car window",
+   "etiket": [
+    "cocuk",
+    "ev",
+    "tasit"
+   ],
+   "ara": [
+    "kız",
+    "tren",
+    "araba",
+    "pencere"
+   ],
+   "kunye": {
+    "hikaye": "डायनासोरच डायनासोर !",
+    "url": "https://storyweaver.org.in/stories/3926-daynasorach-daynasor",
+    "yazar": "Smitin Brid",
+    "cizer": "Vinayak Varma",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0348-05",
+   "w": 240,
+   "h": 344,
+   "en": "Girl and aeroplane",
+   "etiket": [
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "kız",
+    "uçak"
+   ],
+   "kunye": {
+    "hikaye": "How Do Aeroplanes Fly?",
+    "url": "https://storyweaver.org.in/stories/4314-how-do-aeroplanes-fly",
+    "yazar": "Aditi Sarawagi",
+    "cizer": "Lavanya Karthik",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0348-06",
+   "w": 240,
+   "h": 344,
+   "en": "Birds in the sky, Girl in a plane",
+   "etiket": [
+    "uzay",
+    "hayvan",
+    "cocuk",
+    "tasit"
+   ],
+   "ara": [
+    "kuşlar",
+    "kuş",
+    "gökyüzü",
+    "gök",
+    "kız",
+    "uçak"
+   ],
+   "kunye": {
+    "hikaye": "How Do Aeroplanes Fly?",
+    "url": "https://storyweaver.org.in/stories/4314-how-do-aeroplanes-fly",
+    "yazar": "Aditi Sarawagi",
+    "cizer": "Lavanya Karthik",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0004-20",
+   "w": 320,
+   "h": 345,
+   "en": "Tea, biscuits and a man",
+   "etiket": [
+    "cocuk",
+    "yemek"
+   ],
+   "ara": [
+    "çay",
+    "bisküvi",
+    "adam",
+    "amca"
+   ],
+   "kunye": {
+    "hikaye": "Chuskit Goes to School!",
+    "url": "https://storyweaver.org.in/stories/21-chuskit-goes-to-school",
+    "yazar": "Sujatha Padmanabhan",
+    "cizer": "Madhuvanti Anantharajan",
+    "lisans": "Public Domain",
+    "lisansUrl": ""
+   }
+  },
+  {
+   "id": "0005-08",
+   "w": 480,
+   "h": 354,
+   "en": "Family surrounding a birthday cake",
+   "etiket": [
+    "cocuk",
+    "yemek",
+    "oyun"
+   ],
+   "ara": [
+    "aile",
+    "doğum",
+    "günü",
+    "pasta"
+   ],
+   "kunye": {
+    "hikaye": "Not Now, Not Now!",
+    "url": "https://storyweaver.org.in/stories/33-not-now-not-now",
+    "yazar": "Rohini Nilekani",
+    "cizer": "Ruchi Shah",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0006-03",
+   "w": 320,
+   "h": 345,
+   "en": "Boy plucking mangoes from a tree and a butterfly nearby",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "cocuk",
+    "yemek"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "mango",
+    "ağaç",
+    "kelebek"
+   ],
+   "kunye": {
+    "hikaye": "Counting on Moru",
+    "url": "https://storyweaver.org.in/stories/38-counting-on-moru",
+    "yazar": "Rukmini Banerji",
+    "cizer": "Nina Sabnani",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0007-22",
+   "w": 480,
+   "h": 258,
+   "en": "Girl eating jalebis",
+   "etiket": [
+    "cocuk",
+    "yemek"
+   ],
+   "ara": [
+    "kız",
+    "yemek",
+    "yiyor"
+   ],
+   "kunye": {
+    "hikaye": "Listen to My Body",
+    "url": "https://storyweaver.org.in/stories/40-listen-to-my-body",
+    "yazar": "Rohini Nilekani",
+    "cizer": "Angie & Upesh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0015-12",
+   "w": 480,
+   "h": 472,
+   "en": "Two girls and a boy holding sweets during a festival",
+   "etiket": [
+    "cocuk",
+    "yemek",
+    "oyun"
+   ],
+   "ara": [
+    "kızlar",
+    "kız",
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "tatlılar",
+    "şeker",
+    "bayram",
+    "şenlik"
+   ],
+   "kunye": {
+    "hikaye": "Hot Tea and Warm Rugs",
+    "url": "https://storyweaver.org.in/stories/86-hot-tea-and-warm-rugs",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0018-05",
+   "w": 480,
+   "h": 230,
+   "en": "Fruits and sweets",
+   "etiket": [
+    "yemek"
+   ],
+   "ara": [
+    "meyveler",
+    "meyve",
+    "tatlılar",
+    "şeker"
+   ],
+   "kunye": {
+    "hikaye": "Goloo the Circle",
+    "url": "https://storyweaver.org.in/stories/90-goloo-the-circle",
+    "yazar": "Jagdish Joshi",
+    "cizer": "Jagdish Joshi",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0039-09",
+   "w": 480,
+   "h": 230,
+   "en": "Banana tree",
+   "etiket": [
+    "doga",
+    "yemek"
+   ],
+   "ara": [
+    "muz",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "A Walk Among Trees",
+    "url": "https://storyweaver.org.in/stories/180-a-walk-among-trees",
+    "yazar": "Nimret Handa",
+    "cizer": "Nimret Handa",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0039-25",
+   "w": 240,
+   "h": 345,
+   "en": "Mango tree",
+   "etiket": [
+    "doga",
+    "yemek"
+   ],
+   "ara": [
+    "mango",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "A Walk Among Trees",
+    "url": "https://storyweaver.org.in/stories/180-a-walk-among-trees",
+    "yazar": "Nimret Handa",
+    "cizer": "Nimret Handa",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0041-10",
+   "w": 434,
+   "h": 480,
+   "en": "Boy eating",
+   "etiket": [
+    "cocuk",
+    "yemek"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "yemek",
+    "yiyor"
+   ],
+   "kunye": {
+    "hikaye": "यह मैं हूँ",
+    "url": "https://storyweaver.org.in/stories/183-yeh-main-hoon",
+    "yazar": "Pankaj Chaturvedi",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0061-03",
+   "w": 480,
+   "h": 354,
+   "en": "Children sitting below a tree and eating fruits",
+   "etiket": [
+    "doga",
+    "cocuk",
+    "yemek"
+   ],
+   "ara": [
+    "çocuklar",
+    "çocuk",
+    "ağaç",
+    "yemek",
+    "yiyor",
+    "meyveler",
+    "meyve"
+   ],
+   "kunye": {
+    "hikaye": "Lassi, Ice-cream or Falooda?",
+    "url": "https://storyweaver.org.in/stories/296-lassi-ice-cream-or-falooda",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0065-05",
+   "w": 434,
+   "h": 480,
+   "en": "Children eating mangoes",
+   "etiket": [
+    "cocuk",
+    "yemek"
+   ],
+   "ara": [
+    "çocuklar",
+    "çocuk",
+    "yemek",
+    "yiyor",
+    "mango"
+   ],
+   "kunye": {
+    "hikaye": "खुशी",
+    "url": "https://storyweaver.org.in/stories/345-khushi",
+    "yazar": "Pankaj Chaturvedi",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0080-01",
+   "w": 480,
+   "h": 230,
+   "en": "Boy and vegetables",
+   "etiket": [
+    "cocuk",
+    "yemek"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "sebzeler",
+    "sebze"
+   ],
+   "kunye": {
+    "hikaye": "ಶಾಲೆಗೆ ಬಂದ ತರಕಾರಿಗಳು",
+    "url": "https://storyweaver.org.in/stories/650-shaalege-banda-tharakaarigalu",
+    "yazar": "Venkatramana Gowda",
+    "cizer": "Padmanabh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0089-08",
+   "w": 325,
+   "h": 480,
+   "en": "Making a magic banana",
+   "etiket": [
+    "yemek",
+    "oyun"
+   ],
+   "ara": [
+    "sihir",
+    "muz"
+   ],
+   "kunye": {
+    "hikaye": "The Magic Powder - A Folktale from Myanmar",
+    "url": "https://storyweaver.org.in/stories/705-the-magic-powder-a-folktale-from-myanmar",
+    "yazar": "Greystroke",
+    "cizer": "P.G. Dinesh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0102-03",
+   "w": 480,
+   "h": 354,
+   "en": "Man and woman eating ice-cream",
+   "etiket": [
+    "cocuk",
+    "yemek"
+   ],
+   "ara": [
+    "adam",
+    "amca",
+    "kadın",
+    "teyze",
+    "yemek",
+    "yiyor",
+    "dondurma"
+   ],
+   "kunye": {
+    "hikaye": "Rumniya",
+    "url": "https://storyweaver.org.in/stories/847-rumniya",
+    "yazar": "Rukmini Banerji",
+    "cizer": "Henu",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0107-02",
+   "w": 480,
+   "h": 354,
+   "en": "School bag and lunch box",
+   "etiket": [
+    "ev",
+    "yemek"
+   ],
+   "ara": [
+    "okul",
+    "öğle",
+    "yemeği",
+    "kutu"
+   ],
+   "kunye": {
+    "hikaye": "Samira's Awful Lunch",
+    "url": "https://storyweaver.org.in/stories/921-samira-s-awful-lunch",
+    "yazar": "Bharati Jagannathan",
+    "cizer": "Preeti Krishnamurthy",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0107-03",
+   "w": 480,
+   "h": 354,
+   "en": "Classroom during lunch time",
+   "etiket": [
+    "ev",
+    "yemek"
+   ],
+   "ara": [
+    "sınıf",
+    "okul",
+    "öğle",
+    "yemeği"
+   ],
+   "kunye": {
+    "hikaye": "Samira's Awful Lunch",
+    "url": "https://storyweaver.org.in/stories/921-samira-s-awful-lunch",
+    "yazar": "Bharati Jagannathan",
+    "cizer": "Preeti Krishnamurthy",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0107-04",
+   "w": 480,
+   "h": 354,
+   "en": "Lunch box, water bottle and classroom board",
+   "etiket": [
+    "deniz",
+    "ev",
+    "yemek"
+   ],
+   "ara": [
+    "öğle",
+    "yemeği",
+    "kutu",
+    "su",
+    "sınıf",
+    "okul"
+   ],
+   "kunye": {
+    "hikaye": "Samira's Awful Lunch",
+    "url": "https://storyweaver.org.in/stories/921-samira-s-awful-lunch",
+    "yazar": "Bharati Jagannathan",
+    "cizer": "Preeti Krishnamurthy",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0107-17",
+   "w": 480,
+   "h": 354,
+   "en": "Smiling girl opening her lunch box",
+   "etiket": [
+    "cocuk",
+    "yemek",
+    "oyun"
+   ],
+   "ara": [
+    "gülümsemek",
+    "kız",
+    "öğle",
+    "yemeği",
+    "kutu"
+   ],
+   "kunye": {
+    "hikaye": "Samira's Awful Lunch",
+    "url": "https://storyweaver.org.in/stories/921-samira-s-awful-lunch",
+    "yazar": "Bharati Jagannathan",
+    "cizer": "Preeti Krishnamurthy",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0124-07",
+   "w": 480,
+   "h": 230,
+   "en": "Women eating and drinking at the dining table, with girl standing",
+   "etiket": [
+    "cocuk",
+    "ev",
+    "yemek"
+   ],
+   "ara": [
+    "kadınlar",
+    "yemek",
+    "yiyor",
+    "masa",
+    "kız"
+   ],
+   "kunye": {
+    "hikaye": "Grandma’s Glasses",
+    "url": "https://storyweaver.org.in/stories/1034-grandma-s-glasses",
+    "yazar": "Rohini Nilekani",
+    "cizer": "Tanaya Vyas",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0126-01",
+   "w": 480,
+   "h": 230,
+   "en": "Ants nibbling on food",
+   "etiket": [
+    "hayvan",
+    "yemek"
+   ],
+   "ara": [
+    "karıncalar",
+    "karınca",
+    "yemek"
+   ],
+   "kunye": {
+    "hikaye": "Busy Ants",
+    "url": "https://storyweaver.org.in/stories/1052-busy-ants",
+    "yazar": "Kanchan Bannerjee",
+    "cizer": "Deepa Balsavar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0126-06",
+   "w": 480,
+   "h": 230,
+   "en": "Ants marching towards a cake",
+   "etiket": [
+    "hayvan",
+    "yemek"
+   ],
+   "ara": [
+    "karıncalar",
+    "karınca",
+    "pasta"
+   ],
+   "kunye": {
+    "hikaye": "Busy Ants",
+    "url": "https://storyweaver.org.in/stories/1052-busy-ants",
+    "yazar": "Kanchan Bannerjee",
+    "cizer": "Deepa Balsavar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0001-01",
+   "w": 480,
+   "h": 230,
+   "en": "Fawn & rabbit running",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "yavru",
+    "geyik",
+    "ceylan",
+    "tavşan",
+    "koşmak"
+   ],
+   "kunye": {
+    "hikaye": "वह हँस दिया",
+    "url": "https://storyweaver.org.in/stories/1-veh-hans-diyaa",
+    "yazar": "Sanjiv Jaiswal 'Sanjay'",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0001-04",
+   "w": 480,
+   "h": 258,
+   "en": "Fawn and elephant running",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "yavru",
+    "geyik",
+    "ceylan",
+    "fil",
+    "koşmak"
+   ],
+   "kunye": {
+    "hikaye": "वह हँस दिया",
+    "url": "https://storyweaver.org.in/stories/1-veh-hans-diyaa",
+    "yazar": "Sanjiv Jaiswal 'Sanjay'",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0008-06",
+   "w": 480,
+   "h": 473,
+   "en": "Girl and cat going after two boys walking ahead with fishing rods",
+   "etiket": [
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "kedi",
+    "oğlanlar",
+    "çocuk",
+    "yürümek"
+   ],
+   "kunye": {
+    "hikaye": "\"My fish!\" \"No, my fish!\"",
+    "url": "https://storyweaver.org.in/stories/49-my-fish-no-my-fish",
+    "yazar": "Suraj J Menon",
+    "cizer": "Soumya Menon",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0008-07",
+   "w": 480,
+   "h": 472,
+   "en": "Girl and cat looking at two boys fishing",
+   "etiket": [
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "kedi",
+    "oğlanlar",
+    "çocuk"
+   ],
+   "kunye": {
+    "hikaye": "\"My fish!\" \"No, my fish!\"",
+    "url": "https://storyweaver.org.in/stories/49-my-fish-no-my-fish",
+    "yazar": "Suraj J Menon",
+    "cizer": "Soumya Menon",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0009-03",
+   "w": 480,
+   "h": 258,
+   "en": "Girl drawing a kolam and hen watching",
+   "etiket": [
+    "hayvan",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "resim",
+    "çizmek",
+    "tavuk"
+   ],
+   "kunye": {
+    "hikaye": "Susheela's Kolams",
+    "url": "https://storyweaver.org.in/stories/54-susheela-s-kolams",
+    "yazar": "Sridala Swami",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0012-01",
+   "w": 480,
+   "h": 472,
+   "en": "Girl looking outside a window at a tree full of birds",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "kız",
+    "pencere",
+    "ağaç",
+    "kuşlar",
+    "kuş"
+   ],
+   "kunye": {
+    "hikaye": "Everything looks new!",
+    "url": "https://storyweaver.org.in/stories/71-everything-looks-new",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0012-08",
+   "w": 480,
+   "h": 472,
+   "en": "Girl sitting below a tree full of birds",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "ağaç",
+    "kuşlar",
+    "kuş"
+   ],
+   "kunye": {
+    "hikaye": "Everything looks new!",
+    "url": "https://storyweaver.org.in/stories/71-everything-looks-new",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0024-07",
+   "w": 480,
+   "h": 230,
+   "en": "Girl holding a frog and laughing",
+   "etiket": [
+    "hayvan",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "kurbağa",
+    "gülmek"
+   ],
+   "kunye": {
+    "hikaye": "No Smiles Today",
+    "url": "https://storyweaver.org.in/stories/122-no-smiles-today",
+    "yazar": "Cheryl Rao",
+    "cizer": "Saurabh Pandey",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0027-01",
+   "w": 480,
+   "h": 230,
+   "en": "Girl sitting on elephant",
+   "etiket": [
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "fil"
+   ],
+   "kunye": {
+    "hikaye": "Jungle Brew",
+    "url": "https://storyweaver.org.in/stories/140-jungle-brew",
+    "yazar": "Tanya Luther Agarwal",
+    "cizer": "Sanjay Sarkar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0027-03",
+   "w": 320,
+   "h": 345,
+   "en": "Girl on a tree and flying bird",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "ağaç",
+    "uçmak",
+    "kuş"
+   ],
+   "kunye": {
+    "hikaye": "Jungle Brew",
+    "url": "https://storyweaver.org.in/stories/140-jungle-brew",
+    "yazar": "Tanya Luther Agarwal",
+    "cizer": "Sanjay Sarkar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0027-04",
+   "w": 320,
+   "h": 345,
+   "en": "Girl on a rock talking to a parrot",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "kaya",
+    "papağan"
+   ],
+   "kunye": {
+    "hikaye": "Jungle Brew",
+    "url": "https://storyweaver.org.in/stories/140-jungle-brew",
+    "yazar": "Tanya Luther Agarwal",
+    "cizer": "Sanjay Sarkar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0027-08",
+   "w": 480,
+   "h": 230,
+   "en": "Girl looking at crow",
+   "etiket": [
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "karga"
+   ],
+   "kunye": {
+    "hikaye": "Jungle Brew",
+    "url": "https://storyweaver.org.in/stories/140-jungle-brew",
+    "yazar": "Tanya Luther Agarwal",
+    "cizer": "Sanjay Sarkar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0030-02",
+   "w": 480,
+   "h": 258,
+   "en": "Girl with dog",
+   "etiket": [
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "köpek"
+   ],
+   "kunye": {
+    "hikaye": "Timmy and Pepe",
+    "url": "https://storyweaver.org.in/stories/149-timmy-and-pepe",
+    "yazar": "Madhav Chavan",
+    "cizer": "Santosh Pujari",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0030-03",
+   "w": 480,
+   "h": 258,
+   "en": "Girl and dog",
+   "etiket": [
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "köpek"
+   ],
+   "kunye": {
+    "hikaye": "Timmy and Pepe",
+    "url": "https://storyweaver.org.in/stories/149-timmy-and-pepe",
+    "yazar": "Madhav Chavan",
+    "cizer": "Santosh Pujari",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0030-04",
+   "w": 480,
+   "h": 258,
+   "en": "Girl and dog pointing at nose",
+   "etiket": [
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "köpek"
+   ],
+   "kunye": {
+    "hikaye": "Timmy and Pepe",
+    "url": "https://storyweaver.org.in/stories/149-timmy-and-pepe",
+    "yazar": "Madhav Chavan",
+    "cizer": "Santosh Pujari",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0031-03",
+   "w": 480,
+   "h": 471,
+   "en": "Girl, butterfly and toys",
+   "etiket": [
+    "hayvan",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "kelebek",
+    "oyuncaklar",
+    "oyuncak"
+   ],
+   "kunye": {
+    "hikaye": "Cheep Cheep Drip Drip",
+    "url": "https://storyweaver.org.in/stories/153-cheep-cheep-drip-drip",
+    "yazar": "Lubaina Bandukwala",
+    "cizer": "Zainab Tambawalla",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0031-05",
+   "w": 434,
+   "h": 480,
+   "en": "Girl and bird",
+   "etiket": [
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "kuş"
+   ],
+   "kunye": {
+    "hikaye": "Cheep Cheep Drip Drip",
+    "url": "https://storyweaver.org.in/stories/153-cheep-cheep-drip-drip",
+    "yazar": "Lubaina Bandukwala",
+    "cizer": "Zainab Tambawalla",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0037-03",
+   "w": 472,
+   "h": 480,
+   "en": "Animals talking",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "hayvanlar",
+    "hayvan"
+   ],
+   "kunye": {
+    "hikaye": "The Jungle School",
+    "url": "https://storyweaver.org.in/stories/173-the-jungle-school",
+    "yazar": "",
+    "cizer": "Ketan Raut",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0037-04",
+   "w": 480,
+   "h": 354,
+   "en": "Animals near a signboard",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "hayvanlar",
+    "hayvan"
+   ],
+   "kunye": {
+    "hikaye": "The Jungle School",
+    "url": "https://storyweaver.org.in/stories/173-the-jungle-school",
+    "yazar": "",
+    "cizer": "Ketan Raut",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0037-06",
+   "w": 480,
+   "h": 354,
+   "en": "Gathering of animals on a tree",
+   "etiket": [
+    "hayvan",
+    "doga"
+   ],
+   "ara": [
+    "hayvanlar",
+    "hayvan",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "The Jungle School",
+    "url": "https://storyweaver.org.in/stories/173-the-jungle-school",
+    "yazar": "",
+    "cizer": "Ketan Raut",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0046-01",
+   "w": 480,
+   "h": 230,
+   "en": "Boy and dog looking at potatoes",
+   "etiket": [
+    "hayvan",
+    "cocuk",
+    "yemek"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "köpek",
+    "patates"
+   ],
+   "kunye": {
+    "hikaye": "आलू-मालू-कालू",
+    "url": "https://storyweaver.org.in/stories/195-aaloo-maaloo-kaaloo",
+    "yazar": "Vinita Krishna",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0046-06",
+   "w": 480,
+   "h": 230,
+   "en": "Boy with basket walking with dog",
+   "etiket": [
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "yürümek",
+    "köpek"
+   ],
+   "kunye": {
+    "hikaye": "आलू-मालू-कालू",
+    "url": "https://storyweaver.org.in/stories/195-aaloo-maaloo-kaaloo",
+    "yazar": "Vinita Krishna",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0046-07",
+   "w": 480,
+   "h": 230,
+   "en": "Boy running towards dog in a garden",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "koşmak",
+    "köpek",
+    "bahçe"
+   ],
+   "kunye": {
+    "hikaye": "आलू-मालू-कालू",
+    "url": "https://storyweaver.org.in/stories/195-aaloo-maaloo-kaaloo",
+    "yazar": "Vinita Krishna",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0047-01",
+   "w": 480,
+   "h": 230,
+   "en": "Child, soap and birds in a garden",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "çocuk",
+    "kuşlar",
+    "kuş",
+    "bahçe"
+   ],
+   "kunye": {
+    "hikaye": "Bunty and Bubbly",
+    "url": "https://storyweaver.org.in/stories/202-bunty-and-bubbly",
+    "yazar": "Sorit Gupto",
+    "cizer": "Sorit Gupto",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0049-03",
+   "w": 240,
+   "h": 345,
+   "en": "Bird's nest in a tree",
+   "etiket": [
+    "hayvan",
+    "doga"
+   ],
+   "ara": [
+    "kuş",
+    "yuva",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "Kaka and Munni: A Folktale from Punjab",
+    "url": "https://storyweaver.org.in/stories/207-kaka-and-munni-a-folktale-from-punjab",
+    "yazar": "Natasha Sharma",
+    "cizer": "Natasha Sharma",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0056-01",
+   "w": 480,
+   "h": 472,
+   "en": "Puppy running at night",
+   "etiket": [
+    "uzay",
+    "hayvan"
+   ],
+   "ara": [
+    "yavru",
+    "köpek",
+    "koşmak",
+    "gece"
+   ],
+   "kunye": {
+    "hikaye": "Goodnight, Tinku!",
+    "url": "https://storyweaver.org.in/stories/258-goodnight-tinku",
+    "yazar": "Preethi Nambiar",
+    "cizer": "Sonal Goyal, Sumit Sakhuja",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0056-03",
+   "w": 480,
+   "h": 472,
+   "en": "Dog awake at night",
+   "etiket": [
+    "uzay",
+    "hayvan"
+   ],
+   "ara": [
+    "köpek",
+    "gece"
+   ],
+   "kunye": {
+    "hikaye": "Goodnight, Tinku!",
+    "url": "https://storyweaver.org.in/stories/258-goodnight-tinku",
+    "yazar": "Preethi Nambiar",
+    "cizer": "Sonal Goyal, Sumit Sakhuja",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0056-04",
+   "w": 480,
+   "h": 472,
+   "en": "Dog running out of farm at night",
+   "etiket": [
+    "uzay",
+    "hayvan",
+    "doga"
+   ],
+   "ara": [
+    "köpek",
+    "koşmak",
+    "çiftlik",
+    "gece"
+   ],
+   "kunye": {
+    "hikaye": "Goodnight, Tinku!",
+    "url": "https://storyweaver.org.in/stories/258-goodnight-tinku",
+    "yazar": "Preethi Nambiar",
+    "cizer": "Sonal Goyal, Sumit Sakhuja",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0059-01",
+   "w": 480,
+   "h": 230,
+   "en": "Girl and cat playing",
+   "etiket": [
+    "hayvan",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "kedi",
+    "oynamak",
+    "oyun"
+   ],
+   "kunye": {
+    "hikaye": "This and That",
+    "url": "https://storyweaver.org.in/stories/276-this-and-that",
+    "yazar": "Radha HS",
+    "cizer": "Ruchi Shah",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0063-01",
+   "w": 480,
+   "h": 230,
+   "en": "Rabbit sitting on elephant",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "tavşan",
+    "fil"
+   ],
+   "kunye": {
+    "hikaye": "खेल-खेल में",
+    "url": "https://storyweaver.org.in/stories/335-khel-khel-mein",
+    "yazar": "Sanjiv Jaiswal 'Sanjay'",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0063-04",
+   "w": 480,
+   "h": 230,
+   "en": "Rabbit jumping over elephant",
+   "etiket": [
+    "hayvan",
+    "oyun"
+   ],
+   "ara": [
+    "tavşan",
+    "zıplamak",
+    "fil"
+   ],
+   "kunye": {
+    "hikaye": "खेल-खेल में",
+    "url": "https://storyweaver.org.in/stories/335-khel-khel-mein",
+    "yazar": "Sanjiv Jaiswal 'Sanjay'",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0064-07",
+   "w": 480,
+   "h": 258,
+   "en": "Boy with animals",
+   "etiket": [
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "hayvanlar",
+    "hayvan"
+   ],
+   "kunye": {
+    "hikaye": "मेरे दोस्त",
+    "url": "https://storyweaver.org.in/stories/342-mere-dost",
+    "yazar": "Rukmini Banerji",
+    "cizer": "Rajeev Verma 'Banjara'",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0065-01",
+   "w": 480,
+   "h": 472,
+   "en": "Rabbit and kite",
+   "etiket": [
+    "hayvan",
+    "oyun"
+   ],
+   "ara": [
+    "tavşan",
+    "uçurtma"
+   ],
+   "kunye": {
+    "hikaye": "खुशी",
+    "url": "https://storyweaver.org.in/stories/345-khushi",
+    "yazar": "Pankaj Chaturvedi",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0065-06",
+   "w": 434,
+   "h": 480,
+   "en": "Birds looking at kite",
+   "etiket": [
+    "hayvan",
+    "oyun"
+   ],
+   "ara": [
+    "kuşlar",
+    "kuş",
+    "uçurtma"
+   ],
+   "kunye": {
+    "hikaye": "खुशी",
+    "url": "https://storyweaver.org.in/stories/345-khushi",
+    "yazar": "Pankaj Chaturvedi",
+    "cizer": "Ajit Narayan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0071-02",
+   "w": 480,
+   "h": 258,
+   "en": "Blue butterfly",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "kelebek"
+   ],
+   "kunye": {
+    "hikaye": "Colours of Nature",
+    "url": "https://storyweaver.org.in/stories/409-colours-of-nature",
+    "yazar": "Bulbul Sharma",
+    "cizer": "Bulbul Sharma",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0071-04",
+   "w": 480,
+   "h": 258,
+   "en": "Red fish in a dish",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "balık"
+   ],
+   "kunye": {
+    "hikaye": "Colours of Nature",
+    "url": "https://storyweaver.org.in/stories/409-colours-of-nature",
+    "yazar": "Bulbul Sharma",
+    "cizer": "Bulbul Sharma",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0081-01",
+   "w": 480,
+   "h": 230,
+   "en": "Crow on a pot",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "karga"
+   ],
+   "kunye": {
+    "hikaye": "ಕಾಗೆ ಬಳಗವ ಕರೆಯಿತು",
+    "url": "https://storyweaver.org.in/stories/651-kaage-balagava-kareyithu",
+    "yazar": "Venkatramana Gowda",
+    "cizer": "Padmanabh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0081-02",
+   "w": 480,
+   "h": 230,
+   "en": "Crow in a nest",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "karga",
+    "yuva"
+   ],
+   "kunye": {
+    "hikaye": "ಕಾಗೆ ಬಳಗವ ಕರೆಯಿತು",
+    "url": "https://storyweaver.org.in/stories/651-kaage-balagava-kareyithu",
+    "yazar": "Venkatramana Gowda",
+    "cizer": "Padmanabh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0081-03",
+   "w": 480,
+   "h": 230,
+   "en": "Crow on a branch",
+   "etiket": [
+    "hayvan",
+    "doga"
+   ],
+   "ara": [
+    "karga",
+    "dal"
+   ],
+   "kunye": {
+    "hikaye": "ಕಾಗೆ ಬಳಗವ ಕರೆಯಿತು",
+    "url": "https://storyweaver.org.in/stories/651-kaage-balagava-kareyithu",
+    "yazar": "Venkatramana Gowda",
+    "cizer": "Padmanabh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0092-01",
+   "w": 480,
+   "h": 230,
+   "en": "Sparrow and Ant",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "serçe",
+    "karınca"
+   ],
+   "kunye": {
+    "hikaye": "ಗುಬ್ಬಿ ಮತ್ತು ಹಣ್ಣು",
+    "url": "https://storyweaver.org.in/stories/748-gubbi-mattu-hannu",
+    "yazar": "Venkatramana Gowda",
+    "cizer": "Padmanabh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0092-07",
+   "w": 480,
+   "h": 230,
+   "en": "Sparrow talking to the rat",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "serçe",
+    "fare"
+   ],
+   "kunye": {
+    "hikaye": "ಗುಬ್ಬಿ ಮತ್ತು ಹಣ್ಣು",
+    "url": "https://storyweaver.org.in/stories/748-gubbi-mattu-hannu",
+    "yazar": "Venkatramana Gowda",
+    "cizer": "Padmanabh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0092-08",
+   "w": 480,
+   "h": 230,
+   "en": "Sparrow talking to the cat",
+   "etiket": [
+    "hayvan"
+   ],
+   "ara": [
+    "serçe",
+    "kedi"
+   ],
+   "kunye": {
+    "hikaye": "ಗುಬ್ಬಿ ಮತ್ತು ಹಣ್ಣು",
+    "url": "https://storyweaver.org.in/stories/748-gubbi-mattu-hannu",
+    "yazar": "Venkatramana Gowda",
+    "cizer": "Padmanabh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0096-04",
+   "w": 480,
+   "h": 230,
+   "en": "Girl taking a stride, Dog looking at Butterfly",
+   "etiket": [
+    "hayvan",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "köpek",
+    "kelebek"
+   ],
+   "kunye": {
+    "hikaye": "Samira Goes Shopping",
+    "url": "https://storyweaver.org.in/stories/776-samira-goes-shopping",
+    "yazar": "Bharati Jagannathan",
+    "cizer": "Preeti Krishnamurthy",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0096-05",
+   "w": 480,
+   "h": 230,
+   "en": "Butterfly hovering over flowers",
+   "etiket": [
+    "hayvan",
+    "doga"
+   ],
+   "ara": [
+    "kelebek",
+    "çiçekler",
+    "çiçek"
+   ],
+   "kunye": {
+    "hikaye": "Samira Goes Shopping",
+    "url": "https://storyweaver.org.in/stories/776-samira-goes-shopping",
+    "yazar": "Bharati Jagannathan",
+    "cizer": "Preeti Krishnamurthy",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0016-02",
+   "w": 480,
+   "h": 354,
+   "en": "Girl sneezing in autumn in a garden as grandmother looks on",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "sonbahar",
+    "bahçe",
+    "büyükanne",
+    "nine",
+    "babaanne",
+    "anneanne"
+   ],
+   "kunye": {
+    "hikaye": "Kheer on a Full Moon Night",
+    "url": "https://storyweaver.org.in/stories/88-kheer-on-a-full-moon-night",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0016-03",
+   "w": 480,
+   "h": 472,
+   "en": "Boy standing on a stool to hang leaves on the door frame while girl and mother observe",
+   "etiket": [
+    "doga",
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "yapraklar",
+    "yaprak",
+    "kapı",
+    "kız",
+    "anne"
+   ],
+   "kunye": {
+    "hikaye": "Kheer on a Full Moon Night",
+    "url": "https://storyweaver.org.in/stories/88-kheer-on-a-full-moon-night",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0033-03",
+   "w": 480,
+   "h": 472,
+   "en": "Boys playing near pond with ball",
+   "etiket": [
+    "doga",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "oğlanlar",
+    "çocuk",
+    "oynamak",
+    "oyun",
+    "gölet",
+    "top"
+   ],
+   "kunye": {
+    "hikaye": "Suraj and Sher Singh",
+    "url": "https://storyweaver.org.in/stories/160-suraj-and-sher-singh",
+    "yazar": "Anupa Lal",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0052-02",
+   "w": 434,
+   "h": 480,
+   "en": "Girl hanging from a tree branch and boy sitting near cans of paint",
+   "etiket": [
+    "doga",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "ağaç",
+    "dal",
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "boya"
+   ],
+   "kunye": {
+    "hikaye": "Little Painters",
+    "url": "https://storyweaver.org.in/stories/218-little-painters",
+    "yazar": "Cheryl Rao",
+    "cizer": "Tanvi Choudhury",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0064-01",
+   "w": 480,
+   "h": 230,
+   "en": "Boy reading under a tree",
+   "etiket": [
+    "doga",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "okumak",
+    "kitap",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "मेरे दोस्त",
+    "url": "https://storyweaver.org.in/stories/342-mere-dost",
+    "yazar": "Rukmini Banerji",
+    "cizer": "Rajeev Verma 'Banjara'",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0088-05",
+   "w": 325,
+   "h": 480,
+   "en": "Boy throwing a stone and girl reaching out with a branch to get a cradle down from the tree",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "taş",
+    "kız",
+    "dal",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "The Flyaway Cradle",
+    "url": "https://storyweaver.org.in/stories/702-the-flyaway-cradle",
+    "yazar": "Sridala Swami",
+    "cizer": "Sanjay Sarkar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0088-06",
+   "w": 480,
+   "h": 472,
+   "en": "Boy throwing a stone and girl reaching out with a branch to get a cradle down from the tree",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "taş",
+    "kız",
+    "dal",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "The Flyaway Cradle",
+    "url": "https://storyweaver.org.in/stories/702-the-flyaway-cradle",
+    "yazar": "Sridala Swami",
+    "cizer": "Sanjay Sarkar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0088-09",
+   "w": 480,
+   "h": 472,
+   "en": "Boy climbing on top of girls' hands to reach a tall tree",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "tırmanmak",
+    "kızlar",
+    "kız",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "The Flyaway Cradle",
+    "url": "https://storyweaver.org.in/stories/702-the-flyaway-cradle",
+    "yazar": "Sridala Swami",
+    "cizer": "Sanjay Sarkar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0089-01",
+   "w": 480,
+   "h": 472,
+   "en": "Man and woman watering plants",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "adam",
+    "amca",
+    "kadın",
+    "teyze",
+    "bitkiler",
+    "bitki"
+   ],
+   "kunye": {
+    "hikaye": "The Magic Powder - A Folktale from Myanmar",
+    "url": "https://storyweaver.org.in/stories/705-the-magic-powder-a-folktale-from-myanmar",
+    "yazar": "Greystroke",
+    "cizer": "P.G. Dinesh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0095-04",
+   "w": 480,
+   "h": 354,
+   "en": "Girl and old woman in the forest",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "kadın",
+    "teyze",
+    "orman"
+   ],
+   "kunye": {
+    "hikaye": "शोभिनी और नानी",
+    "url": "https://storyweaver.org.in/stories/767-shobhini-aur-naani",
+    "yazar": "Sarvendra Vikram",
+    "cizer": "Vibhash Pandey",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0125-01",
+   "w": 480,
+   "h": 230,
+   "en": "Two girls sitting on a tree",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "kızlar",
+    "kız",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "My Best Friend",
+    "url": "https://storyweaver.org.in/stories/1042-my-best-friend",
+    "yazar": "Anupa Lal",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0132-05",
+   "w": 480,
+   "h": 230,
+   "en": "A girl and a group of animals by the river",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "kız",
+    "hayvanlar",
+    "hayvan",
+    "nehir",
+    "dere"
+   ],
+   "kunye": {
+    "hikaye": "आम्ही सारे प्राणी",
+    "url": "https://storyweaver.org.in/stories/1111-aamhi-saare-praani",
+    "yazar": "",
+    "cizer": "Santosh Pujari",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0132-16",
+   "w": 480,
+   "h": 230,
+   "en": "Animals watching a girl swing from a tree",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "hayvanlar",
+    "hayvan",
+    "kız",
+    "salıncak",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "आम्ही सारे प्राणी",
+    "url": "https://storyweaver.org.in/stories/1111-aamhi-saare-praani",
+    "yazar": "",
+    "cizer": "Santosh Pujari",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0140-03",
+   "w": 480,
+   "h": 230,
+   "en": "Cat on a tree, boy moving a ladder",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "kedi",
+    "ağaç",
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "merdiven"
+   ],
+   "kunye": {
+    "hikaye": "It's All the Cat's Fault!",
+    "url": "https://storyweaver.org.in/stories/1281-it-s-all-the-cat-s-fault",
+    "yazar": "Anushka Ravishankar",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0146-09",
+   "w": 325,
+   "h": 480,
+   "en": "Boy standing on a stool to hang leaves on the door frame while girl and mother observe",
+   "etiket": [
+    "doga",
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "yapraklar",
+    "yaprak",
+    "kapı",
+    "kız",
+    "anne"
+   ],
+   "kunye": {
+    "hikaye": "My Diwali Book",
+    "url": "https://storyweaver.org.in/stories/1481-my-diwali-book",
+    "yazar": "Rakhee Iyer",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0149-03",
+   "w": 480,
+   "h": 230,
+   "en": "An explorer in a forest",
+   "etiket": [
+    "doga"
+   ],
+   "ara": [
+    "kâşif",
+    "orman"
+   ],
+   "kunye": {
+    "hikaye": "कहाँ गया गोगो?",
+    "url": "https://storyweaver.org.in/stories/1589-kahan-gaya-gogo",
+    "yazar": "",
+    "cizer": "Soumya Menon",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0149-04",
+   "w": 480,
+   "h": 230,
+   "en": "A man searching for something near a lake",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "adam",
+    "amca",
+    "göl"
+   ],
+   "kunye": {
+    "hikaye": "कहाँ गया गोगो?",
+    "url": "https://storyweaver.org.in/stories/1589-kahan-gaya-gogo",
+    "yazar": "",
+    "cizer": "Soumya Menon",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0155-01",
+   "w": 480,
+   "h": 472,
+   "en": "Animals near a river",
+   "etiket": [
+    "hayvan",
+    "doga"
+   ],
+   "ara": [
+    "hayvanlar",
+    "hayvan",
+    "nehir",
+    "dere"
+   ],
+   "kunye": {
+    "hikaye": "When Percy Said Sorry",
+    "url": "https://storyweaver.org.in/stories/1730-when-percy-said-sorry",
+    "yazar": "Yuman Hussain",
+    "cizer": "Sanjay Sarkar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0162-02",
+   "w": 334,
+   "h": 480,
+   "en": "A fully grown tree",
+   "etiket": [
+    "doga"
+   ],
+   "ara": [
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "CLIMB AND HOP",
+    "url": "https://storyweaver.org.in/stories/1873-climb-and-hop",
+    "yazar": "Baani Pahwa",
+    "cizer": "Ketan Raut",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0172-07",
+   "w": 480,
+   "h": 259,
+   "en": "Boy in a garden",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "bahçe"
+   ],
+   "kunye": {
+    "hikaye": "Tree on a plate",
+    "url": "https://storyweaver.org.in/stories/1960-tree-on-a-plate",
+    "yazar": "Madhuri Pai",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0178-04",
+   "w": 480,
+   "h": 259,
+   "en": "Squirrels walking in the forest",
+   "etiket": [
+    "hayvan",
+    "doga"
+   ],
+   "ara": [
+    "sincaplar",
+    "sincap",
+    "yürümek",
+    "orman"
+   ],
+   "kunye": {
+    "hikaye": "Long Water",
+    "url": "https://storyweaver.org.in/stories/2011-long-water",
+    "yazar": "Madhuri Pai",
+    "cizer": "Herminder Ohri",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0183-04",
+   "w": 480,
+   "h": 259,
+   "en": "Two girls sitting on a tree",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "kızlar",
+    "kız",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "छोटी शिक्षिका",
+    "url": "https://storyweaver.org.in/stories/2088-a-little-teacher",
+    "yazar": "Madhuri Pai",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0184-01",
+   "w": 480,
+   "h": 173,
+   "en": "Boy in a garden",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "bahçe"
+   ],
+   "kunye": {
+    "hikaye": "The boy who hated vegetables",
+    "url": "https://storyweaver.org.in/stories/2093-the-boy-who-hated-vegetables",
+    "yazar": "Prakruti & Shruti Bhat",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0190-02",
+   "w": 480,
+   "h": 230,
+   "en": "A boy walking through a forest",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "yürümek",
+    "orman"
+   ],
+   "kunye": {
+    "hikaye": "துப்பறியும் துரை",
+    "url": "https://storyweaver.org.in/stories/2169-thuppariyum-durai",
+    "yazar": "N. Chokkan",
+    "cizer": "Megha Vishwanath",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0192-02",
+   "w": 480,
+   "h": 354,
+   "en": "Mushrooms in the Forest",
+   "etiket": [
+    "doga"
+   ],
+   "ara": [
+    "mantarlar",
+    "mantar",
+    "orman"
+   ],
+   "kunye": {
+    "hikaye": "THE DISASTER",
+    "url": "https://storyweaver.org.in/stories/2208-the-disaster",
+    "yazar": "Kushagra Agarwal",
+    "cizer": "Megha Vishwanath",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0192-04",
+   "w": 480,
+   "h": 354,
+   "en": "A boy lying on grass talking to a tiny-sized girl",
+   "etiket": [
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "çimen",
+    "ot",
+    "kız"
+   ],
+   "kunye": {
+    "hikaye": "THE DISASTER",
+    "url": "https://storyweaver.org.in/stories/2208-the-disaster",
+    "yazar": "Kushagra Agarwal",
+    "cizer": "Megha Vishwanath",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0204-04",
+   "w": 240,
+   "h": 345,
+   "en": "Bear on a tree",
+   "etiket": [
+    "hayvan",
+    "doga"
+   ],
+   "ara": [
+    "ayı",
+    "ağaç"
+   ],
+   "kunye": {
+    "hikaye": "The Story of Stories",
+    "url": "https://storyweaver.org.in/stories/2380-the-story-of-stories",
+    "yazar": "Roopa Pai",
+    "cizer": "Prashant Miranda",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0204-07",
+   "w": 480,
+   "h": 230,
+   "en": "Man singing in the forest",
+   "etiket": [
+    "doga",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "adam",
+    "amca",
+    "şarkı",
+    "orman"
+   ],
+   "kunye": {
+    "hikaye": "The Story of Stories",
+    "url": "https://storyweaver.org.in/stories/2380-the-story-of-stories",
+    "yazar": "Roopa Pai",
+    "cizer": "Prashant Miranda",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0208-02",
+   "w": 480,
+   "h": 259,
+   "en": "Cat on a tree, boy moving a ladder",
+   "etiket": [
+    "hayvan",
+    "doga",
+    "cocuk"
+   ],
+   "ara": [
+    "kedi",
+    "ağaç",
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "merdiven"
+   ],
+   "kunye": {
+    "hikaye": "The Brave Kitten",
+    "url": "https://storyweaver.org.in/stories/2443-the-brave-kitten",
+    "yazar": "avinash kumar",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0020-01",
+   "w": 480,
+   "h": 230,
+   "en": "Girl going to school",
+   "etiket": [
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "kız",
+    "okul"
+   ],
+   "kunye": {
+    "hikaye": "Rani's First Day at School",
+    "url": "https://storyweaver.org.in/stories/98-rani-s-first-day-at-school",
+    "yazar": "Cheryl Rao",
+    "cizer": "Mayur Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0020-02",
+   "w": 480,
+   "h": 230,
+   "en": "Girl holding mother's hand at school",
+   "etiket": [
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "kız",
+    "anne",
+    "okul"
+   ],
+   "kunye": {
+    "hikaye": "Rani's First Day at School",
+    "url": "https://storyweaver.org.in/stories/98-rani-s-first-day-at-school",
+    "yazar": "Cheryl Rao",
+    "cizer": "Mayur Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0020-03",
+   "w": 480,
+   "h": 230,
+   "en": "Children and vehicles outside building",
+   "etiket": [
+    "cocuk",
+    "ev",
+    "tasit"
+   ],
+   "ara": [
+    "çocuklar",
+    "çocuk",
+    "bina"
+   ],
+   "kunye": {
+    "hikaye": "Rani's First Day at School",
+    "url": "https://storyweaver.org.in/stories/98-rani-s-first-day-at-school",
+    "yazar": "Cheryl Rao",
+    "cizer": "Mayur Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0024-02",
+   "w": 480,
+   "h": 230,
+   "en": "Children going happily to school",
+   "etiket": [
+    "cocuk",
+    "ev",
+    "oyun"
+   ],
+   "ara": [
+    "çocuklar",
+    "çocuk",
+    "mutlu",
+    "okul"
+   ],
+   "kunye": {
+    "hikaye": "No Smiles Today",
+    "url": "https://storyweaver.org.in/stories/122-no-smiles-today",
+    "yazar": "Cheryl Rao",
+    "cizer": "Saurabh Pandey",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0029-01",
+   "w": 480,
+   "h": 230,
+   "en": "Girl running in a street",
+   "etiket": [
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "kız",
+    "koşmak",
+    "sokak"
+   ],
+   "kunye": {
+    "hikaye": "Going Home",
+    "url": "https://storyweaver.org.in/stories/144-going-home",
+    "yazar": "Rukmini Banerji",
+    "cizer": "Ketan Raut, Santosh Pujari",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0048-09",
+   "w": 480,
+   "h": 258,
+   "en": "Motorcycle outside a house",
+   "etiket": [
+    "ev",
+    "tasit"
+   ],
+   "ara": [
+    "motosiklet",
+    "ev"
+   ],
+   "kunye": {
+    "hikaye": "मेरा घर",
+    "url": "https://storyweaver.org.in/stories/206-mera-ghar",
+    "yazar": "Rukmini Banerji",
+    "cizer": "Rajeev Verma 'Banjara'",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0075-06",
+   "w": 480,
+   "h": 258,
+   "en": "Boy and man in the kitchen",
+   "etiket": [
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "adam",
+    "amca",
+    "mutfak"
+   ],
+   "kunye": {
+    "hikaye": "Gulli's Box of Things",
+    "url": "https://storyweaver.org.in/stories/486-gulli-s-box-of-things",
+    "yazar": "Anupama Ajinkya Apte",
+    "cizer": "Anupama Ajinkya Apte",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0078-02",
+   "w": 240,
+   "h": 345,
+   "en": "Boy looking out of a classroom window",
+   "etiket": [
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "sınıf",
+    "okul",
+    "pencere"
+   ],
+   "kunye": {
+    "hikaye": "Cheenu's Gift",
+    "url": "https://storyweaver.org.in/stories/633-cheenu-s-gift",
+    "yazar": "Sridala Swami",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0078-05",
+   "w": 480,
+   "h": 230,
+   "en": "Father picking up son from school",
+   "etiket": [
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "baba",
+    "oğul",
+    "okul"
+   ],
+   "kunye": {
+    "hikaye": "Cheenu's Gift",
+    "url": "https://storyweaver.org.in/stories/633-cheenu-s-gift",
+    "yazar": "Sridala Swami",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0085-06",
+   "w": 480,
+   "h": 230,
+   "en": "Girl climbing a ladder on to the top of a building",
+   "etiket": [
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "kız",
+    "tırmanmak",
+    "merdiven",
+    "bina"
+   ],
+   "kunye": {
+    "hikaye": "When Amma Went to School",
+    "url": "https://storyweaver.org.in/stories/684-when-amma-went-to-school",
+    "yazar": "Nandini Nayar",
+    "cizer": "Ruchi Shah",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0095-02",
+   "w": 325,
+   "h": 480,
+   "en": "A village fair",
+   "etiket": [
+    "ev"
+   ],
+   "ara": [
+    "köy",
+    "panayır"
+   ],
+   "kunye": {
+    "hikaye": "शोभिनी और नानी",
+    "url": "https://storyweaver.org.in/stories/767-shobhini-aur-naani",
+    "yazar": "Sarvendra Vikram",
+    "cizer": "Vibhash Pandey",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0104-02",
+   "w": 480,
+   "h": 258,
+   "en": "Boy looking around a room",
+   "etiket": [
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "oda"
+   ],
+   "kunye": {
+    "hikaye": "माझी बॅट हरवली, माझी बॅट सापडली",
+    "url": "https://storyweaver.org.in/stories/867-maazee-bat-haravlee-maazee-bat-saapadlee",
+    "yazar": "Meera Tendolkar",
+    "cizer": "Rijuta Ghate",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0105-12",
+   "w": 480,
+   "h": 230,
+   "en": "Two mice in a house",
+   "etiket": [
+    "hayvan",
+    "ev"
+   ],
+   "ara": [
+    "fareler",
+    "fare",
+    "ev"
+   ],
+   "kunye": {
+    "hikaye": "Mouse in the House",
+    "url": "https://storyweaver.org.in/stories/876-mouse-in-the-house",
+    "yazar": "Sowmya Rajendran",
+    "cizer": "Tanaya Vyas",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0111-08",
+   "w": 240,
+   "h": 345,
+   "en": "Man covering his ears in the kitchen",
+   "etiket": [
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "adam",
+    "amca",
+    "mutfak"
+   ],
+   "kunye": {
+    "hikaye": "Too Much Noise",
+    "url": "https://storyweaver.org.in/stories/946-too-much-noise",
+    "yazar": "Rohini Nilekani",
+    "cizer": "Angie & Upesh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0127-11",
+   "w": 480,
+   "h": 230,
+   "en": "Brown cat sleeping on a boy's bed, black cats out in the street",
+   "etiket": [
+    "hayvan",
+    "cocuk",
+    "ev"
+   ],
+   "ara": [
+    "kedi",
+    "uyumak",
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "yatak",
+    "kediler",
+    "sokak"
+   ],
+   "kunye": {
+    "hikaye": "Clean Cat",
+    "url": "https://storyweaver.org.in/stories/1057-clean-cat",
+    "yazar": "Kanchan Bannerjee",
+    "cizer": "Deepa Balsavar",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0007-03",
+   "w": 480,
+   "h": 258,
+   "en": "Girl jumping excitedly",
+   "etiket": [
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "zıplamak"
+   ],
+   "kunye": {
+    "hikaye": "Listen to My Body",
+    "url": "https://storyweaver.org.in/stories/40-listen-to-my-body",
+    "yazar": "Rohini Nilekani",
+    "cizer": "Angie & Upesh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0007-12",
+   "w": 480,
+   "h": 258,
+   "en": "Girl jumping up and down",
+   "etiket": [
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "zıplamak"
+   ],
+   "kunye": {
+    "hikaye": "Listen to My Body",
+    "url": "https://storyweaver.org.in/stories/40-listen-to-my-body",
+    "yazar": "Rohini Nilekani",
+    "cizer": "Angie & Upesh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0007-15",
+   "w": 480,
+   "h": 258,
+   "en": "Girl laughing loudly",
+   "etiket": [
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "gülmek"
+   ],
+   "kunye": {
+    "hikaye": "Listen to My Body",
+    "url": "https://storyweaver.org.in/stories/40-listen-to-my-body",
+    "yazar": "Rohini Nilekani",
+    "cizer": "Angie & Upesh",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0009-01",
+   "w": 480,
+   "h": 230,
+   "en": "Girl and boy flying kites on terrace",
+   "etiket": [
+    "cocuk",
+    "ev",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "uçmak",
+    "uçurtmalar",
+    "uçurtma",
+    "teras",
+    "dam"
+   ],
+   "kunye": {
+    "hikaye": "Susheela's Kolams",
+    "url": "https://storyweaver.org.in/stories/54-susheela-s-kolams",
+    "yazar": "Sridala Swami",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0012-11",
+   "w": 480,
+   "h": 473,
+   "en": "Family celebrating Holi",
+   "etiket": [
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "aile"
+   ],
+   "kunye": {
+    "hikaye": "Everything looks new!",
+    "url": "https://storyweaver.org.in/stories/71-everything-looks-new",
+    "yazar": "",
+    "cizer": "Priya Kuriyan",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0033-01",
+   "w": 480,
+   "h": 472,
+   "en": "Children playing with ball",
+   "etiket": [
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "çocuklar",
+    "çocuk",
+    "oynamak",
+    "oyun",
+    "top"
+   ],
+   "kunye": {
+    "hikaye": "Suraj and Sher Singh",
+    "url": "https://storyweaver.org.in/stories/160-suraj-and-sher-singh",
+    "yazar": "Anupa Lal",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0033-02",
+   "w": 480,
+   "h": 472,
+   "en": "Boys playing in park with ball",
+   "etiket": [
+    "cocuk",
+    "ev",
+    "oyun"
+   ],
+   "ara": [
+    "oğlanlar",
+    "çocuk",
+    "oynamak",
+    "oyun",
+    "park",
+    "top"
+   ],
+   "kunye": {
+    "hikaye": "Suraj and Sher Singh",
+    "url": "https://storyweaver.org.in/stories/160-suraj-and-sher-singh",
+    "yazar": "Anupa Lal",
+    "cizer": "Suvidha Mistry",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0047-04",
+   "w": 480,
+   "h": 258,
+   "en": "Girl playing with paper boats",
+   "etiket": [
+    "deniz",
+    "cocuk",
+    "tasit",
+    "oyun"
+   ],
+   "ara": [
+    "kız",
+    "oynamak",
+    "oyun",
+    "kayıklar",
+    "tekne"
+   ],
+   "kunye": {
+    "hikaye": "Bunty and Bubbly",
+    "url": "https://storyweaver.org.in/stories/202-bunty-and-bubbly",
+    "yazar": "Sorit Gupto",
+    "cizer": "Sorit Gupto",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0052-01",
+   "w": 480,
+   "h": 473,
+   "en": "Boy and girl smiling with paint on their hands and faces",
+   "etiket": [
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "kız",
+    "gülümsemek",
+    "boya"
+   ],
+   "kunye": {
+    "hikaye": "Little Painters",
+    "url": "https://storyweaver.org.in/stories/218-little-painters",
+    "yazar": "Cheryl Rao",
+    "cizer": "Tanvi Choudhury",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0052-04",
+   "w": 480,
+   "h": 473,
+   "en": "Men painting a wall",
+   "etiket": [
+    "cocuk",
+    "ev",
+    "oyun"
+   ],
+   "ara": [
+    "adamlar",
+    "resim",
+    "boya"
+   ],
+   "kunye": {
+    "hikaye": "Little Painters",
+    "url": "https://storyweaver.org.in/stories/218-little-painters",
+    "yazar": "Cheryl Rao",
+    "cizer": "Tanvi Choudhury",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0052-06",
+   "w": 434,
+   "h": 480,
+   "en": "Boy and girl painting two sides of a gate",
+   "etiket": [
+    "cocuk",
+    "ev",
+    "oyun"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "kız",
+    "resim",
+    "boya"
+   ],
+   "kunye": {
+    "hikaye": "Little Painters",
+    "url": "https://storyweaver.org.in/stories/218-little-painters",
+    "yazar": "Cheryl Rao",
+    "cizer": "Tanvi Choudhury",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0066-05",
+   "w": 480,
+   "h": 230,
+   "en": "Boy wheeling a toy and the earth",
+   "etiket": [
+    "uzay",
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "dünya"
+   ],
+   "kunye": {
+    "hikaye": "My Car",
+    "url": "https://storyweaver.org.in/stories/355-my-car",
+    "yazar": "Phidi Pulu",
+    "cizer": "Phidi Pulu",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0075-05",
+   "w": 480,
+   "h": 230,
+   "en": "Boy and an old man using a magnifying glass to read",
+   "etiket": [
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "oğlan",
+    "erkek",
+    "çocuk",
+    "adam",
+    "amca"
+   ],
+   "kunye": {
+    "hikaye": "Gulli's Box of Things",
+    "url": "https://storyweaver.org.in/stories/486-gulli-s-box-of-things",
+    "yazar": "Anupama Ajinkya Apte",
+    "cizer": "Anupama Ajinkya Apte",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0094-01",
+   "w": 480,
+   "h": 230,
+   "en": "Children holding books",
+   "etiket": [
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "çocuklar",
+    "çocuk",
+    "kitaplar",
+    "kitap"
+   ],
+   "kunye": {
+    "hikaye": "Going to Buy a Book",
+    "url": "https://storyweaver.org.in/stories/758-going-to-buy-a-book",
+    "yazar": "Rukmini Banerji",
+    "cizer": "Santosh Pujari",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  },
+  {
+   "id": "0094-07",
+   "w": 480,
+   "h": 230,
+   "en": "Man and children reading books",
+   "etiket": [
+    "cocuk",
+    "oyun"
+   ],
+   "ara": [
+    "adam",
+    "amca",
+    "çocuklar",
+    "çocuk",
+    "okumak",
+    "kitap",
+    "kitaplar"
+   ],
+   "kunye": {
+    "hikaye": "Going to Buy a Book",
+    "url": "https://storyweaver.org.in/stories/758-going-to-buy-a-book",
+    "yazar": "Rukmini Banerji",
+    "cizer": "Santosh Pujari",
+    "lisans": "CC BY 4.0",
+    "lisansUrl": "https://creativecommons.org/licenses/by/4.0/"
+   }
+  }
+ ]
+}

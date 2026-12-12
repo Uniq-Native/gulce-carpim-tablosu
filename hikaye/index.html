@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0F24">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Hikâye atölyesi</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/bulut-ayar.js"></script>
+<script src="../shared/bulut.js"></script>
+<script src="../shared/gulce.js"></script>
+<script src="../shared/nova.js"></script>
+<script src="../konusma/canli.js"></script>
+<script src="../konusma/talimat.js"></script>
+<script src="../konusma/oturum.js"></script>
+<script src="logic.js"></script>
+<script src="depo.js"></script>
+<script src="cizim.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="home" id="homeLink" href="../" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.2V20h4.9v-5.6h3V20h4.9v-9.8L12 5.2z" fill="currentColor"/></svg><span>Ana sayfa</span></a>
+  <h1 id="title">Hikâye atölyesi</h1>
+  <span class="badge" id="rafBadge">Rafta 0 kitap</span>
+</header>
+
+<!-- RAF: yeni hikâye, yarım kalanlar, biten kitaplar (kaydırmadan sığar; raf kendi içinde yana kayar) -->
+<section id="raf" class="screen fit on" aria-label="Kitap rafı">
+  <div class="raf-ust">
+    <button class="yeni" id="yeniBtn" type="button">
+      <span class="yeni-ik" aria-hidden="true">✎</span>
+      <span class="yeni-yazi"><b>Yeni hikâye</b><small>Captain Nova ile konuşarak kur, resimlerini sen yap</small></span>
+    </button>
+    <div class="taslaklar" id="taslaklar" aria-label="Yarım kalan hikâyeler"></div>
+  </div>
+  <h2 class="raf-bas">Kitap rafım</h2>
+  <div class="raf kay" id="rafListe" aria-label="Biten kitaplar"></div>
+  <p class="muted small raf-not" id="rafNot"></p>
+</section>
+
+<!-- ATÖLYE: bir kitabın sayfaları (kaydırmadan sığar) -->
+<section id="atolye" class="screen fit" aria-label="Hikâye atölyesi">
+  <div class="atop">
+    <button class="key small" id="rafaBtn" type="button">‹ Raf</button>
+    <input class="baslik" id="baslikGir" type="text" maxlength="60" placeholder="Kitabının adı" aria-label="Kitabın adı" autocomplete="off" spellcheck="true">
+    <span class="nova-kalan" id="novaKalan" title="Bugün kalan Nova süresi" hidden></span>
+    <button class="key small nova-btn" id="novaBtn" type="button">🚀 Nova'yı çağır</button>
+  </div>
+  <div class="nova-bar" id="novaBar" data-durum="" role="status" aria-live="polite" hidden>
+    <span class="nova-yuz" aria-hidden="true">🚀</span>
+    <div class="nova-yazi"><b id="novaDurum">Nova geliyor…</b><span id="soz"></span></div>
+  </div>
+  <div class="sayfa-alan" id="sayfaAlan">
+    <div class="resim-kutu" id="resimKutu">
+      <div class="resim-ic" id="resimIc"></div>
+      <div class="resim-dugme">
+        <button class="key small" id="resimSecBtn" type="button">🖼️ Resim seç</button>
+        <button class="key small" id="cizBtn" type="button">🖍️ Çiz</button>
+      </div>
+    </div>
+    <div class="metin-kutu panel" id="metinKutu">
+      <small class="sayfa-no" id="sayfaNo">Sayfa 1</small>
+      <p class="metin" id="metin"></p>
+      <textarea class="metin-gir" id="metinGir" maxlength="240" rows="3" aria-label="Sayfanın yazısı" hidden></textarea>
+      <div class="metin-dugme">
+        <button class="key small" id="degistirBtn" type="button">✏️ Değiştir</button>
+        <button class="key small primary" id="kaydetBtn" type="button" hidden>Kaydet</button>
+        <button class="key small" id="vazgecBtn" type="button" hidden>Vazgeç</button>
+        <button class="key small sil" id="silBtn" type="button" aria-label="Bu sayfayı sil">🗑️</button>
+      </div>
+    </div>
+  </div>
+  <div class="alt">
+    <div class="sekmeler" id="sekmeler" role="tablist" aria-label="Sayfalar"></div>
+    <button class="key primary bitir" id="bitirBtn" type="button">📚 Kitabı bitir</button>
+  </div>
+  <p class="nova-not small" id="novaNot" role="status" aria-live="polite" hidden></p>
+</section>
+
+<!-- OKUYUCU -->
+<section id="okuyucu" class="screen fit" aria-label="Kitap">
+  <div class="atop">
+    <button class="key small" id="okuRafBtn" type="button">‹ Raf</button>
+    <b class="oku-baslik" id="okuBaslik"></b>
+    <button class="key small" id="sesliBtn" type="button" aria-pressed="false">🔊 Sesli oku</button>
+  </div>
+  <div class="oku-sayfa" id="okuSayfa">
+    <div class="oku-resim" id="okuResim"></div>
+    <div class="oku-metin" id="okuMetin"></div>
+  </div>
+  <div class="oku-nav">
+    <button class="key" id="okuGeri" type="button" aria-label="Önceki sayfa">‹</button>
+    <span class="oku-no" id="okuNo"></span>
+    <button class="key primary" id="okuIleri" type="button" aria-label="Sonraki sayfa">›</button>
+  </div>
+</section>
+
+<!-- RESİM SEÇİCİ -->
+<div class="katman" id="secici" role="dialog" aria-modal="true" aria-label="Resim seç" hidden>
+  <div class="katman-kutu panel">
+    <div class="k-ust">
+      <b>Resim seç</b>
+      <input class="ara" id="araGir" type="search" placeholder="Ara: kedi, deniz, roket…" aria-label="Resim ara" autocomplete="off">
+      <button class="key small" id="seciciKapat" type="button" aria-label="Kapat">✕</button>
+    </div>
+    <div class="cipler" id="cipler" role="group" aria-label="Konular"></div>
+    <div class="izgara" id="izgara"></div>
+    <div class="k-alt">
+      <small class="kunye-yazi" id="seciliKunye">Bir resme dokun.</small>
+      <button class="key primary" id="resimKoyBtn" type="button" disabled>Bu resmi koy</button>
+    </div>
+  </div>
+</div>
+
+<!-- ÇİZİM -->
+<div class="katman" id="cizimKatman" role="dialog" aria-modal="true" aria-label="Çiz" hidden>
+  <div class="cizim-kutu">
+    <div class="arac-cubuk" id="aracCubuk">
+      <div class="renkler" id="renkler" role="group" aria-label="Renkler"></div>
+      <div class="kalinliklar" id="kalinliklar" role="group" aria-label="Kalem kalınlığı"></div>
+      <button class="arac" id="silgiBtn" type="button" aria-pressed="false" aria-label="Silgi">🧽</button>
+      <button class="arac" id="geriAlBtn" type="button" aria-label="Geri al">↶</button>
+      <button class="arac" id="temizleBtn" type="button" aria-label="Hepsini sil">🗑️</button>
+    </div>
+    <div class="tuval-alan" id="tuvalAlan"><canvas id="tuval" aria-label="Çizim tuvali"></canvas></div>
+    <div class="cizim-alt">
+      <button class="key" id="cizimVazgec" type="button">Vazgeç</button>
+      <button class="key primary" id="cizimBitti" type="button">Bitti ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- KUTLAMA -->
+<div class="party" id="party" hidden>
+  <div class="burst" id="burst" aria-hidden="true"></div>
+  <div class="panel partycard">
+    <div class="huge" aria-hidden="true">📚</div>
+    <div class="big" id="partyTitle">Kitabın rafta!</div>
+    <div class="muted" id="partySub"></div>
+    <div class="partybtns">
+      <button class="key" id="partyRaf" type="button">Rafa dön</button>
+      <button class="key primary" id="partyOku" type="button">Kitabımı oku</button>
+    </div>
+  </div>
+</div>
+
+<div class="loading" id="loading" hidden>Yükleniyor…</div>
+<script src="app.js"></script>
+</body>
+</html>

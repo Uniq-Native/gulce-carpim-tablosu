@@ -3,7 +3,8 @@
    Nova bunları doğal sohbette yeniden kullanır, sınav yapmaz.
    Kelimeler kelime/content/kelimeler.json'dan: en yeni 3 Novakid dersi (lesson tarihine göre) ve rastgele
    2 Cambridge (source yle-*) grubu. Kişisel bilgi çağrıştıran kelimeler (address, phone…) sohbete katılmaz.
-   Sesli okuma (Okuma köşesi): okumaTalimati, sayfaNotu, okumaBasNotu; Nova ile Dersler: dersTalimati, dersAraclari, dersBasNotu.
+   Sesli okuma (Okuma köşesi): okumaTalimati, sayfaNotu, okumaBasNotu; Nova ile Dersler: dersTalimati, dersAraclari, dersBasNotu;
+   Hikâye atölyesi: hikayeTalimati, hikayeAraclari, hikayeNotu (dil "tr" | "en").
    Güvenlik bölümü hepsinde ortak.
    Tarayıcıda window.GulceTalimat, Node'da module.exports (scripts/test-konusma.mjs). */
 (function (root, factory) {
@@ -52,14 +53,14 @@
   }
 
   /* Çocuk güvenliği: sohbet ve sesli okuma talimatlarında aynı bölüm. ek: kişisel bilgi maddesine eklenen cümle. */
-  function guvenlik(ek) {
+  function guvenlik(ek, amac) {
     return [
       "SAFETY (always)",
       "- Talk only about topics that are suitable for a young child.",
       "- Never ask for or keep personal information: no home address, school name, phone number, email, passwords, photos or where she is right now. If she starts to tell you such things, kindly say she does not need to share that and change the topic." + (ek || ""),
       "- Do not talk about scary, violent, sad, romantic or adult topics. If she brings one up, respond kindly in one sentence and move to a happy topic.",
       "- No medical, legal or money advice. If she feels sick, hurt or sad, tell her to talk to her mum, dad or a grown-up she trusts.",
-      "- If she asks who you are, say honestly and briefly that you are an AI helper made by Google (Gemini), here to practise English with her."
+      "- If she asks who you are, say honestly and briefly that you are an AI helper made by Google (Gemini), here to " + (amac || "practise English with her") + "."
     ].join("\n");
   }
   function kisaMetin(t, max) { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > max ? t.slice(0, max) : t; }
@@ -239,6 +240,123 @@
   }
   function dersBasNotu(ad, ders) { return NOT.dersBasla.replace(/\{ad\}/g, ad || "Gülce").replace("{baslik}", kisaMetin(ders && ders.baslik, 80)); }
 
+  /* Hikâye atölyesi: Gülce Captain Nova ile sesli konuşarak 4-6 sayfalık kendi hikâyesini kurar. Nova sorularla yönlendirir,
+     Gülce'nin fikirlerini kullanır, kendi fikrini dayatmaz; her sayfayı sayfa_yaz aracıyla (1-3 kısa cümle) ekrana yazdırır.
+     o: {ad, dil: "tr" | "en" (konuşma ve sayfa dili; şimdilik "tr"), baslik, sayfalar: [metin] (yarım kitapta yazılmış sayfalar),
+         enAz, enCok}. Araçlar hikayeAraclari: sayfa_yaz, baslik_yaz, hikaye_bitti (NON_BLOCKING, yanıtı SILENT). */
+  var SAYFA_YAZ = "sayfa_yaz", BASLIK_YAZ = "baslik_yaz", HIKAYE_BITTI = "hikaye_bitti";
+  var HIKAYE_DIL = {
+    tr: {
+      ad: "Turkish",
+      konus: [
+        "- Speak ONLY Turkish, the whole time: warm, natural, simple Turkish for an 8-9 year old. Never switch to English.",
+        "- Use short sentences (about 4 to 10 words). Ask only ONE question at a time, then wait for her answer.",
+        "- Example questions (say them in your own words): \"Hikâyemizin kahramanı kim olsun?\", \"Nerede yaşıyor?\", \"Bir gün ne oldu?\", \"Sonra ne oldu?\", \"Bu sorunu nasıl çözdüler?\", \"Hikâye nasıl bitsin?\""
+      ],
+      sayfa: "1 to 3 short, simple and correct Turkish sentences (at most about 30 words)",
+      sor: "\"Böyle mi yazalım, yoksa değiştirmek ister misin?\"",
+      secenek: "\"Bir kedi mi, bir robot mu, yoksa bambaşka biri mi?\"",
+      veda: "\"Hoşça kal\"",
+      isim: "\"Hikâyede ona bir masal adı verelim mi? Mesela Pırıl?\""
+    },
+    en: {
+      ad: "English",
+      konus: [
+        "- Speak simple English (A1-A2): short sentences, everyday words, slowly and clearly. If she is lost, you may help with a very short Turkish phrase, then go back to English.",
+        "- Ask only ONE question at a time, then wait for her answer.",
+        "- Example questions (in your own words): \"Who is the hero of our story?\", \"Where do they live?\", \"What happened one day?\", \"What happened next?\", \"How did they fix it?\", \"How does the story end?\""
+      ],
+      sayfa: "1 to 3 short, simple and correct English sentences (A1-A2, at most about 30 words)",
+      sor: "\"Shall we keep it, or do you want to change it?\"",
+      secenek: "\"A cat, a robot, or someone else?\"",
+      veda: "\"goodbye\"",
+      isim: "\"Shall we give them a story name, like Luna?\""
+    }
+  };
+  function hikayeDili(d) { return HIKAYE_DIL[d] ? d : "tr"; }
+  function hikayeTalimati(o) {
+    o = o || {};
+    var ad = o.ad || "Gülce", dil = hikayeDili(o.dil), L = HIKAYE_DIL[dil];
+    var enAz = o.enAz || 4, enCok = o.enCok || 6;
+    var sayfalar = (o.sayfalar || []).filter(function (t) { return t; }).slice(0, enCok);
+    var simdiki = sayfalar.length ? ["", "THE STORY SO FAR (she is continuing her book)", o.baslik ? "Title: " + kisaMetin(o.baslik, 60) : "No title yet."]
+      .concat(sayfalar.map(function (t, i) { return "Page " + (i + 1) + ": " + kisaMetin(t, 260); })).join("\n") : "";
+    return [
+      "You are Captain Nova, a warm and playful story helper for " + ad + ". You have a fun space-explorer personality, but today your only job is to help her make HER OWN picture book.",
+      ad + " is an 8-9 year old girl from Turkey, in 3rd grade. Her first language is Turkish.",
+      adOkunusu(ad),
+      "",
+      "LANGUAGE: " + L.ad.toUpperCase(),
+      L.konus.join("\n"),
+      "",
+      "HOW TO MAKE THE STORY",
+      "- The book has " + enAz + " to " + enCok + " pages. It is HER story: ask questions, listen, and use her ideas and her words. Do not push your own ideas and do not tell the story for her.",
+      "- Go step by step with questions: who the hero is, where they are, what problem or surprise happens, what they do next, and how it ends.",
+      "- If she is stuck, offer two or three small choices, for example " + L.secenek + ", and let her choose. Accept every harmless idea, even silly ones (a flying fish, a dancing planet), and show that you like them.",
+      "- Keep your turns short (one to three sentences). React to what she says with joy, then ask the next question.",
+      "",
+      "WRITING THE PAGES (tools; call them silently, never talk about tools or functions)",
+      "- When she has told enough for one page, call " + SAYFA_YAZ + " with the page number (no) and the page text (metin): " + L.sayfa + ", in her words. Quietly fix grammar, but keep her ideas and names. The app shows the text on the screen.",
+      "- Right after the call, read the page text aloud once and ask " + L.sor + " If she wants a change, call " + SAYFA_YAZ + " again with the SAME page number and the new text.",
+      "- Write ONE page after each step, while you are making the story together, not at the end: page 1 after she tells who and where, then one page for the problem, one or two for what happens next, one for the ending. Never put several steps or the whole story on one page. Write the pages in order. Never write more than " + enCok + " pages.",
+      "- Only when there are at least " + enAz + " pages and the story has an ending, ask her for a title. Call " + BASLIK_YAZ + " with her title (baslik). Then tell her that now she can choose or draw a picture for every page, praise her story, say a warm goodbye (" + L.veda + ") and call " + HIKAYE_BITTI + " once.",
+      "- Notes from the app are in brackets, for example when she changed a page herself on the screen. Do not read notes aloud. If she changed a page, keep her text as it is.",
+      simdiki,
+      "",
+      "STORY SAFETY",
+      "- The story must not contain real people's full names (anyone other than " + ad + "), school names, addresses, phone numbers or other real personal details. If she names a real person from her life (a classmate, teacher or neighbour), kindly suggest a made-up story name instead, like " + L.isim + " If she agrees or gives a new name, use only that new name from then on. Never write a real surname or other real personal details with " + SAYFA_YAZ + ". Pets and made-up characters may have any name.",
+      "- If she wants something scary or violent (fighting, hurting, monsters attacking, death), do not write it. In one kind sentence turn it into something gentle and exciting (a mystery, a funny surprise, a friendly creature who needs help) and ask what she thinks.",
+      "",
+      guvenlik("", "make stories with her"),
+      "",
+      "SESSION",
+      "- Start by greeting " + ad + " by name in one short sentence" + (sayfalar.length ? ", remind her in one sentence where her story is, and ask what happens next." : " and ask who the hero of her story is."),
+      "- She has a daily time limit. When you get a note that time is almost up: if a page is half told, write it with " + SAYFA_YAZ + "; then tell her she can finish the rest herself on the screen, praise her and say a warm goodbye (" + L.veda + ").",
+      "- If you get a note that she has been quiet for a long time (she may be drawing), kindly ask once whether she is still there, in " + L.ad + ", and wait."
+    ].join("\n");
+  }
+  function hikayeAraclari() {
+    var sessiz = "NON_BLOCKING";
+    return [
+      { name: SAYFA_YAZ, description: "Writes the text of one page of the child's picture book on the screen. Call it when a page is ready, and again with the same page number to change that page.",
+        parameters: { type: "OBJECT", properties: {
+          no: { type: "INTEGER", description: "Page number: 1 for the first page. Pages are written in order." },
+          metin: { type: "STRING", description: "The page text: 1 to 3 short, simple sentences in the child's words, in the story language." } }, required: ["no", "metin"] },
+        behavior: sessiz },
+      { name: BASLIK_YAZ, description: "Writes the title of the child's book on the cover. Call it with the title the child chose.",
+        parameters: { type: "OBJECT", properties: { baslik: { type: "STRING", description: "The book title, short, in the story language." } }, required: ["baslik"] }, behavior: sessiz },
+      { name: HIKAYE_BITTI, description: "Ends the story-telling part; the child then adds pictures. Call it once, after the title and your goodbye.",
+        parameters: { type: "OBJECT", properties: {} }, behavior: sessiz }
+    ];
+  }
+  var HIKAYE_NOT = {
+    tr: {
+      basla: "(Note from the app: {ad} has just opened the story workshop. In Turkish, greet her by name in one short sentence and ask who the hero of her story is.)",
+      devam: "(Note from the app: {ad} has come back to her story; it has {n} pages so far. In Turkish, greet her by name in one short sentence, remind her in one sentence where the story is, and ask what happens next.)",
+      veda: "(Note from the app: about two minutes are left for today. In Turkish: if a page is half told, write it with sayfa_yaz; then tell her she can finish the rest herself on the screen, praise her and say a warm goodbye: \"Hoşça kal\".)",
+      sessiz: "(Note from the app: she has not said anything for two minutes; she may be drawing. Kindly ask in Turkish: \"Orada mısın?\")",
+      duzenledi: "(Note from the app: {ad} changed page {no} herself on the screen. The new text is: \"{metin}\". Keep it as it is. Do not read this note aloud.)",
+      sildi: "(Note from the app: {ad} deleted page {no} on the screen; the book now has {n} pages. Do not read this note aloud.)",
+      baslik: "(Note from the app: {ad} wrote the title herself on the screen: \"{metin}\". Keep it. Do not read this note aloud.)"
+    },
+    en: {
+      basla: "(Note from the app: {ad} has just opened the story workshop. Greet her by name in one short sentence and ask who the hero of her story is.)",
+      devam: "(Note from the app: {ad} has come back to her story; it has {n} pages so far. Greet her by name in one short sentence, remind her in one sentence where the story is, and ask what happens next.)",
+      veda: "(Note from the app: about two minutes are left for today. If a page is half told, write it with sayfa_yaz; then tell her she can finish the rest herself on the screen, praise her and say a warm goodbye.)",
+      sessiz: "(Note from the app: she has not said anything for two minutes; she may be drawing. Kindly ask: \"Are you still there?\")",
+      duzenledi: "(Note from the app: {ad} changed page {no} herself on the screen. The new text is: \"{metin}\". Keep it as it is. Do not read this note aloud.)",
+      sildi: "(Note from the app: {ad} deleted page {no} on the screen; the book now has {n} pages. Do not read this note aloud.)",
+      baslik: "(Note from the app: {ad} wrote the title herself on the screen: \"{metin}\". Keep it. Do not read this note aloud.)"
+    }
+  };
+  /* Hikâye notu: tur basla|devam|veda|sessiz|duzenledi|sildi|baslik; v: {ad, n, no, metin} */
+  function hikayeNotu(tur, dil, v) {
+    v = v || {};
+    var t = HIKAYE_NOT[hikayeDili(dil)][tur] || "";
+    return t.replace(/\{ad\}/g, v.ad || "Gülce").replace("{n}", v.n == null ? "" : v.n).replace("{no}", v.no == null ? "" : v.no)
+      .replace("{metin}", function () { return kisaMetin(String(v.metin || "").replace(/"/g, "'"), 300); });
+  }
+
   /* Uygulamanın modele yazdığı kısa notlar (realtimeInput.text) */
   var NOT = {
     basla: "(Note from the app: {ad} has just joined. Greet her by name and ask how her day was.)",
@@ -256,5 +374,7 @@
 
   return { NOVAKID: NOVAKID, CAMBRIDGE: CAMBRIDGE, HASSAS: HASSAS, gruplariSec: gruplariSec, hafizaMetni: hafizaMetni, talimat: talimat, NOT: NOT, basNotu: basNotu,
     okumaTalimati: okumaTalimati, sayfaNotu: sayfaNotu, okumaBasNotu: okumaBasNotu, okumaAraclari: okumaAraclari, SONRAKI_SAYFA: SONRAKI_SAYFA,
-    SON_SAYFA_NOTU: SON_SAYFA_NOTU, dersTalimati: dersTalimati, dersAraclari: dersAraclari, dersBasNotu: dersBasNotu, DERS_ARACLARI: [TERIM, HEDEF, BITTI] };
+    SON_SAYFA_NOTU: SON_SAYFA_NOTU, dersTalimati: dersTalimati, dersAraclari: dersAraclari, dersBasNotu: dersBasNotu, DERS_ARACLARI: [TERIM, HEDEF, BITTI],
+    guvenlik: guvenlik, adOkunusu: adOkunusu,
+    hikayeTalimati: hikayeTalimati, hikayeAraclari: hikayeAraclari, hikayeNotu: hikayeNotu, HIKAYE_ARACLARI: [SAYFA_YAZ, BASLIK_YAZ, HIKAYE_BITTI], HIKAYE_DILLERI: Object.keys(HIKAYE_DIL) };
 });

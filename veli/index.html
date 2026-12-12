@@ -130,6 +130,13 @@ svg { display: block; max-width: 100%; }
 .liste li { display: flex; align-items: center; gap: 10px; font-size: 15px; min-width: 0; }
 .liste li > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .liste em { font-style: normal; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.hk-son { display: flex; gap: 12px; align-items: center; margin-top: 12px; min-width: 0; }
+.hk-kapak { flex: none; width: 96px; height: 72px; border-radius: 10px; overflow: hidden; background: rgba(255,255,255,.08); display: grid; place-items: center; font-size: 28px; }
+.hk-kapak img { width: 100%; height: 100%; object-fit: cover; }
+.hk-son div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hk-son b { overflow-wrap: anywhere; }
+.hk-son em { font-style: normal; color: var(--muted); font-size: 13px; }
+.hk-son q { color: var(--text); opacity: .85; font-size: 14px; }
 .pil { font-size: 12px; font-weight: 800; padding: 1px 8px; border-radius: 99px; background: rgba(255,179,107,.15); color: #FFB36B; white-space: nowrap; }
 details.ac > summary { cursor: pointer; color: var(--sky); font-weight: 700; font-size: 14px; margin-top: 12px; }
 details.ac[open] > summary { margin-bottom: 8px; }
@@ -176,6 +183,7 @@ tr:last-child td { border-bottom: 0; }
 <script src="../dersler/logic.js"></script>
 <script src="../ses/logic.js"></script>
 <script src="../yolculuk/logic.js"></script>
+<script src="../hikaye/logic.js"></script>
 </head>
 <body>
 <div class="sayfa">
@@ -220,6 +228,7 @@ tr:last-child td { border-bottom: 0; }
       </section>
       <section class="panel dersler"><div class="kart-bas"><h2><img class="ikon" src="../img/moduller/dersler.svg" alt="">Nova ile Dersler</h2></div><div id="dersler"></div></section>
       <section class="panel"><div class="kart-bas"><h2><img class="ikon" src="../img/moduller/ses.svg" alt="">Ses ve kelime oyunları</h2></div><div id="ses"></div></section>
+      <section class="panel"><div class="kart-bas"><h2><img class="ikon" src="../img/moduller/hikaye.webp" alt="">Hikâyeler</h2></div><div id="hikaye"></div></section>
     </div>
   </div>
 
