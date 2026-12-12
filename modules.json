@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "homeOrder": ["konusma", "dersler", "kelime", "okuma", "bilsem", "ses", "ingilizce", "carpim", "bolme", "hikaye", "fen"],
+  "homeOrder": ["konusma", "dersler", "kelime", "okuma", "bilsem", "ses", "ingilizce", "carpim", "bolme", "hikaye"],
   "subjects": [
     {
       "id": "matematik",
@@ -130,21 +130,6 @@
           "glyph": "✎",
           "color": "coral",
           "image": "img/moduller/hikaye.webp",
-          "soon": true
-        }
-      ]
-    },
-    {
-      "id": "fen",
-      "title": "Fen bilimleri",
-      "modules": [
-        {
-          "id": "fen",
-          "title": "Keşif defteri",
-          "text": "Canlılar, maddeler, gökyüzü: kısa deneyler ve sorular.",
-          "glyph": "✦",
-          "color": "sky",
-          "image": "img/moduller/fen.webp",
           "soon": true
         }
       ]
