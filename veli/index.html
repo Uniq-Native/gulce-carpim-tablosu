@@ -38,6 +38,7 @@ tr:last-child td { border-bottom: 0; }
 .empty { color: var(--muted); }
 .note { color: var(--muted); font-size: 14px; }
 .deneme { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.deneme[hidden] { display: none; }
 .deneme p { margin: 0; flex: 1 1 260px; color: var(--muted); font-size: 14px; }
 .deneme p b { color: var(--text, inherit); }
 .deneme .go { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--sky); color: var(--ink); font-weight: 800; text-decoration: none; }
@@ -69,6 +70,31 @@ tr:last-child td { border-bottom: 0; }
 .sohbet .rbas { display: block; margin-top: 8px; }
 .sohbet ul.hatalar { margin: 4px 0 0; padding-left: 18px; overflow-wrap: anywhere; }
 .sohbet ul.hatalar s { color: var(--coral); }
+.hbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
+.hbar h2 { margin: 0; }
+.hbar h2 small { color: var(--muted); font-weight: 600; font-size: 14px; }
+.hsec { display: flex; gap: 6px; }
+.hsec button { font: inherit; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
+.hsec button[aria-pressed="true"] { background: var(--sky); border-color: var(--sky); color: var(--ink); }
+.htiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 8px; margin-bottom: 12px; }
+.htiles div { text-align: center; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); min-width: 0; }
+.htiles b { display: block; font-size: 22px; color: var(--star); }
+.htiles span { font-size: 13px; color: var(--muted); }
+.hmod { margin-bottom: 8px; }
+.hsatir { margin: 10px 0 0; overflow-wrap: anywhere; }
+.hsatir b, .hbas { color: var(--sky); font-size: 14px; }
+.hbas { margin: 14px 0 6px; }
+.hkiyas { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hkiyas li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.hkiyas li span { flex: 1 1 140px; color: var(--muted); font-size: 14px; }
+.hkiyas small { font-size: 13px; font-weight: 700; }
+.hkiyas .up { color: var(--aurora); } .hkiyas .down { color: var(--coral); } .hkiyas .same { color: var(--muted); }
+.seviye { display: grid; gap: 10px; margin-bottom: 10px; }
+.lvl { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; }
+.lvl b { color: var(--sky); }
+.lvl span { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); }
+.lbar { height: 12px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.lbar i { display: block; height: 100%; background: var(--aurora); border-radius: 99px; min-width: 0; }
 .acc { font-weight: 800; }
 .acc.ok { color: var(--aurora); } .acc.mid { color: var(--star); } .acc.low { color: var(--coral); }
 </style>
@@ -76,6 +102,7 @@ tr:last-child td { border-bottom: 0; }
 <script src="../shared/bulut.js"></script>
 <script src="../shared/gulce.js"></script>
 <script src="../shared/nova.js"></script>
+<script src="hafta.js"></script>
 </head>
 <body>
 <header class="bar">
@@ -84,6 +111,16 @@ tr:last-child td { border-bottom: 0; }
   <span class="badge" id="src">Yükleniyor</span>
 </header>
 <main>
+  <section class="panel hafta" id="haftaKart" hidden>
+    <div class="hbar">
+      <h2><span id="haftaBaslik">Bu hafta</span> <small id="haftaAralik"></small></h2>
+      <div class="hsec" role="group" aria-label="Hafta seçimi">
+        <button type="button" id="haftaGecen" aria-pressed="false">Geçen hafta</button>
+        <button type="button" id="haftaBu" aria-pressed="true">Bu hafta</button>
+      </div>
+    </div>
+    <div id="hafta"></div>
+  </section>
   <section class="panel deneme" id="deneme" hidden>
     <p><b>Uygulamayı sen de dene.</b> Burada çözdüklerin yalnız bu cihazda, ayrı bir kayıtta tutulur; Gülce'nin ilerlemesine ve bu ekrana karışmaz. <span id="denemeOzet"></span></p>
     <a class="go" href="../">Uygulamayı dene</a>
@@ -93,12 +130,13 @@ tr:last-child td { border-bottom: 0; }
   <section class="panel"><h2>Son 7 gün</h2><div class="days" id="days"></div></section>
   <div class="cols">
     <section class="panel"><h2>Bugün</h2><div id="today"></div></section>
-    <section class="panel"><h2>Bu hafta (son 7 gün)</h2><div id="week"></div></section>
+    <section class="panel"><h2>Son 7 gün özeti</h2><div id="week"></div></section>
   </div>
   <div class="cols">
     <section class="panel hard"><h2>Tekrar listesi</h2><div id="hard"></div></section>
     <section class="panel"><h2>Son çalışmalar</h2><div id="recent"></div></section>
   </div>
+  <section class="panel" id="seviyeKart" hidden><h2>Kelime Kâşifi: seviyeler</h2><div id="seviye" class="seviye"></div><p class="muted small">Seviyeler CEFR-J Wordlist'ten (A1, A2, B1). Öğrenildi: 4. yörünge (Jüpiter) ve üstü. Listede olmayan kelimeler sayılmaz.</p></section>
   <section class="panel"><h2>Okuma köşesi</h2><div id="okuma"></div></section>
   <section class="panel konusma"><h2>Konuşma Kapsülü</h2><div id="konusmaAyar" class="ayar" hidden></div><div id="konusma"></div><div id="novaRapor" class="hard"></div></section>
   <p class="note" id="surum"></p>

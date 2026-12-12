@@ -77,7 +77,7 @@
     groups.forEach(function (g, gi) {
       g.words.forEach(function (w) {
         if (byId[w.id]) return;
-        var x = { id: w.id, en: w.en, tr: w.tr, emoji: w.emoji || "", ex: w.ex || "", flux: w.flux !== false,
+        var x = { id: w.id, en: w.en, tr: w.tr, emoji: w.emoji || "", ex: w.ex || "", flux: w.flux !== false, cefr: w.cefr || "",
           group: g.id, groupTr: g.titleTr, order: gi, tier: tier(g) };
         words.push(x); byId[x.id] = x;
       });
@@ -162,14 +162,18 @@
     return same.slice(0, Math.min(2, n)).concat(other).slice(0, n).concat(same.slice(2)).slice(0, n);
   }
 
-  /* Cevabı kaydeder. ok: true/false. Yörünge ve sonraki tarih değişir. */
+  var LEARNED_BOX = 4;     // kelime defteri ve veli ekranı: 4. yörünge (Jüpiter) ve üstü "öğrenildi"
+  /* Cevabı kaydeder. ok: true/false. Yörünge ve sonraki tarih değişir.
+     ilk: kelimeyle ilk karşılaştığı gün; ogr: ilk kez 4. yörüngeye çıktığı gün (veli ekranının haftalık özeti). */
   function record(data, id, ok, today) {
     var s = state(data, id);
+    if (!s.ilk && !s.seen) s.ilk = today;
     s.seen++; s.last = today;
     if (ok) {
       s.right++;
       s.box = Math.min(BOXES, (s.box || 0) + 1);
       s.due = addDays(today, INTERVAL[s.box]);
+      if (s.box >= LEARNED_BOX && !s.ogr) s.ogr = today;
     } else {
       s.wrong++;
       s.box = 1;
@@ -207,7 +211,7 @@
 
   return {
     SET_SIZE: SET_SIZE, MAX_NEW: MAX_NEW, BOXES: BOXES, INTERVAL: INTERVAL, ORBIT: ORBIT, TYPES: TYPES,
-    NOVA_SLOT: NOVA_SLOT, NOVA_GROUP: NOVA_GROUP, novaGroup: novaGroup,
+    LEARNED_BOX: LEARNED_BOX, NOVA_SLOT: NOVA_SLOT, NOVA_GROUP: NOVA_GROUP, novaGroup: novaGroup,
     dayKey: dayKey, tier: tier, addDays: addDays, shuffle: shuffle, flatten: flatten, hasPic: hasPic, canSpell: canSpell,
     state: state, isDue: isDue, isHard: isHard, buildSet: buildSet, pickType: pickType, distractors: distractors,
     record: record, scramble: scramble, heardMatch: heardMatch, norm: norm, orbitCounts: orbitCounts
