@@ -299,5 +299,12 @@
     $("deneme").hidden = false;
     ozet();
   }
+  /* Bu cihazdaki uygulama sürümü (servis çalışanının önbellek adı, ör. gulce-v24): tablette eski sürüm kaldı mı görmek için */
+  try {
+    if (window.caches && caches.keys) caches.keys().then(function (ks) {
+      var v = ks.filter(function (k) { return /^gulce-v\d+$/.test(k); }).sort(function (a, b) { return +b.slice(7) - +a.slice(7); })[0];
+      $("surum").textContent = "Bu cihazdaki uygulama sürümü: " + (v || "henüz önbellek yok");
+    }).catch(function () {});
+  } catch (e) {}
   G.registerSW("../sw.js");
 })();

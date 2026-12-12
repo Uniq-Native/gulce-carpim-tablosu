@@ -5,9 +5,9 @@
    yoksa yeni sürüm eski dosyayı önbelleğe alabilir.
    Konuşma Kapsülü: token Worker'ı (workers.dev) ve Gemini Live (WebSocket) başka kökendir; aşağıdaki
    fetch dinleyicisi başka kökenli ve GET olmayan istekleri hiç ele almaz, önbelleğe asla girmezler. */
-var VERSION = "gulce-v23";
+var VERSION = "gulce-v24";
 var SHELL = [
-  "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css", "shared/bulut.js", "shared/bulut-ayar.js",
+  "./", "index.html", "modules.json", "content/uzay.json", "manifest.webmanifest", "shared/gulce.js", "shared/mic.js", "shared/ui.css", "shared/bulut.js", "shared/bulut-ayar.js", "shared/guncelle.js",
   "icons/icon-192.png", "icons/icon-512.png",
   "img/moduller/carpim.webp", "img/moduller/bolme.webp", "img/moduller/ingilizce.webp", "img/moduller/okuma.webp", "img/moduller/hikaye.webp", "img/moduller/fen.webp",
   "carpim/", "carpim/index.html",

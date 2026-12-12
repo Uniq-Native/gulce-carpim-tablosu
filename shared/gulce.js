@@ -84,10 +84,16 @@
     return href + (href.indexOf("?") >= 0 ? "&" : "?") + "ad=" + encodeURIComponent(KID);
   }
 
+  /* Servis çalışanı + kendiliğinden güncelleme: mantık shared/guncelle.js'te (çarpım da onu kullanır).
+     path "sw.js" ya da "../sw.js"; guncelle.js aynı kökün shared/ klasöründen yüklenir. */
   function registerSW(path) {
-    if ("serviceWorker" in navigator) {
-      addEventListener("load", function () { navigator.serviceWorker.register(path).catch(function () {}); });
-    }
+    if (!("serviceWorker" in navigator)) return;
+    if (global.GulceGuncelle) { global.GulceGuncelle(path); return; }
+    var s = document.createElement("script");
+    s.src = path.replace(/sw\.js$/, "shared/guncelle.js");
+    s.onload = function () { if (global.GulceGuncelle) global.GulceGuncelle(path); };
+    s.onerror = function () { addEventListener("load", function () { navigator.serviceWorker.register(path).catch(function () {}); }); };
+    document.head.appendChild(s);
   }
 
   /* Türkçe kısa söz (ör. isim) İngilizce cümlenin ardından Türkçe sesle okunur; sırayı bozmaz, önceki sesi kesmez. */
