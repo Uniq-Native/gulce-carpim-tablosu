@@ -90,6 +90,21 @@ eq(kiyas["Çözdüğü soru"], [57, 12], "kıyas: soru");
 eq(kiyas["Toplam süre"], [Math.round((620 + 400 + 1140 + 240) / 60), 3], "kıyas: dakika");
 eq(kiyas["Yeni kelime"], [2, 1], "kıyas: yeni kelime");
 
+/* ---------- Nova ile Dersler ---------- */
+{
+  const dd = { ...data, "gulce.dersler": { sessions: [
+    { date: "2026-12-15", time: "17:00", ders: "multiplication", konu: "math", secs: 420, tamam: true },
+    { date: "2026-12-16", time: "17:00", ders: "plants", konu: "science", secs: 200, tamam: false },
+    { date: "2026-12-08", ders: "even-odd", konu: "math", secs: 300, tamam: true }] } };
+  const od = H.ozet(dd, Date.parse("2026-12-16T22:30:00Z"));
+  const md = od.moduller.find((x) => x.key === "gulce.dersler");
+  ok(md && md.ad === "Nova ile Dersler" && md.birim === "ders" && md.oturum === 2 && md.sn === 620 && md.soru === 0, "dersler haftalık tabloda: " + JSON.stringify(md));
+  eq(od.dersler, { sn: 620, sayi: 2, tamam: 1 }, "dersler: süre, oturum, biten ders");
+  eq(H.ozet(data, Date.parse("2026-12-16T22:30:00Z")).dersler, { sn: 0, sayi: 0, tamam: 0 }, "ders yoksa sıfır");
+  const va = readFileSync(join(root, "veli", "hafta.js"), "utf8") + readFileSync(join(root, "veli", "app.js"), "utf8");
+  ok(/o\.dersler/.test(va) && /"gulce\.dersler"/.test(va), "veli ekranı haftalık özette dersleri gösterir");
+}
+
 /* ---------- geçen hafta ---------- */
 const g = H.ozet(data, Date.parse("2026-12-16T22:30:00Z"), 1);
 eq([g.bas, g.son, g.buHafta], ["2026-12-07", "2026-12-13", false], "geçen hafta sınırları");

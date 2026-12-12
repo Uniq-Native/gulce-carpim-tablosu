@@ -809,6 +809,276 @@
         { "id": "spaceship", "en": "spaceship", "tr": "uzay gemisi", "emoji": "🛸", "ex": "The aliens came in a spaceship.", "cefr": "A2" },
         { "id": "astronaut", "en": "astronaut", "tr": "astronot", "emoji": "🧑‍🚀", "ex": "An astronaut walked on the moon.", "cefr": "A2" }
       ]
+    },
+    {
+      "id": "ders-place-value", "title": "Math words: Place Value", "titleTr": "Matematik: Basamak değeri", "source": "nova-ders", "ders": "place-value",
+      "words": [
+        { "id": "digit", "en": "digit", "tr": "rakam", "ex": "The number 47 has two digits.", "flux": false },
+        { "id": "ones", "en": "ones", "tr": "birler", "ex": "In 47, there are 7 ones.", "flux": false, "cefr": "A1" },
+        { "id": "tens", "en": "tens", "tr": "onlar", "ex": "In 47, there are 4 tens.", "flux": false, "cefr": "A1" },
+        { "id": "hundreds", "en": "hundreds", "tr": "yüzler", "ex": "In 352, there are 3 hundreds.", "flux": false, "cefr": "A2" },
+        { "id": "place-value", "en": "place value", "tr": "basamak değeri", "ex": "Place value tells us what a digit is worth.", "flux": false },
+        { "id": "value", "en": "value", "tr": "değer", "ex": "The value of 5 in 352 is 50.", "flux": false, "cefr": "A2" }
+      ]
+    },
+    {
+      "id": "ders-comparing-numbers", "title": "Math words: Comparing Numbers", "titleTr": "Matematik: Sayıları karşılaştırma", "source": "nova-ders", "ders": "comparing-numbers",
+      "words": [
+        { "id": "compare", "en": "compare", "tr": "karşılaştırmak", "ex": "Let's compare 58 and 85.", "flux": false, "cefr": "A2" },
+        { "id": "greater-than", "en": "greater than", "tr": "büyüktür", "ex": "Nine is greater than five.", "flux": false },
+        { "id": "less-than", "en": "less than", "tr": "küçüktür", "ex": "Three is less than seven.", "flux": false },
+        { "id": "equal-to", "en": "equal to", "tr": "eşittir (=)", "ex": "Two plus two is equal to four.", "flux": false },
+        { "id": "order", "en": "order", "tr": "sıra, sıralamak", "ex": "Put the numbers in order from small to big.", "flux": false, "cefr": "A1" },
+        { "id": "smallest", "en": "smallest", "tr": "en küçük", "ex": "One is the smallest number here.", "flux": false },
+        { "id": "biggest", "en": "biggest", "tr": "en büyük", "ex": "Which number is the biggest?", "flux": false }
+      ]
+    },
+    {
+      "id": "ders-even-odd", "title": "Math words: Even and Odd", "titleTr": "Matematik: Tek ve çift sayılar", "source": "nova-ders", "ders": "even-odd",
+      "words": [
+        { "id": "even", "en": "even", "tr": "çift (sayı)", "ex": "Eight is an even number.", "flux": false, "cefr": "A2" },
+        { "id": "odd", "en": "odd", "tr": "tek (sayı)", "ex": "Seven is an odd number.", "flux": false },
+        { "id": "pair", "en": "pair", "tr": "çift, ikili", "ex": "I have a pair of socks.", "flux": false, "cefr": "A1" },
+        { "id": "left-over", "en": "left over", "tr": "artan, geriye kalan", "ex": "One sock is left over.", "flux": false },
+        { "id": "count-by-twos", "en": "count by twos", "tr": "ikişer saymak", "ex": "Count by twos: two, four, six.", "flux": false },
+        { "id": "double", "en": "double", "tr": "iki katı", "ex": "Double three is six.", "flux": false, "cefr": "A2" }
+      ]
+    },
+    {
+      "id": "ders-addition", "title": "Math words: Addition", "titleTr": "Matematik: Toplama", "source": "nova-ders", "ders": "addition",
+      "words": [
+        { "id": "add", "en": "add", "tr": "toplamak, eklemek", "ex": "Add three and five.", "flux": false, "cefr": "A1" },
+        { "id": "plus", "en": "plus", "tr": "artı", "ex": "Two plus two is four.", "flux": false, "cefr": "A2" },
+        { "id": "sum", "en": "sum", "tr": "toplam (toplamanın sonucu)", "ex": "The sum of 4 and 5 is 9.", "flux": false, "cefr": "A1" },
+        { "id": "altogether", "en": "altogether", "tr": "hepsi birlikte, toplam", "ex": "How many apples are there altogether?", "flux": false, "cefr": "B1" },
+        { "id": "regroup", "en": "regroup", "tr": "onluk bozmak / eldeli işlem", "ex": "We regroup ten ones as one ten.", "flux": false },
+        { "id": "total", "en": "total", "tr": "toplam", "ex": "The total is twenty.", "flux": false, "cefr": "B1" }
+      ]
+    },
+    {
+      "id": "ders-subtraction", "title": "Math words: Subtraction", "titleTr": "Matematik: Çıkarma", "source": "nova-ders", "ders": "subtraction",
+      "words": [
+        { "id": "subtract", "en": "subtract", "tr": "çıkarmak", "ex": "Subtract two from six.", "flux": false },
+        { "id": "minus", "en": "minus", "tr": "eksi", "ex": "Ten minus three is seven.", "flux": false, "cefr": "B1" },
+        { "id": "difference", "en": "difference", "tr": "fark (çıkarmanın sonucu)", "ex": "The difference between 9 and 4 is 5.", "flux": false, "cefr": "A1" },
+        { "id": "take-away", "en": "take away", "tr": "çıkarmak, eksiltmek", "ex": "Take away two cookies.", "flux": false, "cefr": "B1" },
+        { "id": "fewer", "en": "fewer", "tr": "daha az", "ex": "I have fewer cars than Tom.", "flux": false }
+      ]
+    },
+    {
+      "id": "ders-multiplication", "title": "Math words: Multiplication", "titleTr": "Matematik: Çarpma", "source": "nova-ders", "ders": "multiplication",
+      "words": [
+        { "id": "multiply", "en": "multiply", "tr": "çarpmak", "ex": "Multiply three by four.", "flux": false },
+        { "id": "times", "en": "times", "tr": "kere, çarpı", "ex": "Three times four is twelve.", "flux": false },
+        { "id": "equal-groups", "en": "equal groups", "tr": "eşit gruplar", "ex": "Make three equal groups of four apples.", "flux": false },
+        { "id": "array", "en": "array", "tr": "dizi (satır ve sütunlar)", "ex": "This array has two rows of five chairs.", "flux": false },
+        { "id": "row", "en": "row", "tr": "satır, sıra", "ex": "There are five chairs in each row.", "flux": false, "cefr": "A1" },
+        { "id": "factor", "en": "factor", "tr": "çarpan", "ex": "In three times four, three is a factor.", "flux": false },
+        { "id": "product", "en": "product", "tr": "çarpım (çarpmanın sonucu)", "ex": "The product of three and four is twelve.", "flux": false, "cefr": "A2" }
+      ]
+    },
+    {
+      "id": "ders-division", "title": "Math words: Division", "titleTr": "Matematik: Bölme", "source": "nova-ders", "ders": "division",
+      "words": [
+        { "id": "divide", "en": "divide", "tr": "bölmek", "ex": "Divide twelve cookies between three friends.", "flux": false, "cefr": "A2" },
+        { "id": "divided-by", "en": "divided by", "tr": "bölü", "ex": "Ten divided by two is five.", "flux": false },
+        { "id": "share-equally", "en": "share equally", "tr": "eşit paylaştırmak", "ex": "We share equally, so everyone gets four.", "flux": false },
+        { "id": "quotient", "en": "quotient", "tr": "bölüm (bölmenin sonucu)", "ex": "The quotient of ten divided by two is five.", "flux": false },
+        { "id": "each", "en": "each", "tr": "her biri, her birine", "ex": "Each friend gets four cookies.", "flux": false, "cefr": "A1" },
+        { "id": "fact-family", "en": "fact family", "tr": "işlem ailesi (çarpma ve bölme bağı)", "ex": "Three, four and twelve make a fact family.", "flux": false }
+      ]
+    },
+    {
+      "id": "ders-fractions", "title": "Math words: Fractions", "titleTr": "Matematik: Kesirler", "source": "nova-ders", "ders": "fractions",
+      "words": [
+        { "id": "fraction", "en": "fraction", "tr": "kesir", "ex": "One half is a fraction.", "flux": false },
+        { "id": "equal-parts", "en": "equal parts", "tr": "eşit parçalar", "ex": "Cut the pizza into four equal parts.", "flux": false },
+        { "id": "whole", "en": "whole", "tr": "bütün", "ex": "Two halves make one whole.", "flux": false, "cefr": "A2" },
+        { "id": "half", "en": "half", "tr": "yarım, yarı (1/2)", "ex": "I ate half of the sandwich.", "flux": false, "cefr": "A1" },
+        { "id": "third", "en": "third", "tr": "üçte bir (1/3)", "ex": "One third of the cake is for you.", "flux": false, "cefr": "A2" },
+        { "id": "quarter", "en": "quarter", "tr": "çeyrek, dörtte bir (1/4)", "ex": "Each slice is one quarter of the pizza.", "flux": false, "cefr": "A1" },
+        { "id": "numerator", "en": "numerator", "tr": "pay (kesrin üstündeki sayı)", "ex": "In three quarters, the numerator is three.", "flux": false },
+        { "id": "denominator", "en": "denominator", "tr": "payda (kesrin altındaki sayı)", "ex": "In one half, the denominator is two.", "flux": false }
+      ]
+    },
+    {
+      "id": "ders-telling-time", "title": "Math words: Telling Time", "titleTr": "Matematik: Saati söyleme", "source": "nova-ders", "ders": "telling-time",
+      "words": [
+        { "id": "clock", "en": "clock", "tr": "saat (duvar saati)", "emoji": "🕒", "ex": "The clock is on the wall.", "flux": false, "cefr": "A1" },
+        { "id": "hour-hand", "en": "hour hand", "tr": "akrep (kısa kol)", "ex": "The hour hand is short.", "flux": false },
+        { "id": "minute-hand", "en": "minute hand", "tr": "yelkovan (uzun kol)", "ex": "The minute hand is long.", "flux": false },
+        { "id": "o-clock", "en": "o'clock", "tr": "saat tam (ör. saat üç)", "ex": "It is three o'clock.", "flux": false, "cefr": "A1" },
+        { "id": "half-past", "en": "half past", "tr": "buçuk", "ex": "It is half past three.", "flux": false },
+        { "id": "quarter-past", "en": "quarter past", "tr": "çeyrek geçiyor", "ex": "It is quarter past four.", "flux": false },
+        { "id": "quarter-to", "en": "quarter to", "tr": "çeyrek var", "ex": "It is quarter to five.", "flux": false }
+      ]
+    },
+    {
+      "id": "ders-money", "title": "Math words: Money", "titleTr": "Matematik: Para (ABD)", "source": "nova-ders", "ders": "money",
+      "words": [
+        { "id": "coin", "en": "coin", "tr": "madeni para", "emoji": "🪙", "ex": "A penny is a coin.", "flux": false, "cefr": "A2" },
+        { "id": "cent", "en": "cent", "tr": "sent (doların yüzde biri)", "ex": "A penny is one cent.", "flux": false, "cefr": "A2" },
+        { "id": "penny", "en": "penny", "tr": "1 sentlik madeni para", "ex": "A penny is worth one cent.", "flux": false, "cefr": "B1" },
+        { "id": "nickel", "en": "nickel", "tr": "5 sentlik madeni para", "ex": "A nickel is worth five cents.", "flux": false },
+        { "id": "dime", "en": "dime", "tr": "10 sentlik madeni para", "ex": "A dime is worth ten cents.", "flux": false },
+        { "id": "dollar", "en": "dollar", "tr": "dolar (100 sent)", "ex": "One dollar is one hundred cents.", "flux": false, "cefr": "A1" }
+      ]
+    },
+    {
+      "id": "ders-measurement", "title": "Math words: Measuring Length", "titleTr": "Matematik: Uzunluk ölçme", "source": "nova-ders", "ders": "measurement",
+      "words": [
+        { "id": "measure", "en": "measure", "tr": "ölçmek", "ex": "Let's measure the table.", "flux": false, "cefr": "B1" },
+        { "id": "length", "en": "length", "tr": "uzunluk", "ex": "What is the length of your pencil?", "flux": false, "cefr": "B1" },
+        { "id": "ruler", "en": "ruler", "tr": "cetvel", "emoji": "📏", "ex": "Use a ruler to measure the line.", "flux": false, "cefr": "A1" },
+        { "id": "inch", "en": "inch", "tr": "inç (yaklaşık 2,5 cm)", "ex": "My eraser is two inches long.", "flux": false, "cefr": "A2" },
+        { "id": "foot", "en": "foot", "tr": "fit (12 inç, uzunluk birimi)", "ex": "A ruler is one foot long.", "flux": false, "cefr": "B1" },
+        { "id": "centimeter", "en": "centimeter", "tr": "santimetre", "ex": "The bug is one centimeter long.", "flux": false, "cefr": "A2" },
+        { "id": "meter", "en": "meter", "tr": "metre", "ex": "The door is about two meters tall.", "flux": false, "cefr": "A2" }
+      ]
+    },
+    {
+      "id": "ders-shapes", "title": "Math words: Shapes", "titleTr": "Matematik: Şekiller", "source": "nova-ders", "ders": "shapes",
+      "words": [
+        { "id": "shape", "en": "shape", "tr": "şekil", "ex": "A circle is a round shape.", "flux": false, "cefr": "A2" },
+        { "id": "side", "en": "side", "tr": "kenar", "ex": "A triangle has three sides.", "flux": false, "cefr": "A1" },
+        { "id": "triangle", "en": "triangle", "tr": "üçgen", "emoji": "🔺", "ex": "A triangle has three corners.", "flux": false },
+        { "id": "rectangle", "en": "rectangle", "tr": "dikdörtgen", "ex": "A door is a rectangle.", "flux": false },
+        { "id": "pentagon", "en": "pentagon", "tr": "beşgen", "ex": "A pentagon has five sides.", "flux": false },
+        { "id": "hexagon", "en": "hexagon", "tr": "altıgen", "ex": "A hexagon has six sides.", "flux": false },
+        { "id": "circle", "en": "circle", "tr": "daire, çember", "ex": "A circle has no corners.", "flux": false, "cefr": "A1" }
+      ]
+    },
+    {
+      "id": "ders-word-problems", "title": "Math words: Word Problems", "titleTr": "Matematik: Problemler", "source": "nova-ders", "ders": "word-problems",
+      "words": [
+        { "id": "word-problem", "en": "word problem", "tr": "problem (sözel)", "ex": "Let's solve a word problem about shells.", "flux": false },
+        { "id": "in-all", "en": "in all", "tr": "toplamda, hepsi", "ex": "How many shells are there in all?", "flux": false },
+        { "id": "how-many-more", "en": "how many more", "tr": "kaç tane daha fazla", "ex": "How many more cars does Tom have?", "flux": false },
+        { "id": "number-sentence", "en": "number sentence", "tr": "işlem (ör. 8 + 5 = 13)", "ex": "The number sentence is eight plus five equals thirteen.", "flux": false },
+        { "id": "answer", "en": "answer", "tr": "cevap", "ex": "The answer is thirteen.", "flux": false, "cefr": "A1" },
+        { "id": "clue", "en": "clue", "tr": "ipucu", "ex": "The clue word is altogether.", "flux": false, "cefr": "A2" }
+      ]
+    },
+    {
+      "id": "ders-plants", "title": "Science words: Plants", "titleTr": "Fen: Bitkiler", "source": "nova-ders", "ders": "plants",
+      "words": [
+        { "id": "root", "en": "root", "tr": "kök", "ex": "The root takes water from the soil.", "flux": false, "cefr": "A2" },
+        { "id": "stem", "en": "stem", "tr": "gövde, sap", "ex": "The stem holds the plant up.", "flux": false, "cefr": "B1" },
+        { "id": "flower", "en": "flower", "tr": "çiçek", "emoji": "🌸", "ex": "The flower makes seeds.", "flux": false, "cefr": "A1" },
+        { "id": "seed", "en": "seed", "tr": "tohum", "ex": "A seed can grow into a new plant.", "flux": false, "cefr": "A2" },
+        { "id": "soil", "en": "soil", "tr": "toprak", "ex": "We put the seed in the soil.", "flux": false, "cefr": "B1" },
+        { "id": "sunlight", "en": "sunlight", "tr": "güneş ışığı", "ex": "Plants need sunlight to grow.", "flux": false, "cefr": "A2" },
+        { "id": "grow", "en": "grow", "tr": "büyümek", "ex": "The bean plant grows every day.", "flux": false, "cefr": "A1" }
+      ]
+    },
+    {
+      "id": "ders-habitats", "title": "Science words: Animals and Habitats", "titleTr": "Fen: Hayvanlar ve yaşam alanları", "source": "nova-ders", "ders": "habitats",
+      "words": [
+        { "id": "habitat", "en": "habitat", "tr": "yaşam alanı", "ex": "The ocean is the habitat of the whale.", "flux": false, "cefr": "B1" },
+        { "id": "shelter", "en": "shelter", "tr": "barınak, sığınak", "ex": "A cave is a shelter for a bear.", "flux": false, "cefr": "B1" },
+        { "id": "survive", "en": "survive", "tr": "hayatta kalmak", "ex": "Animals need food and water to survive.", "flux": false, "cefr": "A2" },
+        { "id": "rainforest", "en": "rainforest", "tr": "yağmur ormanı", "ex": "Monkeys and parrots live in the rainforest.", "flux": false, "cefr": "B1" },
+        { "id": "arctic", "en": "Arctic", "tr": "Kuzey Kutbu bölgesi", "ex": "Polar bears live in the Arctic.", "flux": false },
+        { "id": "grassland", "en": "grassland", "tr": "çayır, otlak", "ex": "Zebras eat grass in the grassland.", "flux": false }
+      ]
+    },
+    {
+      "id": "ders-life-cycles", "title": "Science words: Life Cycles", "titleTr": "Fen: Yaşam döngüleri", "source": "nova-ders", "ders": "life-cycles",
+      "words": [
+        { "id": "life-cycle", "en": "life cycle", "tr": "yaşam döngüsü", "ex": "A butterfly has a life cycle with four stages.", "flux": false },
+        { "id": "egg", "en": "egg", "tr": "yumurta", "emoji": "🥚", "ex": "A butterfly starts as a tiny egg.", "flux": false, "cefr": "A1" },
+        { "id": "larva", "en": "larva", "tr": "larva, tırtıl evresi", "ex": "The egg hatches into a larva.", "flux": false },
+        { "id": "caterpillar", "en": "caterpillar", "tr": "tırtıl", "emoji": "🐛", "ex": "A caterpillar eats lots of leaves.", "flux": false },
+        { "id": "pupa", "en": "pupa", "tr": "pupa, koza evresi", "ex": "The pupa rests inside a chrysalis.", "flux": false },
+        { "id": "chrysalis", "en": "chrysalis", "tr": "koza (kelebeğin)", "ex": "The caterpillar makes a chrysalis.", "flux": false },
+        { "id": "adult", "en": "adult", "tr": "yetişkin", "ex": "The adult butterfly can fly.", "flux": false, "cefr": "A2" },
+        { "id": "tadpole", "en": "tadpole", "tr": "iribaş", "ex": "A tadpole lives in water and has a tail.", "flux": false },
+        { "id": "frog", "en": "frog", "tr": "kurbağa", "emoji": "🐸", "ex": "The tadpole grows into a frog.", "flux": false, "cefr": "A1" }
+      ]
+    },
+    {
+      "id": "ders-states-of-matter", "title": "Science words: States of Matter", "titleTr": "Fen: Maddenin halleri", "source": "nova-ders", "ders": "states-of-matter",
+      "words": [
+        { "id": "matter", "en": "matter", "tr": "madde", "ex": "Everything around us is made of matter.", "flux": false, "cefr": "A1" },
+        { "id": "solid", "en": "solid", "tr": "katı", "ex": "A rock is a solid.", "flux": false, "cefr": "B1" },
+        { "id": "liquid", "en": "liquid", "tr": "sıvı", "ex": "Juice is a liquid.", "flux": false, "cefr": "B1" },
+        { "id": "gas", "en": "gas", "tr": "gaz", "ex": "The air in a balloon is a gas.", "flux": false, "cefr": "A2" },
+        { "id": "melt", "en": "melt", "tr": "erimek", "ex": "Ice cream melts in the sun.", "flux": false, "cefr": "B1" },
+        { "id": "freeze", "en": "freeze", "tr": "donmak", "ex": "Water freezes in the freezer.", "flux": false, "cefr": "A2" },
+        { "id": "heat", "en": "heat", "tr": "ısı, ısıtmak", "ex": "Heat makes the ice melt.", "flux": false, "cefr": "A2" },
+        { "id": "cool", "en": "cool", "tr": "soğutmak, serin", "ex": "Cool the water and it turns to ice.", "flux": false, "cefr": "A1" }
+      ]
+    },
+    {
+      "id": "ders-forces", "title": "Science words: Pushes and Pulls", "titleTr": "Fen: Kuvvet: itme ve çekme", "source": "nova-ders", "ders": "forces",
+      "words": [
+        { "id": "force", "en": "force", "tr": "kuvvet", "ex": "A push is a force.", "flux": false, "cefr": "A2" },
+        { "id": "push", "en": "push", "tr": "itmek", "ex": "I push the door to open it.", "flux": false, "cefr": "A1" },
+        { "id": "pull", "en": "pull", "tr": "çekmek", "ex": "I pull the wagon behind me.", "flux": false, "cefr": "A2" },
+        { "id": "gravity", "en": "gravity", "tr": "yerçekimi", "ex": "Gravity pulls the ball down to the ground.", "flux": false },
+        { "id": "motion", "en": "motion", "tr": "hareket", "ex": "A rolling ball is in motion.", "flux": false },
+        { "id": "direction", "en": "direction", "tr": "yön", "ex": "A kick changes the direction of the ball.", "flux": false, "cefr": "A2" },
+        { "id": "speed-up", "en": "speed up", "tr": "hızlanmak", "ex": "A bigger push makes the swing speed up.", "flux": false },
+        { "id": "slow-down", "en": "slow down", "tr": "yavaşlamak", "ex": "The bike slows down on the grass.", "flux": false }
+      ]
+    },
+    {
+      "id": "ders-magnets", "title": "Science words: Magnets", "titleTr": "Fen: Mıknatıslar", "source": "nova-ders", "ders": "magnets",
+      "words": [
+        { "id": "magnet", "en": "magnet", "tr": "mıknatıs", "emoji": "🧲", "ex": "The magnet sticks to the fridge.", "flux": false },
+        { "id": "attract", "en": "attract", "tr": "çekmek (mıknatıs)", "ex": "A magnet attracts a paper clip.", "flux": false, "cefr": "B1" },
+        { "id": "repel", "en": "repel", "tr": "itmek (mıknatıs)", "ex": "Two north poles repel each other.", "flux": false },
+        { "id": "pole", "en": "pole", "tr": "kutup (mıknatısın ucu)", "ex": "A magnet has two poles.", "flux": false, "cefr": "B1" },
+        { "id": "north-pole", "en": "north pole", "tr": "kuzey kutbu (N)", "ex": "The north pole of a magnet has the letter N.", "flux": false },
+        { "id": "south-pole", "en": "south pole", "tr": "güney kutbu (S)", "ex": "The south pole of a magnet has the letter S.", "flux": false },
+        { "id": "iron", "en": "iron", "tr": "demir", "ex": "A magnet attracts iron.", "flux": false, "cefr": "B1" },
+        { "id": "paper-clip", "en": "paper clip", "tr": "ataş", "emoji": "📎", "ex": "The paper clip jumps to the magnet.", "flux": false }
+      ]
+    },
+    {
+      "id": "ders-weather-seasons", "title": "Science words: Weather and Seasons", "titleTr": "Fen: Hava durumu ve mevsimler", "source": "nova-ders", "ders": "weather-seasons",
+      "words": [
+        { "id": "season", "en": "season", "tr": "mevsim", "ex": "Winter is my favorite season.", "flux": false, "cefr": "B1" },
+        { "id": "thermometer", "en": "thermometer", "tr": "termometre", "emoji": "🌡️", "ex": "A thermometer shows the temperature.", "flux": false },
+        { "id": "forecast", "en": "forecast", "tr": "hava tahmini", "ex": "The forecast says it will rain tomorrow.", "flux": false, "cefr": "B1" },
+        { "id": "rainy", "en": "rainy", "tr": "yağmurlu", "ex": "Take an umbrella on a rainy day.", "flux": false, "cefr": "A1" },
+        { "id": "snowy", "en": "snowy", "tr": "karlı", "ex": "We build a snowman on a snowy day.", "flux": false, "cefr": "A1" }
+      ]
+    },
+    {
+      "id": "ders-day-night", "title": "Science words: Day and Night", "titleTr": "Fen: Gece ve gündüz", "source": "nova-ders", "ders": "day-night",
+      "words": [
+        { "id": "sun", "en": "Sun", "tr": "Güneş", "emoji": "☀️", "ex": "The Sun gives us light and heat.", "flux": false, "cefr": "A1" },
+        { "id": "spin", "en": "spin", "tr": "kendi etrafında dönmek", "ex": "The Earth spins like a top.", "flux": false },
+        { "id": "day", "en": "day", "tr": "gündüz, gün", "ex": "It is day when our side faces the Sun.", "flux": false, "cefr": "A1" },
+        { "id": "night", "en": "night", "tr": "gece", "ex": "It is night when our side faces away from the Sun.", "flux": false, "cefr": "A1" },
+        { "id": "sunrise", "en": "sunrise", "tr": "gün doğumu", "ex": "At sunrise the sky turns pink.", "flux": false, "cefr": "B1" },
+        { "id": "sunset", "en": "sunset", "tr": "gün batımı", "ex": "We watch the sunset at the beach.", "flux": false, "cefr": "B1" },
+        { "id": "shadow", "en": "shadow", "tr": "gölge", "ex": "My shadow is long in the evening.", "flux": false, "cefr": "A2" }
+      ]
+    },
+    {
+      "id": "ders-human-body", "title": "Science words: The Human Body", "titleTr": "Fen: İnsan vücudu", "source": "nova-ders", "ders": "human-body",
+      "words": [
+        { "id": "heart", "en": "heart", "tr": "kalp", "emoji": "🫀", "ex": "Your heart pumps blood around your body.", "flux": false, "cefr": "A1" },
+        { "id": "blood", "en": "blood", "tr": "kan", "ex": "Blood carries food and air to your body.", "flux": false, "cefr": "A2" },
+        { "id": "lungs", "en": "lungs", "tr": "akciğerler", "emoji": "🫁", "ex": "Your lungs fill with air when you breathe in.", "flux": false, "cefr": "B1" },
+        { "id": "breathe", "en": "breathe", "tr": "nefes almak", "ex": "Breathe in slowly through your nose.", "flux": false, "cefr": "A1" },
+        { "id": "brain", "en": "brain", "tr": "beyin", "emoji": "🧠", "ex": "Your brain helps you think and remember.", "flux": false, "cefr": "A1" },
+        { "id": "skeleton", "en": "skeleton", "tr": "iskelet", "ex": "All your bones together make your skeleton.", "flux": false, "cefr": "B1" },
+        { "id": "muscles", "en": "muscles", "tr": "kaslar", "ex": "Muscles pull on bones to help you move.", "flux": false, "cefr": "B1" }
+      ]
+    },
+    {
+      "id": "ders-water-cycle", "title": "Science words: The Water Cycle", "titleTr": "Fen: Suyun döngüsü", "source": "nova-ders", "ders": "water-cycle",
+      "words": [
+        { "id": "water-cycle", "en": "water cycle", "tr": "su döngüsü", "ex": "The water cycle goes round and round.", "flux": false },
+        { "id": "evaporation", "en": "evaporation", "tr": "buharlaşma", "ex": "Evaporation turns water into water vapor.", "flux": false },
+        { "id": "water-vapor", "en": "water vapor", "tr": "su buharı", "ex": "Water vapor is a gas we cannot see.", "flux": false },
+        { "id": "condensation", "en": "condensation", "tr": "yoğuşma", "ex": "Condensation makes tiny drops in clouds.", "flux": false },
+        { "id": "precipitation", "en": "precipitation", "tr": "yağış (yağmur, kar)", "ex": "Rain and snow are precipitation.", "flux": false },
+        { "id": "collection", "en": "collection", "tr": "toplanma (suyun birikmesi)", "ex": "Collection is when water gathers in lakes and seas.", "flux": false, "cefr": "A1" }
+      ]
     }
   ]
 }

@@ -257,7 +257,8 @@ footer { margin-top: auto; color: var(--faint); font-size: 12px; text-align: cen
       serit.appendChild(el("span", null, "Veli deneme modu · Gülce'nin ilerlemesine karışmaz"));
       var don = el("a", "veli", "Veli ekranına dön"); don.href = "veli/"; serit.appendChild(don);
       document.body.insertBefore(serit, document.body.firstChild);
-    } else foot.textContent = "İlerleme bu tablette ve bulutta saklanır.";
+    } else if (G.KID === G.DEFAULT_KID) foot.textContent = "İlerleme buluta kaydediliyor.";
+    else foot.textContent = "İlerleme sadece bu tablette saklanır."; /* isimli kayıtlar (?ad=) buluta gitmez */
   }
 
   /* Başka sekmeden dönünce durum tazelensin */

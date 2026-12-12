@@ -2,7 +2,8 @@
    Kayıt Gulce.store "gulce.nova" (bulut eşitlemesi kapsar; veli cihazında ".veli" ekiyle ayrı ve yerel):
      { oturumlar: [{date, time, secs, ozet, zorlandigi[], hatalar[{soyledigi, dogrusu, aciklama}], iyiKullandigi[],
                     sonrakiSohbet[], seviye, tekrar[en],
-                    sesli okumada ek olarak: tur: "okuma", hikaye, okuma {akicilik, takildigi[], veliOzeti, oran}}],
+                    sesli okumada ek olarak: tur: "okuma", hikaye, okuma {akicilik, takildigi[], veliOzeti, oran};
+                    Nova ile Derslerde: tur: "ders", dersId, dersBaslik, konu, ders {anladigi[], zorlandigi[], dogruCevap, soruSayisi, veliOzeti}}],
                                                                     son 30 oturum, en yeni sonda (tur yoksa sohbet)
        kelimeler: [{id, en, tr, ex, eklendi, son, sayi}] }        "Nova'dan tekrar" grubu, en çok 40
    Tam sohbet dökümü hiçbir yerde saklanmaz; yalnız Worker'ın döndürdüğü analiz.
@@ -82,9 +83,18 @@
         oran: isFinite(oran) && mo.oran != null ? Math.max(0, Math.min(1, oran)) : null
       };
     }
+    if (meta.tur === "ders") {
+      var ad_ = a.ders && typeof a.ders === "object" ? a.ders : {}, md = meta.ders || {};
+      var soru = Math.max(0, Math.min(50, Math.round(Number(ad_.soruSayisi) || 0)));
+      o.tur = "ders";
+      o.dersId = String(md.id || ""); o.dersBaslik = String(md.baslik || ""); o.konu = md.konu === "science" ? "science" : "math";
+      o.ders = { anladigi: dizi(ad_.anladigi).map(String).slice(0, 8), zorlandigi: dizi(ad_.zorlandigi).map(String).slice(0, 8),
+        soruSayisi: soru, dogruCevap: Math.max(0, Math.min(soru, Math.round(Number(ad_.dogruCevap) || 0))), veliOzeti: String(ad_.veliOzeti || "") };
+    }
     kayit.oturumlar.push(o);
     if (kayit.oturumlar.length > OTURUM_UST) kayit.oturumlar = kayit.oturumlar.slice(-OTURUM_UST);
-    kelimeleriBirlestir(kayit, a.tekrarKelimeleri, meta.date);
+    /* Ders terimleri Kelime Kâşifi'nde zaten ders grubunda (ders bitince açılır): "Nova'dan tekrar"a ikinci kez girmez */
+    if (meta.tur !== "ders") kelimeleriBirlestir(kayit, a.tekrarKelimeleri, meta.date);
     kelimeleriBuda(kayit, kelimeDurum);
     return kayit;
   }
@@ -101,6 +111,9 @@
   }
 
   function okumaMi(o) { return !!(o && o.tur === "okuma"); }
+  function dersMi(o) { return !!(o && o.tur === "ders"); }
+  /* Yalnız ders oturumlarının hafızası (Nova ile Dersler talimatı) */
+  function dersHafizasi(kayit) { var k = oku(kayit); return hafiza({ oturumlar: k.oturumlar.filter(dersMi) }); }
 
   /* Veli ekranı: verilen günlerde en sık zorlanılanlar [{metin, sayi}] (çok görülen önce) */
   function sikZorlanan(kayit, gunler, ust) {
@@ -119,5 +132,5 @@
   }
 
   return { KEY: KEY, OTURUM_UST: OTURUM_UST, KELIME_UST: KELIME_UST, oku: oku, kelimeId: kelimeId, kelimeleriBirlestir: kelimeleriBirlestir,
-    kelimeleriBuda: kelimeleriBuda, oturumEkle: oturumEkle, hafiza: hafiza, sikZorlanan: sikZorlanan, okumaMi: okumaMi };
+    kelimeleriBuda: kelimeleriBuda, oturumEkle: oturumEkle, hafiza: hafiza, sikZorlanan: sikZorlanan, okumaMi: okumaMi, dersMi: dersMi, dersHafizasi: dersHafizasi };
 });

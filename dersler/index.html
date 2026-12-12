@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0F24">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>Nova ile Dersler</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/bulut-ayar.js"></script>
+<script src="../shared/bulut.js"></script>
+<script src="../shared/gulce.js"></script>
+<script src="../shared/nova.js"></script>
+<script src="../konusma/canli.js"></script>
+<script src="../konusma/talimat.js"></script>
+<script src="../konusma/oturum.js"></script>
+<script src="logic.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="home" id="homeLink" href="../" aria-label="Ana sayfaya dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 3.8l9 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 10.2V20h4.9v-5.6h3V20h4.9v-9.8L12 5.2z" fill="currentColor"/></svg><span>Ana sayfa</span></a>
+  <h1 id="title">Nova ile Dersler</h1>
+  <span class="badge" id="todayBadge">Bugün ders yok</span>
+</header>
+
+<!-- DERS SEÇİMİ (liste, kayabilir) -->
+<section id="secim" class="screen on">
+  <button class="panel siradaki" id="siradaki" type="button" hidden>
+    <span class="s-emo" id="sEmo" aria-hidden="true">🚀</span>
+    <span class="s-yazi"><small>Sıradaki ders</small><b id="sBaslik" lang="en"></b><span id="sTr"></span></span>
+    <span class="s-git" aria-hidden="true">›</span>
+  </button>
+  <div class="sekmeler" role="tablist" aria-label="Konu">
+    <button type="button" role="tab" id="sekmeMath" data-konu="math" aria-selected="true"><span lang="en">Math</span> <small id="ilerMath"></small></button>
+    <button type="button" role="tab" id="sekmeScience" data-konu="science" aria-selected="false"><span lang="en">Science</span> <small id="ilerScience"></small></button>
+  </div>
+  <div class="kartlar" id="kartlar" role="tabpanel"></div>
+  <p class="muted small not" id="secimNot"></p>
+</section>
+
+<!-- DERS EKRANI (kaydırmadan sığar) -->
+<section id="ders" class="screen fit" aria-label="Ders">
+  <div class="dtop">
+    <button class="key small" id="geriBtn" type="button">‹ Dersler</button>
+    <div class="dbaslik"><span id="dEmo" aria-hidden="true"></span> <b id="dBaslik" lang="en"></b> <small id="dTr"></small></div>
+    <span class="nova-kalan" id="novaKalan" title="Bugün kalan Nova süresi" hidden></span>
+    <button class="key small" id="bitirBtn" type="button" hidden>Bitir</button>
+  </div>
+  <div class="nova-bar" id="novaBar" data-durum="" role="status" aria-live="polite">
+    <span class="nova-yuz" aria-hidden="true">🚀</span>
+    <b id="novaDurum">Nova geliyor…</b>
+  </div>
+  <div class="dgovde">
+    <div class="sol">
+      <div class="soz panel" id="sozKutu">
+        <small class="soz-k">Kaptan Nova</small>
+        <p class="soz-m" id="soz" lang="en"></p>
+        <div class="ornek-nav" id="ornekNav" hidden>
+          <button class="key small" id="cevapBtn" type="button">Cevabı göster</button>
+          <button class="key small primary" id="ornekBtn" type="button">Sonraki örnek ›</button>
+        </div>
+      </div>
+      <ol class="hedefler" id="hedefler" aria-label="Hedefler"></ol>
+    </div>
+    <div class="terimler" id="terimler" aria-label="Terimler"></div>
+  </div>
+  <p class="nova-not small" id="novaNot" role="status" aria-live="polite" hidden></p>
+</section>
+
+<!-- KUTLAMA -->
+<div class="party" id="party" hidden>
+  <div class="burst" id="burst" aria-hidden="true"></div>
+  <div class="panel partycard">
+    <div class="huge" aria-hidden="true" id="partyYildiz">⭐</div>
+    <div class="big" id="partyTitle">Harika!</div>
+    <div class="muted" id="partySub"></div>
+    <div class="partynot" id="partyNot" hidden></div>
+    <div class="partybtns">
+      <button class="key primary" id="listeBtn" type="button">Derslere dön</button>
+    </div>
+  </div>
+</div>
+
+<div class="loading" id="loading">Yükleniyor…</div>
+<script src="app.js"></script>
+</body>
+</html>

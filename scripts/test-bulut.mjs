@@ -83,10 +83,18 @@ ok(carpim.includes("shared/bulut.js") && carpim.includes("GulceBulut.changed"), 
   ok(readFileSync(join(root, "veli/app.js"), "utf8").includes(String.raw`/^gulce\..+\.veli$/`), "veli/app.js aynı deneme desenini kullanmalı");
 }
 // Modüller kayda yalnız Gulce.store ile yazmalı (yoksa veli denemesi Gülce'nin kaydına karışır)
-for (const f of ["index.html", "bolme/app.js", "kelime/app.js", "ingilizce/app.js", "bilsem/app.js", "konusma/app.js", "ses/app.js"]) {
+for (const f of ["index.html", "bolme/app.js", "kelime/app.js", "ingilizce/app.js", "bilsem/app.js", "konusma/app.js", "ses/app.js", "dersler/app.js", "dersler/logic.js", "okuma/app.js"]) {
   ok(!/localStorage\.setItem/.test(readFileSync(join(root, f), "utf8")), f + ": localStorage'a doğrudan yazmamalı");
 }
 ok(/id="deneme"[\s\S]*href="\.\.\/"/.test(readFileSync(join(root, "veli/index.html"), "utf8")), "veli ekranında 'Uygulamayı dene' bağlantısı olmalı");
+
+// Nova ile Dersler: kayıt gulce.dersler eşitlenir (SYNC_RE); ana sayfa altı yazısı bulut açıkken doğru
+ok(B.syncable("gulce.dersler") && !B.syncable("gulce.dersler.veli") && !B.syncable("gulce.dersler.mira"), "gulce.dersler eşitlenir, veli/isimli kopyaları eşitlenmez");
+ok(/G\.store\.set\(D\.KEY/.test(readFileSync(join(root, "dersler/app.js"), "utf8")) && /KEY = "gulce\.dersler"/.test(readFileSync(join(root, "dersler/logic.js"), "utf8")), "dersler kaydı Gulce.store ile gulce.dersler'e");
+{
+  const ih = readFileSync(join(root, "index.html"), "utf8");
+  ok(/id="foot">İlerleme sadece bu tablette saklanır\.</.test(ih) && /"İlerleme buluta kaydediliyor\."/.test(ih) && /B\.enabled && B\.session\(\)/.test(ih), "ana sayfa altı: bulut ve oturum varsa 'İlerleme buluta kaydediliyor', yoksa eski metin");
+}
 
 // Konuşma Worker'ı için ID token dışa açık olmalı (iç token() yenileme mantığını kullanır)
 ok(/api\.idToken = function/.test(readFileSync(join(root, "shared/bulut.js"), "utf8")), "bulut.js: api.idToken dışa açık olmalı");

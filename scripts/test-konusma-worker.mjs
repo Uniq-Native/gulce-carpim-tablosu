@@ -128,6 +128,29 @@ ok(M.yanitMetni({ candidates: [{ content: { parts: [{ text: "düşünce", though
   ok(!("okuma" in M.analizTemizle(ham2)) && !("okuma" in M.analizTemizle(ham, "okuma")), "okuma alanı yalnız okumada ve varsa");
 }
 
+/* ---------------- ders analizi (tur: "ders", Nova ile Dersler) ---------------- */
+{
+  const g = { tur: "ders", ad: "Gülce", sureSn: 300, ders: { baslik: "Multiplication<b>", konu: "math", terimler: ["times", "factor", "product", "", ...Array(20).fill("x")], hedefler: ["Say times", "Use arrays", "Answer", "Four", "Five"] },
+    dokum: [dk("nova", "What is 3 times 4?"), dk("cocuk", "Eleven"), dk("nova", "Let's count the groups."), dk("cocuk", "Twelve")] };
+  const dd = M.dokumDogrula(g, 500);
+  ok(!dd.hata && dd.tur === "ders" && dd.ders.baslik === "Multiplicationb" && dd.ders.terimler.length === 12 && dd.ders.terimler[0] === "times" && dd.ders.hedefler.length === 4 && dd.ders.konu === "math", "ders gövdesi: başlık, terimler, hedefler sınırlanır");
+  ok(M.dokumDogrula({ ...g, ders: "bozuk" }, 500).ders.terimler.length === 0, "bozuk ders alanı boş kalır");
+  const di = M.analizIstegi(dd), dg = di.contents[0].parts[0].text, dt = di.systemInstruction.parts[0].text;
+  ok(di.generationConfig.responseSchema === M.DERS_SEMASI && /LESSON: Multiplicationb \(math\)/.test(dg) && /Terms: times, factor, product/.test(dg) && /1\. Say times/.test(dg) && /CHILD: Eleven/.test(dg), "ders isteği: başlık, terimler, hedefler, döküm");
+  for (const p of ["lesson", "8-9", "ASR", "Never invent", "personal information", "IN TURKISH", "soruSayisi", "dogruCevap", "veliOzeti", "anladigi", "ONLY terms from the lesson term list"]) ok(dt.includes(p), "ders analiz talimatında: " + p);
+  const ds = M.DERS_SEMASI;
+  ok(["ozet", "zorlandigi", "hatalar", "iyiKullandigi", "tekrarKelimeleri", "sonrakiSohbet", "seviye", "ders"].every((f) => ds.required.includes(f) && ds.properties[f]), "ders şeması ortak alanları da içerir (uyumlu)");
+  ok(ds.properties.ders.required.join() === "anladigi,zorlandigi,dogruCevap,soruSayisi,veliOzeti" && ds.properties.ders.properties.dogruCevap.type === "INTEGER", "ders alanı: anladığı, zorlandığı, doğru, soru, veli özeti");
+  ok(!("ders" in M.ANALIZ_SEMASI.properties) && !("ders" in M.OKUMA_SEMASI.properties), "sohbet ve okuma şemaları değişmedi");
+  const hamD = { ...ham, tekrarKelimeleri: [{ en: "product", tr: "çarpım", ex: "The product is twelve." }, { en: "swing", tr: "salıncak", ex: "I like the swing." }],
+    ders: { anladigi: ["times", ""], zorlandigi: ["product"], dogruCevap: 9, soruSayisi: 4, veliOzeti: "Çarpmayı <b>anladı</b>." } };
+  const td = M.analizTemizle(hamD, "ders", dd);
+  ok(td.ders && td.ders.soruSayisi === 4 && td.ders.dogruCevap === 4 && td.ders.anladigi.join() === "times" && td.ders.veliOzeti === "Çarpmayı banladı/b.", "ders çıktısı denetlenir (doğru ≤ soru)");
+  ok(td.tekrarKelimeleri.map((w) => w.en).join() === "product", "tekrar kelimeleri yalnız dersin terimlerinden");
+  ok(!("ders" in M.analizTemizle(hamD)) && !("ders" in M.analizTemizle(hamD, "okuma")) && !("ders" in M.analizTemizle(ham, "ders", dd)), "ders alanı yalnız derste ve varsa");
+  ok(M.analizTemizle(hamD, "sohbet").tekrarKelimeleri.length === 2, "sohbette tekrar kelimeleri süzülmez");
+}
+
 /* analizYap: sahte fetch */
 {
   let giden = null;
@@ -153,8 +176,9 @@ globalThis.fetch = async (u, o) => {
   geminiIstekleri.push({ u, govde: o && o.body ? JSON.parse(o.body) : null });
   if (u.includes("/auth_tokens")) return new Response(JSON.stringify({ name: "auth_tokens/sahte" }), { status: 200 });
   if (u.includes(":generateContent")) {
-    const okumaMi = !!(o && o.body && JSON.parse(o.body).generationConfig.responseSchema.properties.okuma);
-    const yanit = okumaMi ? { ...ham, okuma: { akicilik: "gelisiyor", takildigi: ["waving"], veliOzeti: "Sayfaları okudu, bir kelimede takıldı." } } : ham;
+    const sema = o && o.body ? JSON.parse(o.body).generationConfig.responseSchema.properties : {};
+    const yanit = sema.okuma ? { ...ham, okuma: { akicilik: "gelisiyor", takildigi: ["waving"], veliOzeti: "Sayfaları okudu, bir kelimede takıldı." } }
+      : sema.ders ? { ...ham, ders: { anladigi: ["times"], zorlandigi: ["product"], dogruCevap: 3, soruSayisi: 4, veliOzeti: "Çarpmayı öğrendi." } } : ham;
     return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(yanit) }] } }] }), { status: 200 });
   }
   return new Response("{}", { status: 404 });
@@ -233,6 +257,10 @@ const gun = M.gunAnahtari();
   ok(r.s === 200 && r.j.tur === "okuma" && r.j.analiz.okuma && r.j.analiz.okuma.akicilik === "gelisiyor" && r.j.analiz.tekrarKelimeleri.length === 3, "/analiz sesli okuma: ortak alanlar + okuma");
   const okumaIstegi = geminiIstekleri[geminiIstekleri.length - 1].govde;
   ok(/PAGES SHE READ/.test(okumaIstegi.contents[0].parts[0].text) && /Nova helped with: waving/.test(okumaIstegi.contents[0].parts[0].text), "sesli okumada sayfa metni ve hizalama Gemini'ye gider");
+  r = await cagir("POST", "/analiz", "gulce", { tur: "ders", ders: { baslik: "Multiplication", konu: "math", terimler: ["times", "product"], hedefler: ["Say times"] },
+    dokum: [dk("nova", "What is 3 times 4?"), dk("cocuk", "Twelve")], sureSn: 300 });
+  ok(r.s === 200 && r.j.tur === "ders" && r.j.analiz.ders && r.j.analiz.ders.dogruCevap === 3 && r.j.analiz.ders.soruSayisi === 4 && !("okuma" in r.j.analiz), "/analiz ders: ortak alanlar + ders");
+  ok(/LESSON: Multiplication/.test(geminiIstekleri[geminiIstekleri.length - 1].govde.contents[0].parts[0].text), "derste başlık ve terimler Gemini'ye gider");
   r = await cagir("POST", "/analiz", "gulce", { dokum: [dk("cocuk", "a".repeat(42 * 1024))] });
   ok(r.s === 413, "büyük döküm 413");
   r = await cagir("POST", "/analiz", null, { dokum: [dk("cocuk", "hi")] });

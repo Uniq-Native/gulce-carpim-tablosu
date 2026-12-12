@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "about": "Nova ile Dersler: Amerikan ilkokulu 2-3. sınıf matematik (Common Core) ve fen (NGSS) konuları, Kaptan Nova İngilizce anlatır. Her dersin terimleri Kelime Kâşifi'ne statik grup olarak girer (scripts/dersler-kelime.mjs), ders bitince açılır. Kaynaklar README'de.",
+  "lessons": [
+    {
+      "id": "place-value", "konu": "math", "baslik": "Place Value", "baslikTr": "Basamak değeri", "seviye": "G2", "emoji": "🔢", "standart": "2.NBT.A.1",
+      "hedefler": ["Say ones, tens and hundreds", "Find the value of a digit", "Build a number from hundreds, tens and ones"],
+      "terimler": [
+        { "en": "digit", "tr": "rakam", "ex": "The number 47 has two digits." },
+        { "en": "ones", "tr": "birler", "ex": "In 47, there are 7 ones." },
+        { "en": "tens", "tr": "onlar", "ex": "In 47, there are 4 tens." },
+        { "en": "hundreds", "tr": "yüzler", "ex": "In 352, there are 3 hundreds." },
+        { "en": "place value", "tr": "basamak değeri", "ex": "Place value tells us what a digit is worth." },
+        { "en": "value", "tr": "değer", "ex": "The value of 5 in 352 is 50." }
+      ],
+      "ornekler": [
+        { "soru": "In 352, what is the value of the 5?", "cevap": "5 tens, so 50." },
+        { "soru": "In 47, which digit is in the tens place?", "cevap": "4." },
+        { "soru": "2 hundreds, 3 tens and 6 ones make which number?", "cevap": "236." },
+        { "soru": "Ten tens make one ...?", "cevap": "Hundred (100)." },
+        { "soru": "How many hundreds are in 400?", "cevap": "4 hundreds." }
+      ]
+    },
+    {
+      "id": "comparing-numbers", "konu": "math", "baslik": "Comparing Numbers", "baslikTr": "Sayıları karşılaştırma", "seviye": "G2", "emoji": "⚖️", "standart": "2.NBT.A.4",
+      "hedefler": ["Say greater than, less than and equal to", "Compare two numbers", "Put numbers in order"],
+      "terimler": [
+        { "en": "compare", "tr": "karşılaştırmak", "ex": "Let's compare 58 and 85." },
+        { "en": "greater than", "tr": "büyüktür", "ex": "Nine is greater than five." },
+        { "en": "less than", "tr": "küçüktür", "ex": "Three is less than seven." },
+        { "en": "equal to", "tr": "eşittir (=)", "ex": "Two plus two is equal to four." },
+        { "en": "order", "tr": "sıra, sıralamak", "ex": "Put the numbers in order from small to big." },
+        { "en": "smallest", "tr": "en küçük", "ex": "One is the smallest number here." },
+        { "en": "biggest", "tr": "en büyük", "ex": "Which number is the biggest?" }
+      ],
+      "ornekler": [
+        { "soru": "Which is greater, 58 or 85?", "cevap": "85 is greater than 58." },
+        { "soru": "Is 302 greater than or less than 320?", "cevap": "Less than: 0 tens is less than 2 tens." },
+        { "soru": "6 + 4 is equal to what number?", "cevap": "10." },
+        { "soru": "Put in order from smallest to biggest: 19, 91, 9.", "cevap": "9, 19, 91." },
+        { "soru": "You have 12 stickers, your friend has 21. Who has more?", "cevap": "The friend: 21 is greater than 12." }
+      ]
+    },
+    {
+      "id": "even-odd", "konu": "math", "baslik": "Even and Odd", "baslikTr": "Tek ve çift sayılar", "seviye": "G2", "emoji": "🧦", "standart": "2.OA.C.3",
+      "hedefler": ["Say even, odd and pair", "Tell if a number is even or odd", "Count by twos"],
+      "terimler": [
+        { "en": "even", "tr": "çift (sayı)", "ex": "Eight is an even number." },
+        { "en": "odd", "tr": "tek (sayı)", "ex": "Seven is an odd number." },
+        { "en": "pair", "tr": "çift, ikili", "ex": "I have a pair of socks." },
+        { "en": "left over", "tr": "artan, geriye kalan", "ex": "One sock is left over." },
+        { "en": "count by twos", "tr": "ikişer saymak", "ex": "Count by twos: two, four, six." },
+        { "en": "double", "tr": "iki katı", "ex": "Double three is six." }
+      ],
+      "ornekler": [
+        { "soru": "Is 8 even or odd?", "cevap": "Even: 8 socks make 4 pairs." },
+        { "soru": "You have 7 socks. Can every sock have a partner?", "cevap": "No, one is left over. 7 is odd." },
+        { "soru": "Count by twos: 2, 4, 6, ... what comes next?", "cevap": "8, then 10." },
+        { "soru": "Is 15 even or odd?", "cevap": "Odd. It ends in 5." },
+        { "soru": "What is double 6? Is it even?", "cevap": "12. Yes, a double is always even." }
+      ]
+    },
+    {
+      "id": "addition", "konu": "math", "baslik": "Addition", "baslikTr": "Toplama", "seviye": "G2", "emoji": "➕", "standart": "2.NBT.B.5",
+      "hedefler": ["Say plus, sum and altogether", "Add two numbers", "Regroup ten ones as one ten"],
+      "terimler": [
+        { "en": "add", "tr": "toplamak, eklemek", "ex": "Add three and five." },
+        { "en": "plus", "tr": "artı", "ex": "Two plus two is four." },
+        { "en": "sum", "tr": "toplam (toplamanın sonucu)", "ex": "The sum of 4 and 5 is 9." },
+        { "en": "altogether", "tr": "hepsi birlikte, toplam", "ex": "How many apples are there altogether?" },
+        { "en": "regroup", "tr": "onluk bozmak / eldeli işlem", "ex": "We regroup ten ones as one ten." },
+        { "en": "total", "tr": "toplam", "ex": "The total is twenty." }
+      ],
+      "ornekler": [
+        { "soru": "3 apples plus 5 apples. How many apples?", "cevap": "8 apples." },
+        { "soru": "What is the sum of 20 and 30?", "cevap": "50." },
+        { "soru": "27 + 15 = ?", "cevap": "42. 7 + 5 = 12 ones: regroup 10 ones as 1 ten." },
+        { "soru": "You have 12 stickers and get 9 more. How many altogether?", "cevap": "21 stickers." },
+        { "soru": "What is 46 + 30?", "cevap": "76." }
+      ]
+    },
+    {
+      "id": "subtraction", "konu": "math", "baslik": "Subtraction", "baslikTr": "Çıkarma", "seviye": "G2", "emoji": "➖", "standart": "2.NBT.B.5",
+      "hedefler": ["Say minus, difference and take away", "Subtract two numbers", "Regroup one ten as ten ones"],
+      "terimler": [
+        { "en": "subtract", "tr": "çıkarmak", "ex": "Subtract two from six." },
+        { "en": "minus", "tr": "eksi", "ex": "Ten minus three is seven." },
+        { "en": "difference", "tr": "fark (çıkarmanın sonucu)", "ex": "The difference between 9 and 4 is 5." },
+        { "en": "take away", "tr": "çıkarmak, eksiltmek", "ex": "Take away two cookies." },
+        { "en": "left", "tr": "kalan (geriye kalan)", "ex": "How many balloons are left?" },
+        { "en": "fewer", "tr": "daha az", "ex": "I have fewer cars than Tom." }
+      ],
+      "ornekler": [
+        { "soru": "10 minus 3 = ?", "cevap": "7." },
+        { "soru": "What is the difference between 9 and 4?", "cevap": "5." },
+        { "soru": "42 − 17 = ?", "cevap": "25. You can't take 7 from 2, so regroup 1 ten as 10 ones: 12 − 7 = 5, 3 − 1 = 2." },
+        { "soru": "You have 15 balloons and 6 pop. How many are left?", "cevap": "9 balloons." },
+        { "soru": "What is 80 − 50?", "cevap": "30." }
+      ]
+    },
+    {
+      "id": "multiplication", "konu": "math", "baslik": "Multiplication", "baslikTr": "Çarpma", "seviye": "G3", "emoji": "✖️", "standart": "3.OA.A.1, 3.OA.C.7, 2.OA.C.4",
+      "hedefler": ["Say times, equal groups, factor and product", "Use equal groups and arrays to multiply", "Answer three times-table questions"],
+      "terimler": [
+        { "en": "multiply", "tr": "çarpmak", "ex": "Multiply three by four." },
+        { "en": "times", "tr": "kere, çarpı", "ex": "Three times four is twelve." },
+        { "en": "equal groups", "tr": "eşit gruplar", "ex": "Make three equal groups of four apples." },
+        { "en": "array", "tr": "dizi (satır ve sütunlar)", "ex": "This array has two rows of five chairs." },
+        { "en": "row", "tr": "satır, sıra", "ex": "There are five chairs in each row." },
+        { "en": "factor", "tr": "çarpan", "ex": "In three times four, three is a factor." },
+        { "en": "product", "tr": "çarpım (çarpmanın sonucu)", "ex": "The product of three and four is twelve." }
+      ],
+      "ornekler": [
+        { "soru": "3 bags with 4 apples in each bag. How many apples?", "cevap": "12 apples: 3 times 4 is 12." },
+        { "soru": "What is 3 times 4?", "cevap": "12." },
+        { "soru": "An array has 2 rows of 5 chairs. How many chairs?", "cevap": "10 chairs: 2 × 5 = 10." },
+        { "soru": "In 6 × 2 = 12, what is the product? What are the factors?", "cevap": "The product is 12. The factors are 6 and 2." },
+        { "soru": "4 tables with 2 children at each table. How many children?", "cevap": "8 children." },
+        { "soru": "What is 5 times 5?", "cevap": "25." }
+      ]
+    },
+    {
+      "id": "division", "konu": "math", "baslik": "Division", "baslikTr": "Bölme", "seviye": "G3", "emoji": "➗", "standart": "3.OA.A.2, 3.OA.B.6",
+      "hedefler": ["Say divide, share equally and quotient", "Share things into equal groups", "Use a times fact to divide"],
+      "terimler": [
+        { "en": "divide", "tr": "bölmek", "ex": "Divide twelve cookies between three friends." },
+        { "en": "divided by", "tr": "bölü", "ex": "Ten divided by two is five." },
+        { "en": "share equally", "tr": "eşit paylaştırmak", "ex": "We share equally, so everyone gets four." },
+        { "en": "quotient", "tr": "bölüm (bölmenin sonucu)", "ex": "The quotient of ten divided by two is five." },
+        { "en": "each", "tr": "her biri, her birine", "ex": "Each friend gets four cookies." },
+        { "en": "fact family", "tr": "işlem ailesi (çarpma ve bölme bağı)", "ex": "Three, four and twelve make a fact family." }
+      ],
+      "ornekler": [
+        { "soru": "12 cookies shared equally by 3 friends. How many does each friend get?", "cevap": "4 cookies each: 12 ÷ 3 = 4." },
+        { "soru": "What is 10 divided by 2?", "cevap": "5." },
+        { "soru": "In 15 ÷ 3 = 5, what is the quotient?", "cevap": "5." },
+        { "soru": "3 × 4 = 12. So what is 12 ÷ 4?", "cevap": "3." },
+        { "soru": "8 pencils go into 2 boxes equally. How many in each box?", "cevap": "4 pencils." }
+      ]
+    },
+    {
+      "id": "fractions", "konu": "math", "baslik": "Fractions", "baslikTr": "Kesirler", "seviye": "G3", "emoji": "🍕", "standart": "3.NF.A.1, 2.G.A.3",
+      "hedefler": ["Say half, third and quarter", "Say numerator and denominator", "Compare one half and one quarter"],
+      "terimler": [
+        { "en": "fraction", "tr": "kesir", "ex": "One half is a fraction." },
+        { "en": "equal parts", "tr": "eşit parçalar", "ex": "Cut the pizza into four equal parts." },
+        { "en": "whole", "tr": "bütün", "ex": "Two halves make one whole." },
+        { "en": "half", "tr": "yarım, yarı (1/2)", "ex": "I ate half of the sandwich." },
+        { "en": "third", "tr": "üçte bir (1/3)", "ex": "One third of the cake is for you." },
+        { "en": "quarter", "tr": "çeyrek, dörtte bir (1/4)", "ex": "Each slice is one quarter of the pizza." },
+        { "en": "numerator", "tr": "pay (kesrin üstündeki sayı)", "ex": "In three quarters, the numerator is three." },
+        { "en": "denominator", "tr": "payda (kesrin altındaki sayı)", "ex": "In one half, the denominator is two." }
+      ],
+      "ornekler": [
+        { "soru": "A pizza is cut into 2 equal parts. What is each part called?", "cevap": "One half (1/2)." },
+        { "soru": "A pizza is cut into 4 equal parts. What is one part called?", "cevap": "One quarter, or one fourth (1/4)." },
+        { "soru": "In 3/4, which number is the numerator and which is the denominator?", "cevap": "The numerator is 3, the denominator is 4." },
+        { "soru": "Which is bigger: one half or one quarter of the same pizza?", "cevap": "One half." },
+        { "soru": "How many halves make one whole?", "cevap": "2 halves." }
+      ]
+    },
+    {
+      "id": "telling-time", "konu": "math", "baslik": "Telling Time", "baslikTr": "Saati söyleme", "seviye": "G2", "emoji": "🕒", "standart": "2.MD.C.7",
+      "hedefler": ["Say hour hand and minute hand", "Tell o'clock and half past times", "Tell quarter past and quarter to times"],
+      "terimler": [
+        { "en": "clock", "tr": "saat (duvar saati)", "emoji": "🕒", "ex": "The clock is on the wall." },
+        { "en": "hour hand", "tr": "akrep (kısa kol)", "ex": "The hour hand is short." },
+        { "en": "minute hand", "tr": "yelkovan (uzun kol)", "ex": "The minute hand is long." },
+        { "en": "o'clock", "tr": "saat tam (ör. saat üç)", "ex": "It is three o'clock." },
+        { "en": "half past", "tr": "buçuk", "ex": "It is half past three." },
+        { "en": "quarter past", "tr": "çeyrek geçiyor", "ex": "It is quarter past four." },
+        { "en": "quarter to", "tr": "çeyrek var", "ex": "It is quarter to five." }
+      ],
+      "ornekler": [
+        { "soru": "The short hand is on 3 and the long hand is on 12. What time is it?", "cevap": "3 o'clock." },
+        { "soru": "The long hand is on 6 and the short hand is between 3 and 4. What time is it?", "cevap": "Half past three (3:30)." },
+        { "soru": "What time is quarter past four?", "cevap": "4:15." },
+        { "soru": "What time is quarter to five?", "cevap": "4:45." },
+        { "soru": "How many minutes are in one hour?", "cevap": "60 minutes." }
+      ]
+    },
+    {
+      "id": "money", "konu": "math", "baslik": "Money", "baslikTr": "Para (ABD)", "seviye": "G2", "emoji": "🪙", "standart": "2.MD.C.8",
+      "hedefler": ["Name the coins: penny, nickel, dime, quarter", "Say how many cents each coin is worth", "Count coins and find the change"],
+      "terimler": [
+        { "en": "coin", "tr": "madeni para", "emoji": "🪙", "ex": "A penny is a coin." },
+        { "en": "cent", "tr": "sent (doların yüzde biri)", "ex": "A penny is one cent." },
+        { "en": "penny", "tr": "1 sentlik madeni para", "ex": "A penny is worth one cent." },
+        { "en": "nickel", "tr": "5 sentlik madeni para", "ex": "A nickel is worth five cents." },
+        { "en": "dime", "tr": "10 sentlik madeni para", "ex": "A dime is worth ten cents." },
+        { "en": "quarter", "tr": "25 sentlik madeni para", "ex": "A quarter is worth twenty-five cents." },
+        { "en": "dollar", "tr": "dolar (100 sent)", "ex": "One dollar is one hundred cents." }
+      ],
+      "ornekler": [
+        { "soru": "How many cents is a nickel worth?", "cevap": "5 cents." },
+        { "soru": "2 dimes and 1 nickel. How many cents?", "cevap": "25 cents." },
+        { "soru": "How many pennies make one dime?", "cevap": "10 pennies." },
+        { "soru": "How many quarters make one dollar?", "cevap": "4 quarters." },
+        { "soru": "You have 50 cents. A sticker costs 35 cents. How much is left?", "cevap": "15 cents." },
+        { "soru": "A dime is smaller than a nickel. Which one is worth more?", "cevap": "The dime: 10 cents. A nickel is 5 cents." }
+      ]
+    },
+    {
+      "id": "measurement", "konu": "math", "baslik": "Measuring Length", "baslikTr": "Uzunluk ölçme", "seviye": "G2", "emoji": "📏", "standart": "2.MD.A.1",
+      "hedefler": ["Say inch, foot, centimeter and meter", "Choose the right unit", "Know 12 inches = 1 foot and 100 centimeters = 1 meter"],
+      "terimler": [
+        { "en": "measure", "tr": "ölçmek", "ex": "Let's measure the table." },
+        { "en": "length", "tr": "uzunluk", "ex": "What is the length of your pencil?" },
+        { "en": "ruler", "tr": "cetvel", "emoji": "📏", "ex": "Use a ruler to measure the line." },
+        { "en": "inch", "tr": "inç (yaklaşık 2,5 cm)", "ex": "My eraser is two inches long." },
+        { "en": "foot", "tr": "fit (12 inç, uzunluk birimi)", "ex": "A ruler is one foot long." },
+        { "en": "centimeter", "tr": "santimetre", "ex": "The bug is one centimeter long." },
+        { "en": "meter", "tr": "metre", "ex": "The door is about two meters tall." }
+      ],
+      "ornekler": [
+        { "soru": "How many inches are in one foot?", "cevap": "12 inches." },
+        { "soru": "How many centimeters are in one meter?", "cevap": "100 centimeters." },
+        { "soru": "Which is longer: 1 inch or 1 centimeter?", "cevap": "1 inch (about 2.5 centimeters)." },
+        { "soru": "Would you measure a door in centimeters or meters?", "cevap": "Meters. A door is about 2 meters tall." },
+        { "soru": "Would you measure a crayon in inches or feet?", "cevap": "Inches." }
+      ]
+    },
+    {
+      "id": "shapes", "konu": "math", "baslik": "Shapes", "baslikTr": "Şekiller", "seviye": "G2", "emoji": "🔺", "standart": "2.G.A.1, 3.G.A.1",
+      "hedefler": ["Say side and corner", "Name triangle, rectangle, square, pentagon and hexagon", "Count the sides of a shape"],
+      "terimler": [
+        { "en": "shape", "tr": "şekil", "ex": "A circle is a round shape." },
+        { "en": "side", "tr": "kenar", "ex": "A triangle has three sides." },
+        { "en": "corner", "tr": "köşe", "ex": "A square has four corners." },
+        { "en": "triangle", "tr": "üçgen", "emoji": "🔺", "ex": "A triangle has three corners." },
+        { "en": "square", "tr": "kare", "ex": "A square has four equal sides." },
+        { "en": "rectangle", "tr": "dikdörtgen", "ex": "A door is a rectangle." },
+        { "en": "pentagon", "tr": "beşgen", "ex": "A pentagon has five sides." },
+        { "en": "hexagon", "tr": "altıgen", "ex": "A hexagon has six sides." },
+        { "en": "circle", "tr": "daire, çember", "ex": "A circle has no corners." }
+      ],
+      "ornekler": [
+        { "soru": "How many sides does a triangle have?", "cevap": "3 sides and 3 corners." },
+        { "soru": "How many sides does a pentagon have?", "cevap": "5 sides." },
+        { "soru": "A honeycomb cell has 6 sides. What shape is it?", "cevap": "A hexagon." },
+        { "soru": "A square has 4 equal sides. Is a square a rectangle?", "cevap": "Yes, a square is a special rectangle." },
+        { "soru": "How many corners does a circle have?", "cevap": "None. A circle is round." }
+      ]
+    },
+    {
+      "id": "word-problems", "konu": "math", "baslik": "Word Problems", "baslikTr": "Problemler", "seviye": "G3", "emoji": "🧩", "standart": "2.OA.A.1, 3.OA.D.8",
+      "hedefler": ["Say word problem, in all and how many more", "Choose add, subtract or multiply", "Solve two word problems"],
+      "terimler": [
+        { "en": "word problem", "tr": "problem (sözel)", "ex": "Let's solve a word problem about shells." },
+        { "en": "in all", "tr": "toplamda, hepsi", "ex": "How many shells are there in all?" },
+        { "en": "how many more", "tr": "kaç tane daha fazla", "ex": "How many more cars does Tom have?" },
+        { "en": "number sentence", "tr": "işlem (ör. 8 + 5 = 13)", "ex": "The number sentence is eight plus five equals thirteen." },
+        { "en": "answer", "tr": "cevap", "ex": "The answer is thirteen." },
+        { "en": "clue", "tr": "ipucu", "ex": "The clue word is altogether." }
+      ],
+      "ornekler": [
+        { "soru": "Mia has 8 shells. She finds 5 more. How many shells in all?", "cevap": "13 shells: 8 + 5 = 13." },
+        { "soru": "There are 20 birds. 7 fly away. How many are left?", "cevap": "13 birds: 20 − 7 = 13." },
+        { "soru": "Tom has 12 cars. Sam has 4 fewer. How many cars does Sam have?", "cevap": "8 cars." },
+        { "soru": "3 boxes with 5 crayons in each box. How many crayons in all?", "cevap": "15 crayons: 3 × 5 = 15." },
+        { "soru": "Ali read 9 pages on Monday and 6 on Tuesday. How many more on Monday?", "cevap": "3 more pages." }
+      ]
+    },
+    {
+      "id": "plants", "konu": "science", "baslik": "Plants", "baslikTr": "Bitkiler", "seviye": "G2", "emoji": "🌱", "standart": "2-LS2-1, 3-LS1-1",
+      "hedefler": ["Name the parts: root, stem, leaf, flower, seed", "Say what each part does", "Say what plants need to grow"],
+      "terimler": [
+        { "en": "root", "tr": "kök", "ex": "The root takes water from the soil." },
+        { "en": "stem", "tr": "gövde, sap", "ex": "The stem holds the plant up." },
+        { "en": "leaf", "tr": "yaprak", "ex": "A leaf uses sunlight to make food." },
+        { "en": "flower", "tr": "çiçek", "emoji": "🌸", "ex": "The flower makes seeds." },
+        { "en": "seed", "tr": "tohum", "ex": "A seed can grow into a new plant." },
+        { "en": "soil", "tr": "toprak", "ex": "We put the seed in the soil." },
+        { "en": "sunlight", "tr": "güneş ışığı", "ex": "Plants need sunlight to grow." },
+        { "en": "grow", "tr": "büyümek", "ex": "The bean plant grows every day." }
+      ],
+      "ornekler": [
+        { "soru": "Which part of the plant takes in water from the soil?", "cevap": "The roots." },
+        { "soru": "What does the stem do?", "cevap": "It holds the plant up and carries water to the leaves." },
+        { "soru": "What do leaves use to make food for the plant?", "cevap": "Sunlight (and air and water)." },
+        { "soru": "What can a seed grow into?", "cevap": "A new plant." },
+        { "soru": "A plant is in a dark box with no water. Will it grow well?", "cevap": "No. Plants need sunlight and water." }
+      ]
+    },
+    {
+      "id": "habitats", "konu": "science", "baslik": "Animals and Habitats", "baslikTr": "Hayvanlar ve yaşam alanları", "seviye": "G2", "emoji": "🐪", "standart": "2-LS4-1",
+      "hedefler": ["Say habitat and shelter", "Match animals to their habitats", "Say what animals need to survive"],
+      "terimler": [
+        { "en": "habitat", "tr": "yaşam alanı", "ex": "The ocean is the habitat of the whale." },
+        { "en": "shelter", "tr": "barınak, sığınak", "ex": "A cave is a shelter for a bear." },
+        { "en": "survive", "tr": "hayatta kalmak", "ex": "Animals need food and water to survive." },
+        { "en": "desert", "tr": "çöl", "ex": "A camel lives in the desert." },
+        { "en": "ocean", "tr": "okyanus", "ex": "Whales and sharks live in the ocean." },
+        { "en": "rainforest", "tr": "yağmur ormanı", "ex": "Monkeys and parrots live in the rainforest." },
+        { "en": "Arctic", "tr": "Kuzey Kutbu bölgesi", "ex": "Polar bears live in the Arctic." },
+        { "en": "grassland", "tr": "çayır, otlak", "ex": "Zebras eat grass in the grassland." }
+      ],
+      "ornekler": [
+        { "soru": "What does an animal find in its habitat?", "cevap": "Food, water and shelter." },
+        { "soru": "Where does a camel live?", "cevap": "In the desert. It can go a long time without drinking water." },
+        { "soru": "Why can a polar bear live in the cold Arctic?", "cevap": "Its thick fur and fat keep it warm." },
+        { "soru": "Can a fish live in the desert?", "cevap": "No. A fish needs water." },
+        { "soru": "Where do monkeys and parrots live?", "cevap": "In the rainforest." }
+      ]
+    },
+    {
+      "id": "life-cycles", "konu": "science", "baslik": "Life Cycles", "baslikTr": "Yaşam döngüleri", "seviye": "G3", "emoji": "🦋", "standart": "3-LS1-1",
+      "hedefler": ["Say egg, larva, pupa and adult", "Tell the life cycle of a butterfly", "Tell the life cycle of a frog"],
+      "terimler": [
+        { "en": "life cycle", "tr": "yaşam döngüsü", "ex": "A butterfly has a life cycle with four stages." },
+        { "en": "egg", "tr": "yumurta", "emoji": "🥚", "ex": "A butterfly starts as a tiny egg." },
+        { "en": "larva", "tr": "larva, tırtıl evresi", "ex": "The egg hatches into a larva." },
+        { "en": "caterpillar", "tr": "tırtıl", "emoji": "🐛", "ex": "A caterpillar eats lots of leaves." },
+        { "en": "pupa", "tr": "pupa, koza evresi", "ex": "The pupa rests inside a chrysalis." },
+        { "en": "chrysalis", "tr": "koza (kelebeğin)", "ex": "The caterpillar makes a chrysalis." },
+        { "en": "adult", "tr": "yetişkin", "ex": "The adult butterfly can fly." },
+        { "en": "tadpole", "tr": "iribaş", "ex": "A tadpole lives in water and has a tail." },
+        { "en": "frog", "tr": "kurbağa", "emoji": "🐸", "ex": "The tadpole grows into a frog." }
+      ],
+      "ornekler": [
+        { "soru": "How does a butterfly start its life?", "cevap": "As a tiny egg." },
+        { "soru": "What do we call a butterfly larva?", "cevap": "A caterpillar." },
+        { "soru": "What does the caterpillar make before it changes?", "cevap": "A chrysalis. Inside it, it is a pupa." },
+        { "soru": "Put in order: adult, egg, pupa, larva.", "cevap": "Egg, larva, pupa, adult." },
+        { "soru": "What is a baby frog that lives in water called?", "cevap": "A tadpole." }
+      ]
+    },
+    {
+      "id": "states-of-matter", "konu": "science", "baslik": "States of Matter", "baslikTr": "Maddenin halleri", "seviye": "G2", "emoji": "🧊", "standart": "2-PS1-1, 2-PS1-4",
+      "hedefler": ["Say solid, liquid and gas", "Sort things into solid, liquid or gas", "Say melt and freeze"],
+      "terimler": [
+        { "en": "matter", "tr": "madde", "ex": "Everything around us is made of matter." },
+        { "en": "solid", "tr": "katı", "ex": "A rock is a solid." },
+        { "en": "liquid", "tr": "sıvı", "ex": "Juice is a liquid." },
+        { "en": "gas", "tr": "gaz", "ex": "The air in a balloon is a gas." },
+        { "en": "melt", "tr": "erimek", "ex": "Ice cream melts in the sun." },
+        { "en": "freeze", "tr": "donmak", "ex": "Water freezes in the freezer." },
+        { "en": "heat", "tr": "ısı, ısıtmak", "ex": "Heat makes the ice melt." },
+        { "en": "cool", "tr": "soğutmak, serin", "ex": "Cool the water and it turns to ice." }
+      ],
+      "ornekler": [
+        { "soru": "Is ice a solid or a liquid?", "cevap": "A solid." },
+        { "soru": "Juice takes the shape of the cup. Is it a solid or a liquid?", "cevap": "A liquid." },
+        { "soru": "What is inside a balloon: a solid, a liquid or a gas?", "cevap": "A gas (air)." },
+        { "soru": "What happens to an ice cube in a warm room?", "cevap": "It melts into water." },
+        { "soru": "What happens to water in the freezer?", "cevap": "It freezes into ice." }
+      ]
+    },
+    {
+      "id": "forces", "konu": "science", "baslik": "Pushes and Pulls", "baslikTr": "Kuvvet: itme ve çekme", "seviye": "G3", "emoji": "🛝", "standart": "3-PS2-1, K-PS2-1",
+      "hedefler": ["Say force, push and pull", "Say what gravity does", "Say how a push can change motion"],
+      "terimler": [
+        { "en": "force", "tr": "kuvvet", "ex": "A push is a force." },
+        { "en": "push", "tr": "itmek", "ex": "I push the door to open it." },
+        { "en": "pull", "tr": "çekmek", "ex": "I pull the wagon behind me." },
+        { "en": "gravity", "tr": "yerçekimi", "ex": "Gravity pulls the ball down to the ground." },
+        { "en": "motion", "tr": "hareket", "ex": "A rolling ball is in motion." },
+        { "en": "direction", "tr": "yön", "ex": "A kick changes the direction of the ball." },
+        { "en": "speed up", "tr": "hızlanmak", "ex": "A bigger push makes the swing speed up." },
+        { "en": "slow down", "tr": "yavaşlamak", "ex": "The bike slows down on the grass." }
+      ],
+      "ornekler": [
+        { "soru": "Do you push or pull a door to open it?", "cevap": "Both are possible: you push some doors and pull others." },
+        { "soru": "You drop a ball. Why does it fall down?", "cevap": "Gravity pulls it down." },
+        { "soru": "A small push or a big push: which makes a ball go faster?", "cevap": "A big push." },
+        { "soru": "You kick a rolling ball from the side. What changes?", "cevap": "Its direction." },
+        { "soru": "Is pulling a wagon a push or a pull?", "cevap": "A pull." }
+      ]
+    },
+    {
+      "id": "magnets", "konu": "science", "baslik": "Magnets", "baslikTr": "Mıknatıslar", "seviye": "G3", "emoji": "🧲", "standart": "3-PS2-3, 3-PS2-4",
+      "hedefler": ["Say magnet, attract and repel", "Say which things a magnet attracts", "Say what poles do"],
+      "terimler": [
+        { "en": "magnet", "tr": "mıknatıs", "emoji": "🧲", "ex": "The magnet sticks to the fridge." },
+        { "en": "attract", "tr": "çekmek (mıknatıs)", "ex": "A magnet attracts a paper clip." },
+        { "en": "repel", "tr": "itmek (mıknatıs)", "ex": "Two north poles repel each other." },
+        { "en": "pole", "tr": "kutup (mıknatısın ucu)", "ex": "A magnet has two poles." },
+        { "en": "north pole", "tr": "kuzey kutbu (N)", "ex": "The north pole of a magnet has the letter N." },
+        { "en": "south pole", "tr": "güney kutbu (S)", "ex": "The south pole of a magnet has the letter S." },
+        { "en": "iron", "tr": "demir", "ex": "A magnet attracts iron." },
+        { "en": "paper clip", "tr": "ataş", "emoji": "📎", "ex": "The paper clip jumps to the magnet." }
+      ],
+      "ornekler": [
+        { "soru": "Does a magnet attract a steel paper clip?", "cevap": "Yes." },
+        { "soru": "Does a magnet attract a wooden pencil?", "cevap": "No. Wood is not attracted." },
+        { "soru": "A north pole and a south pole come close. Attract or repel?", "cevap": "Attract: opposite poles pull together." },
+        { "soru": "Two north poles come close. Attract or repel?", "cevap": "Repel: same poles push apart." },
+        { "soru": "Does a magnet attract every metal, like an aluminum can?", "cevap": "No. It attracts iron and steel, not aluminum." }
+      ]
+    },
+    {
+      "id": "weather-seasons", "konu": "science", "baslik": "Weather and Seasons", "baslikTr": "Hava durumu ve mevsimler", "seviye": "G3", "emoji": "⛅", "standart": "3-ESS2-1, K-ESS2-1",
+      "hedefler": ["Name the four seasons", "Say what a thermometer and a forecast are", "Describe the weather in each season"],
+      "terimler": [
+        { "en": "weather", "tr": "hava durumu", "ex": "The weather is sunny today." },
+        { "en": "season", "tr": "mevsim", "ex": "Winter is my favorite season." },
+        { "en": "temperature", "tr": "sıcaklık", "ex": "The temperature is low in winter." },
+        { "en": "thermometer", "tr": "termometre", "emoji": "🌡️", "ex": "A thermometer shows the temperature." },
+        { "en": "forecast", "tr": "hava tahmini", "ex": "The forecast says it will rain tomorrow." },
+        { "en": "rainy", "tr": "yağmurlu", "ex": "Take an umbrella on a rainy day." },
+        { "en": "snowy", "tr": "karlı", "ex": "We build a snowman on a snowy day." },
+        { "en": "fall", "tr": "sonbahar (Amerikan İngilizcesi)", "ex": "In fall, the leaves turn orange." }
+      ],
+      "ornekler": [
+        { "soru": "What are the four seasons?", "cevap": "Spring, summer, fall (autumn) and winter." },
+        { "soru": "What does a thermometer measure?", "cevap": "The temperature." },
+        { "soru": "What tells us the weather for tomorrow?", "cevap": "The forecast." },
+        { "soru": "Which season is the coldest here?", "cevap": "Winter." },
+        { "soru": "What do you take on a rainy day?", "cevap": "An umbrella or a raincoat." }
+      ]
+    },
+    {
+      "id": "day-night", "konu": "science", "baslik": "Day and Night", "baslikTr": "Gece ve gündüz", "seviye": "G3", "emoji": "🌗", "standart": "1-ESS1-1, 5-ESS1-2",
+      "hedefler": ["Say the Earth spins", "Explain why we have day and night", "Say sunrise and sunset"],
+      "terimler": [
+        { "en": "Sun", "tr": "Güneş", "emoji": "☀️", "ex": "The Sun gives us light and heat." },
+        { "en": "Earth", "tr": "Dünya", "ex": "We live on the Earth." },
+        { "en": "spin", "tr": "kendi etrafında dönmek", "ex": "The Earth spins like a top." },
+        { "en": "day", "tr": "gündüz, gün", "ex": "It is day when our side faces the Sun." },
+        { "en": "night", "tr": "gece", "ex": "It is night when our side faces away from the Sun." },
+        { "en": "sunrise", "tr": "gün doğumu", "ex": "At sunrise the sky turns pink." },
+        { "en": "sunset", "tr": "gün batımı", "ex": "We watch the sunset at the beach." },
+        { "en": "shadow", "tr": "gölge", "ex": "My shadow is long in the evening." }
+      ],
+      "ornekler": [
+        { "soru": "Why do we have day and night?", "cevap": "The Earth spins. Our side faces the Sun (day), then faces away (night)." },
+        { "soru": "How long does one full spin of the Earth take?", "cevap": "About 24 hours: one day and one night." },
+        { "soru": "Does the Sun go around the Earth every day?", "cevap": "No. The Earth spins, so the Sun only looks like it moves across the sky." },
+        { "soru": "Where does the Sun rise?", "cevap": "In the east. It sets in the west." },
+        { "soru": "When is your shadow short: at noon or in the evening?", "cevap": "At noon, when the Sun is high." }
+      ]
+    },
+    {
+      "id": "human-body", "konu": "science", "baslik": "The Human Body", "baslikTr": "İnsan vücudu", "seviye": "G3", "emoji": "🫀", "standart": "4-LS1-1 (hazırlık), K-LS1-1",
+      "hedefler": ["Name the heart, lungs, brain, bones and muscles", "Say what each part does", "Say how exercise changes your heartbeat"],
+      "terimler": [
+        { "en": "heart", "tr": "kalp", "emoji": "🫀", "ex": "Your heart pumps blood around your body." },
+        { "en": "blood", "tr": "kan", "ex": "Blood carries food and air to your body." },
+        { "en": "lungs", "tr": "akciğerler", "emoji": "🫁", "ex": "Your lungs fill with air when you breathe in." },
+        { "en": "breathe", "tr": "nefes almak", "ex": "Breathe in slowly through your nose." },
+        { "en": "brain", "tr": "beyin", "emoji": "🧠", "ex": "Your brain helps you think and remember." },
+        { "en": "bones", "tr": "kemikler", "ex": "Bones hold your body up." },
+        { "en": "skeleton", "tr": "iskelet", "ex": "All your bones together make your skeleton." },
+        { "en": "muscles", "tr": "kaslar", "ex": "Muscles pull on bones to help you move." }
+      ],
+      "ornekler": [
+        { "soru": "What does your heart do?", "cevap": "It pumps blood all around your body." },
+        { "soru": "What fills with air when you breathe in?", "cevap": "Your lungs." },
+        { "soru": "What protects your brain?", "cevap": "Your skull, a bone in your head." },
+        { "soru": "What helps your bones move?", "cevap": "Your muscles." },
+        { "soru": "You run fast. Does your heart beat faster or slower?", "cevap": "Faster." }
+      ]
+    },
+    {
+      "id": "water-cycle", "konu": "science", "baslik": "The Water Cycle", "baslikTr": "Suyun döngüsü", "seviye": "G3", "emoji": "🌧️", "standart": "2-ESS2-3, 2-PS1-4 (hazırlık)",
+      "hedefler": ["Say evaporation, condensation and precipitation", "Tell the steps of the water cycle", "Say where water collects"],
+      "terimler": [
+        { "en": "water cycle", "tr": "su döngüsü", "ex": "The water cycle goes round and round." },
+        { "en": "evaporation", "tr": "buharlaşma", "ex": "Evaporation turns water into water vapor." },
+        { "en": "water vapor", "tr": "su buharı", "ex": "Water vapor is a gas we cannot see." },
+        { "en": "condensation", "tr": "yoğuşma", "ex": "Condensation makes tiny drops in clouds." },
+        { "en": "cloud", "tr": "bulut", "ex": "A cloud is made of tiny water drops." },
+        { "en": "precipitation", "tr": "yağış (yağmur, kar)", "ex": "Rain and snow are precipitation." },
+        { "en": "collection", "tr": "toplanma (suyun birikmesi)", "ex": "Collection is when water gathers in lakes and seas." }
+      ],
+      "ornekler": [
+        { "soru": "The Sun warms the sea. The water goes up as a gas. What is this called?", "cevap": "Evaporation." },
+        { "soru": "High in the sky, water vapor cools and makes tiny drops. What do they make?", "cevap": "Clouds. This is condensation." },
+        { "soru": "Drops in a cloud get heavy and fall. What do we call rain and snow?", "cevap": "Precipitation." },
+        { "soru": "Where does the rain water collect?", "cevap": "In rivers, lakes and seas. Then the cycle starts again." },
+        { "soru": "A cold glass gets wet on the outside. Which step is this like?", "cevap": "Condensation." }
+      ]
+    }
+  ]
+}
